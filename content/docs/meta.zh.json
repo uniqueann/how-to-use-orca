@@ -1,0 +1,16 @@
+{
+  "title": "教程文档",
+  "pages": [
+    "index",
+    "---新手入门---",
+    "getting-started",
+    "---日常高频---",
+    "core",
+    "---高级玩家---",
+    "advanced",
+    "---实战剧本---",
+    "recipes",
+    "---速查与排错---",
+    "reference"
+  ]
+}

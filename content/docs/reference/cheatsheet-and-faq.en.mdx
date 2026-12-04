@@ -1,0 +1,167 @@
+---
+title: Cheat Sheet, Troubleshooting FAQ & Privacy
+description: Searchable macOS/Windows/Linux shortcuts and Orca CLI explorer, fixes for auth, rate limits, port conflicts, SSH/worktree deletion, mobile pairing (dev.orca.app), and exact telemetry opt-out controls.
+icon: LifeBuoy
+orcaVersion: 1.4.x
+updatedAt: "2026-12-04"
+readingTime: 10 min
+level: reference
+---
+
+## 🎯 Goal
+
+Bookmark this page as your daily cockpit reference. Search every keyboard shortcut and Orca CLI flag interactively below, diagnose stubborn GitHub/SSH/port/mobile errors, and verify or disable Orca's optional telemetry with precision.
+
+### Interactive Shortcuts & CLI Explorer
+
+Switch between **macOS** and **Windows & Linux** modifier keys, filter by category, and copy commands with one click:
+
+<CheatSheetExplorer lang="en" />
+
+---
+
+## 📋 Prerequisites
+
+Before debugging any issue, collect two quick baseline signals:
+1. Verify runtime and CLI health from a terminal: `orca status --json`;
+2. Open log directories via **`Help → Open Logs`** (or **`Help → Send Feedback`** inside Orca to attach screenshots and logs—always scrub any private keys or tokens before sharing).
+
+<Callout type="info" title="Triage Rule #1: Isolate Orca vs. the Underlying CLI">
+Orca invokes your local `claude`, `codex`, `gemini`, `git`, and `gh` binaries. Always run the failing command once in a plain system terminal outside Orca: if it fails there too, fix the CLI auth or proxy first; if it only fails inside Orca, focus on `PATH` and Orca runtime settings.
+</Callout>
+
+---
+
+## 🛠️ Step-by-Step
+
+### 1. Troubleshooting FAQ Matrix
+
+<Tabs items={['Auth & CLI Setup', 'Rate Limits & Port Conflicts', 'SSH & Worktree Deletion', 'Mobile & dev.orca.app']}>
+  <Tab value="Auth & CLI Setup">
+    #### Q1: GitHub PR / Checks Panel Reports 403, Auth Errors, or Missing `gh`
+    Run these diagnostic checks in order:
+    ```bash
+    # 1. Verify active gh auth and hit a live REST endpoint (Settings probe can lag behind real 403s)
+    gh auth status -h github.com
+    gh api user -i 2>&1 | head -40
+
+    # 2. Clear stale shell tokens overriding your keyring login
+    unset GITHUB_TOKEN GH_TOKEN
+    gh auth logout -h github.com
+    gh auth login -h github.com
+    ```
+    - **Org repo 403/404**: Ensure your token has `repo` (and `read:org` if applicable) and authorize **SAML SSO** for the organization on GitHub.
+    - **"GitHub CLI unavailable" when `gh` works in terminal**: Check `which -a gh` for a hanging shim earlier on `PATH` and restart Orca cleanly.
+    - **SSH / Remote hosts**: GitHub CLI auth is **per host**—logging in on your laptop does not authenticate `gh` on a remote Linux server.
+
+    #### Q2: `orca` Command Not Found or Codex Reports `SUN_LEN`
+    - **Register Orca CLI**: Open **`Settings → General → Orca CLI`** (on macOS this installs a shim in `~/.local/bin`, so keep that directory on your shell `PATH`; Windows installer adds `orca` automatically).
+    - **Agent fails to launch**: Verify Orca's detected `PATH` under `Settings → Agents` and click the **`Restart`** chip on the tab.
+    - **Codex `path must be shorter than SUN_LEN`**: Update Orca to **`v1.4.212` or later**—Orca automatically adjusts socket paths for managed Codex homes without editing `~/.codex/config.toml`.
+  </Tab>
+
+  <Tab value="Rate Limits & Port Conflicts">
+    #### Q3: Agents Stall Mid-Run or Hit Rate Limits
+    - **Separate the two quota systems**:
+      1. **AI Provider Quota** (Claude / Codex / Gemini / GLM / Kimi, etc.): Tracked in Orca's status bar with reset timers and an **80% warning chip** across 5-hour/daily/weekly windows.
+      2. **GitHub REST API Budget** (5,000 calls/hr shared by Orca, terminal `gh`, and every agent calling `gh`): Check live `X-Ratelimit-Remaining` and `X-Ratelimit-Reset` via `gh api user -i`, pause extra Orca windows/bulk scripts, and wait for the hourly reset.
+    - **Keep parallel flow moving**:
+      - Click the **Codex / Claude** status-bar chip to hot-swap to another signed-in account in one click (existing terminals finish on their original account; new launches pick up the swapped one);
+      - Enable **`Settings → Experimental → Agent hibernation`** (default idle window: **30 minutes**) to sleep idle finished worktrees cleanly and auto-resume them on reopen.
+
+    #### Q4: Parallel Worktrees Crash With `EADDRINUSE` on `:3000`
+    **Cause**: Two or more worktrees launch dev servers attempting to bind the same default port (`:3000`).
+    ```bash
+    # Inspect listening ports detected across Orca workspaces or check :3000 directly
+    orca ports --all --json
+    lsof -nP -iTCP:3000 -sTCP:LISTEN
+    ```
+    **Fix**: Assign distinct ports per worktree via environment variables or flags (`PORT=3001 npm run dev`, `PORT=3002 npm run dev`, or `npx vite --port 3003`), or compute a deterministic per-worktree port in your repo's `scripts.setup` hook.
+  </Tab>
+
+  <Tab value="SSH & Worktree Deletion">
+    #### Q5: SSH Connects, Then Remote Terminals Fail
+    - Orca installs a self-contained **Managed Orca Server** on first SSH connect so missing Node versions or build tools don't block terminals. Check **`Settings → SSH Hosts`** for the exact error and recover/update/roll back under **`Settings → Managed servers`** (note: hosts unable to run the managed server no longer fall back to the legacy SSH runtime).
+    - Terminals preserved across an older app upgrade (such as `v1.4.224`) may lack the `orca` CLI shim—open a fresh terminal tab on that host.
+
+    #### Q6: Worktree Creation or Deletion Fails
+    - **Creation fails**: Run `git fetch origin` if the `start-from ref` is missing locally, or pick a new branch name if an existing worktree already checks out that branch.
+    - **Deletion fails (`Force Delete` & `Always force delete`)**: If git refuses to remove a directory due to lingering files/locks, Orca keeps the workspace listed and offers **`Force Delete`**—its split arrow menu includes **`Always force delete`** to remember that preference for future deletions.
+    - **Unmerged commits (`Preserved branches`)**: Bulk deletion removes workspace folders while git protects branches containing unmerged commits. Click Orca's **`Review N Branches`** toast to inspect and selectively force-delete or keep them.
+  </Tab>
+
+  <Tab value="Mobile & dev.orca.app">
+    #### Q7: Orca Mobile Pairing Errors & Android `dev.orca.app`
+    - **Expired pairing code**: Phone QR codes expire after **10 minutes**—generate a fresh code from desktop or run `orca serve --pairing-address <ip> --mobile-pairing`.
+    - **Legacy Android build won't upgrade**: Orca Mobile uses package ID **`dev.orca.app`**. Legacy Android builds **cannot upgrade in place**—download and install `dev.orca.app` separately (open APK links in Chrome rather than in-app webviews; on Samsung Galaxy, temporarily toggle off `Auto Blocker` during install and re-enable right after).
+    - **Changing networks / version mismatch**: Use the host card's `⋯ → Edit host` to swap between LAN IP and Tailscale `100.x.y.z` without re-pairing, and keep both desktop/server and mobile updated to matching protocol versions.
+  </Tab>
+</Tabs>
+
+---
+
+### 2. Privacy & Optional Product Telemetry
+
+Understanding exactly what stays local and what optional product telemetry transmits:
+
+| Scope | What Is Included / Strictly Excluded |
+| :--- | :--- |
+| **Collected by optional product telemetry** | Pseudonymous random installation and session IDs (plus pseudonymous conversation IDs on token-usage summaries), Orca version, OS (`darwin` / `win32` / `linux`), CPU architecture, coarse OS release, release channel (`stable` / `rc`), bounded feature/lifecycle events (no repo names or paths), agent kind & coarse error categories, token counts (input/output/cache), and public plugin identifiers. |
+| **Strictly EXCLUDED from telemetry** | **No file contents, prompts, agent responses, terminal output, or free-form local paths** are collected in product telemetry. |
+| **Separate data flows (not product telemetry)** | 1) Your configured AI model providers (Anthropic, OpenAI, Google, etc.) receive prompts/code per your provider agreement; 2) Optional **Orca Cloud** features (accounts, Mobile Relay, Slack/GitHub/Linear bot relays) operate under their own documented flows. |
+
+#### Exact Ways to Opt Out of Product Telemetry
+
+<Steps>
+  <Step>
+    #### Option A: Toggle Off Inside Desktop Settings
+    Open **`Settings → Privacy`** and turn off anonymous product usage telemetry.
+  </Step>
+  <Step>
+    #### Option B: Standard & Orca Environment Variables
+    Export either variable in your shell profile (`~/.zshrc` / `~/.bashrc`), service unit, or launch environment:
+    ```bash
+    export DO_NOT_TRACK=1
+    export ORCA_TELEMETRY_DISABLED=1
+    ```
+  </Step>
+</Steps>
+
+---
+
+## ⚠️ Common Pitfalls
+
+<Callout type="warn" title="1. Assuming `DO_NOT_TRACK=1` Stops Data Sent to AI Model Providers">
+**Clarification**: `DO_NOT_TRACK=1` and `ORCA_TELEMETRY_DISABLED=1` disable **Orca's product-usage telemetry**. Whenever you prompt Claude, Codex, Gemini, or another AI provider, your conversation context still goes to that provider's endpoint unless you run local/private models.
+</Callout>
+
+<Callout type="error" title="2. Enabling `Always force delete` Without Checking Uncommitted Drafts">
+**Risk**: Force-deleting a worktree immediately discards untracked files and unstaged edits on disk.  
+**Habit**: Check Diff Viewer before deleting, and inspect `Review N Branches` whenever `Preserved branches` catches unmerged local commits.
+</Callout>
+
+<Callout type="warn" title="3. Trusting Settings' `GitHub API Budget` Over Live `gh api user` Errors">
+**Cause**: The Settings probe endpoint is rate-limit exempt and can display remaining quota even while live REST calls already fail with `403 API rate limit exceeded`. Always trust `gh api user -i` headers when diagnosing PR panel errors.
+</Callout>
+
+---
+
+## ✅ Checklist & Next Steps
+
+- [ ] You tested the interactive `CheatSheetExplorer` above for your OS (`macOS` vs `Windows & Linux`);
+- [ ] You know how to diagnose port collisions (`orca ports --all --json`), GitHub auth/rate limits (`gh api user -i`), and SSH/worktree deletion states (`Force Delete` & `Preserved branches`);
+- [ ] You verified the Android **`dev.orca.app`** migration rule before updating legacy mobile installs;
+- [ ] You configured your preferred telemetry posture via `Settings → Privacy` or `DO_NOT_TRACK=1` / `ORCA_TELEMETRY_DISABLED=1`.
+
+<Cards>
+  <Card
+    title="Back to Playbooks"
+    description="Run the 4 battle-tested Orca SOPs on your own repositories."
+    href="/en/docs/recipes/real-world-playbooks"
+  />
+  <Card
+    title="Back to Guide Home"
+    description="Review the 3 learning paths and Orca vs. Cursor vs. Conductor comparison."
+    href="/en/docs"
+  />
+</Cards>

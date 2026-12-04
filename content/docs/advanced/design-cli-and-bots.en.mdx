@@ -1,0 +1,232 @@
+---
+title: Design Mode, Orca CLI, MCP Skills & Orca Bots
+description: Bridge browser previews to code with Design Mode, automate worktrees via Orca CLI and Orchestration, manage MCP servers and version-matched skills, and deploy Orca Bots & plugins.
+icon: Bot
+orcaVersion: 1.4.x
+updatedAt: "2026-12-04"
+readingTime: 12 min
+level: advanced
+---
+
+## 🎯 Goal
+
+Once you are running multiple parallel worktrees comfortably, Orca's second multiplier is tying your **live browser preview, programmable CLI, MCP/Skill registry, and persistent Bots** into one workspace:
+
+- Use **Design Mode** inside each worktree's embedded Chromium pane to click broken UI elements and ship outer HTML, computed CSS, cropped screenshots, and dev source maps straight to your agent;
+- Enable **Orca CLI** for JSON-driven automation (`orca status --json`, `orca worktree ps --json`, `orca orchestration`, `orca automations`, `orca computer`) and structured **Worktree Checkpoints**;
+- Install version-matched hybrid skill stubs via `orca skills install` / `npx skills add` and centralize **MCP servers** per host, repo, and bot;
+- Deploy **Orca Bots** backed by `SOUL.md`, `MEMORY.md`, an Items Board, external connectors, strict `Who can ask` guardrails, and community **plugins**.
+
+---
+
+## 📋 Prerequisites
+
+- Comfortable managing worktrees and reviewing diffs (see [Diff Viewer, Annotate AI Diff & PR Shipping](/en/docs/core/diff-and-review)).
+- Signed in to an Orca account if you plan to route inbound **Slack, GitHub, Linear, or Webhook** triggers to a Bot (local chat, scheduled automations, and direct Google connectors work without Orca Cloud sign-in).
+- An agent with approval controls (such as Claude Code or Codex) if teammates or external inputs can reach your Bot.
+
+---
+
+## 🛠️ Step-by-Step
+
+### 1. Per-Worktree Browser Profiles & Design Mode
+
+Try the interactive simulation below to see how clicking a rendered element turns directly into structured DOM/CSS context for an agent:
+
+<DesignModeDemo lang="en" />
+
+In the Orca desktop app, **every worktree includes its own scoped Chromium browser pane**, keeping tabs and dev server state separate across branches:
+
+<Steps>
+  <Step>
+    #### Isolate Identities with Browser Profiles
+
+    Configure reusable browser identities under `Settings → Browser → Profiles` (cookie jars, custom User-Agent, and viewport size):
+    - **Google sign-in compatibility**: Some Google sign-in flows reject spoofed Chrome UAs. Create a native Electron UA profile via UI or CLI: `orca tab profile create --no-ua-spoof`.
+    - **Importing cookies**: Importing cookies from Chrome, Edge, or Vivaldi overwrites only the imported domains and **deliberately excludes Google cookies**—sign in to Google directly inside that Orca profile (`Settings → Browser → Session & Cookies → Clear Google cookies…` resets a stuck Google session).
+    - **Hardware passkeys**: When an external FIDO USB security key offers multiple discoverable accounts, Orca surfaces an account picker rather than canceling silently.
+
+  </Step>
+  <Step>
+    #### Point, Annotate (`A` / `G` / `D`), and Batch via the Annotation Tray
+
+    Click **`Annotate`** in the browser toolbar (or its dropdown arrow) to activate Design Mode on local or remotely streamed pages:
+
+| Shortcut | Mode | Captured Context |
+| :--- | :--- | :--- |
+| **`A`** | `Annotate` (page element) | Outer & neighborhood HTML + computed CSS + cropped screenshot + dev source map location |
+| **`G`** | `Grab` (grab page element) | Same rich DOM/CSS/screenshot bundle dropped directly into the active agent session |
+| **`D`** | `Draw` (draw on screenshot) | Freehand markup over the viewport screenshot attached to your prompt |
+| **`Esc`** | `Done` (exit Design Mode) | Restores normal page interaction |
+
+    **Use the Annotation Tray before hitting Send**: Drop 3–4 element notes across the page (with optional pasted screenshots and inline edits), then send them in one batch (`Include page details` in the Send menu adds full-page context and persists per pane). Unsent text notes survive page reloads and restarts, and desktop agents can inspect queued notes early via `orca tab annotations`.
+
+  </Step>
+</Steps>
+
+---
+
+### 2. Orca CLI, Orchestration & Worktree Checkpoints
+
+Enable the bundled CLI under **`Settings → General → Orca CLI`** (on macOS this places a shim in `~/.local/bin`; on Windows the installer adds `orca` to `PATH`). Inside Orca terminals, Orca always prioritizes its own matching `orca` binary at the front of `PATH`.
+
+<Tabs items={['Core & Worktree CLI', 'Orchestration & Automations', 'Checkpoints & Computer Use']}>
+  <Tab value="Core & Worktree CLI">
+```bash
+# 1. Verify runtime readiness (always prefer --json in scripts/agents)
+orca status --json
+
+# 2. Inspect active worktrees, ports, PR links, and agent states across hosts
+orca worktree ps --json
+orca worktree ps --since 24h --agent-wait --json
+
+# 3. Create an isolated worktree linked to an issue and launch an agent
+orca worktree create --repo id:<repoId> --name fix-auth --issue 273 --agent codex --json
+
+# 4. Wait deterministically for an agent TUI to settle before reading output
+orca terminal list --json
+orca terminal wait --terminal <handle> --for tui-idle --timeout-ms 30000 --json
+```
+  </Tab>
+  <Tab value="Orchestration & Automations">
+```bash
+# A. Supervised multi-agent Runs (enable under Settings -> Experimental first)
+# Note: legacy `orca orchestration run` and `coordinator-start` are retired!
+orca orchestration run-create --objective "Split checkout QA and summarize blockers" --json
+orca orchestration task-create --spec "Audit billing settings for mobile layout" --task-title "Billing audit" --json
+orca orchestration worker-start --task <taskId> --worktree new-child --name billing-audit --agent codex --json
+
+# B. Scheduled automations (create --disabled with a cheap --precheck first)
+orca automations create \
+  --name "Weekday PR triage" \
+  --trigger weekdays \
+  --time 09:00 \
+  --precheck "gh pr list --json number -q .[0].number" \
+  --prompt "Triage open PRs and flag failing checks" \
+  --provider codex \
+  --repo my-repo \
+  --disabled \
+  --json
+
+orca automations list
+orca automations run <automationId>
+```
+  </Tab>
+  <Tab value="Checkpoints & Computer Use">
+```bash
+# 1. Worktree Checkpoints: read current comment first so you never overwrite user goals!
+orca worktree current --json
+orca worktree set --worktree active \
+  --comment "fixed PKCE verifier mismatch (src/auth/callback.ts); unit tests pass" \
+  --workspace-status in-review \
+  --json
+
+# 2. Computer Use: drive native desktop apps via accessibility trees when CLI/API cannot reach
+orca computer capabilities
+orca computer list-apps
+orca computer get-app-state --app "Simulator"
+```
+  </Tab>
+</Tabs>
+
+---
+
+### 3. Version-Matched Agent Skills & Centralized MCP Servers
+
+Orca distributes agent skills as **hybrid discovery stubs**: lightweight `SKILL.md` pointers installed via `npx skills add` or `orca skills install` that instruct the agent to load the exact, version-matched CLI reference directly from your running binary via `orca skills get <topic>`—so flags never go stale.
+
+```bash
+# Install globally on a desktop machine
+npx skills add https://github.com/stablyai/orca --skill orca-cli --global
+
+# Install non-interactively on headless SSH / container / orca serve hosts
+orca skills install --skill orca-cli --skill orchestration
+
+# Read bundled, version-matched skill guides and keep them updated
+orca skills list
+orca skills get orca-cli
+orca skills update --all
+```
+
+Available official skills include `orca-cli`, `orchestration`, `computer-use`, `orca-linear`, `orca-emulator`, `orca-emulator-android`, `orca-per-workspace-env` (`orca.yaml`), and `orca-plugin-authoring`.
+
+**Centralizing MCP Servers (`Settings → MCP servers`)**:
+- **Consolidate existing agent configs**: Use **`Move to Orca`** (creates a backup while removing duplicates from `~/.claude` / `~/.codex`) or **`Copy to Orca`** from the `In your agents` section.
+- **Share command servers**: Under `Advanced → Share one process across agents`, run one shared process across multiple agents (note: a shared process does not execute inside a specific worktree folder).
+- **Scope per repo and bot**: Control per-repo access in `Settings → Repository → MCP servers`. For Bots, host MCP servers are **off by default** until you enable `Your MCP servers` in that bot's **Tools** tab.
+
+---
+
+### 4. Orca Bots, Memory, Items Board & Community Plugins
+
+Open **Bots** in the sidebar and click `+` (enable `Settings → Bots → Enable bots` if hidden). Start from **24 built-in templates** (`Browse templates`) or **Start from scratch**:
+
+1. **Markdown-Native Identity & Memory**: Every bot lives in a dedicated folder on one host with plain files you can read and edit:
+   - **`SOUL.md`**: Defines who the bot is, its scope, and operating principles;
+   - **`MEMORY.md`**: Persistent cross-chat memory (automatically tidied overnight by **Memory upkeep** when idle after active chat days, with Undo support; **Look around** performs read-only weekday checks every 4 hours for suggested next steps).
+2. **Bot Home Items Board**: Track everything in one structured view:
+   - **`Needs you`**: Approvals, sign-ins, or decisions waiting on your input;
+   - **`In progress`**: Active background worktrees and worker sessions;
+   - **`Planned`** / **`Closed`**: Queued follow-ups and completed items;
+   - **`Automations`**: Schedules and event triggers (template schedules start paused until you pick a repo/channel).
+3. **Connectors & Routing**:
+   - **Slack / GitHub / Linear / Webhooks**: Connect through **Orca Cloud** (no open inbound port required; undelivered requests queue up to 1 day while asleep; webhook payloads are retained for up to 7 days for debugging). Requires signing in to Orca.
+   - **Google (Gmail / Calendar / Drive / Docs / Sheets)**: Credentials live in your OS keychain and connect **directly from your computer to Google**, bypassing Orca Cloud.
+4. **Security & "Who can ask"**:
+   - By default, **only you** can ask your bot. Everyone you add under **`Who can ask`** triggers work running on **your computer with your local files, credentials, and AI plan**.
+   - For bots reachable by teammates or ingesting external issues/emails, switch default permissions from `Full access` to **`Ask for approval`** and disable unneeded Google or MCP connectors.
+
+<Callout type="info" title="Extending Orca with Community Plugins (orca.dev/plugins)">
+Browse hundreds of themes, syntax packs, custom editors (like Excalidraw), and sidebar monitors at [orca.dev/plugins](https://orca.dev/plugins), or scaffold your own plugin locally:
+
+```bash
+orca plugin create my-panel
+cd my-panel && orca plugin dev watch
+```
+</Callout>
+
+---
+
+## ⚠️ Common Pitfalls
+
+<Callout type="warn" title="1. `orca orchestration` Returns a Retired-Command Error">
+**Cause**: Older scripts or blog posts still invoke retired commands like `orca orchestration run`, `run-stop`, or `coordinator-start`.  
+**Fix**: Enable Orchestration under `Settings → Experimental`, run `orca skills get orchestration --full`, and migrate to `run-create` → `task-create` → `worker-start`.
+</Callout>
+
+<Callout type="warn" title="2. Agent Overwrites Human Context in Worktree Checkpoints">
+**Cause**: Running `orca worktree set --comment "..."` blindly replaces the existing comment string.  
+**Fix**: Always run `orca worktree current --json` first, keep valid goals/constraints written by the user, and merge your progress line cleanly.
+</Callout>
+
+<Callout type="error" title="3. Laptop Lid Closed = Bot Goes Offline">
+**Cause**: `Keep computer awake` prevents idle display/system sleep, **but closing a MacBook lid still sleeps the OS**. Although Orca Cloud buffers Slack/GitHub/Linear triggers for up to a day, real-time bot availability requires an always-on host.  
+**Fix**: Host mission-critical bots on an always-on desktop, Mac mini, or headless Linux box running `orca serve`.
+</Callout>
+
+<Callout type="warn" title="4. Event Automations Firing for Anyone in a Shared Channel">
+**Risk**: Channel-based **Event automations** fire independently of `Who can ask`, and inbound emails/issues/webhooks may carry untrusted prompt-injection text.  
+**Fix**: Restrict rules to specific channels and senders, enforce `Ask for approval` on supported agents, and keep unused connectors turned off.
+</Callout>
+
+---
+
+## ✅ Checklist & Next Steps
+
+- [ ] Trigger Design Mode (`A` / `G` / `D`) on a local dev server and batch two UI annotations via the Annotation Tray;
+- [ ] Run `orca status --json` and `orca skills install --skill orca-cli` to verify CLI + hybrid skill wiring;
+- [ ] Practice a read-before-write Worktree Checkpoint (`orca worktree current --json` → `orca worktree set`);
+- [ ] Inspect a bot's `SOUL.md` & `MEMORY.md` and verify its `Who can ask` and permission mode before connecting Slack or GitHub.
+
+<Cards>
+  <Card
+    title="Previous: Diff Viewer & Annotate AI Diff"
+    description="Review AI diffs line by line, batch notes back to agents, and ship PRs cleanly."
+    href="/en/docs/core/diff-and-review"
+  />
+  <Card
+    title="Next: Remote Compute & Orca Mobile"
+    description="Compare Local, SSH, Remote Orca Server, and Cloud VMs, and unblock agents from your phone."
+    href="/en/docs/advanced/remote-and-mobile"
+  />
+</Cards>

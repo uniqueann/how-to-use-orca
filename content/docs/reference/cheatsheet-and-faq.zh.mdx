@@ -1,0 +1,175 @@
+---
+title: 快捷键速查、排错 FAQ 与隐私遥测控制
+description: 交互式检索全平台快捷键与 Orca CLI 命令，快速排查登录鉴权、额度限流、多 Worktree 端口冲突、SSH 断连、删分支失败、手机配对问题，并精确关闭遥测。
+icon: LifeBuoy
+orcaVersion: 1.4.x
+updatedAt: "2026-12-04"
+readingTime: 10 分钟
+level: reference
+---
+
+## 🎯 本节目标
+
+把这一页加到浏览器书签——当你忘记快捷键、终端报错 `EADDRINUSE`、Worktree 删不掉、或者想彻底确认 Orca 会收集哪些遥测数据时，直接在这里检索和按步骤排查即可。
+
+### 交互式快捷键与 CLI 速查器
+
+支持按 **macOS / Windows & Linux** 切换修饰键位、按类别筛选并一键复制高频命令：
+
+<CheatSheetExplorer lang="zh" />
+
+---
+
+## 📋 前置条件
+
+在逐条排查具体故障前，先收集好两项现场信号，定位速度能翻倍：
+1. 在系统终端或 Orca 内置终端确认运行时与 CLI 连通性：`orca status --json`；
+2. 若需提 Issue 反馈给社区或官方，通过 **`Help → Open Logs`** 打开日志目录（或使用应用内 **`Help → Send Feedback`** 拖拽截图附带日志，注意脱敏隐藏私钥与 Token）。
+
+<Callout type="info" title="排查黄金法则：先分清问题出在「Orca 本身」还是「底层 Agent / gh CLI」">
+Orca 直接调用你本机的 `claude`、`codex`、`gemini`、`git` 与 `gh`。当面板报错时，**先在普通系统终端里单跑一次对应命令**——如果系统终端也报错，修好底层 CLI 登录或网络代理即可；只有系统终端正常、Orca 内报错，才属于环境路径或运行时问题。
+</Callout>
+
+---
+
+## 🛠️ 分步实操
+
+### 1. 高频故障排查矩阵（Troubleshooting FAQ）
+
+<Tabs items={['登录与 CLI 鉴权', '额度限流与端口冲突', 'SSH 掉线与删除失败', '手机配对与 dev.orca.app']}>
+  <Tab value="登录与 CLI 鉴权">
+    #### Q1：GitHub PR / Checks 提示未登录、403 或提示找不到 `gh`
+    按顺序执行以下命令诊断：
+    ```bash
+    # 1. 检查 gh 登录态与实际调用（Settings 里的 Budget 探针有时会比真实 REST 更乐观）
+    gh auth status -h github.com
+    gh api user -i 2>&1 | head -40
+
+    # 2. 如果 ~/.zshrc 里导出了过期的 GITHUB_TOKEN / GH_TOKEN，会覆盖 keyring 凭据：
+    unset GITHUB_TOKEN GH_TOKEN
+    gh auth logout -h github.com
+    gh auth login -h github.com
+    ```
+    - **企业组织仓库报 403/404**：确保 Token 勾选了 `repo`（及需要时的 `read:org`），并在 GitHub 网页端对对应 Org 完成 **SAML SSO Authorize**。
+    - **明明装了 `gh` 却提示找不到**：检查 `PATH` 上是否有卡住的旧版 `gh` 启动脚本；重启 Orca 或在终端确认 `which -a gh`。
+    - **远程 / SSH 主机**：GitHub 登录态**按主机隔离**！在笔记本登录 `gh` 不会同步到远端 Linux 服务器，必须 SSH 上去单独运行 `gh auth login`。
+
+    #### Q2：`orca` 命令报 `command not found` 或 Codex 报错 `SUN_LEN`
+    - **启用 Orca CLI**：在 **`Settings → General → Orca CLI`** 点击注册（macOS 会在 `~/.local/bin` 创建垫片，确认已加入 `~/.zshrc` 的 `PATH`；Windows 安装器会自动注入 `PATH`）。
+    - **Agent 无法启动**：打开 `Settings → Agents` 检查 Orca 读取到的 `PATH`，并在标签页尝试点击 **`Restart`**。
+    - **Codex 报错 `path must be shorter than SUN_LEN`**：将 Orca 升级到 **`v1.4.212` 及以上版本**（新版已自动缩短 Orca 托管账号目录的 Socket 路径，无需手工修改 `~/.codex/config.toml`）。
+  </Tab>
+
+  <Tab value="额度限流与端口冲突">
+    #### Q3：Agent 跑到一半突然卡住或提示接近额度上限
+    - **区分两种限流**：
+      1. **AI 模型供应商限流**（Claude / Codex / Gemini / GLM / Kimi 等）：看状态栏的使用率进度与 **80% 预警芯片**（含 5 小时、每日、每周重置倒计时）。
+      2. **GitHub REST API 限流**（5,000 次/小时，由 Orca 与终端里跑 `gh` 的 Agent 共享）：用 `gh api user -i` 查看 `X-Ratelimit-Remaining: 0` 与重置时间戳 `X-Ratelimit-Reset`，停止多余并发刷新并等待窗口重置。
+    - **不丢上下文续命**：
+      - 点击状态栏的 **Codex / Claude 账号芯片** 一键热切换至备用账号（已启动进程保留原账号，新开/重启会话生效）；
+      - 在 `Settings → Experimental → Agent hibernation` 开启自动休眠（默认空闲 **30 分钟** 自动释放内存，下次打开 Worktree 自动无损恢复会话）。
+
+    #### Q4：并行开 3 个 Worktree，前端服务报 `Error: listen EADDRINUSE :::3000`
+    **原因**：多个 Worktree 里的开发服务器同时尝试监听默认 `:3000` 端口。
+    ```bash
+    # 快速查出当前占用 3000 端口的进程以及 Orca 探测到的各工作区端口
+    orca ports --all --json
+    lsof -nP -iTCP:3000 -sTCP:LISTEN
+    ```
+    **彻底修复**：不要手动杀进程，为每个 Worktree 显式传入隔离端口（如 `:3001` / `:3002` / `:3003`）：
+    ```bash
+    # 在不同 Worktree 中分别指定端口启动
+    PORT=3001 npm run dev
+    # Vite 项目：
+    npx vite --port 3002
+    ```
+    进阶做法是在仓库 `scripts.setup` 脚本中按 Worktree 路径哈希自动分配端口写入 `.env.local`。
+  </Tab>
+
+  <Tab value="SSH 掉线与删除失败">
+    #### Q5：SSH 能连上，但远端终端失败或连接直接报错
+    - 新版 Orca 会在首次连接时自动部署独立管理的远端服务端（不再因远端缺少 Node/编译工具报错）。请打开 **`Settings → SSH Hosts`** 查看具体失败原因，并在 **`Settings → Managed servers`** 尝试更新、回滚或修复服务端（如果远端主机硬件/系统完全无法运行托管服务端，新版不再回退到旧 SSH 运行时）。
+    - 从旧版（如 `v1.4.224`）遗留保留下来的远端终端可能没有注入 `orca` CLI，在同主机新开一个终端标签页即可获得完整 `orca` 命令。
+
+    #### Q6：创建 Worktree 失败或删除 Worktree 时删不干净
+    - **创建失败**：多半是 `start-from ref` 尚未拉取到本地（执行 `git fetch origin`），或目标分支已经绑定了另一个活跃 Worktree（更换分支名或先删除旧 Worktree）。
+    - **删除失败与 `Force Delete`**：若文件夹内有未跟踪锁文件或进程占用，Git 默认拒绝删除；此时工作区会留在列表中供你重试，Orca 会出现 **`Force Delete`**（其下拉箭头提供 **`Always force delete`** 开关，可记忆为后续所有删工作区默认强制清理工作目录）。
+    - **未合并提交触发 `Preserved branches`**：批量清理工作区时，目录会被移除，但包含未合并提交的本地分支会被 Git 安全保留，同时弹出 **`Review N Branches`** 提示——点开即可逐条核对是否强制删除该分支或继续留在仓库中。
+  </Tab>
+
+  <Tab value="手机配对与 dev.orca.app">
+    #### Q7：Orca Mobile 无法配对或连不上桌面端
+    - **二维码超时**：一次性配对码和二维码 **10 分钟后失效**，重新打开桌面端右上角配对弹窗生成新的即可。
+    - **Android 旧包名无法覆盖更新**：新版 Android 客户端正式采用 **`dev.orca.app`** 包名，**无法从早期旧包名版本原地升级**！请直接全新安装 `dev.orca.app` 版本（在 Chrome 等完整浏览器下载官方 APK；三星 Galaxy 若遇 `Auto Blocker` 拦截可临时关闭，装完立即恢复，不要关闭 Play Protect）。
+    - **网络切换断连**：出门由 Wi-Fi 切到 Tailscale 时不要重扫配对码——长按手机主机卡片 → **`Edit host`** 更新 IP 为 `100.x.y.z` 即可；若提示协议版本不匹配，把桌面端与手机端同时更新至最新版。
+  </Tab>
+</Tabs>
+
+---
+
+### 2. 隐私边界与产品遥测（Privacy & Telemetry）
+
+很多团队对“本地开发工具是否偷偷上传代码或 Prompt”非常敏感。以下是基于 Orca 官方隐私与遥测规范的精确边界说明：
+
+| 类别 | 精确包含 / 排除范围 |
+| :--- | :--- |
+| **可选产品遥测收集的内容** | 仅限产品基础使用遥测：随机生成的**伪匿名安装 ID / 会话 ID / 对话 ID（用于计数归并）**、Orca 版本号、操作系统（`darwin` / `win32` / `linux`）、CPU 架构、粗粒度系统版本、发布通道（`stable` / `rc`）、功能交互类型（不含仓库名和路径）、Agent 类型与粗粒度错误分类、Token 用量计数（provider 与 input/output/cache 数值），以及公共插件 ID。 |
+| **产品遥测严格排除的内容** | **绝不包含**任何源代码文件内容、你的 Prompt 文本、Agent 回复内容、终端标准输出、或任意本地绝对文件路径！ |
+| **独立数据流提醒（勿混淆）** | 1) 你主动配置并调用的第三方 AI 模型提供商（Anthropic / OpenAI / Google / 智谱等）会按你的模型账号协议接收上下文；2) 主动启用的 **Orca Cloud 联网功能**（如账号同步、Mobile Relay、Slack/GitHub/Linear Bot 中继）遵循独立的托管服务数据流。 |
+
+#### 三种彻底关闭产品遥测的方法
+
+<Steps>
+  <Step>
+    #### 方法 A：桌面端 UI 一键关闭（推荐）
+    打开 **`Settings → Privacy`**，直接关闭匿名产品使用遥测开关即可。
+  </Step>
+  <Step>
+    #### 方法 B：环境变量全局禁用（适用于脚本、CI 与无头 `orca serve`）
+    在你的 `~/.zshrc`、服务启动脚本或启动命令前注入以下任一标准环境变量（任选其一即可生效）：
+    ```bash
+    # 遵循行业通用的 Do Not Track 规范，或使用 Orca 专属开关：
+    export DO_NOT_TRACK=1
+    export ORCA_TELEMETRY_DISABLED=1
+    ```
+  </Step>
+</Steps>
+
+---
+
+## ⚠️ 常见错误与避坑
+
+<Callout type="warn" title="1. 以为设置 `DO_NOT_TRACK=1` 后，Prompt 就不会发给模型供应商">
+**澄清**：`DO_NOT_TRACK=1` 和 `ORCA_TELEMETRY_DISABLED=1` 关闭的是 **Orca 自身的产品使用遥测**；你与 Claude / Codex / Gemini 对话时，代码上下文仍然会发送给你配置好的 AI 模型 API 提供商。需要零云端外发时，请改用纯本地或内网私有部署的模型网关。
+</Callout>
+
+<Callout type="error" title="2. 无脑勾选 `Always force delete` 却忽略 `Preserved branches` 检查">
+**风险**：强行删除 Worktree 会直接清除工作目录里尚未提交（untracked / unstaged）的修改！  
+**习惯**：删除前先在 Diff Viewer 确认没有遗漏草稿，批量清理后留意左下角的 `Review N Branches` 提示，防止把还有价值的未合并本地分支一把删光。
+</Callout>
+
+<Callout type="warn" title="3. 看到 `Settings → GitHub API Budget` 还有余额，就以为没被限流">
+**原因**：Settings 读取的是 GitHub 免计费探针接口，常常在真实 REST 接口已经返回 `403 remaining: 0` 时仍显示有余量。排查 PR 面板失败永远以 `gh api user -i` 的真实响应头为准。
+</Callout>
+
+---
+
+## ✅ 实操检查与下一步
+
+- [ ] 用上方速查器验证了你当前操作系统（macOS / Windows & Linux）下 `Cmd/Ctrl-P`、`Cmd/Ctrl-J`、`A/G/D` 和 `c` 的按键组合；
+- [ ] 学会用 `orca ports --all --json` 与 `PORT=3001` 消除并行 Worktree 端口撞车；
+- [ ] 知道遇到 `Force Delete` 和 `Preserved branches` 时如何区分工作区文件清理与分支保留；
+- [ ] 根据你所在团队的安全合规要求，确认已在 `Settings → Privacy` 或 `~/.zshrc` 中按需设置 `DO_NOT_TRACK=1` / `ORCA_TELEMETRY_DISABLED=1`。
+
+<Cards>
+  <Card
+    title="回到实战剧本（4 套完整 SOP）"
+    description="把三路竞速、一写一审、Design Mode 与手机审批应用到日常开发中。"
+    href="/zh/docs/recipes/real-world-playbooks"
+  />
+  <Card
+    title="回到教程首页（选学习路径）"
+    description="查看新手、日常与高阶三条完整学习路线与架构对照表。"
+    href="/zh/docs"
+  />
+</Cards>

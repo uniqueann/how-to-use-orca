@@ -1,0 +1,184 @@
+---
+title: Remote Compute Modes & Orca Mobile Companion
+description: Compare Local, SSH, Remote Orca Server, and Cloud VM compute modes, and use Orca Mobile (iOS & Android dev.orca.app) to monitor multi-host agents and unblock worktrees on the go.
+icon: Smartphone
+orcaVersion: 1.4.x
+updatedAt: "2026-12-04"
+readingTime: 10 min
+level: advanced
+---
+
+## 🎯 Goal
+
+When your laptop goes to sleep, heavy builds starve local RAM, or an agent stalls waiting for a single confirmation while you step away from your desk, single-machine workflows break down.
+
+By the end of this guide, you will:
+- Choose accurately between Orca's **4 compute modes** (**Local**, **SSH target**, **Remote Orca Server**, and **Cloud VM**);
+- Run a persistent remote runtime via desktop sharing or headless **`orca serve`** over Tailscale;
+- Pair **Orca Mobile** (iOS & Android `dev.orca.app`) for unified multi-host agent feeds, SSH host health alerts, file browsing, quick replies, and mobile account switching.
+
+---
+
+## 📋 Prerequisites
+
+- Orca installed and up to date on your desktop (and on your remote host if using Remote Orca Server).
+- Your own hardware or cloud provider account for remote compute (**Orca does not sell or host managed VPS infrastructure**—all remote/cloud modes are BYO).
+- **Tailscale** (or WireGuard / trusted LAN) connecting your devices—never expose Orca's port directly to the public internet.
+- **Orca Mobile** installed on iOS (App Store) or Android (Google Play / APK `dev.orca.app`).
+
+<Callout type="info" title="BYO Machines & Cloud — Not a Managed VPS">
+Orca never locks you into hosted VMs. SSH targets, Remote Orca Servers, and `orca.yaml` Cloud VM recipes run strictly on servers, containers, or cloud sandboxes you own and bill directly.
+</Callout>
+
+---
+
+## 🛠️ Step-by-Step
+
+### 1. Comparing Orca's 4 Compute Modes
+
+When creating a worktree, the **`Run on`** picker lets you mix and match four execution modes inside a single Orca window:
+
+| Compute Mode | Where Files & Agents Live | Runtime Owner | Machine / Billing | Best For |
+| :--- | :--- | :--- | :--- | :--- |
+| **Local desktop** | Your laptop or desktop | Local desktop app | You | Day-to-day coding, instant feedback |
+| **SSH target** | Remote SSH box | Laptop Orca drives remote checkout | Your VPS / Mac mini / GPU server | Offloading builds/GPUs while keeping VS Code Remote-SSH & local UI |
+| **Remote Orca Server** | Always-on host running Orca desktop or `orca serve` | **Server owns repos, terminals & sessions** | Your Mac mini / Linux box / VPS | Laptop-sleep survival, multi-client handoff, mobile & 24/7 Bots |
+| **Cloud VM (per-workspace)** | Ephemeral VM/sandbox/Docker per worktree | Server pairing or SSH | Your Vercel Sandbox / Fly / Modal / Docker | Clean task-scoped sandboxes configured via `orca.yaml` |
+
+---
+
+### 2. Setting Up SSH, Remote Orca Servers, and Cloud VMs
+
+<Tabs items={['SSH Targets', 'Remote Orca Server (orca serve)', 'Cloud VMs (orca.yaml)']}>
+  <Tab value="SSH Targets">
+    1. Configure hosts under **`Settings → SSH`** (or import `~/.ssh/config`; `git` must be installed on the remote).
+    2. Test the connection: Orca automatically provisions a **Managed Orca Server** on the host, preventing old Node versions or missing build tools from breaking remote terminals.
+    3. Pick the host under **`Run on`** when creating a worktree.
+    4. **Key limit**: Your laptop still owns the Orca runtime—if you want sessions to stay reachable across laptops, browsers, and phones, step up to `Remote Orca Server`.
+  </Tab>
+  <Tab value="Remote Orca Server (orca serve)">
+    Ideal for an always-on Mac mini or headless Linux box paired with mobile and Bots:
+
+    <Steps>
+      <Step>
+        #### Install & Authenticate CLIs on the Server
+        Remote sessions use the **server's** `PATH` and credentials, not your laptop's. Sign in to `claude`, `codex`, and `gh` on the server; on headless hosts, manage accounts and skills via CLI:
+        ```bash
+        orca account add --agent claude
+        orca account add --agent codex
+        orca skills install --skill orca-cli --skill orchestration
+        ```
+      </Step>
+      <Step>
+        #### Start Desktop Sharing or Headless `orca serve`
+        - **Desktop app + Tailscale**: On the server's `Settings → Remote Orca Servers → Advertise this app as a server`, pick its Tailscale IP (`100.x.y.z`) and click `New Link → Generate Access Link`.
+        - **Headless Linux / VM**: Run `orca serve` with your Tailscale IP, or install it as a user service:
+        ```bash
+        # Foreground server printing a client pairing URL (never pass 127.0.0.1!)
+        orca serve --port 6768 --pairing-address 100.64.1.20
+
+        # Install LaunchAgent (macOS) or systemd user unit (Linux)
+        orca serve service install --port 6768
+        orca serve service status
+        ```
+        > On Linux, enable lingering (`loginctl enable-linger`) so systemd user services survive SSH logout.
+      </Step>
+      <Step>
+        #### Connect from Clients
+        On your laptop, open `Settings → Remote Orca Servers → Add Server` and paste the pairing URL (treat it like a password; revoke any grant anytime under `Shared Server Access`).
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab value="Cloud VMs (orca.yaml)">
+    Enable **`Settings → Experimental → Cloud VM`** to spin up disposable per-workspace environments:
+
+    1. Use the `orca-per-workspace-env` skill to scaffold `environmentRecipes` inside `orca.yaml` and lifecycle scripts (`create`, `suspend`, `resume`, `destroy`) under `scripts/orca-vm/`.
+    2. Validate recipes non-destructively before provisioning:
+    ```bash
+    orca vm recipe doctor <recipe-id> --repo-path /path/to/repo --json
+    ```
+    3. **Critical rule**: The workspace creation picker reads `environmentRecipes` **only from the project's primary checkout**. Merge `orca.yaml` to your main branch before expecting it in `Run on` (you can still iterate on feature branches using `orca vm recipe doctor --provision`).
+  </Tab>
+</Tabs>
+
+---
+
+### 3. Pairing & Operating Orca Mobile
+
+<Steps>
+  <Step>
+    #### Install iOS or Android (`dev.orca.app`)
+
+    - **iOS**: Install from the App Store.
+    - **Android**: Install from Google Play or download the official APK (**`dev.orca.app`**) using a full browser like Chrome.
+    - **Legacy Android package warning**: If you installed an older legacy Android package, **it cannot upgrade in place**—install `dev.orca.app` separately. (On Samsung Galaxy, temporarily toggle off `Settings → Security and privacy → Auto Blocker` while installing, then turn it right back on.)
+
+  </Step>
+  <Step>
+    #### Pair End-to-End with Desktop or `orca serve`
+
+    - **Desktop pairing**: Open the account/status menu on desktop to display a one-time QR pairing code (valid for **10 minutes**). Prefer **Orca Relay** when moving across networks (requires Orca account sign-in; still end-to-end token authenticated).
+    - **Headless server mobile pairing**:
+    ```bash
+    orca serve --pairing-address 100.64.1.20 --mobile-pairing
+    ```
+    Scan the terminal QR code or paste the link inside **Orca Mobile → Pair**.
+    - **Switching between LAN and Tailscale**: Never re-pair when your IP changes—open the host card's `⋯` menu (or long-press) → **`Edit host`** and update the address while preserving your pairing token.
+
+  </Step>
+  <Step>
+    #### Unblock Worktrees from Your Phone
+
+    Once paired, Orca Mobile acts as a multi-host remote console:
+    - **Unified Agents feed**: Monitor every connected desktop and Remote Orca Server in one list with live `working` / `done` / `waiting on input` states. Worktrees backed by **SSH targets** display the exact same **SSH host health badge** as desktop so dropped machines stand out immediately.
+    - **Chat UI vs. Raw Terminal**: Long-press any session tab to flip between clean **Chat UI** (with Markdown, Mermaid diagrams, and approval buttons) and **Terminal** (accessory row with `Tab`, `Shift+Tab`, `Shift/Ctrl/Alt` latches, Smart rail, dictation, and photo upload).
+    - **Files, Source Control & Account Hot-Swap**: Browse deeply nested workspace trees, preview audio/video, commit small fixes in Source Control, run synced Quick Commands, and switch active Codex/Claude accounts (including spending earned **Codex reset credits**) from the mobile Accounts screen.
+
+  </Step>
+</Steps>
+
+---
+
+## ⚠️ Common Pitfalls
+
+<Callout type="warn" title="1. Remote Client Stays Disconnected After Starting `orca serve`">
+**Cause**: Launching `orca serve` without `--pairing-address`—or passing `127.0.0.1` / `0.0.0.0`—advertises an unreachable address to clients.  
+**Fix**: Restart with a reachable Tailscale IP or hostname (`orca serve --pairing-address <tailscale-ip-or-host>`), ensure the server is awake, and never run desktop sharing + `orca serve` simultaneously on the same profile.
+</Callout>
+
+<Callout type="error" title="2. Android APK Fails to Upgrade Over an Older Build">
+**Cause**: The current Android release uses package ID **`dev.orca.app`**, which cannot update over the legacy package in place.  
+**Fix**: Download and install `dev.orca.app` as a fresh app, then re-pair your hosts. If tapping the APK link inside Discord or GitHub fails, choose **Open in Chrome** first.
+</Callout>
+
+<Callout type="warn" title="3. `orca.yaml` Recipe Missing From the `Run on` Dropdown">
+**Cause**: `Create Worktree` inspects `environmentRecipes` in the repository's **primary checkout**, ignoring recipes that exist only on feature branches.  
+**Fix**: Validate on your branch with `orca vm recipe doctor <recipe-id> --provision`, then merge `orca.yaml` to the primary branch.
+</Callout>
+
+<Callout type="info" title="4. Mobile Reports Protocol Version Mismatch">
+**Cause**: Desktop/server and mobile communicate over a versioned pairing protocol; if either side lags behind, Orca blocks the host cleanly.  
+**Fix**: Update both Orca desktop/server and Orca Mobile (on supported computers you can even trigger host updates from mobile via `Edit computer → Updates`), then refresh the connection.
+</Callout>
+
+---
+
+## ✅ Checklist & Next Steps
+
+- [ ] You know when to choose `SSH target` vs. `Remote Orca Server` vs. `Cloud VM (orca.yaml)`;
+- [ ] You verified `orca serve` advertises a reachable Tailscale/LAN IP rather than `127.0.0.1`;
+- [ ] You paired Orca Mobile (`dev.orca.app` on Android or iOS App Store) and inspected the unified `working`/`done`/`waiting` feed and SSH health badges;
+- [ ] You know how to use `Edit host` to switch endpoints between home LAN and Tailscale without re-pairing.
+
+<Cards>
+  <Card
+    title="Previous: Design Mode, Orca CLI & Bots"
+    description="Bridge live Chromium previews, CLI orchestration, MCP tools, and 24/7 Orca Bots."
+    href="/en/docs/advanced/design-cli-and-bots"
+  />
+  <Card
+    title="Next: 4 Real-World Playbooks"
+    description="Step-by-step SOPs for 3-agent races, Writer+Reviewer loops, UI fixes, and mobile approvals."
+    href="/en/docs/recipes/real-world-playbooks"
+  />
+</Cards>

@@ -1,0 +1,183 @@
+---
+title: 四大远程计算模式与 Orca Mobile 移动端协同
+description: 全面对比 Local、SSH、Remote Orca Server 与 Cloud VM 四种算力架构，并用 iOS / Android（dev.orca.app）移动端随时看状态、回消息和切账号。
+icon: Smartphone
+orcaVersion: 1.4.x
+updatedAt: "2026-12-04"
+readingTime: 10 分钟
+level: advanced
+---
+
+## 🎯 本节目标
+
+笔记本合盖后 Agent 断线、大仓库本地编译发烫、或者出门在外收到一条需要点击确认的工具审批——这些都是纯本地 IDE 的硬伤。
+
+读完本节，你将能够：
+- 清晰对比 Orca 的 **4 种计算模式（Local / SSH / Remote Orca Server / Cloud VM）**，为不同任务混搭最省钱、最稳定的算力宿主；
+- 用 **Tailscale + `orca serve`** 搭起一台 7×24 小时在线的自托管 Remote Orca Server；
+- 配置并安全配对 **Orca Mobile（iOS / Android `dev.orca.app`）**，在手机上统一查看多台主机的 Agents 动态、排查 SSH 掉线告警、浏览代码文件、快速回复以及热切换 Codex / Claude 账号。
+
+---
+
+## 📋 前置条件
+
+- 一台运行最新桌面版 Orca 的电脑；若搭建远程模式，还需一台你自己的 Linux VPS、Mac mini、GPU 服务器或云厂商账号（**Orca 不出售或托管商业 VPS**，所有远程算力均遵循 BYO 自备原则）。
+- 强烈建议在主机与客户端之间安装 **Tailscale**（或 WireGuard / 受信任内网），切勿直接把 Orca 服务端口暴露到公网。
+- 手机端需安装 **Orca Mobile**（iOS App Store；Android Google Play 或官方直装 APK `dev.orca.app`）。
+
+<Callout type="info" title="BYO 算力原则（不卖云主机）">
+无论是 SSH、Remote Orca Server 还是 Cloud VM（Per-workspace Environments），Orca 都只做薄控制面——服务器、容器或云沙箱全部运行在你自己拥有并付费的机器和云账号里。
+</Callout>
+
+---
+
+## 🛠️ 分步实操
+
+### 1. 四种计算模式核心对比
+
+在新建 Worktree 时的 **`Run on`** 下拉框中，你可以混用以下四种运行方式：
+
+| 计算模式 | 代码与 Agent 运行位置 | 谁拥有运行时状态 | 机器/算力来源 | 最适合场景 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Local（本地桌面）** | 你的笔记本 / 台式机 | 本机桌面端 | 你自己 | 日常开发、超低延迟局部迭代 |
+| **SSH Target** | 远端 SSH 主机 | 笔记本 Orca 驱动远端工作区 | 你的 Linux VPS / Mac mini / GPU 机 | 复用远程强算力/大内存，同时保留本地多开管理与 `VS Code Remote-SSH` |
+| **Remote Orca Server** | 常驻运行 Orca 桌面或 `orca serve` 的主机 | **服务端拥有全部项目、终端与会话** | 你的家庭服务器 / Mac mini / 云主机 | 合盖不断连、多终端接力、移动端实时重连与常驻 Bots |
+| **Cloud VM（单工作区沙箱）** | 随每个 Worktree 现建现毁的 VM / 容器 | 服务端或 SSH 接入 | 你的 Vercel Sandbox / Fly / Modal / 本地 Docker | 强隔离试错、可复现 CI 级环境（通过 `orca.yaml` 编排） |
+
+---
+
+### 2. 配置 SSH、Remote Orca Server 与 Cloud VM
+
+<Tabs items={['SSH 目标主机', 'Remote Orca Server (orca serve)', 'Cloud VM (orca.yaml)']}>
+  <Tab value="SSH 目标主机">
+    1. 打开 **`Settings → SSH`** 添加或从 `~/.ssh/config` 导入主机（远程主机需预装 `git`）。
+    2. 点击测试连接：Orca 会在首次连接时自动在远程主机部署其 **托管服务端（Managed Orca Server）**，不再因为远端缺少 Node 版本或编译工具而无法拉起终端。
+    3. 新建 Worktree 时在 `Run on` 中选择该 SSH 主机即可。
+    4. **注意**：SSH 模式下“运行时大脑”仍在你笔记本里；如果在多台电脑/手机之间无缝接力，请改用 `Remote Orca Server`。
+  </Tab>
+  <Tab value="Remote Orca Server (orca serve)">
+    如果你有一台一直开机的 Mac mini 或 Linux 服务器，这是**配合移动端和 Bots 的最佳方案**：
+
+    <Steps>
+      <Step>
+        #### 在服务端安装并登录 Agent CLI
+        远程终端使用的是服务端自己的 `PATH` 和账号登录态！先在服务端装好并登录 `claude`、`codex`、`gh` 等 CLI。若为无桌面服务器，可通过命令行托管账号和技能：
+        ```bash
+        orca account add --agent claude
+        orca account add --agent codex
+        orca skills install --skill orca-cli --skill orchestration
+        ```
+      </Step>
+      <Step>
+        #### 启动桌面共享或无头 `orca serve`
+        - **有桌面（Mac mini / Linux 桌面）**：在 `Settings → Remote Orca Servers → Advertise this app as a server` 选择 Tailscale 地址（`100.x.y.z`），点击 `New Link → Generate Access Link`。
+        - **无头服务器（Headless Linux / 容器）**：用 Tailscale IP 启动 `orca serve`，或注册为系统用户常驻服务：
+        ```bash
+        # 前台启动并输出客户端配对 URL（切勿传 127.0.0.1！）
+        orca serve --port 6768 --pairing-address 100.64.1.20
+
+        # 注册为 LaunchAgent (macOS) 或 systemd user service (Linux)
+        orca serve service install --port 6768
+        orca serve service status
+        ```
+        > Linux 下若希望退出 SSH 登录会话后服务仍保持常驻，请按提示开启 `loginctl enable-linger`。
+      </Step>
+      <Step>
+        #### 在客户端配对接入
+        在笔记本 Orca 打开 `Settings → Remote Orca Servers → Add Server`，粘贴服务端生成的配对 URL（此链接等同密码，用完可随时在 `Shared Server Access` 中单点吊销）。同一台服务器可同时服务你的笔记本、浏览器和手机。
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab value="Cloud VM (orca.yaml)">
+    Per-workspace Environments（界面入口在 **`Settings → Experimental → Cloud VM`**）让每个 Worktree 自动启动隔离沙箱：
+
+    1. 开启实验开关并安装 `orca-per-workspace-env` 技能，让 Agent 为仓库生成 `orca.yaml` 里的 `environmentRecipes` 以及 `scripts/orca-vm/` 生命周期脚本（`create` / `suspend` / `resume` / `destroy`）。
+    2. 用内置诊断工具做非破坏性静态校验：
+    ```bash
+    orca vm recipe doctor <recipe-id> --repo-path /path/to/repo --json
+    ```
+    3. **关键规则**：`orca.yaml` 里的 `environmentRecipes` **必须合并到仓库主检出分支（Primary Checkout）后**，才会在新建 Worktree 的 `Run on` 列表里显示；在开发阶段可以先在特性分支上用 `orca vm recipe doctor ... --provision` 验证脚本。
+  </Tab>
+</Tabs>
+
+---
+
+### 3. 安装、配对并使用 Orca Mobile 移动端
+
+<Steps>
+  <Step>
+    #### 下载并避开 Android 旧包坑
+
+    - **iOS**：直接从 App Store 安装 Orca Mobile。
+    - **Android**：优先从 Google Play 安装，或从官网下载页用完整浏览器（Chrome）下载官方 APK（包名为 **`dev.orca.app`**）。
+    - **旧包迁移提醒**：如果你手机里此前装过早期旧包名的测试版 Android App，**无法原地覆盖升级**，必须单独全新安装 `dev.orca.app`（三星 Galaxy 若遇 `Auto Blocker` 拦截，可临时关闭它装完再恢复，切勿关闭 Play Protect）。
+
+  </Step>
+  <Step>
+    #### 完成端到端配对（桌面 / 无头服务器均适用）
+
+    - **配对桌面端**：在桌面端右上角账号/状态菜单打开配对弹窗生成一次性二维码（**10 分钟后过期**）；若在外面不想配置内网路由，优先勾选 **Orca Relay**（需要登录同一 Orca 账号，仍保持端到端设备令牌校验）。
+    - **配对无头 `orca serve`**：在服务器终端运行：
+    ```bash
+    orca serve --pairing-address 100.64.1.20 --mobile-pairing
+    ```
+    手机打开 Orca Mobile → `Pair` 扫码或粘贴链接即可。
+    - **局域网与 Tailscale 切换技巧**：回家和出门地址不同时，**不要重新配对**！在手机 Hosts 列表长按主机卡片（或点 `⋯`）选择 **`Edit host`**，直接把连接地址在家里局域网 IP 和 Tailscale `100.x.y.z` 之间修改保存即可，原有设备令牌继续有效。
+
+  </Step>
+  <Step>
+    #### 手机端高频救火操作
+
+    配对后，你可以在手机端完成 90% 的日常盯盘与解除阻塞工作：
+    - **跨主机统一 Agents 动态流**：在 `Agents` 标签页同时看到所有已连接桌面和 Remote Orca Server 上的任务状态（`working` / `done` / `waiting on input`），支持一键标为已读或清理；如果某个工作区跑在 **SSH 主机**上且已掉线，行内会同步显示与桌面端完全一致的 **SSH 健康度徽标**，一眼定位哪台机器断网。
+    - **Chat UI 与原始终端随心切**：长按任意会话 Tab 可临时在可读性更强的 `Chat UI`（支持渲染 Markdown 与 Mermaid 图表、直接点选工具审批）和 `Terminal`（带 `Tab`/`Shift+Tab`/`Ctrl`/`Alt` 锁存栏、语音听写和图片上传）之间切换。
+    - **全量文件浏览、Source Control 与热切换账号**：在手机上可浏览深层目录树、预览音视频文件、编辑保存文本，甚至查看 Diff、暂存提交，以及在 **Accounts** 面板直接切换 Codex / Claude 账号并花掉 Codex 重置额度（Reset Credits）。
+
+  </Step>
+</Steps>
+
+---
+
+## ⚠️ 常见错误与避坑
+
+<Callout type="warn" title="1. `orca serve` 配对后客户端一直显示 Disconnected">
+**常见原因**：启动 `orca serve` 时忘记加 `--pairing-address` 或误填了 `127.0.0.1` / `0.0.0.0`，导致客户端拿到了回环地址。  
+**解决**：停掉进程，改用客户端实际可达的 Tailscale IP 或域名重启：`orca serve --pairing-address <tailscale-ip-or-host>`。同时确认服务端未休眠且同一台机器没有同时开着桌面端共享与 `orca serve` 两个冲突实例。
+</Callout>
+
+<Callout type="error" title="2. 在旧版 Android App 上点击更新失败或提示签名冲突">
+**原因**：Orca Mobile 正式切换到了新包名 **`dev.orca.app`**，与早期旧包名不兼容，系统禁止覆盖安装。  
+**解决**：直接安装最新的 `dev.orca.app` 版本并重新配对即可；若是在微信/Discord/GitHub 内置浏览器点击 APK 链接没反应，请点击右上角「在浏览器中打开（Chrome）」再下载。
+</Callout>
+
+<Callout type="warn" title="3. 写好了 `orca.yaml` 但新建 Worktree 的 `Run on` 里看不到 Cloud VM 选项">
+**原因**：Worktree 创建面板读取的是仓库**主检出分支（Primary Checkout）**里的 `orca.yaml`，只写在特性分支上的 `environmentRecipes` 不会出现在下拉选项中。  
+**解决**：先在特性分支跑通 `orca vm recipe doctor <recipe-id> --provision`，然后将 `orca.yaml` 与脚本合入主分支即可。
+</Callout>
+
+<Callout type="info" title="4. 手机与电脑刚配对就遇到协议版本不兼容提示">
+**原因**：Orca Mobile 与桌面端 / `orca serve` 通过版本化协议通信，任何一端版本过旧都会被拦截。  
+**解决**：把桌面端和手机端同时更新到最新版（在支持的远程主机上，也可以直接在手机端 `Edit computer → Updates` 触发服务端更新），之后刷新主机连接即可。
+</Callout>
+
+---
+
+## ✅ 实操检查与下一步
+
+- [ ] 能准确判断何时用 `SSH Target`、何时必须上 `Remote Orca Server (orca serve)`；
+- [ ] 已验证若使用无头服务器，`--pairing-address` 指向的是 Tailscale / 内网可达地址而非 `127.0.0.1`；
+- [ ] 已用最新版 Orca Mobile（iOS 或 Android `dev.orca.app`）完成一次配对，并能看到多台主机汇总的 `working` / `done` / `waiting` 状态及 SSH 健康状态徽标；
+- [ ] 知道出差/切换网络时可通过 `Edit host` 改地址而无需反复扫码重绑。
+
+<Cards>
+  <Card
+    title="上一篇：Design Mode、Orca CLI 与 Bots 自动化"
+    description="打通浏览器点选修图、CLI 编排与 Bots 值守流水线。"
+    href="/zh/docs/advanced/design-cli-and-bots"
+  />
+  <Card
+    title="下一篇：4 套高胜率实战剧本（Playbooks）"
+    description="把并发 Worktree、一写一审、Design Mode 秒修与远程手机审批串成标准作业 SOP。"
+    href="/zh/docs/recipes/real-world-playbooks"
+  />
+</Cards>

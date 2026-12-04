@@ -1,0 +1,16 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "index",
+    "---Getting Started---",
+    "getting-started",
+    "---Daily Workflow---",
+    "core",
+    "---Advanced---",
+    "advanced",
+    "---Playbooks---",
+    "recipes",
+    "---Reference---",
+    "reference"
+  ]
+}

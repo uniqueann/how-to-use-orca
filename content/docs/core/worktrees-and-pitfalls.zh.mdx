@@ -1,0 +1,202 @@
+---
+title: Worktree 隔离机制与 4 大高频深坑
+description: 彻底搞懂 base ref 与 start-from ref、Pinned、Force Delete 与 Preserved branches，并用 scripts.setup 解决依赖、.env、端口冲突与本地数据库污染 4 大工程深坑。
+icon: GitBranch
+orcaVersion: 1.4.x
+updatedAt: "2026-12-04"
+readingTime: 11 分钟
+level: daily
+---
+
+## 🎯 本节目标
+
+- 掌握 Orca Worktree 的核心生命周期：`base ref` vs `start-from ref`、**Pinned Worktrees**、**Force Delete** 与 **Preserved branches** 安全兜底机制。
+- 彻底解决 `git worktree` **不会自动隔离的 4 大现实深坑**：缺失依赖（`node_modules` / `.venv`）、未追踪 `.env` 密钥、Localhost 端口碰撞、以及共享本地数据库/Docker 卷污染。
+
+## 📋 前置条件
+
+- 已导入至少一个包含依赖安装脚本（`package.json` / `pyproject.toml`）、本地 `.env` 配置或开发服务器的 Git 仓库。
+- 了解你的项目开发服务器默认监听端口（如 `:3000` / `:5173`）和本地数据库类型（SQLite / PostgreSQL / Docker Compose）。
+
+在动手改配置之前，先点开下面这个**交互式工作区模拟器**——切换左侧 3 个并行 Worktree，点到 **`Env & Ports`** 标签页，直观感受一下「真正隔离的工作区」在磁盘、环境变量、端口和数据库上到底长什么样：
+
+<WorkspaceSimulator lang="zh" />
+
+## 🛠️ 分步实操
+
+<Steps>
+  <Step>
+    ### 吃透 Orca Worktree 核心模型：基线、置顶与安全删除
+
+    日常管理多个 Worktree 时，最容易混淆以下四个机制：
+
+    | 概念 | 作用与默认行为 | 什么时候调整它 |
+    | --- | --- | --- |
+    | **`base ref`** | 仓库级默认基线（默认 `origin/main`），决定 Diff 对比目标与 PR 合入目标。 | 仓库主分支是 `master`、`develop` 或某条长期发布分支时在仓库设置修改。 |
+    | **`start-from ref`** | **单次创建**新 Worktree 时从哪条分支或 Commit 切出代码。 | 需要基于队友未合入的 Feature 分支继续堆叠开发，或让 3 个 Agent 从完全相同的 Commit 起跑竞速时指定。 |
+    | **Pinned Worktrees** | 将关键 Worktree 固定在左侧栏顶部，不随新建临时分支被挤下去。 | 固定你的主开发基线工作区、长期跨周大需求，或用于对照基准线的参考工作区。 |
+    | **Force Delete & Preserved branches** | 普通删除遇到未追踪文件/未合入改动会拦截提示；`Force Delete`（及下拉箭头中的 **Always force delete**）可强制清理工作区目录。 | 若分支存在**本地未合并 Commit**，即使删除工作树，Orca 也会触发 **Preserved branches** 机制保留本地分支引用，防止未推送代码误删丢失。 |
+
+    <Callout type="warn" title="关于 Always force delete 的开启建议">
+      如果你习惯跑完 3 路竞速后一键干掉 2 个落选实验分支，可以通过删除按钮旁的下拉箭头开启 **Always force delete** 提速。但请记住：Force Delete 会直接清空工作区内未追踪的临时脚本和构建产物（仅已 Commit 的内容受 Preserved branches 保护）。
+    </Callout>
+  </Step>
+
+  <Step>
+    ### 深坑 1：新 Worktree 缺少依赖（`node_modules` / `.venv`）
+
+    **为什么会踩坑**：`git worktree add` 只检出被 Git 追踪的文件。所有写在 `.gitignore` 里的 `node_modules`、`.venv`、`target/` 都不会随新 Worktree 一起复制。Agent 一启动运行 `npm test` 就会直接报 `command not found` 或缺包错误。
+
+    **标准解法**：
+    - Node.js / 前端项目优先用 **`pnpm`**（内容寻址硬链接让多个 Worktree 复用全局存储，几秒钟装完且几乎不占额外磁盘），或为 `npm` 配置离线优先缓存（`npm ci --prefer-offline`）；Python 项目用 `uv sync --frozen`。
+    - 把安装命令写进仓库根目录 `orca.yaml` 的 **`scripts.setup`**，让 Orca 每次建完 Worktree 自动帮你装好依赖：
+
+    ```yaml
+    scripts:
+      setup: |
+        if [ -f pnpm-lock.yaml ]; then
+          pnpm install --frozen-lockfile
+        elif [ -f package-lock.json ]; then
+          npm ci --prefer-offline
+        elif [ -f pyproject.toml ]; then
+          uv sync --frozen
+        fi
+    ```
+  </Step>
+
+  <Step>
+    ### 深坑 2：Git 忽略的 `.env` 与本地密钥文件丢失
+
+    **为什么会踩坑**：`.env`、`.env.local`、本地调试证书通常都躺在 `.gitignore` 里。新切出来的 Worktree 缺少环境变量，Dev Server 启动秒崩或接口全报 `Missing API_KEY`。
+
+    **标准解法**：利用 Orca 注入给 `scripts.setup` 的 `$ORCA_ROOT_PATH`（指向主仓库路径），把主目录的 `.env*` 安全**复制**过来——**绝对不要为了图省事把 `.env` 提交到 Git**！
+
+    <Tabs items={['复制 .env（推荐，支持各自改端口）', '符号链接 symlink（仅适合完全只读共享）']}>
+      <Tab value="复制 .env（推荐，支持各自改端口）">
+        ```yaml
+        scripts:
+          setup: |
+            if [ -f "$ORCA_ROOT_PATH/.env.local" ]; then
+              cp "$ORCA_ROOT_PATH/.env.local" .env.local
+            fi
+        ```
+
+        **为什么更推荐 `cp` 而不是 `ln -s`**：因为深坑 3 和深坑 4 中，每个 Worktree 往往需要写入自己独立的 `PORT` 或 `DATABASE_URL`。如果是软链接，Worktree A 的 Agent 改了一行 `.env.local`，所有 Worktree 的配置都会被静默改坏！
+      </Tab>
+
+      <Tab value="符号链接 symlink（仅适合完全只读共享）">
+        ```yaml
+        scripts:
+          setup: |
+            if [ -f "$ORCA_ROOT_PATH/.env.shared" ]; then
+              ln -sf "$ORCA_ROOT_PATH/.env.shared" .env.shared
+            fi
+        ```
+
+        仅当你确认里面的第三方密钥**绝不会被任何 Agent 修改**、且需要跨所有 Worktree 同步刷新时，才对只读密钥文件使用符号链接。
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step>
+    ### 深坑 3：Localhost 端口冲突（`EADDRINUSE :3000`）
+
+    **为什么会踩坑**：Git Worktree 隔离的是磁盘文件，**不隔离宿主机网络端口**。当 3 个 Worktree 里的 Agent 同时执行 `npm run dev`，第 1 个占住 `:3000`，第 2、第 3 个要么直接 `EADDRINUSE` 崩溃，要么内置浏览器里误连到了第 1 个分支的服务！
+
+    **标准解法**：为每个 Worktree 分配错开端口（或动态端口），并搭配 Orca 的**按 Worktree 隔离的浏览器标签页**分别打开对应地址：
+
+    - **方法 A（推荐）**：在 `scripts.setup` 中基于工作区名哈希生成一个稳定的局部端口（例如 `3100`–`3999` 区间），写入当前 Worktree 的 `.env.local`：
+
+    ```yaml
+    scripts:
+      setup: |
+        cp "$ORCA_ROOT_PATH/.env.local" .env.local 2>/dev/null || true
+        PORT_NUM=$((3100 + $(printf '%s' "${ORCA_WORKSPACE_NAME:-default}" | cksum | awk '{print $1 % 800}')))
+        echo "PORT=$PORT_NUM" >> .env.local
+    ```
+
+    - **方法 B**：启动脚本显式传参，例如 Worktree A 跑 `PORT=3001 npm run dev`，Worktree B 跑 `npx vite --port 3002`，并在各 Worktree 的内置 Chromium 中分别固定打开 `http://localhost:3001` 与 `http://localhost:3002`。
+  </Step>
+
+  <Step>
+    ### 深坑 4：共享本地数据库与 Docker Volume 污染
+
+    **为什么会踩坑**：最隐蔽的灾难莫过于两个并发 Worktree 连着同一个本地数据库——Worktree A 的 Agent 刚加了个测试字段跑完 `prisma migrate dev`，Worktree B 的 Agent 一跑测试就因为 Schema 不匹配全线报错，或者互相把种子数据删光。
+
+    **标准解法**：按你使用的本地持久化方案做好强隔离，并在 **`scripts.archive`** 中清理临时资源：
+
+    <Tabs items={['SQLite', 'PostgreSQL', 'Docker Compose']}>
+      <Tab value="SQLite">
+        确保 `DATABASE_URL` 指向**相对当前 Worktree 内部的路径**，而不是 `/tmp/dev.db` 或 `$ORCA_ROOT_PATH/dev.db`：
+
+        ```bash
+        # ✅ 每个 Worktree 拥有独立数据库文件
+        DATABASE_URL="file:./prisma/dev.db"
+        ```
+
+        在 `scripts.setup` 里复制一份干净的基线库或执行一次 `npx prisma migrate reset --force` 即可秒级初始化。
+      </Tab>
+
+      <Tab value="PostgreSQL">
+        在 `scripts.setup` 中按 Worktree 名称（经字母数字下划线清洗）创建专属 Database 或 Schema，并在 `scripts.archive` 时自动删库回收：
+
+        ```yaml
+        scripts:
+          setup: |
+            SAFE_SLUG=$(printf '%s' "${ORCA_WORKSPACE_NAME:-dev}" | tr '[:upper:]-./' '[:lower:]___' | tr -cd 'a-z0-9_')
+            DB_NAME="app_${SAFE_SLUG}"
+            createdb "$DB_NAME" 2>/dev/null || true
+            echo "DATABASE_URL=postgres://localhost:5432/$DB_NAME" >> .env.local
+          archive: |
+            SAFE_SLUG=$(printf '%s' "${ORCA_WORKSPACE_NAME:-dev}" | tr '[:upper:]-./' '[:lower:]___' | tr -cd 'a-z0-9_')
+            dropdb --if-exists "app_${SAFE_SLUG}"
+        ```
+      </Tab>
+
+      <Tab value="Docker Compose">
+        为每个 Worktree 指定独立的 `COMPOSE_PROJECT_NAME`，避免容器名与匿名/命名卷互相顶掉，在归档时用 `down -v` 彻底清理：
+
+        ```yaml
+        scripts:
+          setup: |
+            SAFE_SLUG=$(printf '%s' "${ORCA_WORKSPACE_NAME:-dev}" | tr '[:upper:]-./' '[:lower:]___' | tr -cd 'a-z0-9_')
+            echo "COMPOSE_PROJECT_NAME=orca_${SAFE_SLUG}" >> .env.local
+          archive: |
+            SAFE_SLUG=$(printf '%s' "${ORCA_WORKSPACE_NAME:-dev}" | tr '[:upper:]-./' '[:lower:]___' | tr -cd 'a-z0-9_')
+            docker compose -p "orca_${SAFE_SLUG}" down -v
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
+
+## ⚠️ 常见错误与避坑
+
+1. **为了省磁盘把 `node_modules` 整目录软链接（`ln -s`）到所有 Worktree**  
+   一旦某个分支升级了包或修改了 `package.json`，软链接会让所有 Worktree 共享同一份错配的 `node_modules`，引发极其诡异的构建失败。请用 `pnpm` 硬链接存储或让 `scripts.setup` 独立安装。
+2. **用 `ln -s` 共享 `.env.local` 后又让 Agent 写入各自端口**  
+   如上文所述，凡是需要按 Worktree 差异化覆盖的文件（`PORT`、`DATABASE_URL`），必须用 `cp` 复制而不是 `ln -s` 软链接。
+3. **删除带未推送 Commit 的 Worktree 后以为代码丢了**  
+   遇到删除后需要找回已提交代码的情况，请先用 `git branch` 检查本地分支——Orca 的 **Preserved branches** 会在检测到未合入本地提交时保留该分支，重新基于它新建 Worktree 即可恢复现场。
+
+## ✅ 实操检查与下一步
+
+核对你当前的主力仓库是否已补齐以下隔离防线：
+
+- [ ] 仓库根目录已配置 `orca.yaml`（或从 `conductor.json` 映射过来的 `scripts.setup` / `scripts.archive`）。
+- [ ] 新建 Worktree 后，依赖自动安装成功，且 `.env.local` 已被安全复制（未提交到 Git）。
+- [ ] 同时在 2 个以上 Worktree 启动 Dev Server，各自占用不同端口且互不冲突。
+- [ ] 在其中一个 Worktree 跑数据库迁移/重置测试，不会影响另一个 Worktree 的数据状态。
+
+<Cards>
+  <Card
+    title="下一篇：分屏布局、快捷键与多工作区高效导航"
+    description="学会用 Cmd-P、Cmd-J、+ Omnibox 与 Session Restore 在 10+ 并发工作区中保持高速节奏。"
+    href="/zh/docs/core/navigation-and-splits"
+  />
+  <Card
+    title="接续阅读：Diff 审阅、AI 行内批注与 GitHub/Linear 闭环"
+    description="掌握 Annotate AI Diff 逐行批注工作流与合并冲突三路视图。"
+    href="/zh/docs/core/diff-and-review"
+  />
+</Cards>

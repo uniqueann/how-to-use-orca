@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --orca-bg: #FAFAFC;
+  --orca-surface: #FFFFFF;
+  --orca-accent: #0284C7;
+  --orca-accent-soft: #38BDF8;
+  --orca-success: #059669;
+  --orca-warning: #D97706;
+  --orca-danger: #E11D48;
+
+  --color-fd-background: #FAFAFC;
+  --color-fd-foreground: #0F172A;
+  --color-fd-muted: #F1F5F9;
+  --color-fd-muted-foreground: #475569;
+  --color-fd-popover: #FFFFFF;
+  --color-fd-popover-foreground: #0F172A;
+  --color-fd-card: #FFFFFF;
+  --color-fd-card-foreground: #0F172A;
+  --color-fd-border: rgba(15, 23, 42, 0.1);
+  --color-fd-primary: #0284C7;
+  --color-fd-primary-foreground: #FFFFFF;
+  --color-fd-secondary: #E2E8F0;
+  --color-fd-secondary-foreground: #0F172A;
+  --color-fd-accent: rgba(2, 132, 199, 0.08);
+  --color-fd-accent-foreground: #0369A1;
+  --color-fd-ring: #0284C7;
+  --color-fd-info: #0284C7;
+  --color-fd-success: #059669;
+  --color-fd-warning: #D97706;
+  --color-fd-error: #E11D48;
+}
+
+.dark {
+  --orca-bg: #09090B;
+  --orca-surface: #111217;
+  --orca-accent: #38BDF8;
+  --orca-accent-soft: #7DD3FC;
+  --orca-success: #34D399;
+  --orca-warning: #FCD34D;
+  --orca-danger: #F43F5E;
+
+  --color-fd-background: #09090B;
+  --color-fd-foreground: #F4F4F5;
+  --color-fd-muted: #16181F;
+  --color-fd-muted-foreground: #A1A1AA;
+  --color-fd-popover: #111217;
+  --color-fd-popover-foreground: #F4F4F5;
+  --color-fd-card: #111217;
+  --color-fd-card-foreground: #F4F4F5;
+  --color-fd-border: rgba(56, 189, 248, 0.14);
+  --color-fd-primary: #38BDF8;
+  --color-fd-primary-foreground: #09090B;
+  --color-fd-secondary: #181B23;
+  --color-fd-secondary-foreground: #7DD3FC;
+  --color-fd-accent: rgba(56, 189, 248, 0.12);
+  --color-fd-accent-foreground: #7DD3FC;
+  --color-fd-ring: #38BDF8;
+  --color-fd-info: #38BDF8;
+  --color-fd-success: #34D399;
+  --color-fd-warning: #FCD34D;
+  --color-fd-error: #F43F5E;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: var(--color-fd-background);
+  color: var(--color-fd-foreground);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Smooth thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.42);
+}
+
+/* Deep-ocean visual utilities */
+.orca-hero-glow {
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(2, 132, 199, 0.14), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 85% 20%, rgba(56, 189, 248, 0.1), transparent 70%);
+}
+
+.dark .orca-hero-glow {
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(56, 189, 248, 0.16), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 85% 20%, rgba(52, 211, 153, 0.08), transparent 70%);
+}
+
+.orca-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.dark .orca-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.orca-card {
+  background-color: var(--color-fd-card);
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.75rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.orca-card:hover {
+  border-color: rgba(2, 132, 199, 0.45);
+  box-shadow: 0 8px 30px -12px rgba(2, 132, 199, 0.22);
+}
+
+.dark .orca-card:hover {
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 12px 32px -14px rgba(56, 189, 248, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,191 @@
+---
+title: Four Battle-Tested Orca Playbooks
+description: Copy-paste SOPs for real engineering workflows—Three-Agent Bug Race, Writer+Reviewer Dual-Agent Loop, Design Mode + AI Diff UI Fix, and Unattended Remote + Mobile Approval.
+icon: Flame
+orcaVersion: 1.4.x
+updatedAt: "2026-12-04"
+readingTime: 11 min
+level: playbook
+---
+
+## 🎯 Goal
+
+Individual features only click when combined into repeatable workflows. This page gives you **four complete, production-ready SOP playbooks** you can run verbatim in Orca:
+
+1. **Three-Agent Bug Race**: Race Claude Code, Codex, and Gemini CLI from the exact same `start-from ref`, pick the cleanest fix, and safely delete losers;
+2. **Writer + Reviewer Dual-Agent Loop**: Pair one coding model with an independent cross-model auditor, then funnel findings through `Annotate AI Diff`;
+3. **Design Mode + AI Diff Frontend Fix**: Click broken UI in embedded Chromium, let hot-reload verify the patch, then polish code tokens via inline diff comments;
+4. **Unattended Remote + Mobile Approval Flow**: Keep Bots and scheduled automations running on an always-on `orca serve` host and unblock `Needs you` approvals from Orca Mobile.
+
+---
+
+## 📋 Prerequisites
+
+- At least two agent CLIs configured (e.g. Claude Code, Codex, or Gemini CLI), plus awareness of parallel quota burn ([Your First 3-Agent Parallel Run](/en/docs/getting-started/first-parallel-run)).
+- Repo `scripts.setup` configured for `.env.local`, dependency sharing, isolated `PORT`s, and isolated local test DBs so parallel worktrees never collide ([Worktrees & the 4 Real Pitfalls](/en/docs/core/worktrees-and-pitfalls)).
+
+<Callout type="warn" title="Budget Discipline: When NOT to Run a 3-Agent Race">
+Running 3 agents simultaneously burns **~3× tokens and rate-limit windows**. Reserve 3-way races for elusive bugs, high-risk refactors, or time-critical incidents. For routine feature work, use the Writer + Reviewer loop or a single worktree.
+</Callout>
+
+---
+
+## 🛠️ Step-by-Step
+
+<Tabs items={['1. Three-Agent Bug Race', '2. Writer + Reviewer Loop', '3. Design Mode + AI Diff', '4. Remote + Mobile Approval']}>
+  <Tab value="1. Three-Agent Bug Race">
+    ### Playbook 1: Three-Agent Bug Race
+
+    **Best for**: Intermittent race conditions, tricky auth redirects, or obscure test failures where different models reason differently.
+
+    <Steps>
+      <Step>
+        #### 1. Spawn 3 Worktrees From the Identical `start-from ref`
+        Click `+` three times on your repo (or use CLI) targeting the exact same `base branch` (`origin/main`), assigning one model per worktree:
+        ```bash
+        orca worktree create --repo id:<repoId> --name race-claude --base-branch origin/main --agent claude --json
+        orca worktree create --repo id:<repoId> --name race-codex  --base-branch origin/main --agent codex  --json
+        orca worktree create --repo id:<repoId> --name race-gemini --base-branch origin/main --agent gemini --json
+        ```
+      </Step>
+      <Step>
+        #### 2. Send One Verifiable, Repro-First Prompt to All Three
+        Require a failing test before any fix, plus exact pass gates:
+        > Repro: `npm test -- auth.pkce` intermittently throws `invalid_verifier` on token refresh. First write a deterministic test reproducing the race, then fix the root cause and verify `npm test` + `npm run typecheck` pass.
+      </Step>
+      <Step>
+        #### 3. Watch Quota & Compare Diffs Side-by-Side
+        Monitor the status-bar rate-limit meters (watch for the **80% warning chip**). Once finished, open each worktree's **Diff Viewer**:
+        - Check **test integrity**: did an agent weaken assertions to pass?
+        - Check **blast radius**: which patch solves the root cause with minimal collateral edits?
+      </Step>
+      <Step>
+        #### 4. Ship Winner & Clean Up Losers Safely
+        Commit, push, and `Create PR` from the winning worktree. Delete the two losing worktrees; if unmerged local commits trigger Orca's **Preserved branches** (`Review N Branches`), inspect and force-delete the discarded branches cleanly.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab value="2. Writer + Reviewer Loop">
+    ### Playbook 2: Writer + Reviewer Dual-Agent Loop
+
+    **Best for**: Core business logic, security-sensitive endpoints, or non-trivial PRs where a second pair of model eyes catches edge cases early.
+
+    <Steps>
+      <Step>
+        #### 1. Writer Implements & Logs a Checkpoint
+        Have your Writer agent (for example **Claude Code**) build the feature and tests in Worktree A, then mark a checkpoint:
+        ```bash
+        orca worktree set --worktree active \
+          --comment "implemented idempotent refund handler + tests; ready for cross-model review" \
+          --workspace-status in-review \
+          --json
+        ```
+      </Step>
+      <Step>
+        #### 2. Reviewer Audits Read-Only Using a Different Model
+        Open a second tab/terminal in the **same Worktree A** (or spawn a supervised worker if Orchestration is enabled) running a **different model** (such as **Codex**) with strict read-only audit instructions:
+        > Run `git diff origin/main...HEAD` without modifying files. Audit strictly for: 1) concurrency/idempotency races; 2) null/error-path gaps; 3) missing edge-case tests. Report findings by `file:line`.
+      </Step>
+      <Step>
+        #### 3. Combine Findings Into Annotate AI Diff
+        Open **Diff Viewer** in Worktree A:
+        - Scan **Attribution** markers to focus on AI-written lines;
+        - Pin valid reviewer catches plus your own architectural notes using **`c`** or multi-line `Shift` selection;
+        - Click **`Send to agent`** to dispatch one cohesive batch back to the Writer agent;
+        - Verify each hunk, click **`Resolve`**, and ship the PR.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab value="3. Design Mode + AI Diff">
+    ### Playbook 3: Design Mode + AI Diff Frontend Fix
+
+    **Best for**: Layout drift, contrast/accessibility issues, dark-mode glitches, or responsive card spacing where pointing beats describing.
+
+    <Steps>
+      <Step>
+        #### 1. Launch Isolated Dev Server & Embedded Chromium
+        Start the dev server on its dedicated worktree port (`PORT=3003 npm run dev`) and open `http://localhost:3003` in the worktree's built-in Chromium pane (selecting the right **Browser Profile** if auth cookies are required).
+      </Step>
+      <Step>
+        #### 2. Queue Visual Notes in Design Mode (`A` / `G` / `D`)
+        Press **`A`** to annotate broken elements (or **`D`** to draw directly over a layout glitch), queuing 2–3 points in the **Annotation Tray** before clicking **Send**. Orca attaches outer HTML, computed CSS, cropped screenshots, and dev source map file/line pointers.
+      </Step>
+      <Step>
+        #### 3. Verify Hot-Reload, Then Polish Code in Diff Viewer
+        Watch the page hot-reload right inside Orca's browser split. Once visually clean, switch to **Diff Viewer** to check whether the agent introduced hardcoded pixel hacks instead of design tokens—annotate subtle token/copy/a11y tweaks with **`c`**, batch-send once, and push your PR.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab value="4. Remote + Mobile Approval">
+    ### Playbook 4: Unattended Remote + Mobile Approval Flow
+
+    **Best for**: Overnight migrations, CI failure triage, or team Slack/Linear requests handled on an always-on box while you approve critical steps from your phone.
+
+    <Steps>
+      <Step>
+        #### 1. Host Bots on an Always-On Server (`orca serve`)
+        Run Orca desktop or headless `orca serve` on an always-on Mac mini or Linux box inside your Tailscale tailnet:
+        ```bash
+        orca serve --port 6768 --pairing-address 100.64.1.20 --mobile-pairing
+        ```
+        Configure your **Orca Bot** (for example from the Bug Investigation template), set its permission mode to **`Ask for approval`**, and keep **`Who can ask`** locked to trusted teammates.
+      </Step>
+      <Step>
+        #### 2. Trigger via Schedule or Connector
+        When an `orca automations` schedule fires—or a teammate mentions `@bot` in Slack—the bot spins up an isolated worker worktree on the server, reproduces the bug, and drafts a fix.
+      </Step>
+      <Step>
+        #### 3. Unblock `Needs you` from Orca Mobile
+        When the worker reaches an approval gate or asks a product decision, it moves to **`Needs you`** and sends a push notification:
+        1. Open **Orca Mobile** (iOS / Android `dev.orca.app`), verify the host and any SSH health badges look green;
+        2. Tap the **`Needs you`** item (or inspect the Chat UI / Mermaid summary), choose a suggested reply or dictate instructions to proceed;
+        3. Review changed files in mobile **Source Control**, then do your final merge check once back at your desk.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+---
+
+## ⚠️ Common Pitfalls
+
+<Callout type="warn" title="1. Three-Agent Race Falsely Fails Because Worktrees Share `:3000` or One SQLite DB">
+**Symptom**: Worktree 1 passes tests while Worktrees 2 and 3 crash with `EADDRINUSE` or `SQLITE_BUSY`, skewing your model comparison.  
+**Fix**: Always enforce per-worktree `PORT` and isolated DB files/schemas before launching parallel races (see [Worktrees & the 4 Real Pitfalls](/en/docs/core/worktrees-and-pitfalls)).
+</Callout>
+
+<Callout type="warn" title="2. Dual-Agent Reviewer Edits Files Simultaneously With the Writer">
+**Symptom**: Running two agents on the same worktree where both edit files causes clobbered hunks and lost context.  
+**Fix**: Explicitly restrict the Reviewer prompt to **read-only auditing** (`do not modify files`), then route accepted notes through `Annotate AI Diff` back to the Writer.
+</Callout>
+
+<Callout type="error" title="3. Running Shared Remote Bots in `Full access` Mode">
+**Risk**: Any external Slack/issue prompt could trigger unrestricted shell commands on your always-on host.  
+**Fix**: Enforce **`Ask for approval`** on shared or connector-backed Bots so risky tool executions pause cleanly in your mobile `Needs you` queue.
+</Callout>
+
+---
+
+## ✅ Checklist & Next Steps
+
+Pick one playbook to run on a real task this week:
+- [ ] Try a scoped 2–3 agent race from the same `start-from ref` and clean up losing worktrees/preserved branches;
+- [ ] Run a cross-model Writer + Reviewer audit coupled with `Annotate AI Diff`;
+- [ ] Fix a real UI glitch via Design Mode (`A`/`D`) without manually pasting selectors or CSS;
+- [ ] Bookmark the interactive command & troubleshooting reference below for daily triage.
+
+<Cards>
+  <Card
+    title="Previous: Remote Compute & Orca Mobile"
+    description="Set up Tailscale + orca serve and control worktrees from iOS or Android."
+    href="/en/docs/advanced/remote-and-mobile"
+  />
+  <Card
+    title="Next: Cheat Sheet, Troubleshooting & Privacy"
+    description="Searchable shortcuts & CLI commands, port/SSH/auth fixes, and exact telemetry opt-out controls."
+    href="/en/docs/reference/cheatsheet-and-faq"
+  />
+</Cards>

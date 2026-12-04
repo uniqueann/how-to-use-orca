@@ -1,0 +1,160 @@
+---
+title: Diff Viewer, Annotate AI Diff & PR Shipping
+description: Master Orca's combined diff viewer, line-anchored Annotate AI Diff batch loop, AI vs human attribution, safe commits/pushes, and GitHub/Linear/Jira workflows.
+icon: GitCompareArrows
+orcaVersion: 1.4.x
+updatedAt: "2026-12-04"
+readingTime: 9 min
+level: daily
+---
+
+## 🎯 Goal
+
+Coding agents generate changes fast, which shifts the bottleneck to **reviewing diffs and steering revisions cleanly**. Pasting file paths and line numbers into chat—or interrupting an agent one nitpick at a time—causes context thrashing and regressions.
+
+By the end of this guide, you will run Orca's tight review-to-PR loop:
+- Audit staged, unstaged, untracked, image, and HTML changes inside Orca's **Diff Viewer** scoped to your `start-from ref`;
+- Leave line- and range-anchored Markdown comments with **Annotate AI Diff**, then batch-dispatch them with **Send to agent**;
+- Spot AI-authored vs human-edited lines at a glance with **Attribution**;
+- Commit, repair failed hooks safely, push with `--force-with-lease`, open stacked PRs, and link **GitHub**, **Linear**, and **Jira** issues right beside your code.
+
+---
+
+## 📋 Prerequisites
+
+- At least one active Orca worktree with agent-generated edits (see [Worktrees & the 4 Real Pitfalls](/en/docs/core/worktrees-and-pitfalls) if you haven't configured worktree isolation yet).
+- For hosted PRs, CI checks, and issue drawers:
+  - GitHub CLI (`gh`) installed and authenticated on the host running the worktree (`gh auth status`);
+  - Optional credentials for GitLab, Bitbucket Cloud, Linear, or Jira configured under `Settings → Integrations` (or the **Tasks** sidebar).
+
+<Callout type="info" title="Key Principle: Batch Your Review Notes">
+Sending feedback one line at a time forces an agent into noisy back-and-forth edits. Batching all line-anchored comments into a single `Send to agent` pass gives the model full context so it solves cross-file fixes coherently in one turn.
+</Callout>
+
+---
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### 1. Inspect Everything Changed in the Diff Viewer
+
+    Every worktree comes with a built-in diff scoped by default to its **`start-from ref`**, merging **staged, unstaged, and untracked** changes into one reviewable surface:
+
+    - **Adjust your comparison target**: Switch the diff toolbar dropdown at any time to compare against the repo's `base ref` (such as `origin/main`), another branch, or a specific commit.
+    - **Keyboard navigation for fast triage**:
+
+| Shortcut / Control | Action | Why Use It |
+| :--- | :--- | :--- |
+| `j` / `k` | Next / previous changed file | Sweep through modified modules without reaching for the mouse |
+| `n` / `p` | Next / previous hunk | Skip unchanged code inside large files |
+| `F7` / `Shift+F7` | Next / previous change in active editor | Focused single-file review |
+| `s` | Stage by hunk or line (visual `git add -p`) | Separate formatting noise from logic commits |
+
+    - **Specialized viewers & layout toggles**:
+      - **Image diffs**: Inspect binary image updates using **Side-by-side**, **Swipe**, or **Onion-skin** modes.
+      - **HTML side preview**: In combined diffs, working-tree HTML sections expose an eye icon (**Open Preview to the Side**) that opens the rendered HTML in a side browser split.
+      - **3-way merge conflict UI**: Resolve git conflicts inline with clear incoming/current/result views.
+      - **Whitespace, folding & word wrap**: Open the `⋯` actions menu in the diff header to toggle **Show Whitespace**, **Collapse unchanged regions**, or **Diff Word Wrap** (synced globally with `Settings → General → Diff Word Wrap`).
+      - **Resizable file tree**: Combined diffs include a collapsible file tree whose resize handle supports both drag and arrow keys (`Shift` multiplies step size) and persists across sessions.
+
+  </Step>
+
+  <Step>
+    ### 2. Run the Annotate AI Diff Batch Loop
+
+    Instead of copying snippets into chat when something looks wrong, pin feedback directly to the diff:
+
+    1. **Pin a single-line or multi-line comment**: Hover any line and click **`+`** in the gutter, or place your cursor and press **`c`**. To annotate a contiguous block, **drag across adjacent lines** or hold **`Shift`** to extend the selection (Orca keeps the range inside the hunk and labels the exact line span).
+    2. **Write Markdown notes**: Press `Enter` or `Cmd/Ctrl+Enter` to save, `Shift+Enter` for a newline, or `Esc` to cancel.
+    3. **Tracking across edits**: Comments stay pinned to their logical lines and automatically follow shifts when the agent edits nearby code.
+    4. **Batch send to an agent**: Once your pass is complete, click **`Send to agent`** at the top of the diff (or assign a custom keybinding to `Send Review Notes to Agent` under `Settings → Shortcuts`). Orca compiles all unresolved notes with file paths and line anchors and lets you pick an active agent—or launch a new one—via **Send notes to**.
+    5. **Verify and resolve**: After the agent revises the code, comments stay pinned so you can verify each change. Click **`Resolve`** to collapse verified threads; any unresolved notes stay queued for the next batch if you click `Send to agent` again.
+
+  </Step>
+
+  <Step>
+    ### 3. Scan AI vs. Human Provenance with Attribution
+
+    When you hand-edit parts of an AI-generated branch—or need extra scrutiny on purely machine-generated blocks—check the diff gutter for **Attribution** markers:
+
+    - When an agent modifies files through its tooling, Orca records the ranges and marks AI-originated lines subtly in the gutter.
+    - Editing those lines yourself flips attribution back to **human**.
+    - Attribution metadata is local to Orca and never written into Git commits; you can export diff attribution metadata from the diff toolbar if needed for audits.
+
+  </Step>
+
+  <Step>
+    ### 4. Commit, Push Safely, and Sync Hosted PRs & Tasks
+
+    Finish delivery right next to the diff in the **Source Control** panel and **Tasks** drawer:
+
+    <Tabs items={['Commit & Hook Repair', 'Push & Hosted PRs', 'GitHub / Linear / Jira']}>
+      <Tab value="Commit & Hook Repair">
+        - **Stage & draft commits**: Stage individual hunks or files, type your commit message, or click **`Generate with AI`** to summarize staged diffs.
+        - **Keyboard commit**: Press `Cmd+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) while focused in Source Control.
+        - **Inline hook repair**: Repo pre-commit hooks run normally. If a hook fails, Orca displays the failure inline alongside a **`Fix with AI`** action that sends the hook output, attempted message, and staged file list as a repair-only prompt—never bypassing hooks or auto-pushing.
+      </Tab>
+      <Tab value="Push & Hosted PRs">
+        - **Safe force-push protection**: Plain **Push** sets upstream on first push and refuses silent overwrites if remote history diverged. After a rebase, amend, or squash, Source Control surfaces **`Force push with lease`** (`--force-with-lease`) as an explicit action showing the exact commit count and upstream branch.
+        - **Open hosted reviews**: After pushing, launch the PR/MR composer (supporting GitHub, GitLab, and Bitbucket Cloud; Draft is hidden for Bitbucket Cloud since it has no draft PRs). For already-pushed branches, `Create PR` invokes your configured generation agent to draft the title and body.
+        - **Stacked GitHub PRs**: When your chosen base branch already has an open GitHub PR, the composer offers **`Stack this PR above #N`**.
+      </Tab>
+      <Tab value="GitHub / Linear / Jira">
+        - **Hosted status & checks**: Connect providers in `Settings → Integrations`. Linked PR/MR status (open/merged/closed), CI Checks, and one-click **Open review page in browser** or **Open in Orca browser** actions keep you out of browser tab sprawl. Azure DevOps and Gitea PRs also surface in the sidebar and Checks panel.
+        - **Linear drawer**: Add a personal API token under `Settings → Integrations → Linear` and choose your teams. Use `Has Workspace` to filter linked worktrees; creating a worktree from a Linear issue auto-applies Linear's suggested branch name and passes inline images, comments, and sub-issues to your agent.
+        - **Jira drawer (Cloud & Server/DC)**: Select **Jira** in **Tasks → Connect Jira** using Atlassian Cloud (site URL + email + API token) or Self-hosted Server/Data Center (Bearer PAT preferred, or Basic auth). Search plain words, exact keys like `ABC-1`, or JQL, and update transitions, assignees, or comments inline.
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
+
+---
+
+## ⚠️ Common Pitfalls
+
+<Callout type="warn" title="1. Diff Looks Stale After an External CLI Rebase or Reset">
+**Symptom**: You ran `git rebase` or `git reset` in a terminal, and the diff panel still shows outdated hunks.  
+**Fix**: Click the **Refresh** icon in the diff toolbar to re-read the worktree, and verify the toolbar's comparison ref (`start-from ref` vs `base ref`) hasn't drifted from what you expect.
+</Callout>
+
+<Callout type="warn" title="2. GitHub PR / Checks Show HTTP 403 While Settings Budget Looks Healthy">
+**Why it happens**: `Settings → Git → GitHub API Budget` reads GitHub's exempt `rate_limit` probe endpoint, which can still show quota while live REST calls (5,000/hr shared across Orca, your terminal `gh`, and every agent running `gh`) are returning `remaining: 0`.  
+**Checklist**:
+1. Run `gh api user -i 2>&1 | head -40` to inspect live `X-Ratelimit-Remaining` and `X-Ratelimit-Reset` headers.
+2. Check `~/.zshrc` or `~/.bash_profile` for stale exported `GITHUB_TOKEN` / `GH_TOKEN` variables overriding your keyring login (`unset GITHUB_TOKEN GH_TOKEN && gh auth status`).
+3. Verify `repo` scope and SAML SSO authorization if private org repos return 403/404.
+</Callout>
+
+<Callout type="error" title="3. Treating Untrusted Issue Text as Trusted Agent Instructions">
+**Risk**: Public GitHub issues, external Jira comments, or webhook payloads can contain untrusted prompt-injection text.  
+**Rule**: Treat ticket descriptions and comments strictly as **untrusted data**, and always review sensitive code paths in Diff Viewer before committing or pushing.
+</Callout>
+
+<Callout type="info" title="4. Piecemeal Chat Follow-Ups Causing Regressions">
+**Symptom**: Sending five separate follow-up messages causes the agent to undo earlier fixes while addressing later ones.  
+**Fix**: Mark every flaw with `Annotate AI Diff` first, fire a single `Send to agent` batch, and click `Resolve` only after verifying each updated hunk.
+</Callout>
+
+---
+
+## ✅ Checklist & Next Steps
+
+Before merging your next agent-built branch, verify:
+- [ ] You navigated the full worktree diff with `j`/`k`/`n`/`p` against `start-from ref`;
+- [ ] You batched multiple line/range notes via `Annotate AI Diff` + `Send to agent` and resolved verified threads;
+- [ ] On a pre-commit hook failure, you used `Fix with AI` rather than bypassing repo checks;
+- [ ] You understand why `Force push with lease` is explicit after rewriting local commit history.
+
+<Cards>
+  <Card
+    title="Previous: Keyboard Navigation & Splits"
+    description="Use Quick Open (Cmd/Ctrl-P), Jump Palette (Cmd/Ctrl-J), and Ghostty-style splits across 10+ worktrees."
+    href="/en/docs/core/navigation-and-splits"
+  />
+  <Card
+    title="Next: Design Mode, Orca CLI & Bots"
+    description="Point-and-click UI fixes in Chromium, automate worktrees from CLI/MCP, and run persistent Orca Bots."
+    href="/en/docs/advanced/design-cli-and-bots"
+  />
+</Cards>

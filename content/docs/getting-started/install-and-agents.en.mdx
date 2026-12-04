@@ -1,0 +1,189 @@
+---
+title: Install Orca, Network Proxies & Agent Setup
+description: Cross-platform installation (macOS, Windows, Linux), first-launch imports, Yolo vs Manual permissions, proxy setup with NO_PROXY, and GLM-5.2 / Kimi / MiniMax notes.
+icon: Download
+orcaVersion: 1.4.x
+updatedAt: "2026-12-04"
+readingTime: 9 min
+level: beginner
+---
+
+## 🎯 Goal
+
+- Install Orca cleanly on macOS, Windows, or Linux without falling into the Homebrew package-name trap.
+- Complete first-launch imports (`~/.claude`, `~/.codex`, Ghostty settings) and understand why Orca defaults to `Yolo` permission-bypass flags inside isolated worktrees.
+- Configure terminal and Git proxies cleanly without breaking `localhost` dev previews (`NO_PROXY`).
+- Connect **GLM-5.2** via Z.ai CodePlan inside Claude Code, and understand how **Kimi Code / MiniMax / OpenCode** work in Orca.
+
+## 📋 Prerequisites
+
+- Git installed and configured (`git --version`, `user.name`, `user.email`).
+- At least one supported CLI agent or model subscription (Claude Code, Codex, Gemini CLI, Cursor CLI, OpenCode, GLM, Kimi, or MiniMax).
+- If you work behind a corporate firewall or regional proxy, confirm the **actual local port** your proxy client listens on (examples below use `<proxy-port>` or `7890` strictly as placeholders—verify yours locally).
+
+## 🛠️ Step-by-Step
+
+<Steps>
+  <Step>
+    ### Install Orca for Your Platform
+
+    <Tabs items={['macOS', 'Windows', 'Linux']}>
+      <Tab value="macOS">
+        Install via Homebrew Cask for smooth future updates:
+
+        ```bash
+        brew install --cask stablyai/orca/orca
+        ```
+
+        <Callout type="error" title="Common Trap: Never Run Bare brew install orca">
+          The core Homebrew formula named `orca` belongs to an unrelated Plotly charting CLI. Always specify `--cask stablyai/orca/orca`.
+        </Callout>
+
+        Alternatively, download the **Apple Silicon (arm64)** or **Intel (x64)** `.dmg` directly from [orca.dev](https://orca.dev) or `stablyai/orca` GitHub Releases.
+
+        To make the `orca` CLI available in any external terminal later, toggle **`Settings → General → Orca CLI`** inside the app.
+      </Tab>
+
+      <Tab value="Windows">
+        Download the **Windows x64** or **Windows ARM64** installer from [orca.dev](https://orca.dev) or `stablyai/orca` GitHub Releases.
+
+        Tip: If your team's repository relies heavily on Unix shell hooks or container scripts, keep your repos inside WSL2 and avoid mixing cross-filesystem Windows/WSL paths during heavy builds.
+      </Tab>
+
+      <Tab value="Linux">
+        Grab the **AppImage**, **`.deb`** (Ubuntu/Debian), or **`.rpm`** (Fedora/RHEL) package from [orca.dev](https://orca.dev) or `stablyai/orca` GitHub Releases:
+
+        ```bash
+        # Example for Debian/Ubuntu
+        sudo apt install ./orca_*.deb
+
+        # Example for AppImage
+        chmod +x Orca-*.AppImage && ./Orca-*.AppImage
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step>
+    ### First Launch: Permissions & Auto-Imports
+
+    During first launch:
+
+    1. **Grant home folder access** when prompted (especially on macOS) so Orca can discover repositories, SSH keys, and CLI configs.
+    2. **Automatic configuration import**: Orca picks up existing tool setups out of the box:
+       - `~/.claude` (Claude Code auth & settings)
+       - `~/.codex` (Codex CLI credentials & config)
+       - **Ghostty terminal settings** (fonts, color schemes, keybindings)
+
+    If an agent already runs in your standalone terminal, it is ready to launch inside Orca right away.
+  </Step>
+
+  <Step>
+    ### Agent Setup & Permissions (`Yolo` vs `Manual`)
+
+    Orca ships with preconfigured launchers for **Claude Code, Codex, Cursor CLI, Gemini CLI, OpenCode, Kimi, GLM**, and more.
+
+    By default, Orca launches CLI agents with **permission-bypass flags (`Yolo` mode)**. Why? Unlike a single-folder IDE where one reckless command damages your active branch, every Orca agent runs inside an **isolated, disposable Git worktree**. Pausing 3 parallel agents every 15 seconds for interactive `Allow file write?` confirmations destroys parallel throughput.
+
+    You can inspect or change this behavior anytime under **`Settings → Agents → Agent Permissions`**:
+
+    - **`Yolo` (Default for isolated worktrees)**: Fast, uninterrupted autonomous edits and test runs inside sandboxed worktrees.
+    - **`Manual`**: Switch to `Manual` whenever you open a non-worktree root folder, attach live cloud/production credentials, or run sensitive database scripts.
+  </Step>
+
+  <Step>
+    ### Terminal & Git Network Proxies (With Safe `NO_PROXY`)
+
+    GUI desktop apps launched from Dock/Start Menu do not always inherit temporary `export` lines from a single terminal tab. Persist proxy settings in your shell startup profile (`~/.zshrc` or `~/.bashrc`) and always exclude loopback traffic.
+
+    ```bash
+    # Replace 7890 with the ACTUAL local port of your proxy client
+    export HTTP_PROXY="http://127.0.0.1:7890"
+    export HTTPS_PROXY="http://127.0.0.1:7890"
+    export ALL_PROXY="socks5://127.0.0.1:7890"
+
+    # Essential: keep localhost previews and Orca local IPC off the proxy!
+    export NO_PROXY="localhost,127.0.0.1,::1,.local"
+    ```
+
+    After editing `~/.zshrc`, run `source ~/.zshrc` and **fully quit and relaunch Orca** so spawned terminals and agents inherit the environment.
+
+    If `git fetch` or `git clone` needs its own proxy rule:
+
+    ```bash
+    # Enable Git proxy (replace <proxy-port> with your local port)
+    git config --global http.proxy http://127.0.0.1:<proxy-port>
+    git config --global https.proxy http://127.0.0.1:<proxy-port>
+
+    # Remove immediately when switching to an intranet/direct network
+    git config --global --unset http.proxy
+    git config --global --unset https.proxy
+    ```
+  </Step>
+
+  <Step>
+    ### Domestic & Alternative Models (GLM-5.2, Kimi, MiniMax, OpenCode)
+
+    #### Connecting GLM-5.2 via Z.ai CodePlan
+
+    If you subscribe to **Z.ai CodePlan**, you can route Claude Code directly to **GLM-5.2** via Anthropic-compatible environment variables in `~/.claude/settings.json` (or `%USERPROFILE%\.claude\settings.json` on Windows):
+
+    ```json
+    {
+      "env": {
+        "ANTHROPIC_BASE_URL": "https://api.z.ai/api/anthropic",
+        "ANTHROPIC_AUTH_TOKEN": "<your-zai-codeplan-key>",
+        "API_TIMEOUT_MS": "3000000"
+      }
+    }
+    ```
+
+    <Callout type="info" title="Verify Provider Endpoints Against Official Docs">
+      Endpoint domains and model tier mappings can vary by region or plan (for example `api.z.ai` vs regional BigModel endpoints). Always double-check the latest `ANTHROPIC_BASE_URL`, timeout, and token requirements against your provider's official documentation.
+    </Callout>
+
+    **Verify the connection**: Open a fresh Orca terminal, run `claude`, and type:
+
+    ```text
+    /status
+    ```
+
+    Confirm that `/status` reports the expected Z.ai Base URL and active auth token before launching parallel runs.
+
+    #### Kimi Code, MiniMax & OpenCode Support
+
+    Orca's agent picker and status-bar **usage & rate-limit tracker** also support **Kimi, MiniMax, and OpenCode** alongside Claude, Codex, Gemini, Cursor, and GLM. Because provider-side API base URLs, dedicated coding-plan keys, and model IDs evolve rapidly, always verify exact endpoints and key formats against each provider's current official docs before pasting credentials into agent config files.
+  </Step>
+</Steps>
+
+## ⚠️ Common Pitfalls
+
+1. **Installing Plotly's `orca` via bare `brew install orca`**  
+   If `orca --version` prints unexpected charting tool output, uninstall it (`brew uninstall orca`) and install `brew install --cask stablyai/orca/orca`.
+2. **Setting `HTTP_PROXY` / `ALL_PROXY` without `NO_PROXY=localhost,127.0.0.1`**  
+   Routing loopback traffic through a proxy breaks local dev servers inside Orca's Chromium tabs (returning `502` errors) and can disrupt local CLI-to-runtime IPC. Always include `NO_PROXY="localhost,127.0.0.1"`.
+3. **Forgetting to restart Claude Code after editing `~/.claude/settings.json`**  
+   Claude Code reads `~/.claude/settings.json` at startup. Always open a fresh session and run `/status` to verify the active gateway. Also ensure you are using a Coding Plan token rather than an incompatible billing key if required by Z.ai.
+4. **Leaving `Yolo` enabled on unisolated directories**  
+   `Yolo` assumes changes live in a disposable worktree. Switch **`Settings → Agents → Agent Permissions`** back to `Manual` whenever running directly in a primary checkout or sensitive environment.
+
+## ✅ Checklist & Next Steps
+
+- [ ] Orca is installed and has home-folder permission on your OS.
+- [ ] Existing `~/.claude`, `~/.codex`, or Ghostty settings imported cleanly.
+- [ ] If using a proxy, `NO_PROXY=localhost,127.0.0.1` is active and verified in a fresh Orca terminal.
+- [ ] Agent permissions (`Yolo` vs `Manual`) match how isolated your current workspace is.
+- [ ] Custom endpoints (such as Z.ai CodePlan GLM-5.2) pass `/status` inside `claude`.
+
+<Cards>
+  <Card
+    title="Next: Your First 5-Minute 3-Way Parallel Run"
+    description="Add a repository, spawn 3 marine-named worktrees, race 3 agents, and keep quota burn under control."
+    href="/en/docs/getting-started/first-parallel-run"
+  />
+  <Card
+    title="Deep Dive: Worktree Isolation & The 4 Real Pitfalls"
+    description="Learn how scripts.setup solves missing dependencies, .env files, port collisions, and shared databases."
+    href="/en/docs/core/worktrees-and-pitfalls"
+  />
+</Cards>
