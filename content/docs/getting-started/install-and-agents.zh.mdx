@@ -1,9 +1,9 @@
 ---
 title: 安装 Orca、代理配置与国产模型接入
-description: 覆盖 macOS/Windows/Linux 正确安装姿势、Yolo vs Manual 权限设计、国内终端与 Git 代理配置，以及 Z.ai GLM-5.2 / Kimi / MiniMax 接入指南。
+description: 覆盖 macOS/Windows/Linux 正确安装姿势、Yolo vs Manual 权限设计、国内终端与 Git 代理配置，以及 GLM-5.2 / Kimi Code / Qwen Code / DeepSeek Harness / MiniMax 接入指南。
 icon: Download
 orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-05"
 readingTime: 10 分钟
 level: beginner
 ---
@@ -18,7 +18,7 @@ level: beginner
 ## 📋 前置条件
 
 - 已安装 Git（`git --version` 正常输出）并配置好基础提交身份（`user.name`、`user.email`）。
-- 准备至少一个 AI 编码 CLI 工具或账号（如 Claude Code、Codex、Gemini CLI、Cursor CLI、OpenCode，或 Z.ai / Kimi / MiniMax 的编码套餐）。
+- 准备至少一个 AI 编码 CLI 工具或账号（如 Claude Code、Codex、GitHub Copilot、Gemini CLI、Cursor CLI、OpenCode、Antigravity，或 Z.ai / Kimi / Qwen / DeepSeek / MiniMax 的编码套餐）。
 - 如位于需要代理的网络环境，请先确认**你本机代理客户端实际监听的端口**（下文示例使用 `<proxy-port>` 与 `7890` 占位符，请务必对照自己 Clash / Surge / Mihomo / V2Ray 客户端核实，不要盲目照抄）。
 
 ## 🛠️ 分步实操
@@ -80,7 +80,11 @@ level: beginner
   <Step>
     ### 理解 Agent 权限设置：`Yolo` vs `Manual`
 
-    Orca 原生预置了主流编码代理的识别与启动器，包括 **Claude Code、Codex、Cursor CLI、Gemini CLI、OpenCode、Kimi、GLM** 等。
+    Orca 原生预置了 **40+ 主流编码代理**的识别与启动器。除了 **Claude Code、Codex、Cursor CLI、Gemini CLI、OpenCode、Kimi、GLM**，当前版本还重点支持 **GitHub Copilot CLI、Antigravity、Grok、DeepSeek Harness（`dsh-tui`）、Qwen Code、Kimi Code、Reasonix、Kiro、Goose、Auggie、Kilo Code、MiMo Code、Factory Droid、Muse Code、OMP、Prime Agent、ZCode、Hermes、OpenClaw、Trae** 等。
+
+    其中 Claude Code / Codex / Muse Code / Grok / GitHub Copilot / OpenCode / Pi / ZCode / DeepSeek Harness 提供用量追踪、账号热切换、hooks、会话历史或结构化 Chat 等深度集成；完整清单与每个 Agent 的能力差异以官方 [Supported agents](https://orca.dev/docs/agents/supported) 为准。
+
+    如果你需要多 Claude 实例编队，可在 `Settings → Agents` 开启 **Claude Agent Teams**（默认关闭），Orca 会用 `orca claude-teams` 启动，并为每个 teammate 分配原生窗格。
 
     初次使用 Orca 时你会发现，它**默认以跳过交互式审批参数的方式启动 Agent（即 `Yolo` 模式）**。原因很实际：在传统单目录编辑器里跳过权限非常危险，但在 Orca 中，每个 Agent 都运行在**独立的、随时可丢弃的 Git Worktree** 里，文件修改既不会污染主分支，也不会在多路并行时因为每隔 10 秒弹一次 `Allow edit?` 而彻底卡死。
 
@@ -126,7 +130,7 @@ level: beginner
   </Step>
 
   <Step>
-    ### 接入国产模型：GLM-5.2 与 Kimi / MiniMax / OpenCode
+    ### 接入国产模型：GLM-5.2 与 Kimi Code / Qwen Code / DeepSeek Harness / MiniMax / OpenCode
 
     #### 方式 A：通过 Z.ai CodePlan 在 Claude Code 中接入 GLM-5.2（已验证路径）
 
@@ -156,12 +160,16 @@ level: beginner
 
     检查输出的 **Base URL / Auth** 是否已正确指向 `https://api.z.ai/api/anthropic`，确认无误后再启动并行任务。
 
-    #### 方式 B：Kimi Code / MiniMax / OpenCode 支持说明
+    #### 方式 B：Kimi Code / Qwen Code / DeepSeek Harness / MiniMax / OpenCode 支持说明
 
-    Orca 的 **Agent 选择器** 与状态栏 **额度/限流追踪器（Usage & Rate-limit Tracker）** 已内置对 **Kimi、MiniMax、OpenCode**（以及 Claude、Codex、Gemini、Cursor、GLM）的支持。
+    Orca 的 **Agent 选择器** 与状态栏 **额度/限流追踪器（Usage & Rate-limit Tracker）** 已内置对 **Claude、Codex、GitHub Copilot、Cursor、Gemini、Antigravity、Grok、Kimi Code、Qwen Code、DeepSeek Harness、MiniMax、OpenCode**（以及 GLM）的支持。
 
-    - 在 Orca 中创建或切换会话时，可直接在 Agent 下拉列表中选择对应 CLI；
-    - 需要注意：**各家国产模型供应商的 API Base URL、专属 Coding Plan 密钥前缀与模型 ID 更新较快**，请在配置各自 CLI 的环境变量或 JSON 文件前，先对照 **Kimi Code / MiniMax / OpenCode** 各自的最新官方接入文档核对端点地址与鉴权字段。
+    - **Kimi Code**：需 Kimi Code 2.5.0 或更高版本并完成登录，可在 Chat UI 中直接使用；
+    - **Qwen Code**：需 0.16.0 或更高版本，Orca 通过 `qwen` 自动接入，并复用宿主机的 Qwen 设置与登录；
+    - **DeepSeek Harness**：通过其 `dsh-tui` profile 启动，支持 hooks、状态、提问与恢复；
+    - **MiniMax / OpenCode**：在 Agent 下拉列表中选择对应 CLI，并按其官方文档配置 API Key 与环境变量。
+
+    需要注意：**各家国产模型供应商的 API Base URL、专属 Coding Plan 密钥前缀与模型 ID 更新较快**，请在配置各自 CLI 的环境变量或 JSON 文件前，先对照对应供应商的最新官方接入文档核对端点地址与鉴权字段。
   </Step>
 </Steps>
 
@@ -183,6 +191,7 @@ level: beginner
 - [ ] Orca 桌面端能正常启动，并已读取 `~/.claude` 或 `~/.codex` / Ghostty 配置。
 - [ ] 在 Orca 内置终端执行 `env | grep -i proxy`，确认代理端口正确且包含 `NO_PROXY=localhost,127.0.0.1`。
 - [ ] 在 `Settings → Agents → Agent Permissions` 中确认自己当前使用的是 `Yolo` 还是 `Manual`。
+- [ ] 已确认所用 Agent 出现在官方 [Supported agents](https://orca.dev/docs/agents/supported) 列表中，并知道在 `Settings → Chat UI / Agents` 选择 Chat 或 CLI。
 - [ ] 如果接入了 Z.ai GLM-5.2，已在 `claude` 中执行 `/status` 验证端点与认证状态。
 
 <Cards>

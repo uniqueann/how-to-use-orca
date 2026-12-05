@@ -3,7 +3,7 @@ title: Understanding Orca & Learning Paths
 description: What an Agent Development Environment (ADE) is, the BYO subscription model, Orca vs Cursor vs Conductor vs tmux, and how to migrate from Conductor.
 icon: Compass
 orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-05"
 readingTime: 6 min
 level: beginner
 ---
@@ -21,7 +21,7 @@ This site is an **unofficial community tutorial** created by hands-on Orca pract
 
 ## 📋 Prerequisites
 
-- Access to at least one supported CLI coding agent or model plan (such as Claude Code, Codex, Gemini CLI, Cursor CLI, OpenCode, or GLM / Kimi).
+- Access to at least one supported CLI coding agent or model plan (such as Claude Code, Codex, GitHub Copilot, Gemini CLI, Cursor CLI, OpenCode, Antigravity, or GLM / Kimi / Qwen / DeepSeek Harness).
 - Basic familiarity with Git branches, commits, and pull requests. You do not need prior experience with manual `git worktree` commands—Orca automates creation and cleanup for you.
 - A workstation running macOS (Apple Silicon / Intel), Windows (x64 / ARM64), or Linux.
 
@@ -59,9 +59,10 @@ This site is an **unofficial community tutorial** created by hands-on Orca pract
     | **Primary Role** | Open-source ADE for parallel CLI agents | AI-first code editor (IDE) | Legacy workspace runner (sunsetting) | DIY terminal setup |
     | **Licensing & Tokens** | MIT open source; BYO subscriptions (0 markup) | Proprietary subscription + token tiers | Closed source; limited lifecycle ahead | Free open source; BYO |
     | **Worktree Automation** | 1-click worktrees, marine-creature naming, `base ref` / `start-from ref` | Single-folder by default; manual multi-window workarounds | Basic worktrees; slower ecosystem cadence | Manual `git worktree` scripting |
-    | **Multi-Agent Support** | Native Claude Code, Codex, Gemini, Cursor CLI, OpenCode, Kimi, GLM | Primarily Cursor's built-in composer/models | Narrower agent integrations | Completely manual shell launches |
+    | **Multi-Agent Support** | Native Claude Code, Codex, Copilot, Cursor CLI, Gemini, Antigravity, OpenCode, Qwen, Kimi, GLM and 40+ CLI agents, in Chat UI or terminal form | Primarily Cursor's built-in composer/models | Narrower agent integrations | Completely manual shell launches |
+    | **Bots & Plugins** | Built-in Orca Bots (Slack / Linear / GitHub / Gmail / Webhooks triggers, cross-machine collaboration, always-on shifts) + 156.9k plugins | No always-on bots; limited plugin ecosystem | No bot capability | None |
     | **Review & UI Loop** | Unified Diff + `Annotate AI Diff` + Chromium `Design Mode` | Strong inline editor diff; no worktree-scoped Design Mode | Basic diff view; no Design Mode | `git diff` + external browser |
-    | **Remote & Mobile** | SSH targets, `orca serve`, `environmentRecipes`, iOS/Android app | IDE SSH extensions; no mobile agent feed | **Cloud shuts down Nov 20, 2026** | SSH + `tmux attach` |
+    | **Remote & Mobile** | SSH targets, `orca serve`, `environmentRecipes`, iOS/Android app | IDE SSH extensions; no mobile agent feed | **Cloud shut down on Nov 20, 2026** | SSH + `tmux attach` |
 
     Practical takeaway: **Orca complements Cursor instead of forcing a binary choice.** Use Orca as your orchestration cockpit for multi-task execution and diff review, and open any worktree folder in Cursor or VS Code whenever you want deep manual editing.
   </Step>
@@ -69,9 +70,9 @@ This site is an **unofficial community tutorial** created by hands-on Orca pract
   <Step>
     ### Migrating Cleanly from Conductor
 
-    If you are moving off **Conductor**, plan around its official sunset schedule: **Conductor Cloud shuts down on November 20, 2026**, and the **Conductor desktop app is supported until early 2027**.
+    If you are moving off **Conductor**, plan around its official sunset schedule: **Conductor Cloud shut down on November 20, 2026**, and the **Conductor desktop app is supported until early 2027**.
 
-    Orca supports an **in-place migration** so you do not have to rebuild repositories from scratch:
+    Orca supports an **in-place migration** so you do not have to rebuild repositories from scratch (see the official [Migrate from Conductor](https://orca.dev/docs/migrate-from-conductor) guide for the full walkthrough):
 
     1. **Open existing workspaces in place**: Point Orca at your existing `~/conductor/workspaces/<repo>/<name>` directories and keep working with your branches intact.
     2. **Automatic script mapping**: Existing `conductor.json` setup and archive hooks are automatically mapped to Orca's `scripts.setup` and `scripts.archive` hooks.
@@ -94,7 +95,7 @@ This site is an **unofficial community tutorial** created by hands-on Orca pract
       />
       <Card
         title="3. Advanced & Playbooks"
-        description="Combine Design Mode, orca CLI, Bots, remote servers, Mobile approvals, and proven multi-agent SOPs."
+        description="Combine Design Mode, Native Chat and the Activity inbox, orca CLI, always-on Bots, remote servers, Mobile approvals, and proven multi-agent SOPs."
         href="/en/docs/advanced/design-cli-and-bots"
       />
     </Cards>

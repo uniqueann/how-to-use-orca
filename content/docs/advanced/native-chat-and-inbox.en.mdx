@@ -1,0 +1,155 @@
+---
+title: Native Chat, Activity Inbox & Agents Feed
+description: Master Orca's structured native chat (Chat UI)—per-agent Chat/CLI selection, models and permissions, /btw and /plan, session restore—plus Activity Center, notifications, and the Agents feed.
+icon: MessageSquare
+orcaVersion: 1.4.x
+updatedAt: "2026-12-05"
+readingTime: 12 min
+level: advanced
+---
+
+## 🎯 Goal
+
+Since the v1.4.x line, Orca is no longer just a wrapper around a terminal. It gives supported agents a **structured native chat (Chat UI)** and rolls every agent's completions, blockers, and pending items into an **Activity inbox** and an **Agents feed**. This chapter wires both surfaces into your daily workflow:
+
+- Choose **Chat** or **CLI** per agent, and know which sessions get structured chat versus terminal-backed chat;
+- Use model/permission pickers, `/mcp`, `/btw`, `/plan`, fork, rewind, and queued messages to work faster;
+- Enable **Activity Center** and handle "finished turns, waiting on you, Bot Needs you, access requests" in one inbox;
+- Use the **Agents feed** and notification settings to know which agent needs you even when you step away.
+
+---
+
+## 📋 Prerequisites
+
+- Orca 1.4.255 or later (the features in this chapter shipped between November and December).
+- At least one structured-chat-capable agent installed and signed in. Some agents have minimum versions:
+  - **GitHub Copilot**: Copilot CLI 1.0.88+; `Approve for me` requires 1.0.119+;
+  - **Kimi Code**: 2.5.0+;
+  - **Qwen Code**: 0.16.0+;
+  - **Kiro**: Kiro CLI 3.1.0+.
+- For cross-device Activity read-state sync: sign in to the same Orca account and pair your phone with the desktop.
+
+---
+
+## 🛠️ Step-by-Step
+
+### 1. Choose Chat or CLI for Each Agent
+
+Open **`Settings → Chat UI`** or **`Settings → Agents`** and choose **`Chat`** or **`CLI`** per supported agent:
+
+- **Chat**: new sessions open as structured chat—a transcript plus composer that keeps session state in Orca, so **the tab and conversation survive an app restart**;
+- **CLI**: keeps the traditional terminal surface for full TTY access, scripts, or custom launch arguments;
+- **First run**: new users get Chat preselected; existing users keep their launch preferences, and existing conversations keep their surface;
+- **Move existing sessions**: use the tab's right-click menu or **Agent Session History** to move a supported conversation between Chat and Terminal;
+- **Exceptions**: WSL and SSH sessions remain terminal-backed Chat UI; agents without a structured implementation also stay on the terminal.
+
+Structured chat currently covers **Claude, Codex, Grok, OpenCode (including 2.x), Pi, OMP, Antigravity, GitHub Copilot, Kimi Code, Cursor, Hermes, Kiro, Goose, Auggie, Gemini CLI, Factory Droid, Kilo Code, MiMo Code, and Qwen Code**. See the official [Chat UI](https://orca.dev/docs/agents/native-chat) page for the current list.
+
+<Callout type="info" title="Chat vs. CLI is a per-agent preference, not a one-time global switch">
+Launches from the desktop, CLI, orchestration, and even a relayed phone request all follow that agent's Chat/CLI choice. Existing conversations are never force-migrated, so you can switch gradually per project.
+</Callout>
+
+---
+
+### 2. Use Structured Chat's High-Frequency Features
+
+Beyond more readable Markdown/Mermaid rendering, a handful of Chat operations are worth memorizing:
+
+| Capability | How | When to use it |
+| :--- | :--- | :--- |
+| **Model / effort / Fast** | Pick a model, effort level, or Fast option above the composer | Move between "fast" and "deep" inside one conversation |
+| **Permission picker** | `Ask for approval` / `Accept edits` / `Approve for me` / `Full access` | Tighten approvals for outside input or risky repos |
+| **`/mcp`** | Inspect the session's MCP servers before the first message | Confirm tools are ready before work starts |
+| **`/` commands & skills** | Type `/` to browse commands and skills | Invoke built-ins without memorizing names |
+| **`/btw`** | Ask a side question while the main thread keeps running | Clarify a detail without interrupting implementation |
+| **`/plan`** | Enter plan mode in Claude or Codex chats | Align on an approach before the agent edits |
+| **Fork / Rewind** | Branch from a reply or rewind to an earlier state | Explore two approaches, or undo a turn that went sideways |
+| **Steer a running turn** | Inject guidance while a turn is executing | Correct course immediately instead of waiting |
+| **Queued messages** | Type several messages and send them together | Leave a full set of instructions before stepping away |
+
+<Callout type="warn" title="Copilot Build / Plan and Approve for me">
+GitHub Copilot Chat offers **Build** and **Plan** modes; `Approve for me` requires Copilot CLI **1.0.119+**. Models appear after the CLI starts; plans without a model choice use `Auto`.
+</Callout>
+
+---
+
+### 3. Enable Activity Center: One Inbox for Everything That Needs You
+
+Activity Center is experimental. Enable **`Settings → Experimental → Activity Center`**, then open **Activity** in the sidebar:
+
+- It merges four event types into a single **newest-first** inbox:
+  1. Finished agent turns;
+  2. Agents waiting on you;
+  3. Bot items in `Needs you`;
+  4. Bot access requests.
+- **Running work and dispatched child workers do not appear here**—by design, the inbox only holds things that need your action;
+- Read rows stay until you clear them; use **Unreads** to filter or **Select** to mark several rows read/unread or clear them together;
+- Items that still need input cannot be cleared;
+- Read, unread, and clear state syncs across paired devices;
+- Select a Bot item to read and answer it in a popover **without leaving your workspace**; choose **Open in bot** or `Cmd/Ctrl`-click to open the full bot panel.
+
+---
+
+### 4. Agents Feed & Notifications: Don't Miss Work While Away
+
+The **Agents** entry in the sidebar opens a **threaded feed** across every worktree:
+
+- Event types: an agent finishing a turn (idle or blocked on a question), a new worktree being created, an agent waiting long enough to surface as blocking, and a short preview of the latest response;
+- Running agents stay pinned at the top so you can see who is still working;
+- `Cmd+F` (Windows/Linux: `Ctrl+F`) focuses the filter; right-click a row for actions, and hold `Cmd/Ctrl` to select several rows and apply one action to all;
+- It does **not** replace the header bell or system notifications—it is the catch-up surface after you have been away.
+
+Notification settings worth knowing:
+
+- **Agent-finished pings**: when an agent transitions from working to idle, Orca fires a system notification, sound, and worktree chip. A successful structured-chat turn instead marks its tab and workspace unread, without a system notification or sound;
+- **Persistent bell**: the header bell aggregates unread notifications across all worktrees; clicking one jumps to the matching worktree and pane. On macOS the unread count is mirrored on the Dock icon;
+- **Per-workspace mute**: right-click a workspace to mute its notifications; the unread dot remains;
+- **Per-machine control**: `Settings → Notifications → Machines` chooses which machines (this computer, SSH targets, paired Orca Servers) can show notifications here;
+- **Custom sounds**: `Settings → Notifications` supports custom audio per category (MP3 / WAV / OGG / M4A / AAC / FLAC) with a volume control.
+
+---
+
+## ⚠️ Common Pitfalls
+
+<Callout type="warn" title="1. Structured Chat Is Missing in a WSL / SSH Session">
+**Cause**: Structured chat is available on local macOS/Linux/native Windows and on a paired Orca Server that owns the workspace; WSL and SSH sessions stay on terminal-backed Chat UI.  
+**Fix**: Expected behavior. For structured chat, open the session in a local or Remote Orca Server workspace.
+</Callout>
+
+<Callout type="warn" title="2. Copilot / Kimi / Qwen / Kiro Chat Won't Open">
+**Cause**: These agents have minimum CLI versions (Copilot 1.0.88+, Kimi Code 2.5.0+, Qwen Code 0.16.0+, Kiro CLI 3.1.0+) and require sign-in.  
+**Fix**: Upgrade the CLI and sign in first, then choose Chat under `Settings → Chat UI`. Copilot models only appear after the CLI starts.
+</Callout>
+
+<Callout type="info" title="3. Running Agents Are Missing from Activity Center">
+**Cause**: Activity Center is designed to hold only things that need your action; running work and dispatched child workers are intentionally excluded.  
+**Fix**: Use the **Agents feed** to watch running agents; use Activity Center for finished turns, blockers, Bot `Needs you`, and access requests.
+</Callout>
+
+<Callout type="warn" title="4. Assuming the Agents Feed Stops When System Notifications Are Off">
+**Cause**: Notifications (system ping/sound/bell) and the Agents feed are separate surfaces; the feed still records events, it just stops popping system alerts.  
+**Fix**: To reduce interruptions, keep the feed and disable only the notification categories you do not need. Do not turn both off just for quiet.
+</Callout>
+
+---
+
+## ✅ Checklist & Next Steps
+
+- [ ] Under `Settings → Chat UI / Agents`, set one frequent agent to Chat and leave another on CLI;
+- [ ] Try `/mcp`, `/btw`, or `/plan` in Chat, then move a finished conversation to Terminal via the right-click menu;
+- [ ] Enable `Settings → Experimental → Activity Center` and resolve one "waiting on you" item;
+- [ ] Filter the Agents feed with `Cmd/Ctrl+F` and batch-mark two rows as read;
+- [ ] In `Settings → Notifications`, disable one unneeded category while keeping agent-finished pings.
+
+<Cards>
+  <Card
+    title="Previous: Orca Bots from Slack Ticket to Worktree"
+    description="Create, connect, resume, and protect bots, and understand Who can ask and permission boundaries."
+    href="/en/docs/advanced/bots"
+  />
+  <Card
+    title="Next: Remote Compute & Orca Mobile"
+    description="Compare Local, SSH, Remote Orca Server, and Cloud VMs, and unblock agents from your phone."
+    href="/en/docs/advanced/remote-and-mobile"
+  />
+</Cards>

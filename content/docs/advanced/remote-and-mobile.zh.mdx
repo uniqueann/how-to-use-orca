@@ -3,7 +3,7 @@ title: 四大远程计算模式与 Orca Mobile 移动端协同
 description: 全面对比 Local、SSH、Remote Orca Server 与 Cloud VM 四种算力架构，并用 iOS / Android（dev.orca.app）移动端随时看状态、回消息和切账号。
 icon: Smartphone
 orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-05"
 readingTime: 10 分钟
 level: advanced
 ---
@@ -130,8 +130,9 @@ level: advanced
 
     配对后，你可以在手机端完成 90% 的日常盯盘与解除阻塞工作：
     - **跨主机统一 Agents 动态流**：在 `Agents` 标签页同时看到所有已连接桌面和 Remote Orca Server 上的任务状态（`working` / `done` / `waiting on input`），支持一键标为已读或清理；如果某个工作区跑在 **SSH 主机**上且已掉线，行内会同步显示与桌面端完全一致的 **SSH 健康度徽标**，一眼定位哪台机器断网。
-    - **Chat UI 与原始终端随心切**：长按任意会话 Tab 可临时在可读性更强的 `Chat UI`（支持渲染 Markdown 与 Mermaid 图表、直接点选工具审批）和 `Terminal`（带 `Tab`/`Shift+Tab`/`Ctrl`/`Alt` 锁存栏、语音听写和图片上传）之间切换。
-    - **全量文件浏览、Source Control 与热切换账号**：在手机上可浏览深层目录树、预览音视频文件、编辑保存文本，甚至查看 Diff、暂存提交，以及在 **Accounts** 面板直接切换 Codex / Claude 账号并花掉 Codex 重置额度（Reset Credits）。
+    - **Chat UI 与原始终端按 Agent 选择**：桌面端可在 `Settings → Chat UI / Agents` 为每个 Agent 单独选择 `Chat` 或 `CLI`；结构化 Chat 支持 Markdown / Mermaid 渲染、模型与权限选择、`Approve for me`，并在 Orca 重启后恢复会话。手机上可在 `Settings → Chat UI` 设置设备默认，或长按会话 Tab 临时切换该 Tab（WSL / SSH 会话仍由终端承载）。
+    - **全量文件浏览、Source Control 与热切换账号**：在手机上可浏览深层目录树、预览音视频、编辑保存文本、上传或分享文件，甚至查看 Diff、对具体行发表评论、暂存提交；还能在手机上添加 / clone / 创建项目，把 Pi 终端会话转入 Chat，以及在 **Accounts** 面板直接切换 Codex / Claude 账号并花掉 Codex 重置额度（Reset Credits）。
+    - **Quick Commands 与移动端管理**：在工作区运行与桌面同步的快捷命令 / Agent 提示词；可在手机上编辑 automations、管理 connectors 与账号、处理 `Needs you` 审批与访问请求；需要检查响应式页面时，还能以 `Web` 或 `Mobile` 视图打开浏览器会话。
 
   </Step>
 </Steps>

@@ -1,0 +1,167 @@
+---
+title: "Orca Bots: From Slack Ticket to Worktree"
+description: Create, connect, resume, and protect Orca Bots—identity and memory, the Items Board, Slack/GitHub/Linear/Google/Webhook connectors, cross-machine collaboration, OpenClaw/Hermes imports, and security boundaries.
+icon: Bot
+orcaVersion: 1.4.x
+updatedAt: "2026-12-05"
+readingTime: 14 min
+level: advanced
+---
+
+## 🎯 Goal
+
+Orca Bots have grown from scheduled sidekicks into a first-class Orca surface: a bot has its own name, memory, and inbox; it can receive work from Slack, GitHub, Linear, Gmail, or any webhook; it runs on a computer you choose using the agent subscription you already pay for; and it hands the result back as a reviewable Git worktree.
+
+By the end of this chapter you will be able to:
+
+- Explain the bot execution model: **runs on your computer, uses your credentials and quota, and produces a reviewable worktree**;
+- Create a bot from a template or from scratch, and understand `SOUL.md`, `MEMORY.md`, and the Items Board;
+- Wire up Slack / GitHub / Linear / Google / Webhooks and Composio apps so your team can hand over work where they already are;
+- Use cross-machine groups, bot-to-bot `@mention` handoffs, interruption recovery, and automatic cleanup;
+- Import an existing bot from OpenClaw / Hermes, and set `Who can ask`, permission modes, and secret boundaries correctly.
+
+---
+
+## 📋 Prerequisites
+
+- Orca installed and at least one bot-supported agent available: **Claude Code, Codex, Cursor, GitHub Copilot, Hermes, Qwen Code, Kiro, Kimi Code, Auggie, Gemini CLI, Kilo Code, MiMo Code, Factory Droid, Goose**, and others depending on your build.
+- For **Slack / GitHub / Linear / Webhooks**: sign in to an Orca account first. These entries relay through Orca Cloud, so your computer does not need an open inbound port.
+- For **Google (Gmail / Calendar / Drive / Docs / Sheets)**: use a Google Cloud app you create yourself. Credentials stay in your local keychain and connect directly to Google, not through Orca Cloud.
+- A computer that can stay awake. A bot runs on the host you choose—**closing a MacBook lid still takes it offline**.
+
+---
+
+## 🛠️ Step-by-Step
+
+### 1. Create a Bot: Templates, Identity, and Memory
+
+Open **Bots** in the sidebar and click `+` (enable `Settings → Bots → Enable bots` if hidden). Choose **`Browse templates`** to start from a template, or **`Start from scratch`**.
+
+Every bot lives in a dedicated folder on its host. Its core is a set of **plain Markdown files** you can read and edit:
+
+| File / Area | Purpose |
+| :--- | :--- |
+| **`SOUL.md`** | Who the bot is, its scope, operating principles, and tone |
+| **`MEMORY.md`** | Persistent cross-chat memory; `Memory upkeep` tidies recent conversations while idle (with Undo), and `Look around` performs periodic read-only checks with suggestions |
+| **Abilities** | Skills the bot can use; skills from an imported app map to abilities |
+| **Automations** | Schedules and event triggers; **template schedules start paused** until you pick a repo or channel |
+
+You can also describe the job in the bot's chat and let it create the needed abilities and automations. Anything that will run automatically is confirmed with you first.
+
+---
+
+### 2. Understand the Items Board and Execution Model
+
+Open the bot's **Home** tab. The Items Board organizes all work by priority:
+
+- **`Needs you`**: decisions, tool approvals, sign-ins, or questions blocking the bot;
+- **`In progress`**: workers currently running in background worktrees;
+- **`Planned`** / **`Closed`**: queued and completed items;
+- **`Automations`**: attached schedules and event rules.
+
+A few execution details that are easy to miss:
+
+- **Every item runs in its own worktree.** Opening a worker from the bot panel lands you in that worktree with the editor, terminal, and browser ready.
+- **Finished bot worktrees clean themselves up by default** (since v1.4.288), so you do not need to run `git worktree remove` manually.
+- **A bot can hand a turn to another bot in its group** by mentioning it—useful for "one bot reproduces, another fixes."
+- **Groups can span computers**: a single group may include bots from different hosts (since v1.4.271).
+- **Interruptions resume**: after a usage limit, account switch, crash, or Orca restart, a bot can continue its conversation. With **`Resume work on restart`** enabled, terminal workers can also return to their saved conversations.
+
+---
+
+### 3. Connector Matrix: Hand Over Work Where Your Team Lives
+
+Open the bot's **Connectors** tab and click **`Add a connector`**. Slack, GitHub, and Linear cards show a **`How to ask`** line explaining exactly how to reach that bot.
+
+| Entry | How to ask | Who the bot acts as | Goes through |
+| :--- | :--- | :--- | :--- |
+| **Slack** | `@bot-name` in a channel, or a direct message | The bot's own Slack app | Orca Cloud |
+| **GitHub** | `@bot` on an issue or pull request | Replies where asked use the Orca app; other comments, reviews, and pushes use **your** GitHub account | Orca Cloud |
+| **Linear** | `@Orca <handle>`, or the `bot:<handle>` label | Replies where asked use the Orca app; other updates, assignments, and closes use **your** account | Orca Cloud |
+| **Google** | Not an ask entry; starts automations on new mail or upcoming events | **You**, in Gmail, Calendar, Drive, Docs, and Sheets | Directly from your computer |
+| **Webhooks** | Any script POSTs to the bot's URL | Starts an automation; no identity of its own | Orca Cloud |
+
+Beyond those entries, a bot can act in your other tools through MCP servers and Composio: **Sentry, Vercel, Notion, Datadog, PostHog, Supabase, Stripe, Atlassian, HubSpot**, plus **ClickUp, Airtable, Todoist, Zapier, Granola, and Intercom** (some services connect without a Composio account).
+
+<Callout type="info" title="Requests from other people are labeled">
+When Orca can tell that someone other than you asked for the work, it adds a line such as `asked by Maya via Scout` to new Linear comments, Gmail drafts, calendar event descriptions, or Docs comments. A draft keeps that line when sent unless someone edits it.
+</Callout>
+
+---
+
+### 4. Import an Existing Bot from OpenClaw / Hermes
+
+If you already have a bot in OpenClaw, Hermes, or another bot app, you can bring over its persona, memory, abilities, and schedules:
+
+1. In **Bots**, click `+` → **`New bot`** → **`Import from another app…`**;
+2. Orca scans this computer for supported bot apps and lists what it finds. If nothing is found, choose **`Another app…`** and follow the prompt to have the old bot copy its files into a folder, then add that folder to Orca;
+3. The new bot shows a plan grouped into **Comes over** (persona→soul, facts about you→memory, abilities, schedules→automations), **Changes** (for example, results that used to post to an unsupported chat app now arrive in Orca Chat), and **Stays behind** (unsupported chat apps, chat history, model settings, old app-bundled abilities, keys, and logins);
+4. Nothing is created until you approve. **Imported automations start paused**—switch the old bot off in its app first, then let the new bot enable them so the same job does not run twice.
+
+<Callout type="warn" title="Keys and logins do not come along">
+The importer makes a best-effort attempt to skip key, login, and session files and lines that look like secrets, but it can miss some. Remove tokens from the old bot's reply and the exported folder before importing, and sign in to each service again afterward.
+</Callout>
+
+---
+
+### 5. Security Boundaries: Who Can Ask, Permissions, and Data Location
+
+A bot works **as you**, with **your files** and **your agent quota**. Read this section before opening it to teammates.
+
+- **`Who can ask`**: by default, only you can wake the bot. Once you add a Slack teammate, they can run work against your local files, Git credentials, and agent quota—only add people you would hand your keyboard to. After adding people, the panel also shows **`What it can reach`**.
+- **Permission modes**: bot conversations use the same modes as any Orca chat—`Ask for approval`, `Accept edits`, `Approve for me`, `Full access` (availability depends on the agent). New bots inherit your chat permission setting, and Orca's default chat permission is `Full access`.
+- **Bots reachable by others or reading outside content**: switch them to **`Ask for approval`**. With Codex this means read-only until a request is approved; already-open conversations keep their own mode.
+- **Where data lives**: `SOUL.md`, `MEMORY.md`, abilities, and chat history stay on the bot's host. Slack / GitHub / Linear / Webhooks relay through Orca Cloud (undelivered requests queue for up to a day; webhook bodies are kept for up to 7 days). Google credentials stay in your local keychain and connect directly.
+- **Turning a bot off**: `Settings → Bots` hides it and stops new messages and automation runs; its folder, memory, and chats remain.
+
+<Callout type="error" title="Event automations are independent of Who can ask">
+`Event automations` (for example, "when there is a new message in `#eng`") ignore `Who can ask`: anyone in the channel can trigger the rule, and inbound email/issue content may carry prompt-injection text. Restrict rules to specific channels and senders, switch the bot to `Ask for approval`, and disable unused Google/MCP connectors on a least-privilege basis.
+</Callout>
+
+---
+
+## ⚠️ Common Pitfalls
+
+<Callout type="error" title="1. Laptop Lid Closed = Bot Goes Offline">
+**Cause**: A bot runs on the host you chose. `Keep computer awake` prevents idle display/system sleep, **but closing a MacBook lid still sleeps the OS**. Orca Cloud buffers undelivered requests for up to a day, but real-time responses require the host to be online.  
+**Fix**: Host mission-critical bots on an always-on Mac mini, a Linux box, or a cloud machine running `orca serve`.
+</Callout>
+
+<Callout type="warn" title="2. Treating a Bot as a Hosted Cloud Service">
+**Risk**: A bot is not SaaS. It runs on your computer with your files, Git credentials, sessions, and model quota. A teammate asking in Slack is effectively using your keyboard.  
+**Fix**: Keep `Who can ask` limited to people you trust; use `Ask for approval` for any externally reachable bot; keep sensitive repos and production credentials out of folders the bot can access.
+</Callout>
+
+<Callout type="warn" title="3. Enabling Imported Automations While the Old Bot Still Runs">
+**Cause**: Imported schedules start paused, but if you enable them while the old app is still running, the same job runs twice—duplicate messages, duplicate PRs, duplicate work.  
+**Fix**: Disable the old bot in its app first, then enable the corresponding automation in Orca. The new bot warns you which job would run twice.
+</Callout>
+
+<Callout type="warn" title="4. Pasting the Old Bot's Raw Keys into the Import Chat">
+**Cause**: Secret filtering is best-effort and cannot recognize every format.  
+**Fix**: Remove tokens and passwords from the old bot's reply and exported folder before importing; sign in to each service again inside Orca afterward.
+</Callout>
+
+---
+
+## ✅ Checklist & Next Steps
+
+- [ ] Create a local test bot and inspect its `SOUL.md` and `MEMORY.md`;
+- [ ] Verify `Who can ask` contains only you or people you trust, and switch externally reachable bots to `Ask for approval`;
+- [ ] Connect a Slack channel or Linear project and ask a read-only question; confirm the reply lands in the original thread;
+- [ ] Complete one approval under `Needs you` and open the corresponding worktree from the bot panel;
+- [ ] Trigger a usage limit or restart Orca and confirm the bot resumes its conversation (optionally with `Resume work on restart`);
+- [ ] If you use OpenClaw / Hermes, import an old bot and confirm its automations start paused.
+
+<Cards>
+  <Card
+    title="Previous: Design Mode, Orca CLI, MCP Skills & Plugins"
+    description="Fix UI by clicking elements, orchestrate agents from the CLI, and manage MCP servers and skills."
+    href="/en/docs/advanced/design-cli-and-bots"
+  />
+  <Card
+    title="Next: Native Chat, Activity Inbox & Agents Feed"
+    description="Master structured chat, per-agent Chat/CLI selection, Activity Center, notifications, and the Agents feed."
+    href="/en/docs/advanced/native-chat-and-inbox"
+  />
+</Cards>

@@ -3,7 +3,7 @@ title: Diff 审查、行内批注与 PR 提交流程
 description: 掌握 Orca Diff Viewer、Annotate AI Diff 批量批注闭环、AI/人工行归因、Git 提交推送以及 GitHub/Linear/Jira 任务联动。
 icon: GitCompareArrows
 orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-05"
 readingTime: 9 分钟
 level: daily
 ---
@@ -97,6 +97,7 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
       </Tab>
       <Tab value="Push & Pull Request">
         - **常规推送与历史改写保护**：首次推送会自动设置上游分支。如果本地落后远程，Orca 不会静默强推。当你做过 `rebase` / `amend` / `squash` 后，面板会显式出现 **`Force push with lease`**（明确标出将被替换的提交数与目标分支名），底层使用 `--force-with-lease`，一旦远程有他人新提交就会安全中止。
+        - **新版 PR 入口与历史核对**：`Create PR` 现在位于**分支名旁边**；在 `Changes` 面板的文件列表旁可直接打开 **Graph** 与 **commit diff**，先看清历史再提交。更多 Git Graph、行历史 blame 与内置编辑器能力见 [内置编辑器、文件查看器与 Git Graph](/zh/docs/core/editing-and-git)。
         - **一键发起 PR / MR**：推送后在 Source Control 点击创建 Hosted Review，可确认基准分支、标题、正文与草稿状态（支持 GitHub、GitLab、Bitbucket Cloud；其中 Bitbucket Cloud 因平台无草稿 PR 机制会隐藏 Draft 开关）。对已推送分支点击 `Create PR` 时，Orca 还会先调用配置好的生成 Agent 自动起草高质量标题和描述。
         - **GitHub 堆叠 PR（Stacked PR）**：如果所选目标分支自身已经有一个未合并的 PR，GitHub 创建弹窗中会提示 **`Stack this PR above #N`**，方便把大需求拆成连环小 PR。
       </Tab>
@@ -153,8 +154,8 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
     href="/zh/docs/core/navigation-and-splits"
   />
   <Card
-    title="下一篇：Design Mode、Orca CLI 与 Bots 自动化"
-    description="把浏览器点选修 UI、命令行多 Agent 编排和 24 小时待命的 Bots 串起来。"
-    href="/zh/docs/advanced/design-cli-and-bots"
+    title="下一篇：内置编辑器、文件查看器与 Git Graph"
+    description="用 Monaco 与 autosave 快速修文件，用 Git Graph 浏览历史，用 line history 查清每行来历。"
+    href="/zh/docs/core/editing-and-git"
   />
 </Cards>

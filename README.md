@@ -34,7 +34,10 @@
 | **Worktree 深坑 Worktrees** | `/zh/docs/core/worktrees-and-pitfalls` | `/en/docs/core/worktrees-and-pitfalls` | 交互式工作区模拟器 + 依赖/密钥/端口/DB 隔离全解 |
 | **键盘导航与分屏 Navigation** | `/zh/docs/core/navigation-and-splits` | `/en/docs/core/navigation-and-splits` | `Cmd/Ctrl-P`、`Cmd/Ctrl-J`、Omnibox 与 Ghostty 风格分屏 |
 | **Diff 与批注审查 Review** | `/zh/docs/core/diff-and-review` | `/en/docs/core/diff-and-review` | 联合 Diff、Annotate AI Diff 批量返修、归因标记与 GitHub/Linear/Jira |
-| **高阶扩展 Advanced** | `/zh/docs/advanced/design-cli-and-bots` | `/en/docs/advanced/design-cli-and-bots` | Design Mode 演示、`orca` CLI/Orchestration、MCP/Skills、Bots 与插件 |
+| **内置编辑器与 Git Graph Editing & Git** | `/zh/docs/core/editing-and-git` | `/en/docs/core/editing-and-git` | Monaco 编辑器与 autosave、Markdown/HTML/PDF 查看器、Git Graph、line history blame、新版 Create PR |
+| **高阶扩展 Advanced** | `/zh/docs/advanced/design-cli-and-bots` | `/en/docs/advanced/design-cli-and-bots` | Design Mode 演示、`orca` CLI/Orchestration、MCP/Skills 与插件开发 |
+| **Orca Bots** | `/zh/docs/advanced/bots` | `/en/docs/advanced/bots` | Bot 人设与记忆、Items Board、Slack/GitHub/Linear/Google/Webhook 连接器、跨电脑协作、OpenClaw/Hermes 导入与安全边界 |
+| **Native Chat 与 Activity** | `/zh/docs/advanced/native-chat-and-inbox` | `/en/docs/advanced/native-chat-and-inbox` | 按 Agent 选择 Chat/CLI、`/btw` 与 `/plan`、Activity Center、通知与 Agents Feed |
 | **远程与移动 Remote & Mobile** | `/zh/docs/advanced/remote-and-mobile` | `/en/docs/advanced/remote-and-mobile` | Local/SSH/`orca serve`/Cloud VM 对比与 iOS/Android (`dev.orca.app`) |
 | **实战剧本 Playbooks** | `/zh/docs/recipes/real-world-playbooks` | `/en/docs/recipes/real-world-playbooks` | 4 套端到端多 Agent 与远程审批标准作业 SOP |
 | **速查与排错 Reference** | `/zh/docs/reference/cheatsheet-and-faq` | `/en/docs/reference/cheatsheet-and-faq` | 交互式快捷键/CLI 速查表、高频故障排查、隐私与遥测关闭 |
@@ -69,8 +72,8 @@ how-to-use-orca/
 ├── .github/workflows/deploy.yml   # GitHub Pages 自动静态构建与部署
 ├── content/docs/                  # 双语 MDX 文档（*.zh.mdx / *.en.mdx）与导航 meta.*.json
 │   ├── getting-started/           # 安装配置、代理与国产模型、首次并行
-│   ├── core/                      # Worktree 深坑、分屏导航、Diff 与审查闭环
-│   ├── advanced/                  # Design Mode / CLI / Bots、远程算力与移动端
+│   ├── core/                      # Worktree 深坑、分屏导航、Diff 审查、内置编辑器与 Git Graph
+│   ├── advanced/                  # Design Mode / CLI、Bots、Native Chat/Activity、远程算力与移动端
 │   ├── recipes/                   # 4 套端到端实战剧本
 │   └── reference/                 # 交互式速查器、排错 FAQ 与隐私控制
 ├── src/

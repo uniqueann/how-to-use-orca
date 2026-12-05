@@ -3,7 +3,7 @@ title: Design Mode, Orca CLI, MCP Skills & Orca Bots
 description: Bridge browser previews to code with Design Mode, automate worktrees via Orca CLI and Orchestration, manage MCP servers and version-matched skills, and deploy Orca Bots & plugins.
 icon: Bot
 orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-05"
 readingTime: 12 min
 level: advanced
 ---
@@ -157,27 +157,12 @@ Available official skills include `orca-cli`, `orchestration`, `computer-use`, `
 
 ---
 
-### 4. Orca Bots, Memory, Items Board & Community Plugins
+### 4. Orca Bots & the Plugin Ecosystem
 
-Open **Bots** in the sidebar and click `+` (enable `Settings → Bots → Enable bots` if hidden). Start from **24 built-in templates** (`Browse templates`) or **Start from scratch**:
-
-1. **Markdown-Native Identity & Memory**: Every bot lives in a dedicated folder on one host with plain files you can read and edit:
-   - **`SOUL.md`**: Defines who the bot is, its scope, and operating principles;
-   - **`MEMORY.md`**: Persistent cross-chat memory (automatically tidied overnight by **Memory upkeep** when idle after active chat days, with Undo support; **Look around** performs read-only weekday checks every 4 hours for suggested next steps).
-2. **Bot Home Items Board**: Track everything in one structured view:
-   - **`Needs you`**: Approvals, sign-ins, or decisions waiting on your input;
-   - **`In progress`**: Active background worktrees and worker sessions;
-   - **`Planned`** / **`Closed`**: Queued follow-ups and completed items;
-   - **`Automations`**: Schedules and event triggers (template schedules start paused until you pick a repo/channel).
-3. **Connectors & Routing**:
-   - **Slack / GitHub / Linear / Webhooks**: Connect through **Orca Cloud** (no open inbound port required; undelivered requests queue up to 1 day while asleep; webhook payloads are retained for up to 7 days for debugging). Requires signing in to Orca.
-   - **Google (Gmail / Calendar / Drive / Docs / Sheets)**: Credentials live in your OS keychain and connect **directly from your computer to Google**, bypassing Orca Cloud.
-4. **Security & "Who can ask"**:
-   - By default, **only you** can ask your bot. Everyone you add under **`Who can ask`** triggers work running on **your computer with your local files, credentials, and AI plan**.
-   - For bots reachable by teammates or ingesting external issues/emails, switch default permissions from `Full access` to **`Ask for approval`** and disable unneeded Google or MCP connectors.
+Bots have graduated from scheduled sidekicks to a first-class Orca surface: they can be reached from Slack / GitHub / Linear / Gmail / Webhooks, run on a machine you choose, reuse your existing agent subscription, and hand the result back as a reviewable worktree. For the full picture—identity and memory, the Items Board, the connector matrix, cross-machine collaboration, imports, and security boundaries—see the dedicated [Orca Bots chapter](/en/docs/advanced/bots).
 
 <Callout type="info" title="Extending Orca with Community Plugins (orca.dev/plugins)">
-Browse hundreds of themes, syntax packs, custom editors (like Excalidraw), and sidebar monitors at [orca.dev/plugins](https://orca.dev/plugins), or scaffold your own plugin locally:
+Browse **156.9k** community plugins (the count shown in Orca's navigation today)—themes, syntax packs, custom editors (like Excalidraw), and sidebar monitors—at [orca.dev/plugins](https://orca.dev/plugins), or scaffold your own plugin locally:
 
 ```bash
 orca plugin create my-panel
@@ -199,14 +184,9 @@ cd my-panel && orca plugin dev watch
 **Fix**: Always run `orca worktree current --json` first, keep valid goals/constraints written by the user, and merge your progress line cleanly.
 </Callout>
 
-<Callout type="error" title="3. Laptop Lid Closed = Bot Goes Offline">
-**Cause**: `Keep computer awake` prevents idle display/system sleep, **but closing a MacBook lid still sleeps the OS**. Although Orca Cloud buffers Slack/GitHub/Linear triggers for up to a day, real-time bot availability requires an always-on host.  
-**Fix**: Host mission-critical bots on an always-on desktop, Mac mini, or headless Linux box running `orca serve`.
-</Callout>
-
-<Callout type="warn" title="4. Event Automations Firing for Anyone in a Shared Channel">
+<Callout type="warn" title="3. Event Automations Firing for Anyone in a Shared Channel">
 **Risk**: Channel-based **Event automations** fire independently of `Who can ask`, and inbound emails/issues/webhooks may carry untrusted prompt-injection text.  
-**Fix**: Restrict rules to specific channels and senders, enforce `Ask for approval` on supported agents, and keep unused connectors turned off.
+**Fix**: Restrict rules to specific channels and senders, enforce `Ask for approval` on supported agents, and keep unused connectors turned off. See the full checklist in the [Orca Bots chapter](/en/docs/advanced/bots).
 </Callout>
 
 ---
@@ -216,7 +196,7 @@ cd my-panel && orca plugin dev watch
 - [ ] Trigger Design Mode (`A` / `G` / `D`) on a local dev server and batch two UI annotations via the Annotation Tray;
 - [ ] Run `orca status --json` and `orca skills install --skill orca-cli` to verify CLI + hybrid skill wiring;
 - [ ] Practice a read-before-write Worktree Checkpoint (`orca worktree current --json` → `orca worktree set`);
-- [ ] Inspect a bot's `SOUL.md` & `MEMORY.md` and verify its `Who can ask` and permission mode before connecting Slack or GitHub.
+- [ ] Read the [Orca Bots chapter](/en/docs/advanced/bots), inspect a bot's `SOUL.md` & `MEMORY.md`, and verify its `Who can ask` and permission mode before connecting Slack or GitHub.
 
 <Cards>
   <Card
@@ -225,8 +205,8 @@ cd my-panel && orca plugin dev watch
     href="/en/docs/core/diff-and-review"
   />
   <Card
-    title="Next: Remote Compute & Orca Mobile"
-    description="Compare Local, SSH, Remote Orca Server, and Cloud VMs, and unblock agents from your phone."
-    href="/en/docs/advanced/remote-and-mobile"
+    title="Next: Orca Bots from Slack Ticket to Worktree"
+    description="Master bot identity, memory, the Items Board, the connector matrix, cross-machine collaboration, imports, and security."
+    href="/en/docs/advanced/bots"
   />
 </Cards>

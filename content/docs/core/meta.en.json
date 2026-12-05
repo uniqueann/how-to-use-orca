@@ -3,6 +3,7 @@
   "pages": [
     "worktrees-and-pitfalls",
     "navigation-and-splits",
-    "diff-and-review"
+    "diff-and-review",
+    "editing-and-git"
   ]
 }
