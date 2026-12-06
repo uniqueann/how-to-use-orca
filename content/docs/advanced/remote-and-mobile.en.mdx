@@ -3,7 +3,7 @@ title: Remote Compute Modes & Orca Mobile Companion
 description: Compare Local, SSH, Remote Orca Server, and Cloud VM compute modes, and use Orca Mobile (iOS & Android dev.orca.app) to monitor multi-host agents and unblock worktrees on the go.
 icon: Smartphone
 orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-05"
 readingTime: 10 min
 level: advanced
 ---
@@ -131,8 +131,9 @@ When creating a worktree, the **`Run on`** picker lets you mix and match four ex
 
     Once paired, Orca Mobile acts as a multi-host remote console:
     - **Unified Agents feed**: Monitor every connected desktop and Remote Orca Server in one list with live `working` / `done` / `waiting on input` states. Worktrees backed by **SSH targets** display the exact same **SSH host health badge** as desktop so dropped machines stand out immediately.
-    - **Chat UI vs. Raw Terminal**: Long-press any session tab to flip between clean **Chat UI** (with Markdown, Mermaid diagrams, and approval buttons) and **Terminal** (accessory row with `Tab`, `Shift+Tab`, `Shift/Ctrl/Alt` latches, Smart rail, dictation, and photo upload).
-    - **Files, Source Control & Account Hot-Swap**: Browse deeply nested workspace trees, preview audio/video, commit small fixes in Source Control, run synced Quick Commands, and switch active Codex/Claude accounts (including spending earned **Codex reset credits**) from the mobile Accounts screen.
+    - **Chat UI vs. Raw Terminal, per agent**: On desktop, choose `Chat` or `CLI` for each agent under `Settings → Chat UI / Agents`. Structured chat keeps its state in Orca so the tab and conversation survive an app restart, and supports Markdown/Mermaid, model and permission pickers, and `Approve for me`. On mobile, set the device default under `Settings → Chat UI` or long-press a session tab to switch that tab only (WSL and SSH sessions remain terminal-backed).
+    - **Files, Source Control & Account Hot-Swap**: Browse deeply nested workspace trees, preview audio/video, edit and save text, upload or share files, review diffs and comment on specific lines, stage and commit, add/clone/create projects from the phone, move a Pi terminal conversation into Chat, and switch active Codex/Claude accounts (including spending earned **Codex reset credits**) from the mobile Accounts screen.
+    - **Quick Commands & mobile management**: Run Quick Commands (saved terminal commands or agent prompts) synced with desktop; edit automations, manage connectors and accounts, handle `Needs you` approvals and access requests; open a browser session in `Web` or `Mobile` view when checking responsive pages.
 
   </Step>
 </Steps>

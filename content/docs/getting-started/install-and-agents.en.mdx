@@ -1,9 +1,9 @@
 ---
 title: Install Orca, Network Proxies & Agent Setup
-description: Cross-platform installation (macOS, Windows, Linux), first-launch imports, Yolo vs Manual permissions, proxy setup with NO_PROXY, and GLM-5.2 / Kimi / MiniMax notes.
+description: Cross-platform installation (macOS, Windows, Linux), first-launch imports, Yolo vs Manual permissions, proxy setup with NO_PROXY, and GLM-5.2 / Kimi Code / Qwen Code / DeepSeek Harness / MiniMax notes.
 icon: Download
 orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-05"
 readingTime: 9 min
 level: beginner
 ---
@@ -13,12 +13,12 @@ level: beginner
 - Install Orca cleanly on macOS, Windows, or Linux without falling into the Homebrew package-name trap.
 - Complete first-launch imports (`~/.claude`, `~/.codex`, Ghostty settings) and understand why Orca defaults to `Yolo` permission-bypass flags inside isolated worktrees.
 - Configure terminal and Git proxies cleanly without breaking `localhost` dev previews (`NO_PROXY`).
-- Connect **GLM-5.2** via Z.ai CodePlan inside Claude Code, and understand how **Kimi Code / MiniMax / OpenCode** work in Orca.
+- Connect **GLM-5.2** via Z.ai CodePlan inside Claude Code, and understand how **Kimi Code / Qwen Code / DeepSeek Harness / MiniMax / OpenCode** work in Orca.
 
 ## 📋 Prerequisites
 
 - Git installed and configured (`git --version`, `user.name`, `user.email`).
-- At least one supported CLI agent or model subscription (Claude Code, Codex, Gemini CLI, Cursor CLI, OpenCode, GLM, Kimi, or MiniMax).
+- At least one supported CLI agent or model subscription (Claude Code, Codex, GitHub Copilot, Gemini CLI, Cursor CLI, OpenCode, Antigravity, or GLM, Kimi, Qwen, DeepSeek, MiniMax).
 - If you work behind a corporate firewall or regional proxy, confirm the **actual local port** your proxy client listens on (examples below use `<proxy-port>` or `7890` strictly as placeholders—verify yours locally).
 
 ## 🛠️ Step-by-Step
@@ -81,7 +81,11 @@ level: beginner
   <Step>
     ### Agent Setup & Permissions (`Yolo` vs `Manual`)
 
-    Orca ships with preconfigured launchers for **Claude Code, Codex, Cursor CLI, Gemini CLI, OpenCode, Kimi, GLM**, and more.
+    Orca ships with preconfigured launchers for **40+ coding agents**. Beyond **Claude Code, Codex, Cursor CLI, Gemini CLI, OpenCode, Kimi, and GLM**, the current release also highlights **GitHub Copilot CLI, Antigravity, Grok, DeepSeek Harness (`dsh-tui`), Qwen Code, Kimi Code, Reasonix, Kiro, Goose, Auggie, Kilo Code, MiMo Code, Factory Droid, Muse Code, OMP, Prime Agent, ZCode, Hermes, OpenClaw, and Trae**.
+
+    Claude Code, Codex, Muse Code, Grok, GitHub Copilot, OpenCode, Pi, ZCode, and DeepSeek Harness go deeper with usage tracking, account hot-swapping, hooks, session history, or structured Chat. See the official [Supported agents](https://orca.dev/docs/agents/supported) page for the full list and per-agent capabilities.
+
+    If you want a team of Claude instances, enable **Claude Agent Teams** under `Settings → Agents` (off by default). Orca launches it via `orca claude-teams` and gives every teammate its own native pane.
 
     By default, Orca launches CLI agents with **permission-bypass flags (`Yolo` mode)**. Why? Unlike a single-folder IDE where one reckless command damages your active branch, every Orca agent runs inside an **isolated, disposable Git worktree**. Pausing 3 parallel agents every 15 seconds for interactive `Allow file write?` confirmations destroys parallel throughput.
 
@@ -122,7 +126,7 @@ level: beginner
   </Step>
 
   <Step>
-    ### Domestic & Alternative Models (GLM-5.2, Kimi, MiniMax, OpenCode)
+    ### Domestic & Alternative Models (GLM-5.2, Kimi Code, Qwen Code, DeepSeek Harness, MiniMax, OpenCode)
 
     #### Connecting GLM-5.2 via Z.ai CodePlan
 
@@ -150,9 +154,16 @@ level: beginner
 
     Confirm that `/status` reports the expected Z.ai Base URL and active auth token before launching parallel runs.
 
-    #### Kimi Code, MiniMax & OpenCode Support
+    #### Kimi Code, Qwen Code, DeepSeek Harness, MiniMax & OpenCode Support
 
-    Orca's agent picker and status-bar **usage & rate-limit tracker** also support **Kimi, MiniMax, and OpenCode** alongside Claude, Codex, Gemini, Cursor, and GLM. Because provider-side API base URLs, dedicated coding-plan keys, and model IDs evolve rapidly, always verify exact endpoints and key formats against each provider's current official docs before pasting credentials into agent config files.
+    Orca's agent picker and status-bar **usage & rate-limit tracker** support **Claude, Codex, GitHub Copilot, Cursor, Gemini, Antigravity, Grok, Kimi Code, Qwen Code, DeepSeek Harness, MiniMax, and OpenCode** (plus GLM).
+
+    - **Kimi Code**: requires Kimi Code 2.5.0 or later and sign-in; it runs in Chat UI.
+    - **Qwen Code**: requires 0.16.0 or later; Orca launches it through `qwen` and reuses the host's Qwen settings and sign-in.
+    - **DeepSeek Harness**: launches through its `dsh-tui` profile and supports hooks, status, questions, and resume.
+    - **MiniMax / OpenCode**: pick the CLI in the agent picker and configure API keys and environment variables per each provider's official docs.
+
+    Because provider-side API base URLs, dedicated coding-plan keys, and model IDs evolve rapidly, always verify exact endpoints and key formats against each provider's current official docs before pasting credentials into agent config files.
   </Step>
 </Steps>
 
@@ -173,6 +184,7 @@ level: beginner
 - [ ] Existing `~/.claude`, `~/.codex`, or Ghostty settings imported cleanly.
 - [ ] If using a proxy, `NO_PROXY=localhost,127.0.0.1` is active and verified in a fresh Orca terminal.
 - [ ] Agent permissions (`Yolo` vs `Manual`) match how isolated your current workspace is.
+- [ ] Your agent appears on the official [Supported agents](https://orca.dev/docs/agents/supported) list, and you know where to choose Chat or CLI under `Settings → Chat UI / Agents`.
 - [ ] Custom endpoints (such as Z.ai CodePlan GLM-5.2) pass `/status` inside `claude`.
 
 <Cards>

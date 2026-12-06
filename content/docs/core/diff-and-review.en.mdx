@@ -3,7 +3,7 @@ title: Diff Viewer, Annotate AI Diff & PR Shipping
 description: Master Orca's combined diff viewer, line-anchored Annotate AI Diff batch loop, AI vs human attribution, safe commits/pushes, and GitHub/Linear/Jira workflows.
 icon: GitCompareArrows
 orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-05"
 readingTime: 9 min
 level: daily
 ---
@@ -97,6 +97,7 @@ Sending feedback one line at a time forces an agent into noisy back-and-forth ed
       </Tab>
       <Tab value="Push & Hosted PRs">
         - **Safe force-push protection**: Plain **Push** sets upstream on first push and refuses silent overwrites if remote history diverged. After a rebase, amend, or squash, Source Control surfaces **`Force push with lease`** (`--force-with-lease`) as an explicit action showing the exact commit count and upstream branch.
+        - **New PR entry & history check**: `Create PR` now sits beside the branch name, and the **Changes** panel can open **Graph** and **commit diffs** directly, so you can inspect history before shipping. For Git Graph, line-history blame, and the built-in editor, see [Built-in Editor, File Viewers & Git Graph](/en/docs/core/editing-and-git).
         - **Open hosted reviews**: After pushing, launch the PR/MR composer (supporting GitHub, GitLab, and Bitbucket Cloud; Draft is hidden for Bitbucket Cloud since it has no draft PRs). For already-pushed branches, `Create PR` invokes your configured generation agent to draft the title and body.
         - **Stacked GitHub PRs**: When your chosen base branch already has an open GitHub PR, the composer offers **`Stack this PR above #N`**.
       </Tab>
@@ -153,8 +154,8 @@ Before merging your next agent-built branch, verify:
     href="/en/docs/core/navigation-and-splits"
   />
   <Card
-    title="Next: Design Mode, Orca CLI & Bots"
-    description="Point-and-click UI fixes in Chromium, automate worktrees from CLI/MCP, and run persistent Orca Bots."
-    href="/en/docs/advanced/design-cli-and-bots"
+    title="Next: Built-in Editor, File Viewers & Git Graph"
+    description="Fix files with Monaco and autosave, browse history in Git Graph, and trace lines with line-history blame."
+    href="/en/docs/core/editing-and-git"
   />
 </Cards>

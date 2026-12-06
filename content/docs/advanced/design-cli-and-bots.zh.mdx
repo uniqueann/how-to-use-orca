@@ -3,7 +3,7 @@ title: Design Mode、Orca CLI、MCP 技能与 Bots 自动化
 description: 掌握内置 Chromium Design Mode 点选修 UI、Orca CLI 与 Orchestration 编排、MCP/Skills 生态，以及 7×24 待命的 Orca Bots 与插件开发。
 icon: Bot
 orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-05"
 readingTime: 12 分钟
 level: advanced
 ---
@@ -157,27 +157,12 @@ orca skills update --all
 
 ---
 
-### 4. Orca Bots：人设、记忆、看板与安全边界
+### 4. Orca Bots 与插件生态
 
-在侧边栏 **Bots** 区域点击 `+`（若未显示，在 `Settings → Bots → Enable bots` 开启），你可以 **从 24 套内置模板创建（`Browse templates`）** 或 **从零创建（`Start from scratch`）**：
-
-1. **文件夹即记忆（Markdown 原生可读可改）**：每个 Bot 独占所在主机的一个文件夹，核心包含：
-   - **`SOUL.md`**：定义它是谁、职责边界与行为准则；
-   - **`MEMORY.md`**：跨会话持久记忆（夜间在空闲且当天有新对话时，`Memory upkeep` 会自动梳理当日对话沉淀进记忆，支持 Undo 回退；`Look around` 会在工作日每 4 小时只读巡检待办并生成建议）。
-2. **Bot Home 五段式任务看板（Items Board）**：打开 Bot 的 Home 标签即可按优先级接管：
-   - **`Needs you`**：需要你拍板、审批工具调用或补签名的阻塞项（点选建议回复或手写指示即可放行）；
-   - **`In progress`**：正在后台 Worktree 里跑工单的 Worker 进展；
-   - **`Planned`** / **`Closed`**：已排期与已归档事项；
-   - **`Automations`**：已挂接的定时调度与事件触发器（模板自带的定时规则默认处于关闭状态，选好仓库/频道后再手动启用）。
-3. **连接器（Connectors）与外部入口**：
-   - **Slack / GitHub / Linear / Webhooks**：通过 **Orca Cloud** 中继拉取请求（本机无需暴露公网端口，断网/休眠时请求最多暂存 1 天；Webhook 请求体保留 7 天排查）。需先登录 Orca 账号才能添加。
-   - **Google（Gmail / Calendar / Drive / Docs / Sheets）**：凭据保存在本地系统钥匙串中，由你的电脑**直连 Google**，不经过 Orca Cloud。
-4. **安全底线——管好「Who can ask」**：
-   - 默认仅你自己能唤醒 Bot。一旦在 `Who can ask` 中加入 Slack 同事，**对方将使用你本机上的文件、Git 凭据与 Agent 额度执行任务**（只加你放心交出键盘的人！）。
-   - 对接了邮件、外部 Issue 或多人的 Bot，务必在 Bot 设置中把默认权限从 `Full access` 切换为 **`Ask for approval`**，并关闭不必要的 Google 或 MCP 工具开关。
+Bots 已从「定时值守小工具」升级为 Orca 的一等公民：它可以绑定 Slack / GitHub / Linear / Gmail / Webhooks 等入口，运行在你自己指定的电脑上，复用你已有的 Agent 订阅，并把产出交回一个可审查的 Worktree。完整的人设与记忆、任务看板、连接器矩阵、跨电脑协作、导入与安全边界，见独立章节 [Orca Bots：从 Slack 工单到 Worktree 交付](/zh/docs/advanced/bots)。
 
 <Callout type="info" title="扩展 Orca：社区插件生态（orca.dev/plugins）">
-想要主题、语法高亮、Excalidraw 编辑器、系统资源监控面板或团队自定义侧边栏？前往 [orca.dev/plugins](https://orca.dev/plugins) 浏览数百个社区插件，或用三条命令脚手架一个自己的插件：
+想要主题、语法高亮、Excalidraw 编辑器、系统资源监控面板或团队自定义侧边栏？前往 [orca.dev/plugins](https://orca.dev/plugins) 浏览 **156.9k** 社区插件（官网导航当前计数），或用三条命令脚手架一个自己的插件：
 
 ```bash
 orca plugin create my-panel
@@ -199,14 +184,9 @@ cd my-panel && orca plugin dev watch
 **规范**：写任何脚本或提示词约束时，要求 Agent **先读后写**——先调 `orca worktree current --json` 读出已有 `comment` 中的人工目标与约束，保留有效信息后再追加阶段进展。
 </Callout>
 
-<Callout type="error" title="3. 电脑合盖休眠后，Slack 喊 Bot 没反应或 Webhook 没触发">
-**原因**：Bot 实际运行在你指定的某一台电脑上；Orca 启用 `Keep computer awake` 可阻止桌面空闲休眠，但 **MacBook 合盖仍会进入系统休眠**。虽然 Orca Cloud 会暂存未投递消息最多 24 小时，但实时响应需要宿主在线。  
-**解决**：把需要 7×24 待命的 Bot 部署到常开的 Mac mini、Linux 主机或云端配合 `orca serve` 运行。
-</Callout>
-
-<Callout type="warn" title="4. 在未加审批的 Bot 上开启了团队频道事件自动化">
+<Callout type="warn" title="3. 在未加审批的 Bot 上开启了团队频道事件自动化">
 **风险**：`Event automations`（例如“当 `#eng` 有新消息时触发”）独立于 `Who can ask` 生效，频道里任何人的消息都可能触发规则，且外部邮件/Issue 内容可能携带诱导性提示词。  
-**修复**：限制触发频道与特定触发人，将 Bot 对话默认权限改为 `Ask for approval`，并按最小权限原则关闭不需要的 Google/MCP 连接器。
+**修复**：限制触发频道与特定触发人，将 Bot 对话默认权限改为 `Ask for approval`，并按最小权限原则关闭不需要的 Google/MCP 连接器。完整的 Bot 安全清单见 [Orca Bots 章节](/zh/docs/advanced/bots)。
 </Callout>
 
 ---
@@ -216,7 +196,7 @@ cd my-panel && orca plugin dev watch
 - [ ] 在本地开发服务器中开启 Design Mode（`A` / `G` / `D`），尝试用 Annotation Tray 攒两处样式反馈后一键发给 Agent 修改；
 - [ ] 在终端运行 `orca status --json` 与 `orca skills install --skill orca-cli` 确认 CLI 与版本匹配技能可用；
 - [ ] 尝试给活跃 Worktree 写一条 Checkpoint（`orca worktree set --worktree active --comment "..." --json`）；
-- [ ] 建一个本地测试 Bot，查看其目录下的 `SOUL.md` 与 `MEMORY.md` 结构，并确认 `Who can ask` 权限边界。
+- [ ] 阅读 [Orca Bots 章节](/zh/docs/advanced/bots)，建一个本地测试 Bot，查看 `SOUL.md` 与 `MEMORY.md` 结构，并确认 `Who can ask` 权限边界。
 
 <Cards>
   <Card
@@ -225,8 +205,8 @@ cd my-panel && orca plugin dev watch
     href="/zh/docs/core/diff-and-review"
   />
   <Card
-    title="下一篇：远程计算模式与 Orca Mobile 移动端"
-    description="对比 Local / SSH / Remote Orca Server / Cloud VM 四种架构，用手机随时审批与救火。"
-    href="/zh/docs/advanced/remote-and-mobile"
+    title="下一篇：Orca Bots 从 Slack 工单到 Worktree 交付"
+    description="掌握 Bot 人设与记忆、任务看板、连接器矩阵、跨电脑协作、导入与安全边界。"
+    href="/zh/docs/advanced/bots"
   />
 </Cards>

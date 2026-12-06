@@ -3,7 +3,7 @@ title: 认识 Orca 与学习路线
 description: 理解什么是 ADE（Agent 开发环境）、BYO 订阅规则、与 Cursor/Conductor/tmux 的横向对比，以及从 Conductor 迁移与学习路线图。
 icon: Compass
 orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
+updatedAt: "2026-12-05"
 readingTime: 6 分钟
 level: beginner
 ---
@@ -21,7 +21,7 @@ level: beginner
 
 ## 📋 前置条件
 
-- 你已经在使用（或准备使用）至少一种 CLI / 终端编码代理（如 Claude Code、Codex、Gemini CLI、Cursor CLI、OpenCode 或国内的 GLM / Kimi 方案）。
+- 你已经在使用（或准备使用）至少一种 CLI / 终端编码代理（如 Claude Code、Codex、GitHub Copilot、Gemini CLI、Cursor CLI、OpenCode、Antigravity，或国内的 GLM / Kimi / Qwen / DeepSeek Harness 方案）。
 - 熟悉基础的 Git 概念（分支、提交、Pull Request）。即使你此前从未使用过 `git worktree`，也可以直接上手 Orca——工作树的创建、跟踪和清理都由 Orca 接管。
 - 一台运行 macOS（Apple Silicon / Intel）、Windows（x64 / ARM64）或 Linux 的开发机。
 
@@ -61,9 +61,10 @@ level: beginner
     | **产品定位** | 开源 ADE（多 Agent 并行工作台） | AI 增强型代码编辑器（IDE） | 早期闭源多工作区编排器（即将退场） | 纯手工终端工作流 |
     | **开源与费用** | MIT 开源免费；自带订阅（0 加价） | 闭源订阅制；内置额度与加价机制 | 闭源，受官方停止支持时间线影响 | 免费开源，完全 DIY |
     | **并行隔离能力** | 一键建 Worktree、海洋生物自动命名、`base ref` / `start-from ref` 管理 | 主工作区单分支为主，并行需额外窗口/工作区配置 | 支持基础 Worktree，但缺少新生态扩展 | 需手写脚本创建与清理 Worktree |
-    | **多模型编排** | 原生接管 Claude Code / Codex / Gemini / Cursor / OpenCode / Kimi / GLM | 以自研面板与内置模型路由为主 | 较封闭，扩展多 CLI 能力有限 | 完全靠命令行手动启动 |
+    | **多模型编排** | 原生接管 Claude Code / Codex / Copilot / Cursor / Gemini / Antigravity / OpenCode / Qwen / Kimi / GLM 等 40+ CLI Agent，支持 Chat UI 与终端双形态 | 以自研面板与内置模型路由为主 | 较封闭，扩展多 CLI 能力有限 | 完全靠命令行手动启动 |
+    | **Bots 与插件生态** | 内置 Orca Bots（Slack / Linear / GitHub / Gmail / Webhooks 触发，可跨电脑协作、长期值守）+ 156.9k 插件 | 无内置长期值守 Bot，插件生态有限 | 无 Bots 能力 | 无 |
     | **审阅与前端闭环** | 内置聚合 Diff、`Annotate AI Diff` 批注、内置浏览器 `Design Mode` | IDE 内置行内 diff，无按 Worktree 隔离的 Design Mode | 基础 Diff 视图，无 Design Mode | 仅 `git diff` + 外部浏览器 |
-    | **远程与移动端** | 支持 SSH、远程 `orca serve`、自建云环境配方 + iOS/Android App | 依赖远程 SSH 插件，无移动端指挥台 | **Cloud 将于 2026-11-20 停服** | 仅靠 SSH + `tmux attach` |
+    | **远程与移动端** | 支持 SSH、远程 `orca serve`、自建云环境配方 + iOS/Android App | 依赖远程 SSH 插件，无移动端指挥台 | **Cloud 已于 2026-11-20 停服** | 仅靠 SSH + `tmux attach` |
 
     实操建议：**Orca 与 Cursor 并不冲突**。高频手写复杂架构时你可以继续用 Cursor 打开某个 Worktree 目录；需要同时推进 3–8 个独立需求、修 Bug、做 Code Review 或远程审批时，Orca 是更高效的主控台。
   </Step>
@@ -71,9 +72,9 @@ level: beginner
   <Step>
     ### 从 Conductor 原地迁移到 Orca
 
-    如果你此前是 **Conductor** 用户，请注意官方生命周期节点：**Conductor Cloud 将于 2026 年 11 月 20 日关停**，而 **Conductor 桌面端仅维护支持至 2027 年初**。
+    如果你此前是 **Conductor** 用户，请注意官方生命周期节点：**Conductor Cloud 已于 2026 年 11 月 20 日关停**，而 **Conductor 桌面端仅维护支持至 2027 年初**。
 
-    Orca 为 Conductor 老用户保留了平滑的**原地迁移路径**：
+    Orca 为 Conductor 老用户保留了平滑的**原地迁移路径**（官方完整步骤见 [Migrate from Conductor](https://orca.dev/docs/migrate-from-conductor)）：
 
     1. **原地接管现有工作区**：无需重新 `git clone`，直接在 Orca 中打开你本机原有的 `~/conductor/workspaces/<repo>/<name>` 目录即可识别并继续工作。
     2. **自动映射初始化与归档脚本**：仓库中已有的 `conductor.json` 无需全部重写，Orca 会将其中的 `setup` 和 `archive` 脚本自动映射到 Orca 的 `scripts.setup` 与 `scripts.archive` 生命周期钩子。
@@ -96,7 +97,7 @@ level: beginner
       />
       <Card
         title="3. 高级玩家与实战剧本"
-        description="解锁 Design Mode 可视化修前端、orca CLI 自动化、Bots 看板、远程挂机与手机端审批。"
+        description="解锁 Design Mode 可视化修前端、Native Chat 与 Activity 收件箱、orca CLI 自动化、Bots 值守、远程挂机与手机端审批。"
         href="/zh/docs/advanced/design-cli-and-bots"
       />
     </Cards>

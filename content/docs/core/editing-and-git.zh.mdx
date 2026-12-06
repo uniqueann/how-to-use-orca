@@ -1,0 +1,154 @@
+---
+title: 内置编辑器、文件查看器与 Git Graph
+description: 用 Monaco 编辑器与自动保存、富 Markdown 编辑器、HTML/Mermaid/PDF/图片查看器、文件浏览器、Git Graph、行历史 blame 与新版 PR 入口完成日常编辑与提交。
+icon: FileCode
+orcaVersion: 1.4.x
+updatedAt: "2026-12-05"
+readingTime: 10 分钟
+level: beginner
+---
+
+## 🎯 本节目标
+
+Orca 不只是「终端 + Worktree」：它内置了够用的编辑与 Git 审查表面。本节帮你判断什么时候该留在 Orca、什么时候该切回 Cursor / VS Code，并掌握 2026 年 11—12 月新增的编辑与 Git 能力：
+
+- 用 **Monaco 编辑器 + autosave** 快速修小问题，用 **富 Markdown 编辑器** 写文档；
+- 用 **HTML / Mermaid / PDF / 图片查看器** 在不离开工作区的情况下检查产物；
+- 用 **文件浏览器与外部拖拽** 把文件快速放进 Worktree；
+- 用 **Git Graph** 浏览分支、标签、提交与变更文件，并执行 checkout / cherry-pick / revert；
+- 用 **Line history / inline blame** 查清「这行是谁、什么时候改的」；
+- 用新版 **Create PR** 入口与 Changes 文件控件完成提交与评审。
+
+---
+
+## 📋 前置条件
+
+- 已有一个 Orca Worktree，且其中至少有一次提交或未提交改动。
+- 如需 PR / Review 相关能力：仓库已关联 GitHub，并完成 GitHub 登录。
+- 如需 Git Graph 的完整历史：确保本地已有足够的 `git fetch` 数据（浅克隆会缺少历史）。
+
+---
+
+## 🛠️ 分步实操
+
+### 1. Monaco 编辑器与自动保存
+
+在文件浏览器中单击文件即可打开内置的 **Monaco 编辑器**：
+
+- 支持语法高亮、多光标、查找替换、括号匹配与基础代码补全；
+- **Autosave** 会在你停止输入后自动保存，不需要反复 `Cmd/Ctrl+S`；
+- 适合快速修 typo、改配置、调一行样式；复杂重构仍然建议切回 Cursor / VS Code——它们操作的是同一份磁盘文件，改完 Orca 会自动刷新。
+
+<Callout type="info" title="自动保存与 Agent 并发修改">
+当 Agent 也在同一 Worktree 中改文件时，编辑器会以磁盘上的最新内容为准。如果你正在手动编辑一个文件，而 Agent 同时重写了它，请先看清 Diff 再继续输入，避免把 Agent 的改动覆盖掉。
+</Callout>
+
+---
+
+### 2. 富 Markdown 编辑器与文件查看器
+
+Orca 为常见产物提供了内置查看/编辑能力：
+
+| 文件类型 | 能力 |
+| :--- | :--- |
+| **Markdown（`.md` / `.mdx`）** | 富文本编辑与预览切换，适合写 README、规格说明、Bot 的 `SOUL.md` / `MEMORY.md` |
+| **HTML** | 直接在 Orca 中打开预览；从 Chat 或 Diff 中也可以直接打开变更后的 HTML 文件 |
+| **Mermaid** | 在 Markdown / Chat 中渲染流程图、时序图与状态图 |
+| **PDF** | 内置 PDF 查看，不必跳出到系统预览 |
+| **图片 / 音视频** | 图片直接预览；音频、视频在文件浏览器或手机端可播放 |
+
+<Callout type="info" title="从 Chat 与 Diff 直接打开产物">
+v1.4.287 起，你可以从 Chat 或 Diff 中直接打开变更后的 HTML / Markdown 文件；移动端也支持预览音视频与 Markdown。用它来快速确认 Agent 生成的报告、页面或图表，而不是先切到外部应用。
+</Callout>
+
+---
+
+### 3. 文件浏览器与外部拖拽
+
+- 左侧文件树支持深层目录浏览、新建 / 重命名 / 删除与在文件管理器中显示；
+- **从系统文件管理器拖入文件**即可复制到当前 Worktree，适合把设计稿、日志、测试数据交给 Agent；
+- 拖拽时注意目标路径：Orca 会按你放下的目录写入，误放到仓库根目录会污染 `git status`。
+
+---
+
+### 4. Git Graph：浏览历史与执行安全操作
+
+打开仓库的 **Git Graph**，可以看到：
+
+- 分支、标签、提交与每个提交的变更文件；
+- 提交之间的拓扑关系，方便判断分支从哪里分出、是否已合入；
+- 对任意提交执行 **Checkout**、**Cherry-pick** 或 **Revert**。
+
+<Callout type="warn" title="Git Graph 的操作会真实改写工作区">
+Checkout、Cherry-pick、Revert 都会改变当前 Worktree 的文件状态。执行前确认当前 Worktree 没有未提交的重要改动；如果不确定，先提交一个 WIP 或新建一个 Worktree 再操作。Orca 的 Worktree 是隔离的，但 **Git 历史本身仍然是你真实的仓库历史**。
+</Callout>
+
+Folder workspace（非 Git 仓库的文件夹工作区）也提供 **Source Control** 与就地分支选择器，适合把普通目录当作轻量工作区使用。
+
+---
+
+### 5. Line history / inline blame：查清一行代码的来历
+
+- 把光标放在编辑器中的某一行，状态栏会显示该行的**作者与日期**；
+- 点击状态栏信息可以在仓库工作区中打开对应提交；
+- 在 `Settings → Editor` 中可以开启 **inline git blame**，把作者与日期直接标注在代码行旁。
+
+这在你审查 AI Diff 时尤其有用：先看这行原来是谁写的、为什么这么写，再判断 Agent 的修改是否合理。
+
+---
+
+### 6. 新版 Create PR 与 Changes 面板
+
+v1.4.279 起，Git 审查入口更顺手：
+
+- **`Create PR`** 按钮移到**分支名旁边**，不必先翻到某个角落；
+- **Changes** 文件列表旁增加了文件级控件，可以更快地暂存、丢弃或打开文件；
+- 可以从 **Changes** 直接打开 **Graph** 与 **commit diff**；
+- 结合 [Diff 审查与 Annotate AI Diff](/zh/docs/core/diff-and-review)，形成「看 Diff → 行内批注 → 回传 Agent → 提交 PR」的闭环。
+
+---
+
+## ⚠️ 常见错误与避坑
+
+<Callout type="warn" title="1. 以为 Autosave 等于「已提交」">
+**原因**：Autosave 只把内容写入磁盘，不会 `git add` 或 `git commit`。  
+**解决**：需要进入版本历史时，仍然要在 Changes 面板暂存并提交；Orca 的 Worktree 隔离不会替你提交。
+</Callout>
+
+<Callout type="warn" title="2. 在 Git Graph 里对共享分支执行 Revert / Cherry-pick 前没看当前分支">
+**原因**：Git Graph 操作作用于当前 Worktree 的当前分支；在错误的分支上操作会产生意料之外的提交。  
+**解决**：操作前确认 Worktree 与分支；高风险操作先新建一个 Worktree 试验，确认结果后再回到目标分支执行。
+</Callout>
+
+<Callout type="warn" title="3. 拖拽文件到错误的目录">
+**原因**：从系统文件管理器拖入的文件会写入你放下的目录，容易把临时文件丢进仓库根目录。  
+**解决**：先选中目标子目录再拖入；操作后用 `git status` 检查是否有意外文件。
+</Callout>
+
+<Callout type="info" title="4. 在浅克隆里看不到完整 Git Graph">
+**原因**：浅克隆（`--depth`）缺少历史提交，Graph 与 blame 都会不完整。  
+**解决**：执行 `git fetch --unshallow` 补齐历史，或在创建 Worktree 时使用完整克隆。
+</Callout>
+
+---
+
+## ✅ 实操检查与下一步
+
+- [ ] 用 Monaco 编辑器修改一个文件，确认 Autosave 生效且 Changes 中能看到改动；
+- [ ] 打开一个 Markdown 文件，在富文本与预览之间切换；
+- [ ] 用 Git Graph 查看当前分支历史，并对一个测试提交执行一次 Cherry-pick / Revert（在临时 Worktree 中）；
+- [ ] 开启 `Settings → Editor` 的 inline git blame，查看某行的作者与日期；
+- [ ] 从分支名旁的 **Create PR** 入口发起一次 PR，确认 Changes 文件控件可用。
+
+<Cards>
+  <Card
+    title="上一篇：Diff 审查、行内批注与 PR 提交流程"
+    description="用 Annotate AI Diff 批量返修，并安全提交、推送与发起 PR。"
+    href="/zh/docs/core/diff-and-review"
+  />
+  <Card
+    title="相关：Diff 审查、行内批注与 PR 提交流程"
+    description="把编辑与 Git Graph 串进 Annotate AI Diff 的完整审查闭环。"
+    href="/zh/docs/core/diff-and-review"
+  />
+</Cards>
