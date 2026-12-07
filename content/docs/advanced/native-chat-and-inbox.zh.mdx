@@ -1,0 +1,168 @@
+---
+title: Native Chat、Activity 收件箱与 Agents Feed
+description: 掌握 Orca 结构化原生聊天（Chat UI）：20+ Agent 选择 Chat/CLI、v1.4.292 图片插针框注与 Fork/Rewind 文件联合回滚、DeepSeek Harness 与 Copilot CLI、Activity Center 与 Agents Feed。
+icon: MessageSquare
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 13 分钟
+level: advanced
+---
+
+## 🎯 本节目标
+
+从 `v1.4.x` 到 `v1.4.294`，Orca 不再只是「给终端套一层壳」：它为 **20+ 支持的 Agent** 提供了**结构化原生聊天（Chat UI）**，并把所有 Agent 的完成、阻塞与待办汇总成 **Activity 收件箱**与 **Agents Feed**。本节帮你把这两条主线接进日常工作流：
+
+- 按 Agent 选择 **Chat** 或 **CLI**，覆盖 Claude、Codex、Antigravity (`agy`)、DeepSeek Harness、MiniMax M4、Qoder CLI CN、GitHub Copilot CLI 等 20+ Agent；
+- 体验并掌握 **`v1.4.292` Image Pin & Box 图片批注**、**Fork & Rewind（同步回退对话与工作区文件）**、模型/Effort/权限选择、`/mcp`、`/btw`、`/plan`、Live `Steer` 与排队消息；
+- 开启 **Activity Center**，在一个收件箱里处理「完成回合、等待你、Bot Needs you、访问请求」；
+- 用 **Agents Feed**（`Cmd/Ctrl+F` 过滤、多选批处理）与通知设置，离开工位也能第一时间补课接管。
+
+---
+
+## 📋 前置条件
+
+- Orca 版本升级至 `v1.4.294`（建议开启最新结构化 Chat 与实验特性）。
+- 已安装并登录至少一个支持结构化 Chat 的 Agent。部分 Agent 有版本或形态说明：
+  - **GitHub Copilot**：Copilot CLI `1.0.88+`；`Approve for me` 与 Build/Plan 模式需要 **`1.0.119+`**；
+  - **DeepSeek Harness（`v1.4.290+`）**、**MiniMax M4**、**Qoder CLI CN（`v1.4.292+`）** 与 **Antigravity (`agy`)**；
+  - **Kimi Code** `2.5.0+`、**Qwen Code** `0.16.0+`、**Kiro CLI** `3.1.0+`。
+- 如需跨设备同步 Activity 已读状态：手机端与桌面端登录同一个 Orca 账号并完成配对。
+
+---
+
+## 🛠️ 分步实操
+
+### 1. 交互体验：图片插针框注与 Fork / Rewind 联合回滚（`v1.4.292`）
+
+先通过下方交互演示体验 `v1.4.292` 最核心的两项 Chat 生产力升级：**对截图直接插针/画框批注**，以及 **Fork 分叉试错 / Rewind 同步回退聊天与磁盘文件**：
+
+<ChatAnnotateRewindDemo lang="zh" />
+
+---
+
+### 2. 为每个 Agent 选择 Chat 或 CLI
+
+打开 **`Settings → Chat UI`** 或 **`Settings → Agents`**，可以分别为每个支持的 Agent 选择 **`Chat`** 或 **`CLI`**：
+
+- **Chat**：新会话以结构化聊天打开——有 transcript + composer，会话状态保存在 Orca 中，**Orca 重启后 Tab 与对话可以恢复**，且**建树未完成时即可提前打字（`v1.4.291+`）**；
+- **CLI**：保持传统终端形态，适合需要完整 TTY、脚本或自定义启动参数的场景；
+- **首次引导**：新用户默认预选 Chat，已有用户保留原来的启动偏好；已有会话也保留原来的形态；
+- **迁移已有会话**：在 Tab 右键菜单或 **Agent Session History** 中，可以把受支持的会话在 Chat 与 Terminal 之间移动；
+- **例外**：WSL 与 SSH 会话仍由终端承载 Chat UI；没有结构化实现的 Agent 也继续使用终端。
+
+当前支持结构化 Chat 的 **20+ Agent** 涵盖：**Claude、Codex、Antigravity (`agy`)、DeepSeek Harness（`v1.4.290` 起支持原生对话与预付余额追踪）、MiniMax M4（`MiniMax Code`）、Qoder CLI CN（`v1.4.292`）、GitHub Copilot CLI、Grok、OpenCode（含 2.x）、Pi、OMP、Kimi Code、Cursor、Hermes、Kiro、Goose、Auggie、Gemini CLI（含 Enterprise/Vertex AI）、Factory Droid、Kilo Code、MiMo Code、Qwen Code** 等。完整列表以官方 [Chat UI](https://orca.dev/docs/agents/native-chat) 文档为准。
+
+<Callout type="info" title="Chat 与 CLI 是「每个 Agent」的偏好，不是一次性全局开关">
+从桌面端、CLI、Orchestration，甚至手机端转发的启动，都会遵循该 Agent 的 Chat/CLI 选择。已有对话不会被强制迁移，你可以按项目逐步切换。
+</Callout>
+
+---
+
+### 3. 用好结构化 Chat 的高频能力（含 `v1.4.292` 图片批注与回滚）
+
+切到 Chat 后，除了更易读的 Markdown / Mermaid 渲染（及 `v1.4.287+` 从回复直接打开 HTML/Markdown 预览），还有一组值得形成肌肉记忆的操作：
+
+| 能力 | 用法 | 适用场景 |
+| :--- | :--- | :--- |
+| **Image Pin & Box Annotation（`v1.4.292`）** | 在聊天框上传/粘贴截图后直接插针标号或画框批注 | 对着设计稿或错误截图精准指定修改位置 |
+| **Fork / Rewind（`v1.4.292`）** | 对历史回合点 `Fork` 分叉，或点 `Rewind` 同时回退聊天与工作区文件 | A/B 探索两条路，或一键撤销跑偏的多轮改错 |
+| **模型 / Effort 滑块 / Fast** | 在输入框上方选择模型、Effort 推理强度或 Fast 选项 | 同一会话里快速在「快」与「深」之间切换 |
+| **权限选择** | `Ask for approval` / `Accept edits` / `Approve for me` / `Full access` | 对外部输入或高风险仓库收紧审批 |
+| **`/mcp`** | 发送第一条消息前查看当前会话激活的 MCP servers | 确认项目级覆盖已就绪，避免跑到一半缺工具 |
+| **`/` 命令与 skills** | 输入 `/` 浏览命令与技能 | 快速调用内置能力，不用记完整名称 |
+| **`/btw` 与 Reply** | `/btw` 在主线继续跑时问侧问题；Reply 定点引用某条历史输出追问 | 不打断当前实现，精准追问细节 |
+| **`/plan`（Build vs Plan）** | 先在 `Plan` 模式对齐方案，确认后再切回 `Build` 落盘改动 | 避免大重构一上来改歪十几个文件 |
+| **Live `Steer` 与排队消息** | 生成中实时插话 `Steer` 纠偏；连续输入多条Queued messages批量发出 | 不用等报错跑完才重新开始 |
+
+<Callout type="warn" title="Copilot 的 Build / Plan 与 Approve for me">
+GitHub Copilot Chat 提供 **Build** 与 **Plan** 两种模式；`Approve for me` 需要 Copilot CLI **`1.0.119+`**。模型列表会在 CLI 启动后出现；如果你的套餐不支持选择模型，会使用 `Auto`。
+</Callout>
+
+---
+
+### 4. 开启 Activity Center：一个收件箱处理所有「需要你」
+
+Activity Center 目前是实验性功能。打开 **`Settings → Experimental → Activity Center`**，然后点击侧边栏的 **Activity**：
+
+- 它把四类事件合并成一个**最新优先**的收件箱：
+  1. 已完成的 Agent 回合；
+  2. 正在等待你输入的 Agent；
+  3. Bot 的 `Needs you` 事项；
+  4. Bot 的访问请求。
+- **正在运行的工作和已派发的子 worker 不会出现在这里**——这是有意的设计，收件箱只放「需要你动作」的东西；
+- 已读条目会保留，直到你手动清除；可以用 **Unreads** 过滤，或 **Select** 批量标记已读/未读/清除；
+- 仍需你输入的条目不能被清除；
+- 已读、未读、清除状态会在已配对设备之间同步；
+- 点开一个 Bot item，可以在**不离开当前工作区**的情况下于 popover 中阅读并回复（`v1.4.291+` 还支持在 Bot 面板把任务项转交/重新指派）；选择 **Open in bot** 或 `Cmd/Ctrl`-点击可打开完整 Bot 面板。
+
+---
+
+### 5. Agents Feed 与通知：离开工位也不错过
+
+侧边栏的 **Agents** 入口提供一条**线程化的 Agent 事件流**，覆盖所有 Worktree：
+
+- 事件类型：Agent 完成一个回合（空闲或阻塞在问题上）、新建 Worktree、等待输入过久而被标记为阻塞，以及最近回复的摘要预览；
+- 运行中的 Agent 会固定在顶部，方便一眼看到还有谁在干活；
+- `Cmd+F`（Windows/Linux 为 `Ctrl+F`）聚焦过滤器；右键行可以执行操作，按住 `Cmd/Ctrl` 可多选后批量处理；
+- 它**不替代**顶栏通知铃铛与系统通知，而是你离开一段时间后的「补课」界面。
+
+通知侧的关键设置：
+
+- **Agent 完成提示**：Agent 从 working 转为 idle 时触发系统通知、声音与 Worktree 徽标；结构化 Chat 的成功回合则把 Tab/工作区标为未读，不额外弹系统通知；
+- **常驻铃铛**：顶栏铃铛汇总所有 Worktree 的未读通知，点击可跳到对应 Worktree 与窗格；macOS 还会在 Dock 图标上显示未读数；
+- **按工作区静音**：右键工作区即可静音通知，未读点仍会保留；
+- **按机器控制**：`Settings → Notifications → Machines` 可以选择哪些机器（本机、SSH、WSL 2.0、已配对 Orca Server）能在当前电脑上弹通知；
+- **自定义提示音**：`Settings → Notifications` 支持为不同类别选择自定义音频（MP3 / WAV / OGG / M4A / AAC / FLAC），并调整音量。
+
+---
+
+## ⚠️ 常见错误与避坑
+
+<Callout type="warn" title="1. 在 WSL / SSH 会话里找不到结构化 Chat">
+**原因**：结构化 Chat 目前只在本地 macOS / Linux / 原生 Windows，以及拥有该工作区的已配对 Orca Server 上可用；WSL 与 SSH 会话仍使用终端承载的 Chat UI。  
+**解决**：这是预期行为。需要结构化 Chat 时，在本地或 Remote Orca Server 的工作区中打开会话。
+</Callout>
+
+<Callout type="warn" title="2. Copilot / Kimi / Qwen / Kiro 的 Chat 打不开">
+**原因**：这些 Agent 的 Chat 有最低 CLI 版本要求（Copilot `1.0.88+`、Kimi Code `2.5.0+`、Qwen Code `0.16.0+`、Kiro CLI `3.1.0+`），且需要先完成登录。  
+**解决**：先在终端升级对应 CLI 并登录，再回到 `Settings → Chat UI` 选择 Chat；Copilot 的模型要等 CLI 启动后才会出现，DeepSeek Harness 需按供应商配置好有效 API Key 与预付余额。
+</Callout>
+
+<Callout type="info" title="3. Activity Center 里看不到正在运行的 Agent">
+**原因**：Activity Center 的设计目标就是「只放需要你动作的事」，运行中的工作和已派发的子 worker 不会出现。  
+**解决**：用 **Agents Feed** 查看运行中的 Agent；Activity Center 用来处理完成、阻塞、Bot `Needs you` 与访问请求。
+</Callout>
+
+<Callout type="warn" title="4. 关掉系统通知后以为 Agents Feed 也失效了">
+**原因**：通知（系统通知/声音/铃铛）与 Agents Feed 是两套独立表面；Feed 仍会记录事件，只是不会再弹系统提示。  
+**解决**：如果只是想减少打断，保留 Feed、关闭部分通知类别即可；不要为了「安静」把两者一起关掉。
+</Callout>
+
+---
+
+## ✅ 实操检查与下一步
+
+<InteractiveChecklist
+  docId="native-chat-and-inbox"
+  lang="zh"
+  items={[
+    "在 Settings → Chat UI / Agents 为一个常用 Agent 选择 Chat，另一个保留 CLI",
+    "在 Chat 中试过图片插针/框注（v1.4.292）或 Fork/Rewind（同步回退对话与文件），并用过 /mcp、/btw 或 /plan",
+    "开启 Settings → Experimental → Activity Center，完成一次「等待你」事项的处理",
+    "在 Agents Feed 中用 Cmd/Ctrl+F 过滤，并多选两条记录批量标记已读",
+    "在 Settings → Notifications 中关闭一个不需要的通知类别，同时保留 Agent 完成提示"
+  ]}
+/>
+
+<Cards>
+  <Card
+    title="上一篇：代码审查与交付闭环"
+    description="掌握 Annotate AI Diff 批量返修、归因装订线与多仓 PR Rollup 交付。"
+    href="/zh/docs/core/diff-and-review"
+  />
+  <Card
+    title="下一篇：Design Mode、Structured Chat、CLI 与 Bots"
+    description="打通浏览器点选修图、内置模拟器、Orca CLI 编排、MCP 与自动化调度。"
+    href="/zh/docs/advanced/design-cli-and-bots"
+  />
+</Cards>

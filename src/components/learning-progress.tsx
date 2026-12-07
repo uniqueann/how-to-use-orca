@@ -59,11 +59,11 @@ export function LearningProgressBanner({ lang }: LearningProgressBannerProps) {
           <p className="mt-2 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">
             {isAllDone
               ? isZh
-                ? '恭喜！你已打通全站 12 篇 Orca 实战教程，可随时回查命令速查与排错手册。'
-                : 'All 12 Orca field guides mastered! Jump to the Cheat Sheet anytime for quick commands.'
+                ? `恭喜！你已打通全站 ${totalDocs} 篇 Orca 实战教程，可随时回查命令速查与排错手册。`
+                : `All ${totalDocs} Orca field guides mastered! Jump to the Cheat Sheet anytime for quick commands.`
               : isZh
                 ? '勾选每篇文末的实战检查清单，自动记录本机通关进度（保存在浏览器本地）。'
-                : 'Check off each guide’s closing checklist to track your local mastery across all 12 docs.'}
+                : `Check off each guide’s closing checklist to track your local mastery across all ${totalDocs} docs.`}
           </p>
         </div>
 

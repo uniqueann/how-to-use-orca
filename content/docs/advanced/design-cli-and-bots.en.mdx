@@ -31,7 +31,7 @@ Once you run parallel worktrees comfortably, Orca's second multiplier unites **l
 
 ### 1. Structured Native Chat Power Controls (`v1.4.288 – v1.4.294`)
 
-Orca's native **Structured Chat** unifies **20+ supported agents** (Claude Code, Codex, Antigravity `agy`, DeepSeek Harness, MiniMax M4, Qoder CLI CN, GitHub Copilot CLI, Gemini CLI, and more). Try the interactive sandbox below to experience `v1.4.292` **Image Annotate + Fork & Rewind**:
+Orca's native **Structured Chat** unifies **20+ supported agents** (Claude Code, Codex, Antigravity `agy`, DeepSeek Harness, MiniMax M4, Qoder CLI CN, GitHub Copilot CLI, Gemini CLI, and more). For per-agent Chat vs. CLI setup, `/btw`, and notification controls, see the dedicated [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox) guide. Try the interactive sandbox below to experience `v1.4.292` **Image Annotate + Fork & Rewind**:
 
 <ChatAnnotateRewindDemo lang="en" />
 
@@ -197,10 +197,10 @@ Available official skills include `orca-cli`, `orchestration`, `computer-use`, `
 
 Stay on top of 10+ concurrent sessions and background automations with two unified triage tools plus lifecycle-managed Bots:
 
-1. **Agents Sidebar Feed & Experimental Activity Inbox**:
+1. **Agents Sidebar Feed & Experimental Activity Inbox** (see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox) for full setup):
    - Filter the **Agents** sidebar with **`Cmd/Ctrl + F`** and use **`Cmd/Ctrl + Click`** to multi-select sessions for batch actions;
    - Turn on **`Settings → Experimental → Activity Center`** to gather approvals, finished runs, and bot notifications inside one central **Activity Inbox**.
-2. **Orca Bots (`SOUL.md`, `MEMORY.md`, Handoff & Auto-Cleanup)**: Open **Bots** in the sidebar and click `+` (`Settings → Bots → Enable bots`). Start from **24 built-in templates** (`Browse templates`) or **Start from scratch**:
+2. **Orca Bots (`SOUL.md`, `MEMORY.md`, Handoff & Auto-Cleanup)** (for Slack/GitHub/Linear/Google/Webhook connectors, cross-machine groups & OpenClaw/Hermes imports, see [Orca Bots: From Slack Ticket to Worktree](/en/docs/advanced/bots)): Open **Bots** in the sidebar and click `+` (`Settings → Bots → Enable bots`). Start from **24 built-in templates** (`Browse templates`) or **Start from scratch**:
    - **Markdown-Native Identity & Memory**: Every bot owns a host folder containing **`SOUL.md`** and **`MEMORY.md`** (**Memory upkeep** tidies daily conversations overnight when idle with Undo support; **Look around** performs read-only weekday checks every 4 hours for suggested next steps).
    - **Items Board & Handoff/Reassign (`v1.4.291`)**: Track items across **`Needs you`**, **`In progress`**, **`Planned`**, **`Closed`**, and **`Automations`**, and **hand off or reassign** bot items cleanly between bots/workers or escalate back for human review.
    - **Auto-Cleanup of Finished Bot Worktrees (`v1.4.288`)**: Completed bot runs automatically clean up their temporary worker worktrees so unattended schedules do not litter disk.
@@ -260,13 +260,13 @@ cd my-panel && orca plugin dev watch
 
 <Cards>
   <Card
-    title="Previous: Code Review, Diff Annotate & PRs"
-    description="Batch AI diff notes, open HTML/Markdown directly, and monitor multi-repo PR rollups."
-    href="/en/docs/core/diff-and-review"
+    title="Previous: Native Chat, Activity Inbox & Agents Feed"
+    description="Set per-agent Chat vs CLI, configure Activity Center, and tune notifications."
+    href="/en/docs/advanced/native-chat-and-inbox"
   />
   <Card
-    title="Next: WSL 2.0, Remote & Mobile"
-    description="Enable native Windows WSL 2.0 hosts, run orca serve, and edit files or comment on diffs from Orca Mobile."
-    href="/en/docs/advanced/remote-and-mobile"
+    title="Next: Orca Bots: From Slack Ticket to Worktree"
+    description="Wire Slack/GitHub/Linear/Google/Webhooks, OpenClaw/Hermes imports, and Who can ask guardrails."
+    href="/en/docs/advanced/bots"
   />
 </Cards>

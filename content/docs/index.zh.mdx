@@ -1,6 +1,6 @@
 ---
 title: 认识 Orca 与学习路线
-description: 理解什么是 ADE（Agent 开发环境）、BYO 订阅规则、与 Cursor/Conductor/tmux 的横向对比（含 Multi-Repo 多仓联动与 WSL 2.0 原生托管），以及 12 篇双语教程路线图。
+description: 理解什么是 ADE（Agent 开发环境）、BYO 订阅规则、与 Cursor/Conductor/tmux 的横向对比（含 Multi-Repo 多仓联动与 WSL 2.0 原生托管），以及 15 篇双语教程路线图。
 icon: Compass
 orcaVersion: "1.4.294"
 updatedAt: "2026-12-07"
@@ -9,7 +9,7 @@ level: beginner
 ---
 
 <Callout type="info" title="非官方社区实战指南（Unofficial Community Guide · 已同步至 Orca v1.4.294）">
-本站是由 Orca 一线实践者维护的**非官方社区教程**（共 **12 篇中英双语指南 / 24 篇 MDX**），专注补充官方未展开的工程深坑、国内网络代理、国产模型接入、成本控制、配置文件生成与多 Agent 协作剧本，与 Stably AI / [orca.dev](https://orca.dev) 无官方隶属关系。如需下载安装包或查看官方发布日志，请访问 [orca.dev](https://orca.dev)。
+本站是由 Orca 一线实践者维护的**非官方社区教程**（共 **15 篇中英双语指南 / 30 篇 MDX**），专注补充官方未展开的工程深坑、国内网络代理、国产模型接入、成本控制、配置文件生成与多 Agent 协作剧本，与 Stably AI / [orca.dev](https://orca.dev) 无官方隶属关系。如需下载安装包或查看官方发布日志，请访问 [orca.dev](https://orca.dev)。
 </Callout>
 
 ## 🎯 本节目标
@@ -17,7 +17,7 @@ level: beginner
 - 分清 **ADE（Agent Development Environment）** 与传统代码编辑器（VS Code / Cursor）或单线程 AI 对话框的本质差异。
 - 明确 Orca 的 **BYO 订阅（自带模型与额度）** 机制，避免对免费开源产生误解。
 - 通过横向对比判断什么时候该用 Orca（重点看 **Multi-Repo 多仓 Task Folders** 与 **Windows WSL 2.0 原生托管**），并掌握从 **Conductor** 原地迁移至 Orca 的准确方式。
-- 看懂全站 **12 篇双语教程** 的四阶段路线图，直达互动配置生成器与更新雷达。
+- 看懂全站 **15 篇双语教程（30 篇 MDX）** 的四阶段路线图，直达互动配置生成器、内置编辑器/Git Graph、Native Chat、Bots 与更新雷达。
 
 ## 📋 前置条件
 
@@ -81,9 +81,9 @@ level: beginner
   </Step>
 
   <Step>
-    ### 全站 12 篇双语教程路线图（含配置生成器与更新雷达）
+    ### 全站 15 篇双语教程路线图（含配置生成器、Bots 与更新雷达）
 
-    全站已升级至 **12 篇中英双语实战教程**（覆盖至 Orca `v1.4.294`），按学习阶段分成 4 个板块，每篇文末都有可持久化的通关检查清单：
+    全站已升级至 **15 篇中英双语实战教程（共 30 篇 MDX）**（覆盖至 Orca `v1.4.294`），按学习阶段分成 4 个板块，每篇文末都有可持久化的通关检查清单：
 
     <Cards>
       <Card
@@ -92,21 +92,27 @@ level: beginner
         href="/zh/docs/getting-started/install-and-agents"
       />
       <Card
-        title="2. 日常高频 & 配置生成器（第 4–7 篇）"
-        description="攻克 Worktree 4 大深坑，使用 orca.yaml 配置生成器与 Secrets 零落盘密钥注入、多仓联动、分屏导航与 Diff 审查。"
+        title="2. 日常高频 & 配置生成器（第 4–8 篇）"
+        description="攻克 Worktree 4 大深坑，掌握 orca.yaml 配置生成器、Secrets 零落盘注入、多仓联动、分屏导航、内置编辑器/Git Graph 与 Diff 审查。"
         href="/zh/docs/core/orca-yaml-and-multirepo"
       />
       <Card
-        title="3. 高级玩家与四大剧本（第 8–10 篇）"
-        description="解锁 Design Mode、Chat 图片圈注与 Fork/Rewind 回滚、CLI/Bots、WSL 2.0 远程与手机审批，以及 4 套高胜率 SOP。"
-        href="/zh/docs/advanced/design-cli-and-bots"
+        title="3. 高级玩家与 Bots（第 9–12 篇）"
+        description="深入 Native Chat 与 Activity 收件箱、Design Mode 与 CLI、Orca Bots（Slack 工单到 Worktree 交付）以及 WSL 2.0 远程与手机协同。"
+        href="/zh/docs/advanced/native-chat-and-inbox"
       />
       <Card
-        title="4. 更新雷达 & 速查排错（第 11–12 篇）"
-        description="直达人话版更新雷达（v1.4.286–294）、全平台快捷键与 CLI 速查表、高频故障排查及隐私遥测关闭指南。"
+        title="4. 实战剧本、更新雷达与速查（第 13–15 篇）"
+        description="套用四大高胜率多 Agent SOP，并直达人话版更新雷达（v1.4.286–294）、快捷键/CLI 速查表及隐私遥测关闭指南。"
         href="/zh/docs/reference/whats-new"
       />
     </Cards>
+
+    常用直达专题（15 篇新增核心章节）：
+    - [内置编辑器、富文档查看器与 Git Graph](/zh/docs/core/editing-and-git)：CodeMirror 6 轻量编辑、HTML/Markdown/CSV/Jupyter 直开预览与提交图谱；
+    - [Native Chat、Activity 收件箱与 Agents Feed](/zh/docs/advanced/native-chat-and-inbox)：结构化对话、图片圈注、Fork/Rewind 与统一收件箱；
+    - [Orca Bots：从 Slack 工单到 Worktree 交付](/zh/docs/advanced/bots)：Bots 模板、Items 看板流转、任务重分配与自动清理；
+    - [orca.yaml 配置生成器与多仓联动](/zh/docs/core/orca-yaml-and-multirepo) · [人话版更新雷达（v1.4.286–294）](/zh/docs/reference/whats-new)。
   </Step>
 </Steps>
 

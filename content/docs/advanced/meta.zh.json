@@ -1,4 +1,9 @@
 {
   "title": "高级玩家",
-  "pages": ["design-cli-and-bots", "remote-and-mobile"]
+  "pages": [
+    "native-chat-and-inbox",
+    "design-cli-and-bots",
+    "bots",
+    "remote-and-mobile"
+  ]
 }

@@ -1,0 +1,161 @@
+---
+title: Built-in Editor, File Viewers & Git Graph
+description: Use the Monaco editor with autosave, rich Markdown editor, HTML/Mermaid/PDF/editable CSV/Jupyter viewers, file explorer, Git Graph, line-history blame, and the Create PR entry for daily editing and shipping.
+icon: FileCode
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 10 min
+level: daily
+---
+
+## 🎯 Goal
+
+Orca is more than terminals plus worktrees: it ships a capable editing and Git-review surface. This chapter helps you decide when to stay in Orca and when to jump to Cursor / VS Code, covering Orca `v1.4.294`'s built-in editing and Git tools:
+
+- Fix small issues with the **Monaco editor + autosave**, and write docs in the **rich Markdown editor**;
+- Inspect artifacts in place via **HTML (direct open from chat & diff since `v1.4.287`) / Mermaid / PDF / editable CSV & TSV tables / interactive Jupyter notebooks (`.ipynb`) / image & media viewers**;
+- Move files into a worktree quickly with the **file explorer and external drag-and-drop**;
+- Browse branches, tags, commits, and changed files in **Git Graph**, then checkout, cherry-pick, or revert;
+- Trace who changed a line and when with **line history / inline blame**;
+- Ship quickly with the **Create PR** entry beside your branch name and **Changes** file controls.
+
+---
+
+## 📋 Prerequisites
+
+- An Orca worktree with at least one commit or uncommitted change.
+- For PR/review features: the repository is linked to GitHub and you are signed in.
+- For a complete Git Graph: enough local `git fetch` history (shallow clones will be incomplete).
+
+---
+
+## 🛠️ Step-by-Step
+
+### 1. Monaco Editor & Autosave
+
+Click a file in the explorer to open the built-in **Monaco editor**:
+
+- Syntax highlighting, multi-cursor, find/replace, bracket matching, and basic completion;
+- **Autosave** writes your changes after you stop typing—no repeated `Cmd/Ctrl+S`;
+- Great for typos, config tweaks, and one-line style fixes. For heavy refactors, switch back to Cursor / VS Code—they edit the same files on disk, and Orca refreshes automatically.
+
+<Callout type="info" title="Autosave vs. an agent editing the same file">
+When an agent is also editing in the same worktree, the editor treats the on-disk content as the source of truth. If you are editing a file while an agent rewrites it, review the diff before continuing so you do not overwrite the agent's changes.
+</Callout>
+
+---
+
+### 2. Rich Markdown Editor & File Viewers
+
+Orca renders and edits common artifacts right inside workspace tabs:
+
+| File type | Capability |
+| :--- | :--- |
+| **Markdown (`.md` / `.mdx`)** | Rich editing and preview toggle for READMEs, specs, and bot `SOUL.md` / `MEMORY.md` |
+| **HTML** | Sandboxed preview inside Orca; changed HTML files also open directly from Chat or a diff (`v1.4.287+`) |
+| **Mermaid** | Render flowcharts, sequence diagrams, and state diagrams in Markdown / Chat |
+| **CSV / TSV** | **Editable tabular grid** for reviewing and editing delimited datasets without raw text fumbling |
+| **Jupyter Notebooks (`.ipynb`)** | **Interactive notebook viewer** for inspecting code cells, Markdown blocks, and cell outputs in place |
+| **PDF / Images / Media** | Built-in PDF and image viewers; play audio and video from the explorer or on mobile |
+
+<Callout type="info" title="Open artifacts directly from Chat and diffs">
+Since `v1.4.287`, you can open changed HTML and Markdown files directly from Chat or a diff; mobile also previews audio, video, and Markdown while supporting full file search and editing. Confirm an agent-generated report, page, or diagram without leaving Orca.
+</Callout>
+
+---
+
+### 3. File Explorer & External Drag-and-Drop
+
+- The explorer supports deep trees, create / rename / delete, and reveal-in-file-manager;
+- **Drag files from your OS file manager** into the current worktree—useful for design assets, logs, and test data;
+- Watch the drop target: Orca writes into the folder you drop onto, and dropping at the repo root pollutes `git status`.
+
+---
+
+### 4. Git Graph: Browse History and Run Safe Operations
+
+Open the repository's **Git Graph** to see:
+
+- Branches, tags, commits, and each commit's changed files;
+- The topology between commits, so you can tell where a branch diverged and whether it has merged;
+- **Checkout**, **Cherry-pick**, or **Revert** on any commit.
+
+<Callout type="warn" title="Git Graph operations really change the worktree">
+Checkout, cherry-pick, and revert all change the current worktree's files. Before running one, make sure the worktree has no important uncommitted changes; if unsure, commit a WIP or create a fresh worktree first. Orca's worktrees are isolated, but **Git history is still your real repository history**.
+</Callout>
+
+Folder workspaces (non-Git directories) also provide **Source Control** and an in-place branch picker, making them usable as lightweight workspaces.
+
+---
+
+### 5. Line History / Inline Blame: Trace a Line's Origin
+
+- Place the cursor on a line and the status bar shows its **author and date**;
+- Click the status-bar info to open the corresponding commit in a repository workspace;
+- Enable **inline git blame** under `Settings → Editor` to annotate author and date beside each line.
+
+This is especially useful when reviewing AI diffs: first see who wrote the original line and why, then judge whether the agent's change makes sense.
+
+---
+
+### 6. Create PR Entry & Changes Panel
+
+Git review and shipping controls sit right where you inspect diffs (and multi-repo task folders also expose unified `All repos` filtering):
+
+- **`Create PR`** sits beside the branch name instead of a hidden corner;
+- **Changes** provides file-level controls to stage, discard, or open files faster;
+- Open **Graph** and **commit diffs** directly from **Changes**;
+- Combined with [Code Review, Diff Annotate & PRs](/en/docs/core/diff-and-review), this completes the loop: review diff → annotate lines → send back to the agent → open a PR.
+
+---
+
+## ⚠️ Common Pitfalls
+
+<Callout type="warn" title="1. Assuming Autosave Means Committed">
+**Cause**: Autosave only writes to disk—it does not `git add` or `git commit`.  
+**Fix**: Stage and commit from the Changes panel when you want version history. Worktree isolation does not commit for you.
+</Callout>
+
+<Callout type="warn" title="2. Running Revert / Cherry-pick on the Wrong Branch">
+**Cause**: Git Graph operations apply to the current worktree's current branch; acting on the wrong branch creates unexpected commits.  
+**Fix**: Confirm the worktree and branch first. For risky operations, create a temporary worktree, verify the result, then repeat on the target branch.
+</Callout>
+
+<Callout type="warn" title="3. Dropping Files into the Wrong Folder">
+**Cause**: Dropped files land in the folder you drop onto, and temporary files easily end up at the repo root.  
+**Fix**: Select the target subfolder before dropping; run `git status` afterward to check for stray files.
+</Callout>
+
+<Callout type="info" title="4. Incomplete Git Graph in a Shallow Clone">
+**Cause**: Shallow clones (`--depth`) lack history, so Graph and blame are incomplete.  
+**Fix**: Run `git fetch --unshallow`, or create worktrees from a full clone.
+</Callout>
+
+---
+
+## ✅ Checklist & Next Steps
+
+<InteractiveChecklist
+  docId="editing-and-git"
+  lang="en"
+  items={[
+    "Edited a file with Monaco, verified autosave wrote to disk, and saw the diff under Changes",
+    "Toggled a Markdown file preview and explored v1.4.287 direct HTML/Markdown open plus editable CSV/TSV or Jupyter viewers",
+    "Inspected branch history in Git Graph and practiced a safe cherry-pick or revert inside a temporary worktree",
+    "Enabled inline git blame under Settings → Editor to view a line's author and commit date",
+    "Used the Create PR entry beside the branch name or Changes file controls to stage/open diffs quickly"
+  ]}
+/>
+
+<Cards>
+  <Card
+    title="Previous: Splits, Quick Jump & Session Restore"
+    description="Organize rounded pill tabs, auto-hide App Rail, and jump across worktrees with Cmd/Ctrl-P and Cmd/Ctrl-J."
+    href="/en/docs/core/navigation-and-splits"
+  />
+  <Card
+    title="Next: Code Review, Diff Annotate & PRs"
+    description="Batch Annotate AI Diff comments, verify attribution markers, and ship single-repo or multi-repo PRs."
+    href="/en/docs/core/diff-and-review"
+  />
+</Cards>

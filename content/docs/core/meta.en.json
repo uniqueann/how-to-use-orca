@@ -4,6 +4,7 @@
     "worktrees-and-pitfalls",
     "orca-yaml-and-multirepo",
     "navigation-and-splits",
+    "editing-and-git",
     "diff-and-review"
   ]
 }

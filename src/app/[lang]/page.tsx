@@ -59,8 +59,8 @@ export async function generateMetadata({
       ? 'Orca 实战指南 — 并行 AI Agent 隔离开发工作区'
       : 'Orca Field Guide — Parallel AI Agent Development Environment',
     description: isZh
-      ? '非官方社区实战教程（12 篇双语指南）：覆盖 Multi-Repo 多仓联动、Windows WSL 2.0、orca.yaml 零落盘密钥、Worktree 4 大深坑、DeepSeek/GLM-5.2/Antigravity 接入、Design Mode 与 Chat 分叉回滚。'
-      : 'Unofficial community guide (12 bilingual docs) for Orca — covering Multi-Repo Task Folders, WSL 2.0, orca.yaml zero-disk Secrets, worktree pitfalls, Design Mode, Chat Fork/Rewind, and real-world playbooks.',
+      ? '非官方社区实战教程（15 篇双语指南 / 30 篇 MDX）：覆盖 Multi-Repo 多仓联动、Windows WSL 2.0、orca.yaml 零落盘密钥、Worktree 4 大深坑、Git Graph、Native Chat 分叉回滚、Orca Bots 与 Design Mode。'
+      : 'Unofficial community guide (15 bilingual guides / 30 MDX) for Orca — covering Multi-Repo Task Folders, WSL 2.0, orca.yaml zero-disk Secrets, worktree pitfalls, Git Graph, Native Chat Fork/Rewind, Orca Bots, and Design Mode.',
   };
 }
 
@@ -224,7 +224,7 @@ export default async function LangLandingPage({
           </div>
         </section>
 
-        {/* Section 2: Persistent Progress Bar + Three Learning Paths (12 Guides) */}
+        {/* Section 2: Persistent Progress Bar + Three Learning Paths (15 Guides) */}
         <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="mb-6 max-w-2xl">
             <div className="mb-2 inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-wide text-fd-primary uppercase">
@@ -238,12 +238,12 @@ export default async function LangLandingPage({
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-fd-muted-foreground sm:text-base">
               {isZh
-                ? '全站 12 篇双语教程均采用「目标 → 前置 → 分步实操 → 常见避坑 → 交互检查清单」结构，可直接复制命令行、orca.yaml 与代理配置。'
-                : 'All 12 bilingual guides follow a practical Goal → Prerequisites → Step-by-Step → Pitfalls → Interactive Checklist blueprint with copy-ready configs.'}
+                ? '全站 15 篇双语教程（30 篇 MDX）均采用「目标 → 前置 → 分步实操 → 常见避坑 → 交互检查清单」结构，可直接复制命令行、orca.yaml 与代理配置。'
+                : 'All 15 bilingual guides (30 MDX) follow a practical Goal → Prerequisites → Step-by-Step → Pitfalls → Interactive Checklist blueprint with copy-ready configs.'}
             </p>
           </div>
 
-          {/* Persistent X / 12 Mastery Banner */}
+          {/* Persistent X / 15 Mastery Banner */}
           <div className="mb-8">
             <LearningProgressBanner lang={locale} />
           </div>

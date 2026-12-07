@@ -31,7 +31,7 @@ level: advanced
 
 ### 1. 原生 Structured Chat 高阶掌控（`v1.4.288 – v1.4.294`）
 
-Orca 的原生 **Structured Chat** 已接入 **20+ Agent**（含 Claude Code、Codex、Antigravity `agy`、DeepSeek Harness、MiniMax M4、Qoder CLI CN、GitHub Copilot CLI、Gemini CLI 等）。先通过下方交互演示体验 `v1.4.292` 的 **图片插针框注 + Fork/Rewind 时间线回溯**：
+Orca 的原生 **Structured Chat** 已接入 **20+ Agent**（含 Claude Code、Codex、Antigravity `agy`、DeepSeek Harness、MiniMax M4、Qoder CLI CN、GitHub Copilot CLI、Gemini CLI 等）。想系统掌握按 Agent 切换 Chat/CLI、`/btw` 与通知规则，可延伸阅读专题：[Native Chat、Activity 收件箱与 Agents Feed](/zh/docs/advanced/native-chat-and-inbox)。先通过下方交互演示体验 `v1.4.292` 的 **图片插针框注 + Fork/Rewind 时间线回溯**：
 
 <ChatAnnotateRewindDemo lang="zh" />
 
@@ -199,10 +199,10 @@ orca skills update --all
 
 当并行会话和定时 Bot 同时运转时，靠人工逐个翻项目卡片会迅速失控。用好这三层汇总与 Bot 机制：
 
-1. **Agents Sidebar Feed & 实验性 Activity Inbox**：
+1. **Agents Sidebar Feed & 实验性 Activity Inbox**（完整用法见 [Native Chat、Activity 收件箱与 Agents Feed](/zh/docs/advanced/native-chat-and-inbox)）：
    - 在左侧 **Agents** 动态流中按 **`Cmd/Ctrl + F`** 即时按仓库/状态过滤会话，并可用 **`Cmd/Ctrl + Click`** 多选批量处理；
    - 前往 **`Settings → Experimental → Activity Center`** 开启集中式 **Activity Inbox**，把需要你拍板的审批、完成通知与告警汇聚到统一收件箱。
-2. **创建与管理 Orca Bots**：在侧边栏 **Bots** 区域点击 `+`（若未显示，在 `Settings → Bots → Enable bots` 开启），可从 **24 套内置模板创建（`Browse templates`）** 或 **从零创建（`Start from scratch`）**：
+2. **创建与管理 Orca Bots**（Slack/GitHub/Linear/Google/Webhook 连接器、跨机协作与 OpenClaw/Hermes 导入深挖见 [Orca Bots：从 Slack 工单到 Worktree 交付](/zh/docs/advanced/bots)）：在侧边栏 **Bots** 区域点击 `+`（若未显示，在 `Settings → Bots → Enable bots` 开启），可从 **24 套内置模板创建（`Browse templates`）** 或 **从零创建（`Start from scratch`）**：
    - **文件夹即记忆（Markdown 原生可读可改）**：每个 Bot 独占所在主机的一个文件夹，包含 **`SOUL.md`**（人设与行为准则）和 **`MEMORY.md`**（跨会话持久记忆；夜间空闲且有新对话时由 `Memory upkeep` 自动整理，支持 Undo 回退；工作日每 4 小时 `Look around` 只读巡检生成建议）。
    - **Bot Home 五段式任务看板 + 任务转交（`v1.4.291`）**：在 **`Needs you`** / **`In progress`** / **`Planned`** / **`Closed`** / **`Automations`** 中处理事项，并支持将 Bot 任务条目 **Handoff / Reassign（转交或重新指派）** 给其他执行者或升级回人工。
    - **Bot Worktree 自动清理（`v1.4.288`）**：后台任务结束后，Orca 会**自动清理已完成的 Bot 临时 Worktree**，不再长期堆积僵尸分支目录。
@@ -262,13 +262,13 @@ cd my-panel && orca plugin dev watch
 
 <Cards>
   <Card
-    title="上一篇：代码审查与交付闭环"
-    description="掌握 Annotate AI Diff 批量返修、HTML/MD 直开与多仓 PR 汇总。"
-    href="/zh/docs/core/diff-and-review"
+    title="上一篇：Native Chat、Activity 收件箱与 Agents Feed"
+    description="按 Agent 选 Chat/CLI、/btw、Activity Center 与通知策略。"
+    href="/zh/docs/advanced/native-chat-and-inbox"
   />
   <Card
-    title="下一篇：WSL 2.0、远程开发与手机协同"
-    description="启用 Windows WSL 2.0 原生宿主、配置 orca serve，并用 Orca Mobile 在手机端改文件、批注 Diff 与远程更新。"
-    href="/zh/docs/advanced/remote-and-mobile"
+    title="下一篇：Orca Bots 从 Slack 工单到 Worktree 交付"
+    description="配置 Slack/GitHub/Linear/Google/Webhook 连接器、OpenClaw/Hermes 导入与 Who can ask 安全边界。"
+    href="/zh/docs/advanced/bots"
   />
 </Cards>

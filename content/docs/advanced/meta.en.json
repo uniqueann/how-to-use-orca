@@ -1,4 +1,9 @@
 {
   "title": "Advanced",
-  "pages": ["design-cli-and-bots", "remote-and-mobile"]
+  "pages": [
+    "native-chat-and-inbox",
+    "design-cli-and-bots",
+    "bots",
+    "remote-and-mobile"
+  ]
 }

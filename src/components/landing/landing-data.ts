@@ -58,23 +58,23 @@ export function getLearningPaths(lang: LandingLocale): LearningPathItem[] {
     },
     {
       id: 'daily',
-      badge: isZh ? '第 4–7 篇 · 日常高频' : 'Docs 4–7 · Daily Workflow',
+      badge: isZh ? '第 4–8 篇 · 日常高频' : 'Docs 4–8 · Daily Workflow',
       title: isZh
-        ? 'Worktree、orca.yaml 多仓与 Diff 闭环'
-        : 'Worktrees, orca.yaml Multi-Repo & Diffs',
+        ? 'Worktree、orca.yaml 多仓、Git Graph 与 Diff'
+        : 'Worktrees, orca.yaml Multi-Repo & Git Graph',
       description: isZh
-        ? '用 orca.yaml、.worktreeinclude 与 Secrets 零落盘注入根治 4 大深坑，开启 Multi-Repo 多仓任务联动与统一 PR 汇总（2/3 PRs），并用胶囊标签页与行级 AI Diff 批注审阅。'
-        : 'Solve the 4 worktree pitfalls via orca.yaml, .worktreeinclude & zero-disk Secrets, run Multi-Repo Task Folders (2/3 PRs rollup), and review with Pill Tabs & AI Diff.',
+        ? '用 orca.yaml、.worktreeinclude 与 Secrets 零落盘注入根治 4 大深坑，开启 Multi-Repo 多仓任务联动与统一 PR 汇总（2/3 PRs），并用内置编辑器、Git Graph、胶囊标签页与行级 AI Diff 批注审阅。'
+        : 'Solve the 4 worktree pitfalls via orca.yaml, .worktreeinclude & zero-disk Secrets, run Multi-Repo Task Folders (2/3 PRs), and review via Git Graph, Pill Tabs & AI Diff.',
       topics: isZh
         ? [
             'Worktree 4 大深坑与极速清理',
             'orca.yaml、零落盘密钥与 Multi-Repo',
-            '胶囊标签页、隐藏侧栏与 AI Diff 批注',
+            '内置编辑器、Git Graph 与 AI Diff 批注',
           ]
         : [
             '4 worktree pitfalls & fast removal',
             'orca.yaml, Secrets & Multi-Repo Folders',
-            'Pill Tabs, Auto-hide Rail & AI Diff',
+            'Built-in Editor, Git Graph & AI Diff',
           ],
       href: `/${lang}/docs/core/worktrees-and-pitfalls`,
       cta: isZh ? '进入日常核心篇' : 'Open Daily Workflow',
@@ -83,26 +83,26 @@ export function getLearningPaths(lang: LandingLocale): LearningPathItem[] {
     {
       id: 'advanced',
       badge: isZh
-        ? '第 8–12 篇 · 高阶、剧本与更新雷达'
-        : 'Docs 8–12 · Advanced, Playbooks & Radar',
+        ? '第 9–15 篇 · 高阶、Bots、剧本与更新雷达'
+        : 'Docs 9–15 · Advanced, Bots, Playbooks & Radar',
       title: isZh
-        ? 'Design Mode、Chat 回溯与更新雷达'
-        : 'Design Mode, Chat Rewind & Radar',
+        ? 'Native Chat、Design Mode、Bots 与更新雷达'
+        : 'Native Chat, Design Mode, Bots & Radar',
       description: isZh
-        ? '用内置浏览器抓取 DOM + Chat 批注/分叉/回滚闭环迭代，通过 orca CLI、Bots、WSL 2.0 与手机端协同，配合 4 大实战剧本、v1.4.286–294 更新雷达与速查隐私手册落地。'
-        : 'Iterate with Design Mode DOM capture & Chat Annotate/Fork/Rewind, scale with orca CLI, Bots, WSL 2.0 & Mobile, plus 4 Playbooks, v1.4.286–294 Radar & Cheat Sheet.',
+        ? '用 Native Chat 批注/分叉/回滚、Activity 收件箱与 Design Mode 闭环迭代，通过 orca CLI、Orca Bots（Slack → Worktree）、WSL 2.0 与手机端协同，配合 4 大实战剧本、v1.4.286–294 更新雷达与速查落地。'
+        : 'Iterate with Native Chat Fork/Rewind, Activity Inbox & Design Mode, scale with orca CLI, Bots (Slack → Worktree), WSL 2.0 & Mobile, plus 4 Playbooks, v1.4.286–294 Radar & Cheat Sheet.',
       topics: isZh
         ? [
-            'Design Mode (A/G/D) + Chat 分叉回滚',
-            'orca CLI、Bots、WSL 2.0 与手机端',
-            '4 大实战剧本 · 更新雷达 · 隐私速查',
+            'Native Chat 分叉回滚 & Activity 收件箱',
+            'Design Mode (A/G/D)、CLI 与 Orca Bots',
+            'WSL 2.0 · 4 大剧本 · 更新雷达 · 速查',
           ]
         : [
-            'Design Mode + Chat Fork & Rewind',
-            'orca CLI, Bots, WSL 2.0 & Mobile',
-            '4 Playbooks · What’s New · Cheat Sheet',
+            'Native Chat Fork/Rewind & Activity Inbox',
+            'Design Mode, orca CLI & Orca Bots',
+            'WSL 2.0 · 4 Playbooks · Radar · Cheat Sheet',
           ],
-      href: `/${lang}/docs/advanced/design-cli-and-bots`,
+      href: `/${lang}/docs/advanced/native-chat-and-inbox`,
       cta: isZh ? '探索高阶与更新雷达' : 'Explore Advanced & Radar',
       tone: 'amber',
     },

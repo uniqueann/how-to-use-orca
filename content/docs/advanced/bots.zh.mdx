@@ -1,0 +1,174 @@
+---
+title: Orca Bots：从 Slack 工单到 Worktree 交付
+description: 创建、连接、恢复与保护 Orca Bots：人设与记忆、Items Board（含 v1.4.291 转交与 v1.4.287 评论附图）、Slack/GitHub/Linear/Google/Webhook 连接器、自动清理与安全边界。
+icon: Bot
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 14 分钟
+level: advanced
+---
+
+## 🎯 本节目标
+
+Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民：它有自己的名字、记忆和收件箱，可以从 Slack、GitHub、Linear、Gmail 或任意 Webhook 接收工作，在你指定的电脑上使用你已有的 Agent 订阅执行，最后把结果交回一个可审查的 Git Worktree。
+
+学完本节你将能够：
+
+- 理解 Bot 的运行模型：**运行在你的电脑上、使用你的凭据与额度、产出可审查的 Worktree**；
+- 从 **24 套内置模板** 或零创建一个 Bot，掌握 `SOUL.md`、`MEMORY.md` 与 Items Board（含 **`v1.4.291` 任务转交/重新指派** 与 **`v1.4.287` 评论附图**）；
+- 配置 Slack / GitHub / Linear / Google / Webhooks 与 Composio 应用，让团队在常用工具里直接派活；
+- 使用跨电脑 Group、Bot 间 `@mention` 交接、中断恢复与 **`v1.4.288` 自动清理已完成专属 Worktree**；
+- 从 OpenClaw / Hermes 导入现有 Bot，并正确设置 `Who can ask`、权限模式与密钥边界。
+
+---
+
+## 📋 前置条件
+
+- 已安装 Orca（`v1.4.294`），并能运行至少一个 Bot 支持的 Agent：**Claude Code、Codex、Cursor、GitHub Copilot、Antigravity (`agy`)、DeepSeek Harness、Hermes、Qwen Code、Kiro、Kimi Code、Auggie、Gemini CLI、Kilo Code、MiMo Code、Factory Droid、Goose** 等（以你所用版本的实际列表为准）。
+- 如需接入 **Slack / GitHub / Linear / Webhooks**：先登录 Orca 账号（这些入口经由 Orca Cloud 中继，本机不需要暴露公网端口）。
+- 如需接入 **Google（Gmail / Calendar / Drive / Docs / Sheets）**：使用你自己创建的 Google Cloud 应用，登录凭据保存在本机钥匙串，直连 Google，不经过 Orca Cloud。
+- 一台可以常开的电脑。Bot 实际运行在你指定的主机上，**MacBook 合盖休眠仍会离线**。
+
+---
+
+## 🛠️ 分步实操
+
+### 1. 创建 Bot：模板、人设与记忆
+
+在侧边栏 **Bots** 区域点击 `+`（若未显示，在 `Settings → Bots → Enable bots` 开启），然后选择 **`Browse templates`** 从模板创建，或 **`Start from scratch`** 从零开始。
+
+每个 Bot 都独占所在主机的一个文件夹，核心是几个**纯 Markdown 文件**，你可以直接阅读和修改：
+
+| 文件 / 区域 | 作用 |
+| :--- | :--- |
+| **`SOUL.md`** | 它是谁、职责边界、行为准则与语气 |
+| **`MEMORY.md`** | 跨会话长期记忆；`Memory upkeep` 会在空闲时自动梳理当日对话（支持 Undo），`Look around` 会定期做只读巡检并给出建议 |
+| **Abilities** | Bot 可用的技能；从旧应用导入时，旧应用的 skills 会映射为 abilities |
+| **Automations** | 定时调度与事件触发器；**模板自带的定时规则默认处于暂停状态**，选好仓库/频道后再手动启用 |
+
+你也可以直接在 Bot 的 Chat 里描述工作方式，它会自己创建对应的 abilities 与 automations；任何会自动执行的东西都会先向你确认。
+
+---
+
+### 2. 理解 Items Board 与执行模型（含 `v1.4.287 – v1.4.291` 升级）
+
+打开 Bot 的 **Home** 标签，Items Board 按优先级组织所有工作：
+
+- **`Needs you`**：需要你拍板、审批工具调用、补登录或回答问题的阻塞项；
+- **`In progress`**：正在后台 Worktree 里执行的 worker；
+- **`Planned`** / **`Closed`**：已排期与已完成事项；
+- **`Automations`**：已挂接的定时与事件规则。
+
+几个容易忽略但很关键的执行与协同升级：
+
+- **每个工单在独立 Worktree 中运行**。从 Bot 面板点开 worker，会直接落到它自己的 Worktree，编辑器、终端和浏览器都就位。
+- **完成的专属 Bot Worktree 自动清理（`v1.4.288+`）**：后台任务圆满结束后，Orca 会自动清理不再使用的临时 Bot 专属 Worktree，无需反复手动 `git worktree remove`。
+- **任务项转交 / 重新指派（`v1.4.291+`）**：在 Items Board 中可以把任意 Bot 任务项直接 **转交（Handoff）或重新指派（Reassign）给另一个 Bot 或指派回你自己**，也可以在群里 `@` 同组另一个 Bot 接力（「一个 Bot 复现、另一个 Bot 修复」）。
+- **工单评论支持附带图片（`v1.4.287+`）**：在 Bot 任务项评论或 `Needs you` 回复中可以直接附加截图/图片，方便把报错界面或设计稿丢给后台 Worker。
+- **Group 可以跨电脑**：同一组里可以包含来自不同主机的 Bot（`v1.4.271` 起）。
+- **中断可恢复**：usage limit、账号切换、崩溃或 Orca 重启后，Bot 可以继续之前的对话；开启 **`Resume work on restart`** 后，终端 worker 也能回到保存的会话。
+
+---
+
+### 3. 连接器矩阵：让团队在常用工具里派活
+
+打开 Bot 的 **Connectors** 标签，点击 **`Add a connector`**。Slack / GitHub / Linear 卡片上会显示 **`How to ask`**，明确告诉你该如何呼叫这个 Bot。
+
+| 入口 | 怎么问 | Bot 以谁的身份行动 | 经由 |
+| :--- | :--- | :--- | :--- |
+| **Slack** | 频道里 `@bot-name`，或直接私信 | Bot 自己的 Slack App | Orca Cloud |
+| **GitHub** | 在 Issue / PR 中 `@bot` | 被问到的回复用 Orca App；其他评论、评审、推送用**你的** GitHub 账号 | Orca Cloud |
+| **Linear** | `@Orca <handle>`，或加上 `bot:<handle>` 标签 | 被问到的回复用 Orca App；其他操作（改状态、指派、关闭）用**你的**账号 | Orca Cloud |
+| **Google** | 不是提问入口；在新邮件 / 会议开始时触发自动化 | 以**你**的身份使用 Gmail、Calendar、Drive、Docs、Sheets | 本机直连 Google |
+| **Webhooks** | 任意脚本向 Bot 的 URL 发一个请求 | 只启动自动化，没有独立身份 | Orca Cloud |
+
+除了上面这些「入口」，Bot 还可以通过 MCP servers 与 Composio 在你的其他工具里行动：**Sentry、Vercel、Notion、Datadog、PostHog、Supabase、Stripe、Atlassian、HubSpot**，以及 **ClickUp、Airtable、Todoist、Zapier、Granola、Intercom**（部分服务无需 Composio 账号即可直连）。
+
+<Callout type="info" title="谁在提问，会被标注出来">
+当 Orca 能判断请求来自你以外的人时，它会在新建的 Linear 评论、Gmail 草稿、日历事件描述或 Docs 评论里加上类似 `asked by Maya via Scout` 的说明。草稿被发送时会保留这行，除非有人编辑掉。
+</Callout>
+
+---
+
+### 4. 从 OpenClaw / Hermes 导入现有 Bot
+
+如果你已经在 OpenClaw、Hermes 或其他 Bot 应用里养了一个 Bot，可以把它的人设、记忆、能力和调度迁移过来：
+
+1. 在 **Bots** 区域点击 `+` → **`New bot`** → **`Import from another app…`**；
+2. Orca 会扫描本机支持的 Bot 应用并列出结果；如果没找到，选择 **`Another app…`**，按提示让旧 Bot 把文件复制到一个文件夹，再把这个文件夹交给 Orca；
+3. 新 Bot 会先展示一份计划，分为 **Comes over**（人设→soul、关于你的事实→memory、abilities、schedules→automations）、**Changes**（例如旧聊天应用的结果改投到 Orca Chat）与 **Stays behind**（不支持的聊天应用、聊天历史、模型设置、旧应用自带能力、密钥与登录）；
+4. 确认后才会真正创建。**导入的 automations 默认暂停**，请先在旧应用里关掉旧 Bot，再让新 Bot 启用，避免同一个任务跑两遍。
+
+<Callout type="warn" title="密钥不会自动跟过来">
+导入器会尽力跳过 key、login、session 文件和看起来像密钥的行，但这是 best-effort，不保证万无一失。导入前请先清理旧 Bot 回复与导出文件夹中的 token；导入后按提示重新登录每个服务。
+</Callout>
+
+---
+
+### 5. 安全边界：Who can ask、权限与数据位置
+
+Bot 以**你的身份**、**你的文件**、**你的 Agent 额度**工作。把入口开放给同事之前，先读完这一节。
+
+- **`Who can ask`**：默认只有你能唤醒 Bot。一旦加入 Slack 同事，对方就能在你本机的文件、Git 凭据和 Agent 额度上执行任务——只加你放心交出键盘的人。添加人之后，面板还会显示 **`What it can reach`**。
+- **权限模式**：Bot 的对话和普通 Orca Chat 一样，支持 `Ask for approval`、`Accept edits`、`Approve for me`、`Full access`（具体取决于 Agent）。新 Bot 默认继承你的 Chat 权限设置，而 Orca 的默认值是 `Full access`。
+- **对外可达或读取外部内容的 Bot**：请改为 **`Ask for approval`**。在 Codex 下这意味着在批准前只读；已经打开的对话会保留自己的权限模式。
+- **数据位置**：`SOUL.md`、`MEMORY.md`、abilities 和聊天记录都保存在 Bot 所在的那台电脑上；Slack / GitHub / Linear / Webhook 经 Orca Cloud 中继（本机休眠时请求最多暂存 1 天，Webhook 请求体保留最多 7 天）；Google 凭据留在本机钥匙串，直连 Google。
+- **关闭 Bot**：`Settings → Bots` 里关闭只会隐藏 Bot 并停止新消息与新自动化，文件夹、记忆和聊天都还在。
+
+<Callout type="error" title="事件自动化独立于 Who can ask">
+`Event automations`（例如「当 `#eng` 有新消息时触发」）不受 `Who can ask` 限制：频道里任何人的消息都可能触发规则，外部邮件 / Issue 内容还可能携带诱导性提示词。请限制触发频道与触发人，把 Bot 权限改为 `Ask for approval`，并按最小权限原则关闭不需要的 Google / MCP 连接器。
+</Callout>
+
+---
+
+## ⚠️ 常见错误与避坑
+
+<Callout type="error" title="1. 电脑合盖休眠后，Slack 喊 Bot 没反应或 Webhook 没触发">
+**原因**：Bot 实际运行在你指定的某一台电脑上；`Keep computer awake` 可以阻止桌面空闲休眠，但 **MacBook 合盖仍会进入系统休眠**。Orca Cloud 会暂存未投递消息最多 24 小时，但实时响应需要宿主在线。  
+**解决**：把需要 7×24 待命的 Bot 部署到常开的 Mac mini、Linux 主机，或云端配合 `orca serve` 运行。
+</Callout>
+
+<Callout type="warn" title="2. 把 Bot 当成「云端服务」开放给团队">
+**风险**：Bot 不是托管的 SaaS。它跑在你的电脑上，用的是你的文件、Git 凭据、登录态和模型额度。团队成员在 Slack 里问一句，等于在使用你的键盘。  
+**修复**：只把 `Who can ask` 开放给信任的人；对外 Bot 一律使用 `Ask for approval`；敏感仓库/生产凭据不要放在 Bot 可访问的目录。
+</Callout>
+
+<Callout type="warn" title="3. 旧 Bot 还在跑，就把导入的 automations 打开了">
+**原因**：导入的调度默认是暂停的，但如果你手动启用时旧应用仍在运行，同一个任务会被执行两次（可能重复发消息、重复开 PR）。  
+**修复**：先在旧应用里停用旧 Bot，再让新 Bot 开启对应 automation；如果有冲突，新 Bot 会提示哪个任务会重复。
+</Callout>
+
+<Callout type="warn" title="4. 导入时把旧 Bot 的密钥原文贴进聊天">
+**原因**：导入器的密钥过滤是 best-effort，不能保证识别所有格式。  
+**修复**：导入前从旧 Bot 的回复和导出文件夹里删除 token / 密码；导入后在 Orca 中重新登录每个服务。
+</Callout>
+
+---
+
+## ✅ 实操检查与下一步
+
+<InteractiveChecklist
+  docId="bots"
+  lang="zh"
+  items={[
+    "创建一个本地测试 Bot，检查其文件夹中的 SOUL.md 与 MEMORY.md",
+    "在 Who can ask 中确认只有你或信任的人，并把对外 Bot 权限改为 Ask for approval",
+    "连接一个 Slack 频道或 Linear 项目并提一个只读问题，确认回复能回到原线程",
+    "在 Needs you 中完成一次审批（可尝试 v1.4.287 评论附图或 v1.4.291 转交/重新指派），并查看自动清理后的 Worktree",
+    "触发一次 usage limit 或重启 Orca，确认 Bot 能恢复会话（配合 Resume work on restart）",
+    "如果使用 OpenClaw / Hermes，导入一个旧 Bot 并确认导入的 automations 默认处于暂停状态"
+  ]}
+/>
+
+<Cards>
+  <Card
+    title="上一篇：Design Mode、Structured Chat、CLI 与 Bots"
+    description="用 Design Mode 点选修 UI，用 CLI 与 Orchestration 编排 Agent，并管理 MCP 与技能包。"
+    href="/zh/docs/advanced/design-cli-and-bots"
+  />
+  <Card
+    title="下一篇：WSL 2.0、远程开发与手机协同"
+    description="开启 Windows WSL 2.0 原生宿主、用 orca serve 常驻运行 Bot，并在手机端实时审批与改文件。"
+    href="/zh/docs/advanced/remote-and-mobile"
+  />
+</Cards>
