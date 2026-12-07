@@ -1,46 +1,54 @@
 ---
-title: Remote Compute Modes & Orca Mobile Companion
-description: Compare Local, SSH, Remote Orca Server, and Cloud VM compute modes, and use Orca Mobile (iOS & Android dev.orca.app) to monitor multi-host agents and unblock worktrees on the go.
+title: WSL 2.0, Remote Compute & Orca Mobile
+description: Run native Linux speeds on Windows with WSL 2.0 Hosts (GA in v1.4.292), compare Local/SSH/orca serve/Cloud VM modes, and use Orca Mobile (dev.orca.app) for file editing/upload, remote project creation, inline diff comments, and host updates.
 icon: Smartphone
-orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
-readingTime: 10 min
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 12 min
 level: advanced
 ---
 
 ## 🎯 Goal
 
-When your laptop goes to sleep, heavy builds starve local RAM, or an agent stalls waiting for a single confirmation while you step away from your desk, single-machine workflows break down.
+When your laptop goes to sleep, Windows `/mnt/c/` disk I/O bottlenecks Git, or an agent waits on one review comment while you are away from your desk, single-machine local workflows stall.
 
 By the end of this guide, you will:
-- Choose accurately between Orca's **4 compute modes** (**Local**, **SSH target**, **Remote Orca Server**, and **Cloud VM**);
-- Run a persistent remote runtime via desktop sharing or headless **`orca serve`** over Tailscale;
-- Pair **Orca Mobile** (iOS & Android `dev.orca.app`) for unified multi-host agent feeds, SSH host health alerts, file browsing, quick replies, and mobile account switching.
+- Enable **Windows WSL 2.0 Hosts** (GA and ON by default in `v1.4.292`) for native Linux Git, file, and terminal speed plus remote/mobile visibility;
+- Choose accurately between **Local**, **WSL 2.0**, **SSH target**, **Remote Orca Server (`orca serve`)**, and **Cloud VM (`orca.yaml`)** modes;
+- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.294`): **search, edit, upload, and share files**, **clone or create projects on a paired computer**, post **inline diff comments (`v1.4.281`)**, run **remote CLI/Orca updates from `Edit computer`**, and rely on **browser sign-in fallback**, **session tab sidebar**, **auto-redial**, and **`v1.4.293` Android typing/delete fixes**.
 
 ---
 
 ## 📋 Prerequisites
 
-- Orca installed and up to date on your desktop (and on your remote host if using Remote Orca Server).
-- Your own hardware or cloud provider account for remote compute (**Orca does not sell or host managed VPS infrastructure**—all remote/cloud modes are BYO).
+- Orca desktop updated to `v1.4.294` (and on your remote host if running `Remote Orca Server`).
+- On Windows with WSL: verify your distro is **WSL 2** (`wsl -l -v` in PowerShell).
+- Your own hardware or cloud account for remote compute (**Orca does not sell or host managed VPS infrastructure**—all compute is BYO).
 - **Tailscale** (or WireGuard / trusted LAN) connecting your devices—never expose Orca's port directly to the public internet.
 - **Orca Mobile** installed on iOS (App Store) or Android (Google Play / APK `dev.orca.app`).
 
 <Callout type="info" title="BYO Machines & Cloud — Not a Managed VPS">
-Orca never locks you into hosted VMs. SSH targets, Remote Orca Servers, and `orca.yaml` Cloud VM recipes run strictly on servers, containers, or cloud sandboxes you own and bill directly.
+Orca never locks you into hosted VMs. WSL 2.0 hosts, SSH targets, Remote Orca Servers, and `orca.yaml` Cloud VM recipes run strictly on machines, containers, or sandboxes you own and control.
 </Callout>
 
 ---
 
 ## 🛠️ Step-by-Step
 
-### 1. Comparing Orca's 4 Compute Modes
+### 1. Windows WSL 2.0 Hosts (GA in `v1.4.292`) & Compute Mode Matrix
 
-When creating a worktree, the **`Run on`** picker lets you mix and match four execution modes inside a single Orca window:
+In **`v1.4.292`**, **WSL 2.0 Hosts** graduated to GA and are **enabled by default**:
+
+- **Where to find it**: **`Settings → Remote Orca servers → WSL distros as hosts`**.
+- **Why it transforms Windows workflows**: Keeping repositories inside your WSL 2 Linux filesystem (e.g., `~/repos/...` instead of `/mnt/c/...`) gives you **native Linux Git, file I/O, and terminal speed** without running a manual SSH server—and WSL 2 projects stay visible to remote desktop clients and Orca Mobile.
+- **WSL 2 requirement**: Only **WSL 2** distributions can run as Orca hosts. **WSL 1 distros appear in the list only as unsupported**; upgrade them first via `wsl --set-version <distro> 2`.
+
+When creating a worktree, the **`Run on`** picker lets you combine all five execution models in one window:
 
 | Compute Mode | Where Files & Agents Live | Runtime Owner | Machine / Billing | Best For |
 | :--- | :--- | :--- | :--- | :--- |
-| **Local desktop** | Your laptop or desktop | Local desktop app | You | Day-to-day coding, instant feedback |
+| **Local desktop** | Your macOS / Linux / Windows desktop | Local desktop app | You | Day-to-day coding, instant feedback |
+| **WSL 2.0 Host (Windows GA)** | Inside a local WSL 2 Linux distro | Local Orca driving native WSL 2 host | Your Windows PC | Native Linux Git/build speed on Windows + mobile/remote visibility |
 | **SSH target** | Remote SSH box | Laptop Orca drives remote checkout | Your VPS / Mac mini / GPU server | Offloading builds/GPUs while keeping VS Code Remote-SSH & local UI |
 | **Remote Orca Server** | Always-on host running Orca desktop or `orca serve` | **Server owns repos, terminals & sessions** | Your Mac mini / Linux box / VPS | Laptop-sleep survival, multi-client handoff, mobile & 24/7 Bots |
 | **Cloud VM (per-workspace)** | Ephemeral VM/sandbox/Docker per worktree | Server pairing or SSH | Your Vercel Sandbox / Fly / Modal / Docker | Clean task-scoped sandboxes configured via `orca.yaml` |
@@ -103,36 +111,38 @@ When creating a worktree, the **`Run on`** picker lets you mix and match four ex
 
 ---
 
-### 3. Pairing & Operating Orca Mobile
+### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.294`)
 
 <Steps>
   <Step>
     #### Install iOS or Android (`dev.orca.app`)
 
     - **iOS**: Install from the App Store.
-    - **Android**: Install from Google Play or download the official APK (**`dev.orca.app`**) using a full browser like Chrome.
+    - **Android**: Install from Google Play or download the official APK (**`dev.orca.app`**) using Chrome (`v1.4.293` includes key **Android typing and backspace/delete input fixes**).
     - **Legacy Android package warning**: If you installed an older legacy Android package, **it cannot upgrade in place**—install `dev.orca.app` separately. (On Samsung Galaxy, temporarily toggle off `Settings → Security and privacy → Auto Blocker` while installing, then turn it right back on.)
 
   </Step>
   <Step>
-    #### Pair End-to-End with Desktop or `orca serve`
+    #### Pair End-to-End, Use Browser Sign-In Fallback & Auto-Redial
 
-    - **Desktop pairing**: Open the account/status menu on desktop to display a one-time QR pairing code (valid for **10 minutes**). Prefer **Orca Relay** when moving across networks (requires Orca account sign-in; still end-to-end token authenticated).
+    - **Desktop / WSL 2.0 pairing**: Open the account/status menu on desktop to display a one-time QR pairing code (valid for **10 minutes**). Prefer **Orca Relay** when moving across networks (requires Orca account sign-in; still end-to-end token authenticated). If an embedded sign-in view gets stuck on mobile, switch to the **browser sign-in fallback** to finish authentication cleanly.
     - **Headless server mobile pairing**:
     ```bash
     orca serve --pairing-address 100.64.1.20 --mobile-pairing
     ```
     Scan the terminal QR code or paste the link inside **Orca Mobile → Pair**.
-    - **Switching between LAN and Tailscale**: Never re-pair when your IP changes—open the host card's `⋯` menu (or long-press) → **`Edit host`** and update the address while preserving your pairing token.
+    - **Auto-redial & switching endpoints (`Edit host`)**: Orca Mobile uses **auto-redial** to recover seamlessly across Wi-Fi/cellular handoffs. When changing from home LAN IP to Tailscale `100.x.y.z`, open the host card's `⋯ → Edit host` and update the address without re-pairing.
 
   </Step>
   <Step>
-    #### Unblock Worktrees from Your Phone
+    #### Mobile Files, Remote Repo Creation, Inline Diff Comments & Remote Updates
 
-    Once paired, Orca Mobile acts as a multi-host remote console:
-    - **Unified Agents feed**: Monitor every connected desktop and Remote Orca Server in one list with live `working` / `done` / `waiting on input` states. Worktrees backed by **SSH targets** display the exact same **SSH host health badge** as desktop so dropped machines stand out immediately.
-    - **Chat UI vs. Raw Terminal**: Long-press any session tab to flip between clean **Chat UI** (with Markdown, Mermaid diagrams, and approval buttons) and **Terminal** (accessory row with `Tab`, `Shift+Tab`, `Shift/Ctrl/Alt` latches, Smart rail, dictation, and photo upload).
-    - **Files, Source Control & Account Hot-Swap**: Browse deeply nested workspace trees, preview audio/video, commit small fixes in Source Control, run synced Quick Commands, and switch active Codex/Claude accounts (including spending earned **Codex reset credits**) from the mobile Accounts screen.
+    Once paired, Orca Mobile acts as a complete multi-host remote cockpit:
+    - **Unified Agents feed & Session Tab Sidebar**: Monitor desktops, WSL 2.0 hosts, `orca serve` machines, and **SSH health badges** in one list, and jump across open Chat UI, Terminal, and file views using the **session tab sidebar**.
+    - **File Search, Edit, Upload & Share**: Search nested project trees, edit and save text files right on your phone, **upload** images or files into a workspace, and **share** outputs cleanly.
+    - **Clone or Create Projects Remotely**: Start a new repository clone or fresh project directly on any paired computer without sitting at your desk.
+    - **Inline Diff Comments (`v1.4.281`)**: Inspect diffs in mobile Source Control and leave **inline review comments** directly on changed lines to bounce fixes back to your agent.
+    - **Remote CLI / Orca Updates via `Edit computer` & Account Hot-Swap**: Open **`Edit computer`** on a paired host to trigger remote **Orca or agent CLI updates** right from mobile, and swap active Codex/Claude accounts (including spending **Codex reset credits**) from the Accounts view.
 
   </Step>
 </Steps>
@@ -141,44 +151,55 @@ When creating a worktree, the **`Run on`** picker lets you mix and match four ex
 
 ## ⚠️ Common Pitfalls
 
-<Callout type="warn" title="1. Remote Client Stays Disconnected After Starting `orca serve`">
+<Callout type="warn" title="1. WSL Distro Shows Up in the List but Won't Run as an Orca Host">
+**Cause**: **WSL 1** distributions appear in the picker as listed-only and are unsupported as hosts.  
+**Fix**: Check `wsl -l -v` in Windows Terminal, upgrade with `wsl --set-version <distro> 2`, and store repos inside the WSL 2 Linux filesystem (e.g. `~/repos/`) rather than `/mnt/c/`.
+</Callout>
+
+<Callout type="warn" title="2. Remote Client Stays Disconnected After Starting orca serve">
 **Cause**: Launching `orca serve` without `--pairing-address`—or passing `127.0.0.1` / `0.0.0.0`—advertises an unreachable address to clients.  
 **Fix**: Restart with a reachable Tailscale IP or hostname (`orca serve --pairing-address <tailscale-ip-or-host>`), ensure the server is awake, and never run desktop sharing + `orca serve` simultaneously on the same profile.
 </Callout>
 
-<Callout type="error" title="2. Android APK Fails to Upgrade Over an Older Build">
+<Callout type="error" title="3. Android APK Fails to Upgrade Over an Older Build">
 **Cause**: The current Android release uses package ID **`dev.orca.app`**, which cannot update over the legacy package in place.  
 **Fix**: Download and install `dev.orca.app` as a fresh app, then re-pair your hosts. If tapping the APK link inside Discord or GitHub fails, choose **Open in Chrome** first.
 </Callout>
 
-<Callout type="warn" title="3. `orca.yaml` Recipe Missing From the `Run on` Dropdown">
+<Callout type="warn" title="4. orca.yaml Recipe Missing From the Run on Dropdown">
 **Cause**: `Create Worktree` inspects `environmentRecipes` in the repository's **primary checkout**, ignoring recipes that exist only on feature branches.  
 **Fix**: Validate on your branch with `orca vm recipe doctor <recipe-id> --provision`, then merge `orca.yaml` to the primary branch.
 </Callout>
 
-<Callout type="info" title="4. Mobile Reports Protocol Version Mismatch">
+<Callout type="info" title="5. Mobile Reports Protocol Version Mismatch">
 **Cause**: Desktop/server and mobile communicate over a versioned pairing protocol; if either side lags behind, Orca blocks the host cleanly.  
-**Fix**: Update both Orca desktop/server and Orca Mobile (on supported computers you can even trigger host updates from mobile via `Edit computer → Updates`), then refresh the connection.
+**Fix**: Update both Orca desktop/server and Orca Mobile—on supported paired machines you can trigger Orca/CLI updates directly from mobile via **`Edit computer`**, then refresh the connection.
 </Callout>
 
 ---
 
 ## ✅ Checklist & Next Steps
 
-- [ ] You know when to choose `SSH target` vs. `Remote Orca Server` vs. `Cloud VM (orca.yaml)`;
-- [ ] You verified `orca serve` advertises a reachable Tailscale/LAN IP rather than `127.0.0.1`;
-- [ ] You paired Orca Mobile (`dev.orca.app` on Android or iOS App Store) and inspected the unified `working`/`done`/`waiting` feed and SSH health badges;
-- [ ] You know how to use `Edit host` to switch endpoints between home LAN and Tailscale without re-pairing.
+<InteractiveChecklist
+  docId="remote-and-mobile"
+  lang="en"
+  items={[
+    "Know when to use Local, Windows WSL 2.0 Host (WSL 2 required; WSL 1 unsupported), SSH, Remote Orca Server, or Cloud VM",
+    "Verified headless orca serve uses a reachable Tailscale/LAN --pairing-address instead of 127.0.0.1",
+    "Paired Orca Mobile (iOS or Android dev.orca.app) and tested file search/edit/upload, remote project creation, or inline diff comments",
+    "Know how to swap endpoints via Edit host without re-pairing and trigger remote host updates via Edit computer"
+  ]}
+/>
 
 <Cards>
   <Card
-    title="Previous: Design Mode, Orca CLI & Bots"
-    description="Bridge live Chromium previews, CLI orchestration, MCP tools, and 24/7 Orca Bots."
+    title="Previous: Design Mode, Structured Chat, CLI & Bots"
+    description="Bridge Chromium previews, Chat Image Annotate & Fork/Rewind, Activity Inbox, and 24/7 Orca Bots."
     href="/en/docs/advanced/design-cli-and-bots"
   />
   <Card
-    title="Next: 4 Real-World Playbooks"
-    description="Step-by-step SOPs for 3-agent races, Writer+Reviewer loops, UI fixes, and mobile approvals."
+    title="Next: Five Real-World Orca Playbooks"
+    description="Copy-paste SOPs including Multi-Repo Fullstack Tasks, Fork/Rewind exploration, 3-agent races, and mobile approvals."
     href="/en/docs/recipes/real-world-playbooks"
   />
 </Cards>

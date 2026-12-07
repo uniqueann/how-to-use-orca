@@ -1,18 +1,18 @@
 ---
-title: Splits, Keyboard Navigation & Multi-Worktree Flow
-description: Organize Ghostty-styled terminal splits, editor tabs, and per-worktree browser tabs—and navigate 10+ concurrent worktrees at keyboard speed with Cmd/Ctrl-P, Cmd/Ctrl-J, the + Omnibox, and Session Restore.
+title: Splits, Pill Tabs & Multi-Worktree Navigation
+description: Organize Ghostty-styled splits, v1.4.292 rounded pill tabs with sharper active-split focus, auto-hiding App Rail, Minimal vs PR-focused cards, Agents sidebar filtering/multi-select, Experimental Activity Center, and Cmd/Ctrl-P / Cmd/Ctrl-J / + Omnibox.
 icon: LayoutGrid
-orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
-readingTime: 7 min
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 8 min
 level: daily
 ---
 
 ## 🎯 Goal
 
-- Master Orca's per-worktree workspace layout: **Ghostty-styled terminal splits**, **editor tabs**, and **per-worktree Chromium browser tabs**.
-- Move effortlessly across files, tabs, and workspaces using **Quick Open (`Cmd/Ctrl-P`)**, **Jump Palette (`Cmd/Ctrl-J`)**, the **New-tab Omnibox (`+`)**, and **Session Restore**.
-- Adopt clean operational habits to juggle **10+ concurrent worktrees** without losing context or spawning duplicate tabs.
+- Master Orca's per-worktree container model: **Ghostty-styled terminal splits**, **editor tabs**, and **per-worktree Chromium browser tabs**—upgraded with **`v1.4.292` rounded pill tabs** and clearer active-split focus.
+- Customize workspace density with the **auto-hiding App Rail** (`v1.4.292`), **Minimal vs PR-focused workspace card styles** (`v1.4.288`), **Agents Sidebar Feed** (`Cmd/Ctrl+F` filter + `Cmd/Ctrl+Click` multi-select batch actions), and **Experimental Activity Inbox**.
+- Navigate **10+ concurrent worktrees** at keyboard speed via **Quick Open (`Cmd/Ctrl-P`)**, **Jump Palette (`Cmd/Ctrl-J`)**, the **New-tab Omnibox (`+`)**, and **Session Restore**.
 
 ## 📋 Prerequisites
 
@@ -23,13 +23,14 @@ level: daily
 
 <Steps>
   <Step>
-    ### The Workspace Layout Model: Splits, Tabs & Worktree Scoping
+    ### Workspace Layout, `v1.4.292` Pill Tabs & Auto-Hiding App Rail
 
     Once you run three or more branches concurrently, mixing every terminal and browser tab into a single global bar creates instant confusion. Orca scopes every UI pane to the **active worktree**:
 
-    - **Terminal Splits (Ghostty-Styled)**: Split panes horizontally or vertically with crisp Ghostty-inspired rendering and imported Ghostty settings. A proven setup puts your CLI agent on the left and your dev server + test watcher stacked on the right.
-    - **Editor Tabs**: File buffers and diffs belong strictly to the active worktree directory—eliminating accidental edits to the wrong branch's copy of a file.
-    - **Per-Worktree Browser Tabs**: Each worktree maintains its own embedded Chromium tabs. Switching from `feat/oauth` (`localhost:3101`) to `ui/pricing` (`localhost:3102`) switches browser context cleanly without overwriting previews.
+    - **Terminal Splits (Ghostty-Styled)**: Split panes horizontally or vertically with crisp Ghostty-inspired rendering and imported Ghostty settings (e.g., Agent on the left, Dev Server + test watcher stacked on the right).
+    - **Rounded Pill Tabs & Clearer Active-Split Focus (`v1.4.292`)**: Tabs now render as clean **rounded pill tabs** paired with stronger active-split focus styling—so when 3–4 panes share one screen, you know immediately which pane owns keyboard focus before hitting `Cmd/Ctrl-W`.
+    - **Collapsible Auto-Hide App Rail (`v1.4.292`)**: Need maximum horizontal room on a laptop display? **Right-click the far-left App Rail to toggle auto-hide (just like the macOS Dock)**—it tucks cleanly out of the way and slides back out on hover.
+    - **Per-Worktree Editor & Browser Tabs**: File buffers and embedded Chromium tabs remain strictly scoped per worktree (`feat/oauth` on `:3101` never overwrites `ui/pricing` on `:3102`).
   </Step>
 
   <Step>
@@ -47,16 +48,31 @@ level: daily
   </Step>
 
   <Step>
+    ### Taming 10+ Worktrees: Card Styles, Agents Sidebar Filter & Activity Inbox
+
+    When your sidebar grows past a handful of branches, use `v1.4.288`–`v1.4.292` workspace controls to keep signal high:
+
+    - **Minimal vs PR-Focused Workspace Card Style (`v1.4.288`)**:
+      - **`Minimal`**: Strips cards down to essential branch name + agent state when you want maximum density across 10–15 active experiments.
+      - **`PR-focused`**: Surfaces PR status, review badges, CI checks, and multi-repo `2/3 PRs` rollups inline on every worktree card while shipping.
+    - **Agents Sidebar Feed (`Cmd/Ctrl+F` + `Cmd/Ctrl+Click`)**:
+      - Press **`Cmd/Ctrl + F`** inside the **Agents** sidebar feed to filter active and completed runs by keyword instantly;
+      - Hold **`Cmd/Ctrl + Click`** to **multi-select** multiple agent entries and trigger batch actions (such as batch-archiving finished threads) in one click.
+    - **Experimental Activity Inbox**:
+      - Toggle **`Settings → Experimental → Activity Center`** to test Orca's unified Activity Inbox—collecting agent completions, PR check alerts, and Bot items into one streamlined feed.
+  </Step>
+
+  <Step>
     ### Habits for Juggling 10+ Concurrent Worktrees Without Chaos
 
     1. **Pin long-lived anchors; name short-lived branches clearly**  
        Pin 1–2 primary or multi-day worktrees to the top of the sidebar, and give active worktrees short semantic names (`fix/e2e-flaky`, `feat/stripe-webhook`) so 3 keystrokes in `Cmd/Ctrl-J` jump straight there.
     2. **Standardize a 3-Pane Split Muscle Memory**  
-       Keep Left = Agent CLI/Chat, Top-Right = Dev Server/Tests, Bottom-Right (or adjacent tab) = Diff Viewer or Embedded Chromium. Your eyes always know where status lives.
+       Keep Left = Agent CLI/Chat, Top-Right = Dev Server/Tests, Bottom-Right (or adjacent pill tab) = Diff Viewer or Embedded Chromium (with App Rail auto-hidden on smaller screens).
     3. **Default to the `+` Omnibox Instead of Spawning Blind Tabs**  
-       Not sure whether `Diff` or `http://localhost:3102` is already open? Hit `+` and type a few letters—if it is already open, Orca jumps straight to that tab without creating a duplicate.
+       Hit `+` and type a few letters—if `Diff` or `http://localhost:3102` is already open, Orca jumps straight to that tab without creating a duplicate.
     4. **Archive Merged Worktrees Daily**  
-       As soon as a PR merges, stop any dev server processes and remove the worktree (triggering `scripts.archive` to drop temporary DBs/containers) so `Cmd/Ctrl-J` stays fast and uncluttered.
+       As soon as a PR merges, stop any dev server processes and delete the worktree (`v1.4.293+` hides it immediately and runs `scripts.archive` in the background) so `Cmd/Ctrl-J` stays fast.
   </Step>
 </Steps>
 
@@ -66,25 +82,34 @@ level: daily
    Remember the boundary: **`P` = Project files in the current worktree**, **`J` = Jump across all worktrees, recents, and tabs**.
 2. **Assuming `.env.local` or generated `.source/` files are missing from Quick Open**  
    Quick Open intentionally ranks tracked repository files first and surfaces gitignored files in a second pass so build artifacts never crowd out your source code. Keep typing or scroll slightly lower to select gitignored files.
-3. **Leaving 20 finished worktrees lingering in the sidebar**  
-   Stale worktrees bloat Jump Palette search results and often leave background dev servers holding RAM and TCP ports. Clean up merged worktrees at the end of every sprint or day.
+3. **Closing the wrong split or scrolling endlessly through 15 agent rows**  
+   Glance at the `v1.4.292` active-split focus indicator before closing a pane, and press `Cmd/Ctrl+F` in the Agents sidebar instead of manually scrolling.
+4. **Leaving 20 finished worktrees lingering in the sidebar**  
+   Stale worktrees bloat Jump Palette search results and often leave background dev servers holding RAM and TCP ports. Clean up merged worktrees at the end of every day.
 
 ## ✅ Checklist & Next Steps
 
-- [ ] Used `Cmd/Ctrl-P` with path-segment matching inside an active worktree and spotted second-pass gitignored results.
-- [ ] Jumped cleanly across two different worktrees via `Cmd/Ctrl-J`.
-- [ ] Tested the `+` New-tab Omnibox to focus an existing open tab without creating a duplicate.
-- [ ] Configured a repeatable split pane layout (Agent + Dev Server / Tests).
+Verify you have moved past manual sidebar hunting:
+
+<InteractiveChecklist
+  docId="navigation-and-splits"
+  items={[
+    "Used Cmd/Ctrl-P path-segment matching inside an active worktree (plus second-pass gitignored results) and jumped across worktrees with Cmd/Ctrl-J.",
+    "Tested the + New-tab Omnibox to focus an existing tab without creating duplicates.",
+    "Tried v1.4.292 rounded pill tabs active-split focus, right-click App Rail auto-hide, and Minimal vs PR-focused card styles.",
+    "Filtered the Agents sidebar with Cmd/Ctrl+F, tested Cmd/Ctrl+Click multi-select, or explored Settings → Experimental → Activity Center."
+  ]}
+/>
 
 <Cards>
   <Card
-    title="Next: Diff Viewer, Annotate AI Diff & Review Loops"
-    description="Inspect combined diffs against start-from ref, resolve 3-way merge conflicts, and batch line-anchored comments back to your agent."
+    title="Next: Diff Viewer, Multi-Repo Rollup & PR Shipping"
+    description="Master combined diffs, Annotate AI Diff, Multi-Repo 2/3 PRs rollup, direct HTML/Markdown open, and Mobile inline diff comments."
     href="/en/docs/core/diff-and-review"
   />
   <Card
     title="Quick Reference: Interactive Shortcuts & CLI Finder"
-    description="Filter macOS vs Windows/Linux shortcuts and copy ready-to-run Orca CLI commands."
+    description="Filter macOS vs Windows/Linux shortcuts (including Cmd/Ctrl+F and /mcp) and copy Orca CLI commands."
     href="/en/docs/reference/cheatsheet-and-faq"
   />
 </Cards>

@@ -1,48 +1,56 @@
 ---
-title: 四大远程计算模式与 Orca Mobile 移动端协同
-description: 全面对比 Local、SSH、Remote Orca Server 与 Cloud VM 四种算力架构，并用 iOS / Android（dev.orca.app）移动端随时看状态、回消息和切账号。
+title: WSL 2.0、四大远程模式与 Orca Mobile 移动端
+description: 掌握 v1.4.292 默认转正的 Windows WSL 2.0 Hosts、对比 Local/SSH/orca serve/Cloud VM 算力架构，并用 Orca Mobile（dev.orca.app）在手机端搜改传文件、远程建仓、行内 Diff 批注与远程升级宿主。
 icon: Smartphone
-orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
-readingTime: 10 分钟
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 12 分钟
 level: advanced
 ---
 
 ## 🎯 本节目标
 
-笔记本合盖后 Agent 断线、大仓库本地编译发烫、或者出门在外收到一条需要点击确认的工具审批——这些都是纯本地 IDE 的硬伤。
+笔记本合盖后 Agent 断线、Windows 原生文件系统拖慢大仓库 Git、或者出门在外收到一条需要确认或顺手改两行配置的请求——只靠单机本地桌面端很难扛住。
 
 读完本节，你将能够：
-- 清晰对比 Orca 的 **4 种计算模式（Local / SSH / Remote Orca Server / Cloud VM）**，为不同任务混搭最省钱、最稳定的算力宿主；
-- 用 **Tailscale + `orca serve`** 搭起一台 7×24 小时在线的自托管 Remote Orca Server；
-- 配置并安全配对 **Orca Mobile（iOS / Android `dev.orca.app`）**，在手机上统一查看多台主机的 Agents 动态、排查 SSH 掉线告警、浏览代码文件、快速回复以及热切换 Codex / Claude 账号。
+- 在 Windows 上用好 **`v1.4.292` 默认转正（GA）的 WSL 2.0 Hosts**，获得原汁原味的 Linux Git/文件系统与终端速度；
+- 清晰对比 Orca 的 **计算模式（Local / WSL 2.0 / SSH / Remote Orca Server / Cloud VM）**，用 **Tailscale + `orca serve`** 搭起 7×24 常驻算力宿主；
+- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.294` 全套更新）**：在手机上**搜索/编辑/上传/分享文件**、**在配对主机上远程 clone 或新建项目**、写 **Diff 行内批注**、从 **`Edit computer`** 远程升级宿主、利用**浏览器登录回退 / 会话侧栏 / 自动重拨**以及更流畅的 Android 输入修复。
 
 ---
 
 ## 📋 前置条件
 
-- 一台运行最新桌面版 Orca 的电脑；若搭建远程模式，还需一台你自己的 Linux VPS、Mac mini、GPU 服务器或云厂商账号（**Orca 不出售或托管商业 VPS**，所有远程算力均遵循 BYO 自备原则）。
+- 一台运行最新版 Orca 桌面端（`v1.4.294`）的电脑；若搭建远程模式，还需一台你自己的 Linux VPS、Mac mini、GPU 服务器或云厂商账号（**Orca 不出售或托管商业 VPS**，所有远程算力均遵循 BYO 自备原则）。
+- Windows 用户若启用 **WSL 2.0 Hosts**，请确认目标发行版为 **WSL 2**（PowerShell 运行 `wsl -l -v` 核对）。
 - 强烈建议在主机与客户端之间安装 **Tailscale**（或 WireGuard / 受信任内网），切勿直接把 Orca 服务端口暴露到公网。
-- 手机端需安装 **Orca Mobile**（iOS App Store；Android Google Play 或官方直装 APK `dev.orca.app`）。
+- 手机端安装最新版 **Orca Mobile**（iOS App Store；Android Google Play 或官方直装 APK `dev.orca.app`）。
 
 <Callout type="info" title="BYO 算力原则（不卖云主机）">
-无论是 SSH、Remote Orca Server 还是 Cloud VM（Per-workspace Environments），Orca 都只做薄控制面——服务器、容器或云沙箱全部运行在你自己拥有并付费的机器和云账号里。
+无论是 WSL 2.0、SSH、Remote Orca Server 还是 Cloud VM（Per-workspace Environments），Orca 都只做薄控制面——服务器、容器或云沙箱全部运行在你自己拥有并付费的机器和账号里。
 </Callout>
 
 ---
 
 ## 🛠️ 分步实操
 
-### 1. 四种计算模式核心对比
+### 1. Windows WSL 2.0 Hosts（GA，`v1.4.292` 默认开启）与算力模式对比
 
-在新建 Worktree 时的 **`Run on`** 下拉框中，你可以混用以下四种运行方式：
+在 `v1.4.292` 中，**WSL 2.0 宿主正式转正（GA）且默认开启**：
+
+- **开启路径**：打开 **`Settings → Remote Orca servers → WSL distros as hosts`**（默认已勾选开启）。
+- **为什么强烈推荐 Windows 开发者使用**：把仓库放进 WSL 2 的 Linux 原生文件系统（如 `~/repos/...`，而非 `/mnt/c/...`）后，Orca 直接把 WSL 2 发行版当作原生 Linux 主机来跑 `git worktree`、终端与 Agent——**Git 与大仓依赖安装速度接近纯 Linux，无需自己配 SSH Daemon**，并且同样对远程桌面客户端与 Orca Mobile 可见！
+- **WSL 1 vs WSL 2 硬限制**：列表里**只允许 WSL 2 发行版作为 Host 运行**；旧版 **WSL 1 发行版只会被列出（listed only）而不可用**，需先在 Windows 终端执行 `wsl --set-version <distro> 2` 升级。
+
+在新建 Worktree 时的 **`Run on`** 下拉框中，你可以混用以下运行方式：
 
 | 计算模式 | 代码与 Agent 运行位置 | 谁拥有运行时状态 | 机器/算力来源 | 最适合场景 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Local（本地桌面）** | 你的笔记本 / 台式机 | 本机桌面端 | 你自己 | 日常开发、超低延迟局部迭代 |
-| **SSH Target** | 远端 SSH 主机 | 笔记本 Orca 驱动远端工作区 | 你的 Linux VPS / Mac mini / GPU 机 | 复用远程强算力/大内存，同时保留本地多开管理与 `VS Code Remote-SSH` |
-| **Remote Orca Server** | 常驻运行 Orca 桌面或 `orca serve` 的主机 | **服务端拥有全部项目、终端与会话** | 你的家庭服务器 / Mac mini / 云主机 | 合盖不断连、多终端接力、移动端实时重连与常驻 Bots |
-| **Cloud VM（单工作区沙箱）** | 随每个 Worktree 现建现毁的 VM / 容器 | 服务端或 SSH 接入 | 你的 Vercel Sandbox / Fly / Modal / 本地 Docker | 强隔离试错、可复现 CI 级环境（通过 `orca.yaml` 编排） |
+| **Local（本地桌面）** | 你的 macOS / Linux / Windows 桌面 | 本机桌面端 | 你自己 | 日常开发、超低延迟局部迭代 |
+| **WSL 2.0 Host（Windows GA）** | 本机 WSL 2 Linux 发行版内 | 本机 Orca 协同 WSL 2 宿主 | 你自己的 Windows 电脑 | Windows 开发者绕开 `/mnt/c/` 慢 I/O、原生跑 Linux 工具链且可被 Mobile 访问 |
+| **SSH Target** | 远端 SSH 主机 | 笔记本 Orca 驱动远端工作区 | 你的 Linux VPS / Mac mini / GPU 机 | 复用远程强算力/大内存，保留本地多开与 `VS Code Remote-SSH` |
+| **Remote Orca Server** | 常驻运行 Orca 桌面或 `orca serve` 的主机 | **服务端拥有全部项目、终端与会话** | 你的家庭服务器 / Mac mini / 云主机 | 合盖不断连、多端接力、移动端实时重连与常驻 Bots |
+| **Cloud VM（单工作区沙箱）** | 随每个 Worktree 现建现毁的 VM / 容器 | 服务端或 SSH 接入 | 你的 Vercel Sandbox / Fly / Modal / Docker | 强隔离试错、可复现 CI 级环境（通过 `orca.yaml` 编排） |
 
 ---
 
@@ -102,36 +110,38 @@ level: advanced
 
 ---
 
-### 3. 安装、配对并使用 Orca Mobile 移动端
+### 3. 安装、配对与 Orca Mobile 全能移动端工作流
 
 <Steps>
   <Step>
-    #### 下载并避开 Android 旧包坑
+    #### 下载安装包（与 Android 键盘输入修复 `v1.4.293`）
 
-    - **iOS**：直接从 App Store 安装 Orca Mobile。
-    - **Android**：优先从 Google Play 安装，或从官网下载页用完整浏览器（Chrome）下载官方 APK（包名为 **`dev.orca.app`**）。
+    - **iOS**：直接从 App Store 安装最新版 Orca Mobile。
+    - **Android**：优先从 Google Play 安装，或从官网下载页用完整浏览器（Chrome）下载官方 APK（包名为 **`dev.orca.app`**）。`v1.4.293` 起已重点修复 Android 终端和输入框里的打字与退格删除（typing/delete）异常。
     - **旧包迁移提醒**：如果你手机里此前装过早期旧包名的测试版 Android App，**无法原地覆盖升级**，必须单独全新安装 `dev.orca.app`（三星 Galaxy 若遇 `Auto Blocker` 拦截，可临时关闭它装完再恢复，切勿关闭 Play Protect）。
 
   </Step>
   <Step>
-    #### 完成端到端配对（桌面 / 无头服务器均适用）
+    #### 完成端到端配对、浏览器登录回退与自动重拨
 
-    - **配对桌面端**：在桌面端右上角账号/状态菜单打开配对弹窗生成一次性二维码（**10 分钟后过期**）；若在外面不想配置内网路由，优先勾选 **Orca Relay**（需要登录同一 Orca 账号，仍保持端到端设备令牌校验）。
-    - **配对无头 `orca serve`**：在服务器终端运行：
+    - **配对桌面端 / WSL 2.0 宿主**：在桌面端右上角账号/状态菜单打开配对弹窗生成一次性二维码（**10 分钟后过期**）；若在外面不想配置内网路由，优先勾选 **Orca Relay**（需要登录同一 Orca 账号，仍保持端到端设备令牌校验）。如果手机端受系统 webview 限制导致配对登录跳转卡住，可使用 **浏览器登录回退（Browser sign-in fallback）** 在系统默认浏览器完成认证。
+    - **配对无头 `orca serve`**：
     ```bash
     orca serve --pairing-address 100.64.1.20 --mobile-pairing
     ```
     手机打开 Orca Mobile → `Pair` 扫码或粘贴链接即可。
-    - **局域网与 Tailscale 切换技巧**：回家和出门地址不同时，**不要重新配对**！在手机 Hosts 列表长按主机卡片（或点 `⋯`）选择 **`Edit host`**，直接把连接地址在家里局域网 IP 和 Tailscale `100.x.y.z` 之间修改保存即可，原有设备令牌继续有效。
+    - **自动重拨（Auto-redial）与 `Edit host` 切换地址**：进出电梯、从家里 Wi-Fi 切到 5G 时，新版手机端会自动尝试重连恢复流；若需手动把地址从局域网 IP 切到 Tailscale `100.x.y.z`，长按主机卡片（或点 `⋯`）→ **`Edit host`** 直接修改保存，**无需重新扫码配对**。
 
   </Step>
   <Step>
-    #### 手机端高频救火操作
+    #### 手机端高频救火、Diff 批注与远程更新（`v1.4.281 – v1.4.294`）
 
-    配对后，你可以在手机端完成 90% 的日常盯盘与解除阻塞工作：
-    - **跨主机统一 Agents 动态流**：在 `Agents` 标签页同时看到所有已连接桌面和 Remote Orca Server 上的任务状态（`working` / `done` / `waiting on input`），支持一键标为已读或清理；如果某个工作区跑在 **SSH 主机**上且已掉线，行内会同步显示与桌面端完全一致的 **SSH 健康度徽标**，一眼定位哪台机器断网。
-    - **Chat UI 与原始终端随心切**：长按任意会话 Tab 可临时在可读性更强的 `Chat UI`（支持渲染 Markdown 与 Mermaid 图表、直接点选工具审批）和 `Terminal`（带 `Tab`/`Shift+Tab`/`Ctrl`/`Alt` 锁存栏、语音听写和图片上传）之间切换。
-    - **全量文件浏览、Source Control 与热切换账号**：在手机上可浏览深层目录树、预览音视频文件、编辑保存文本，甚至查看 Diff、暂存提交，以及在 **Accounts** 面板直接切换 Codex / Claude 账号并花掉 Codex 重置额度（Reset Credits）。
+    配对后，你可以在手机端完成从建仓改文件到审 Diff、升级宿主的整套闭环：
+    - **跨主机 Agents 动态与会话标签侧栏（Session Tab Sidebar）**：在 `Agents` 列表统一查看桌面、WSL 2.0、Remote Orca Server 与 SSH 主机健康徽标；进入工作区后可用 **会话标签侧栏** 在 Chat UI、Terminal 与文件视图间快速切换。
+    - **文件搜索、在线编辑、上传与分享**：在深层目录树里按文件名搜索、直接编辑并保存文本文件、从手机相册/文件选择器**上传资源到工作区**，或把产物文件**分享**导出。
+    - **在手机端远程 Clone 或新建项目**：出门突发灵感时，不用先开电脑——直接在手机上让已配对的主机执行 **Clone 仓库或创建新项目**，立刻拉起 Worktree 让 Agent 开工。
+    - **行内 Diff 批注（Inline Diff Comments，`v1.4.281`）**：不仅能在手机上看变更与暂存提交，还能像桌面端一样在 Diff 具体代码行下**写行内批注**并直接发给 Agent 返修。
+    - **从 `Edit computer` 远程更新 Orca 与 Agent CLI**：当远程主机版本落后时，点开手机端的 **`Edit computer`** 即可直接触发远端宿主升级 Orca 或更新 Agent CLI；在 **Accounts** 面板还可随时切换 Codex / Claude 账号并花掉 Codex 重置额度（Reset Credits）。
 
   </Step>
 </Steps>
@@ -140,44 +150,55 @@ level: advanced
 
 ## ⚠️ 常见错误与避坑
 
-<Callout type="warn" title="1. `orca serve` 配对后客户端一直显示 Disconnected">
+<Callout type="warn" title="1. Windows 的 WSL 发行版出现在列表里，却不能当作宿主运行">
+**原因**：只有 **WSL 2** 支持作为 Orca 宿主；**WSL 1** 发行版仅在列表展示，不支持建 Worktree 与远程流式终端。  
+**解决**：在 Windows PowerShell 运行 `wsl -l -v` 核对版本号，若是 `1`，执行 `wsl --set-version <distro> 2` 升级后重试；同时确保代码仓库放在 WSL Linux 文件系统（如 `~/code/`）下而非 `/mnt/c/`。
+</Callout>
+
+<Callout type="warn" title="2. orca serve 配对后客户端一直显示 Disconnected">
 **常见原因**：启动 `orca serve` 时忘记加 `--pairing-address` 或误填了 `127.0.0.1` / `0.0.0.0`，导致客户端拿到了回环地址。  
 **解决**：停掉进程，改用客户端实际可达的 Tailscale IP 或域名重启：`orca serve --pairing-address <tailscale-ip-or-host>`。同时确认服务端未休眠且同一台机器没有同时开着桌面端共享与 `orca serve` 两个冲突实例。
 </Callout>
 
-<Callout type="error" title="2. 在旧版 Android App 上点击更新失败或提示签名冲突">
+<Callout type="error" title="3. 在旧版 Android App 上点击更新失败或提示签名冲突">
 **原因**：Orca Mobile 正式切换到了新包名 **`dev.orca.app`**，与早期旧包名不兼容，系统禁止覆盖安装。  
-**解决**：直接安装最新的 `dev.orca.app` 版本并重新配对即可；若是在微信/Discord/GitHub 内置浏览器点击 APK 链接没反应，请点击右上角「在浏览器中打开（Chrome）」再下载。
+**解决**：直接全新安装最新的 `dev.orca.app` 版本并重新配对即可；若是在微信/Discord/GitHub 内置浏览器点击 APK 链接没反应，请点击右上角「在浏览器中打开（Chrome）」再下载。
 </Callout>
 
-<Callout type="warn" title="3. 写好了 `orca.yaml` 但新建 Worktree 的 `Run on` 里看不到 Cloud VM 选项">
+<Callout type="warn" title="4. 写好了 orca.yaml 但新建 Worktree 的 Run on 里看不到 Cloud VM 选项">
 **原因**：Worktree 创建面板读取的是仓库**主检出分支（Primary Checkout）**里的 `orca.yaml`，只写在特性分支上的 `environmentRecipes` 不会出现在下拉选项中。  
 **解决**：先在特性分支跑通 `orca vm recipe doctor <recipe-id> --provision`，然后将 `orca.yaml` 与脚本合入主分支即可。
 </Callout>
 
-<Callout type="info" title="4. 手机与电脑刚配对就遇到协议版本不兼容提示">
+<Callout type="info" title="5. 手机与电脑刚配对就遇到协议版本不兼容提示">
 **原因**：Orca Mobile 与桌面端 / `orca serve` 通过版本化协议通信，任何一端版本过旧都会被拦截。  
-**解决**：把桌面端和手机端同时更新到最新版（在支持的远程主机上，也可以直接在手机端 `Edit computer → Updates` 触发服务端更新），之后刷新主机连接即可。
+**解决**：把桌面端和手机端同时更新到最新版；在支持的配对主机上，直接在手机端打开 **`Edit computer`** 即可远程触发 Orca 或 CLI 更新，随后刷新主机连接。
 </Callout>
 
 ---
 
 ## ✅ 实操检查与下一步
 
-- [ ] 能准确判断何时用 `SSH Target`、何时必须上 `Remote Orca Server (orca serve)`；
-- [ ] 已验证若使用无头服务器，`--pairing-address` 指向的是 Tailscale / 内网可达地址而非 `127.0.0.1`；
-- [ ] 已用最新版 Orca Mobile（iOS 或 Android `dev.orca.app`）完成一次配对，并能看到多台主机汇总的 `working` / `done` / `waiting` 状态及 SSH 健康状态徽标；
-- [ ] 知道出差/切换网络时可通过 `Edit host` 改地址而无需反复扫码重绑。
+<InteractiveChecklist
+  docId="remote-and-mobile"
+  lang="zh"
+  items={[
+    "能准确区分 Local、WSL 2.0 Host（需 WSL 2 非 WSL 1）、SSH Target、Remote Orca Server 与 Cloud VM 的适用场景",
+    "已验证无头 orca serve 使用 Tailscale/内网可达的 --pairing-address 而非 127.0.0.1",
+    "已配对最新版 Orca Mobile（iOS 或 Android dev.orca.app），试用过文件搜索/编辑/上传、远程建仓或行内 Diff 批注",
+    "知道切网络时用 Edit host 改地址免重绑，并可用 Edit computer 远程触发配对主机上的 Orca/CLI 更新"
+  ]}
+/>
 
 <Cards>
   <Card
-    title="上一篇：Design Mode、Orca CLI 与 Bots 自动化"
-    description="打通浏览器点选修图、CLI 编排与 Bots 值守流水线。"
+    title="上一篇：Design Mode、Structured Chat、CLI 与 Bots"
+    description="打通浏览器点选修图、图片批注与 Fork/Rewind、Activity Inbox 与 Bots 值守。"
     href="/zh/docs/advanced/design-cli-and-bots"
   />
   <Card
-    title="下一篇：4 套高胜率实战剧本（Playbooks）"
-    description="把并发 Worktree、一写一审、Design Mode 秒修与远程手机审批串成标准作业 SOP。"
+    title="下一篇：五大高胜率实战剧本（Playbooks）"
+    description="把多仓联动、Fork/Rewind 试错、三路竞速与手机审批串成标准作业 SOP。"
     href="/zh/docs/recipes/real-world-playbooks"
   />
 </Cards>

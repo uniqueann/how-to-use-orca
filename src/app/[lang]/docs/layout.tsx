@@ -1,5 +1,13 @@
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { BookOpen, Compass, ExternalLink, Home, Terminal } from 'lucide-react';
+import {
+  BookOpen,
+  Compass,
+  ExternalLink,
+  Home,
+  Sparkles,
+  Terminal,
+  Wrench,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import { OrcaLogo } from '@/components/orca-logo';
 import { i18n } from '@/lib/i18n';
@@ -44,9 +52,21 @@ export default async function DocsRootLayout({
           active: 'nested-url',
         },
         {
+          text: isZh ? '配置生成器' : 'Config Builder',
+          url: `/${lang}/docs/core/orca-yaml-and-multirepo`,
+          icon: <Wrench className="size-4" />,
+          active: 'nested-url',
+        },
+        {
           text: isZh ? '实战剧本' : 'Playbooks',
           url: `/${lang}/docs/recipes/real-world-playbooks`,
           icon: <Compass className="size-4" />,
+          active: 'nested-url',
+        },
+        {
+          text: isZh ? '更新雷达' : "What's New",
+          url: `/${lang}/docs/reference/whats-new`,
+          icon: <Sparkles className="size-4" />,
           active: 'nested-url',
         },
         {

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { withBasePath } from '@/lib/site';
 import './global.css';
 
 const geistSans = Geist({
@@ -20,6 +21,9 @@ export const metadata: Metadata = {
   },
   description:
     'Unofficial bilingual (中文 / English) community guide, playbooks, and interactive command reference for Orca AI workspace.',
+  icons: {
+    icon: withBasePath('/icon.svg'),
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

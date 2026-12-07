@@ -36,48 +36,74 @@ export function getLearningPaths(lang: LandingLocale): LearningPathItem[] {
       id: 'beginner',
       badge: isZh ? '第 1–3 篇 · 新手入门' : 'Docs 1–3 · Beginner',
       title: isZh
-        ? '安装、权限与首条并行 PR'
+        ? '安装、模型接入与首个并行 PR'
         : 'Install, Agents & First Parallel PR',
       description: isZh
-        ? '搞懂 ADE 与 IDE 的定位差异，配置 CLI 权限（Yolo / Manual）、国内终端代理与 GLM-5.2 等国产模型，15 分钟跑通 3 路并发交付。'
-        : 'Grasp why an ADE beats single-thread chats, configure CLI permissions, proxies, and BYO models, and ship a parallel worktree PR in 15 min.',
+        ? '搞懂 ADE 与 IDE 定位差异，通过安装向导配好 Windows WSL 2.0、终端代理与 Antigravity / DeepSeek / GLM-5.2，借助 Effort 滑块与自动切号 15 分钟跑通 3 路并发交付。'
+        : 'Grasp why an ADE beats single-thread chats, set up WSL 2.0, proxies, and Antigravity / DeepSeek / GLM-5.2 CLIs, and ship 3 parallel worktrees in 15 min.',
       topics: isZh
-        ? ['ADE 架构与 BYO 订阅', '代理环境变量与国产模型', '3 路并发与 80% 额度预警']
-        : ['ADE model & BYO subscriptions', 'Proxy & domestic model setup', '3-way run & 80% quota alerts'],
+        ? [
+            'ADE 架构、选型与 BYO 订阅',
+            'WSL 2.0、终端代理与 8+ Agent CLI',
+            '3 路并发、Effort 滑块与自动切号',
+          ]
+        : [
+            'ADE model & BYO subscriptions',
+            'WSL 2.0, proxies & 8+ Agent CLIs',
+            '3-way run, Effort slider & Auto Switch',
+          ],
       href: `/${lang}/docs`,
       cta: isZh ? '从第 1 篇开始' : 'Start Beginner Path',
       tone: 'emerald',
     },
     {
       id: 'daily',
-      badge: isZh ? '第 4–6 篇 · 日常高频' : 'Docs 4–6 · Daily Workflow',
+      badge: isZh ? '第 4–7 篇 · 日常高频' : 'Docs 4–7 · Daily Workflow',
       title: isZh
-        ? 'Worktree 隔离、分屏与 Diff 审阅'
-        : 'Worktrees, Splits & Diff Review',
+        ? 'Worktree、orca.yaml 多仓与 Diff 闭环'
+        : 'Worktrees, orca.yaml Multi-Repo & Diffs',
       description: isZh
-        ? '用 scripts.setup 与端口偏移彻底解决 .env 丢失、依赖重装、端口冲突和共享 DB 污染；借助 Cmd-P / Cmd-J 驾驭 10+ 并发分支。'
-        : 'Eliminate missing .env files, duplicate installs, :3000 port clashes, and shared DB corruption; navigate 10+ worktrees at keyboard speed.',
+        ? '用 orca.yaml、.worktreeinclude 与 Secrets 零落盘注入根治 4 大深坑，开启 Multi-Repo 多仓任务联动与统一 PR 汇总（2/3 PRs），并用胶囊标签页与行级 AI Diff 批注审阅。'
+        : 'Solve the 4 worktree pitfalls via orca.yaml, .worktreeinclude & zero-disk Secrets, run Multi-Repo Task Folders (2/3 PRs rollup), and review with Pill Tabs & AI Diff.',
       topics: isZh
-        ? ['Worktree 4 大真实深坑', 'Cmd-P / Cmd-J 与 Omnibox', 'AI Diff 逐行批注审阅']
-        : ['4 real worktree pitfalls & fixes', 'Cmd-P / Cmd-J & Omnibox', 'Inline AI Diff annotations'],
+        ? [
+            'Worktree 4 大深坑与极速清理',
+            'orca.yaml、零落盘密钥与 Multi-Repo',
+            '胶囊标签页、隐藏侧栏与 AI Diff 批注',
+          ]
+        : [
+            '4 worktree pitfalls & fast removal',
+            'orca.yaml, Secrets & Multi-Repo Folders',
+            'Pill Tabs, Auto-hide Rail & AI Diff',
+          ],
       href: `/${lang}/docs/core/worktrees-and-pitfalls`,
       cta: isZh ? '进入日常核心篇' : 'Open Daily Workflow',
       tone: 'sky',
     },
     {
       id: 'advanced',
-      badge: isZh ? '第 7–10 篇 · 高级与实战' : 'Docs 7–10 · Advanced & Playbooks',
+      badge: isZh
+        ? '第 8–12 篇 · 高阶、剧本与更新雷达'
+        : 'Docs 8–12 · Advanced, Playbooks & Radar',
       title: isZh
-        ? 'Design Mode、Orca CLI 与一写一审'
-        : 'Design Mode, CLI & Dual-Agent Loops',
+        ? 'Design Mode、Chat 回溯与更新雷达'
+        : 'Design Mode, Chat Rewind & Radar',
       description: isZh
-        ? '内置浏览器点选元素直接把 DOM + CSS 喂给 Agent，用 orca CLI 驱动自动化机器人，配合「一写一审」剧本与快捷键速查表落地生产。'
-        : 'Grab DOM + CSS visually in Design Mode, automate workflows with orca CLI & bots, and apply the writer/reviewer playbook daily.',
+        ? '用内置浏览器抓取 DOM + Chat 批注/分叉/回滚闭环迭代，通过 orca CLI、Bots、WSL 2.0 与手机端协同，配合 4 大实战剧本、v1.4.286–294 更新雷达与速查隐私手册落地。'
+        : 'Iterate with Design Mode DOM capture & Chat Annotate/Fork/Rewind, scale with orca CLI, Bots, WSL 2.0 & Mobile, plus 4 Playbooks, v1.4.286–294 Radar & Cheat Sheet.',
       topics: isZh
-        ? ['Annotate / Grab / Draw', 'orca CLI JSON 与自动化', '一写一审流 & 命令速查']
-        : ['Annotate / Grab / Draw', 'orca CLI JSON & automations', 'Writer/reviewer & cheat sheet'],
+        ? [
+            'Design Mode (A/G/D) + Chat 分叉回滚',
+            'orca CLI、Bots、WSL 2.0 与手机端',
+            '4 大实战剧本 · 更新雷达 · 隐私速查',
+          ]
+        : [
+            'Design Mode + Chat Fork & Rewind',
+            'orca CLI, Bots, WSL 2.0 & Mobile',
+            '4 Playbooks · What’s New · Cheat Sheet',
+          ],
       href: `/${lang}/docs/advanced/design-cli-and-bots`,
-      cta: isZh ? '探索高阶与实战' : 'Explore Advanced & Playbooks',
+      cta: isZh ? '探索高阶与更新雷达' : 'Explore Advanced & Radar',
       tone: 'amber',
     },
   ];
@@ -102,64 +128,79 @@ export function getComparisonRows(lang: LandingLocale): ComparisonRow[] {
         : 'DIY terminal multiplexer (manual lifecycle)',
     },
     {
-      dimension: isZh ? '并行隔离度' : 'Parallel Isolation',
+      dimension: isZh ? '多仓与并行隔离' : 'Parallel & Multi-Repo',
       orca: isZh
-        ? '每个任务独立 Git Worktree + 专属终端/浏览器/Diff'
-        : 'Native Git worktree + scoped terminal, browser & diff',
+        ? '单仓隔离 Worktree + Multi-Repo 多仓任务文件夹（统一 Source Control 与 PR 汇总）'
+        : 'Isolated Git worktree + Multi-Repo Task Folders (unified Source Control & PR rollup)',
       cursor: isZh
-        ? '默认共享工作目录，多路并行易互相覆盖文件'
-        : 'Shared checkout by default; parallel edits collide',
+        ? '默认共享工作目录，跨仓需切窗口且多路易冲突'
+        : 'Shared checkout by default; multi-repo needs separate windows',
       conductor: isZh
-        ? '支持 worktree，但缺乏内置浏览器与统一脚本迁移正转向 Orca'
-        : 'Worktree-based; users migrating cleanly to Orca',
+        ? '支持单仓 worktree，缺乏内置浏览器与多仓 PR 聚合视图'
+        : 'Single-repo worktree; lacks built-in browser & multi-repo PR rollup',
       tmux: isZh
-        ? '需手动维护 worktree、端口、.env 与分支清理'
-        : 'Manual worktree creation, ports, .env & cleanup',
+        ? '跨仓并行需手动编写脚本管理 worktree、端口与清理'
+        : 'Manual scripting for cross-repo worktrees, ports & cleanup',
     },
     {
-      dimension: isZh ? '计费与模型' : 'Models & Pricing',
+      dimension: isZh ? '系统与 WSL 2.0' : 'Platform & WSL 2.0',
       orca: isZh
-        ? 'MIT 开源免费 · 自带订阅（Claude / Codex / Gemini / GLM）'
-        : 'MIT Free · BYO Subscription (Claude / Codex / Gemini / GLM)',
+        ? 'macOS · Linux · Windows 原生 + WSL 2.0 默认宿主（v1.4.292 GA）& Win Arm'
+        : 'macOS · Linux · Native Windows + WSL 2.0 Hosting (GA default) & Win Arm',
+      cursor: isZh
+        ? '桌面三端支持，WSL 需依赖 Remote 扩展桥接'
+        : 'Cross-platform IDE; WSL relies on Remote extension bridge',
+      conductor: isZh
+        ? 'macOS 为主，Cloud 2026-11-20 关停、桌面端 2027 年初 EOL'
+        : 'macOS-first; Cloud ends Nov 20, 2026 · Desktop EOL early 2027',
+      tmux: isZh
+        ? '运行于 Linux / macOS / WSL 终端内，无统一桌面图形宿主'
+        : 'Runs inside Linux / macOS / WSL shells; no unified desktop GUI',
+    },
+    {
+      dimension: isZh ? '计费、模型与切换' : 'Models & Auto-Switch',
+      orca: isZh
+        ? 'MIT 开源免费 · BYO 订阅（Claude/Codex/Gemini/Antigravity/DeepSeek/GLM）+ 自动切号'
+        : 'MIT Free · BYO Plans (Claude/Codex/Gemini/Antigravity/DeepSeek/GLM) + Auto-Switch',
       cursor: isZh
         ? '订阅制 + 平台打包额度，模型路由受客户端约束'
         : 'Paid subscription + bundled credits',
       conductor: isZh
-        ? 'Cloud 2026-11-20 关停，桌面端仅维护至 2027 年初'
-        : 'Cloud ends Nov 20, 2026 · Desktop EOL early 2027',
+        ? '依赖平台桌面打包，逐步转向本地维护与退场期'
+        : 'Desktop wrapper entering wind-down phase',
       tmux: isZh
-        ? '免费 · 自带各家 CLI 订阅'
-        : 'Free · BYO CLI subscriptions',
+        ? '免费 · 自带各家 CLI 订阅，无状态栏额度与余额追踪'
+        : 'Free · BYO CLI plans without status-bar quota or balance tracking',
     },
     {
-      dimension: isZh ? '审阅与 UI 闭环' : 'Visual & Diff Loop',
+      dimension: isZh ? '可视化与对话回溯' : 'Design, Chat & Diff',
       orca: isZh
-        ? '内置 Design Mode（A/G/D）+ 内联 AI Diff 批注'
-        : 'Built-in Design Mode (A/G/D) + AI Diff Annotate',
+        ? 'Design Mode (A/G/D) + AI Diff 逐行批注 + Chat 分叉回滚 (Fork/Rewind)'
+        : 'Design Mode (A/G/D) + AI Diff Annotate + Chat Fork & Rewind',
       cursor: isZh
-        ? '编辑器内联 Composer Diff，无内置浏览器取样'
-        : 'In-editor diff composer; no built-in browser grabber',
+        ? '编辑器内联 Composer Diff，无内置浏览器 DOM 取样'
+        : 'In-editor diff composer; no built-in browser DOM grabber',
       conductor: isZh
-        ? '基础 Diff 视图，无 Design Mode DOM/CSS 抓取'
-        : 'Basic diff view without Design Mode DOM capture',
+        ? '基础 Diff 视图，无 Design Mode 抓取与对话批注回溯'
+        : 'Basic diff view without Design Mode capture or chat fork/rewind',
       tmux: isZh
-        ? 'git diff 文本输出 + 人工复制报错粘贴给 Agent'
-        : 'Raw git diff + manual copy-paste to terminal',
+        ? 'git diff 文本输出 + 人工复制报错与分支回滚'
+        : 'Raw git diff + manual copy-paste and branch resets',
     },
     {
-      dimension: isZh ? '迁移与扩展性' : 'Migration & CLI',
+      dimension: isZh ? '配置、密钥与迁移' : 'Config, Secrets & Migration',
       orca: isZh
-        ? '直接就地打开 ~/conductor/workspaces 与 conductor.json'
-        : 'Opens ~/conductor/workspaces & conductor.json in place',
+        ? 'orca.yaml + Keychain/1Password/AWS 零落盘密钥 + 就地打开 ~/conductor/workspaces'
+        : 'orca.yaml + Keychain/1Password/AWS zero-disk Secrets + opens ~/conductor/workspaces in place',
       cursor: isZh
-        ? 'VS Code 分支插件生态，依赖 GUI 操作'
-        : 'VS Code fork ecosystem; GUI-bound',
+        ? 'VS Code 分支插件生态，团队配置偏编辑器工作区'
+        : 'VS Code fork ecosystem; workspace config bound to IDE',
       conductor: isZh
-        ? 'setup/archive 脚本可无缝映射至 Orca 配置'
-        : 'Direct setup/archive migration path into Orca',
+        ? 'conductor.json setup/archive 脚本可平滑映射至 Orca'
+        : 'Direct conductor.json setup/archive migration path into Orca',
       tmux: isZh
-        ? '零锁定，但脚本与状态恢复需自己拼装'
-        : 'Zero lock-in, high scripting maintenance',
+        ? '零锁定，但 .env、密钥注入与环境恢复全靠手工拼装'
+        : 'Zero lock-in, manual .env copying and session recovery',
     },
   ];
 }
@@ -169,81 +210,89 @@ export function getPitfallCards(lang: LandingLocale): PitfallCardItem[] {
   return [
     {
       id: 'worktree-4-pitfalls',
-      tag: isZh ? '必踩 4 坑' : '4 Real Pitfalls',
+      tag: isZh ? '必踩 4 坑 · V2 原生解法' : '4 Pitfalls · V2 Native Fix',
       title: isZh
-        ? 'Worktree 4 大深坑：.env、依赖、端口冲突与共享数据库'
-        : '4 Worktree Pitfalls: .env, Deps, Ports & Shared DB',
+        ? 'Worktree 4 大深坑：.env 丢失、依赖、端口与明文密钥风险'
+        : '4 Worktree Pitfalls: .env, Deps, Ports & Plaintext Secrets',
       description: isZh
-        ? 'git worktree 只隔离被追踪代码：未提交的 .env.local 与 node_modules 不会自动复制，3 个开发服务器同时抢 :3000 端口会直接报错，并发跑迁移还会污染同一份本地数据库。'
-        : 'git worktree isolates tracked files only: gitignored .env.local and node_modules vanish, 3 dev servers clash on :3000, and concurrent migrations corrupt a single local DB.',
+        ? 'git worktree 只隔离已追踪代码：未提交的 .env.local 与 node_modules 会消失，多路 dev server 抢占 :3000 端口，并发迁移还会污染共享 DB；四处拷贝明文 .env 更会放大密钥泄漏面。'
+        : 'git worktree isolates tracked files only: ignored .env.local and node_modules vanish, dev servers collide on :3000, concurrent migrations corrupt one DB, and copying plaintext .env files multiplies secret sprawl.',
       fixSummary: isZh
-        ? '解法：scripts.setup 自动链接 .env 与 pnpm store + 独立 PORT 偏移 + 按分支隔离 SQLite/Schema。'
-        : 'Fix: scripts.setup for .env & pnpm store + per-worktree PORT offsets + isolated SQLite/schemas.',
+        ? '解法：orca.yaml (scripts.setup / sharedDirectories) + .worktreeinclude + Secrets 零落盘注入（Keychain / 1Password / AWS Secrets Manager）+ 独立 PORT 与分支 DB。'
+        : 'Fix: orca.yaml (scripts.setup / sharedDirectories) + .worktreeinclude + zero-disk Secrets (Keychain / 1Password / AWS Secrets Manager) + per-branch PORT & DB.',
       tone: 'rose',
       links: [
         {
-          label: isZh ? '查看 4 大深坑完整解法' : 'Read Worktree Isolation Guide',
+          label: isZh ? '4 大深坑完整解法' : 'Worktree Isolation Guide',
           href: `/${lang}/docs/core/worktrees-and-pitfalls`,
+        },
+        {
+          label: isZh ? 'orca.yaml 与密钥生成器' : 'orca.yaml & Secrets Builder',
+          href: `/${lang}/docs/core/orca-yaml-and-multirepo`,
         },
       ],
     },
     {
       id: 'quota-burn',
-      tag: isZh ? '3× 额度消耗' : '3× Quota Burn',
+      tag: isZh ? '3× 额度控本' : '3× Quota Control',
       title: isZh
-        ? '并行成本预警：3 路并发 = 3× 额度消耗与限流控本'
-        : 'Parallel Cost Reality: 3 Agents = 3× Quota Burn',
+        ? '并行成本预警：Auto Account Switching 与 DeepSeek 余额追踪'
+        : 'Parallel Cost Control: Auto-Switch & DeepSeek Balance',
       description: isZh
-        ? '同时开启 3 个 Worktree 跑 Claude Code 或 Codex，意味着 5 小时窗口与周额度以 3 倍速消耗。盲目全开“自动执行”很容易在 PR 收尾前撞上限流。'
-        : 'Running 3 worktrees simultaneously multiplies token and rate-limit burn across 5-hour and weekly windows — easily throttling mid-PR if unchecked.',
+        ? '同时开启 3 个 Worktree 跑 Claude Code 或 Codex，会让 5 小时窗口与周额度以 3 倍速消耗；盲目全开高推理档位或错过余额见底，很容易在 PR 收尾前撞上限流。'
+        : 'Running 3 worktrees simultaneously burns 5-hour and weekly quotas 3× faster; blind high-effort runs or missed credit drops easily throttle agents mid-PR.',
       fixSummary: isZh
-        ? '解法：盯住状态栏 80% 预警芯片 + Codex 账号热切换 + 闲置 Agent 休眠（Hibernation）。'
-        : 'Fix: Watch the 80% status-bar warning chip, hot-swap Codex accounts, and hibernate idle agents.',
+        ? '解法：开启 Auto Account Switching (Beta) 自动切号 + 状态栏监控 80% 预警、Copilot Credits 与 DeepSeek 余额追踪 + Effort 滑块与闲置 Agent 休眠。'
+        : 'Fix: Enable Auto Account Switching (Beta) + watch 80% alerts, Copilot AI credits & DeepSeek prepaid balance + Effort slider & Hibernation.',
       tone: 'amber',
       links: [
         {
-          label: isZh ? '查看并发控本实战' : 'Read Quota & Parallel Run Guide',
+          label: isZh ? '并发控本与自动切号实战' : 'Quota & Parallel Run Guide',
           href: `/${lang}/docs/getting-started/first-parallel-run`,
         },
       ],
     },
     {
       id: 'china-proxy-models',
-      tag: isZh ? '网络与国产模型' : 'Proxy & Models',
+      tag: isZh ? '网络与新锐模型' : 'Proxy & New CLIs',
       title: isZh
-        ? '国内代理与国产模型接入（GLM-5.2 / Kimi / MiniMax）'
-        : 'Terminal Proxy & Domestic Models (GLM-5.2 / Kimi / MiniMax)',
+        ? '终端代理与新锐 CLI：DeepSeek / MiniMax M4 / Qoder CN / GLM-5.2'
+        : 'Proxy & New CLIs: DeepSeek / MiniMax M4 / Qoder CN / GLM-5.2',
       description: isZh
-        ? 'CLI Agent 不读浏览器系统代理，常在终端握手卡死；同时不少团队希望将高性价比的 GLM-5.2、Kimi Code 或 MiniMax 接入现有 Claude Code / OpenCode 工作流。'
-        : 'CLI agents ignore browser proxy settings and stall unless terminal env vars match; teams also route cost-effective GLM-5.2, Kimi, or MiniMax plans.',
+        ? 'CLI Agent 不读浏览器系统代理，常在终端握手卡死；同时 v1.4.288–294 原生扩展了 DeepSeek Harness、MiniMax M4、Qoder CLI CN、GLM-5.2 与 Antigravity CLI (agy)。'
+        : 'CLI agents ignore browser proxy settings and stall unless terminal env vars match; v1.4.288–294 also expands support for DeepSeek Harness, MiniMax M4, Qoder CLI CN, GLM-5.2, and Antigravity (agy).',
       fixSummary: isZh
-        ? '解法：对齐 HTTP_PROXY / NO_PROXY + 在 ~/.claude/settings.json 配置 GLM-5.2 并用 /status 验证。'
-        : 'Fix: Export HTTP_PROXY/NO_PROXY + verified GLM-5.2 env config in ~/.claude/settings.json + /status check.',
+        ? '解法：对齐 HTTP_PROXY / NO_PROXY + 按安装向导接入 DeepSeek Harness、MiniMax M4、Qoder CLI CN、GLM-5.2 与 agy 并用 /status 验活。'
+        : 'Fix: Export HTTP_PROXY/NO_PROXY + configure DeepSeek Harness, MiniMax M4, Qoder CLI CN, GLM-5.2 & agy via Setup Wizard and verify with /status.',
       tone: 'sky',
       links: [
         {
-          label: isZh ? '查看安装、代理与模型配置' : 'Read Install, Proxy & Models',
+          label: isZh ? '安装、代理与 8+ 模型配置' : 'Install, Proxy & Models',
           href: `/${lang}/docs/getting-started/install-and-agents`,
         },
       ],
     },
     {
       id: 'writer-reviewer-privacy',
-      tag: isZh ? '协作流与隐私' : 'Playbook & Privacy',
+      tag: isZh ? '协作 · 雷达 · 隐私' : 'Playbook · Radar · Privacy',
       title: isZh
-        ? '一写一审实战流与遥测隐私关闭'
-        : 'Writer/Reviewer Playbook & Telemetry Opt-Out',
+        ? '一写一审、v1.4.294 更新雷达与遥测隐私关闭'
+        : 'Writer/Reviewer, v1.4.294 Radar & Telemetry Opt-Out',
       description: isZh
-        ? '让同一个 Agent 既写代码又自审容易陷入盲区；同时部分企业或隐私敏感开发环境需要彻底关闭遥测上报。'
-        : 'Having one agent review its own code misses subtle bugs; meanwhile privacy-sensitive teams need deterministic telemetry opt-out switches.',
+        ? '同一 Agent 既写又审容易盲区漏检；同时高频迭代的版本特性需要及时跟进，企业与隐私敏感开发机也必须有确定性的遥测关闭开关。'
+        : 'Having one agent review its own patch misses edge cases; fast weekly Orca releases demand a concise feature radar while sensitive teams require deterministic telemetry opt-out.',
       fixSummary: isZh
-        ? '解法：Coder + Reviewer 双 Worktree 交叉批注（AI Diff Annotate）+ ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1。'
-        : 'Fix: Cross-agent Writer + Reviewer loop via AI Diff Annotate + ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1.',
+        ? '解法：Coder + Reviewer 双路交叉（AI Diff + Chat Fork）+ 订阅更新雷达 + 配置 ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1。'
+        : 'Fix: Dual-worktree Writer + Reviewer loop + follow What’s New Radar + set ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1.',
       tone: 'emerald',
       links: [
         {
           label: isZh ? '一写一审剧本' : 'Writer/Reviewer Playbook',
           href: `/${lang}/docs/recipes/real-world-playbooks`,
+        },
+        {
+          label: isZh ? '更新雷达 (v1.4.286–294)' : "What's New Radar",
+          href: `/${lang}/docs/reference/whats-new`,
         },
         {
           label: isZh ? '隐私开关与速查' : 'Privacy & Cheat Sheet',

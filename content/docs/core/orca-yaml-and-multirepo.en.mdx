@@ -1,0 +1,231 @@
+---
+title: orca.yaml, Zero-Disk Secrets & Multi-Repo Task Folders
+description: Master the strict orca.yaml schema and .worktreeinclude, inject OS Keychain / AWS / 1Password secrets via Project Settings → Secrets & environment with zero plaintext .env files on disk, and coordinate Multi-Repo Task Folders (v1.4.292).
+icon: Wrench
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 12 min
+level: daily
+---
+
+## 🎯 Goal
+
+In [Worktree Deep Dive & the 4 Real Pitfalls](/en/docs/core/worktrees-and-pitfalls), we diagnosed what breaks when running parallel branches. This guide shows you how to standardize setup, secrets, and multi-repository shipping cleanly:
+
+- Author valid **`orca.yaml`** and **`.worktreeinclude`** files using only supported keys—avoiding the `256 KiB` size cap and strict duplicate-key rejections;
+- Replace plaintext `.env.local` disk copies with **`Project Settings → Secrets & environment`** (OS Keychain, AWS Secrets Manager, or 1Password `op://`), injecting credentials directly into child processes without writing secrets to disk;
+- Coordinate **Multi-Repo Projects & Task Folders (`v1.4.292`)** from a plain non-Git parent directory (`api/`, `web/`, `infra/` + shared `AGENTS.md` / `docker-compose.yml`), complete with unified Source Control (`All repos`), **PR rollup badges (`2/3 PRs`)**, and project-level MCP overrides (`Inherited` / `Off here` / `Project override`).
+
+---
+
+## 📋 Prerequisites
+
+- At least one single repo—or a plain parent folder containing sibling Git repos—opened in Orca ([Worktrees & the 4 Real Pitfalls](/en/docs/core/worktrees-and-pitfalls)).
+- Optional for external secret managers: `aws` CLI or `op` (1Password CLI) installed and signed in on your host.
+
+---
+
+## 🛠️ Step-by-Step
+
+### 1. Build Valid `orca.yaml` & `.worktreeinclude` Interactively
+
+Pick your stack, secret strategy, and default tabs below to preview, copy, or download a schema-safe `orca.yaml` and `.worktreeinclude`:
+
+<OrcaYamlGenerator lang="en" />
+
+<Steps>
+  <Step>
+    #### Know the Exact `orca.yaml` Schema (and Settings-Only Policies)
+
+    Stick strictly to the official top-level `orca.yaml` keys—unrecognized keys or trust policies put into the repo file will not work:
+
+    ```yaml
+    # 1) Lifecycle scripts executed on worktree setup and removal
+    scripts:
+      setup: |
+        pnpm install --frozen-lockfile
+      archive: |
+        docker compose down --remove-orphans || true
+
+    # 2) Agent startup timing: wait-for-setup | start-immediately
+    setupAgentStartupPolicy: wait-for-setup
+
+    # 3) Optional command/prefix applied when launching from an issue
+    issueCommand: "/triage"
+
+    # 4) Default tabs: notice the first tab deliberately omits `command`!
+    defaultTabs:
+      - title: Agent
+        color: "#38BDF8"
+      - title: Dev Server
+        command: pnpm dev --port 3001
+        color: "#34D399"
+      - title: Git Status
+        command: git status --short
+
+    # 5) Heavy directories shared across worktrees instead of re-downloading
+    worktree:
+      sharedDirectories:
+        - .cache
+        - .turbo
+        - .next/cache
+
+    # 6) Per-workspace Cloud VM recipes (read from primary checkout)
+    environmentRecipes:
+      - id: dev-sandbox
+        name: Cloud Sandbox
+    ```
+
+    Three rules explain 90% of `orca.yaml` surprises:
+    1. **Why the first `defaultTabs` entry intentionally omits `command`**: When you start an agent from Orca's desktop composer while creating a worktree, Orca reserves the first command-less tab as the launch slot for that agent. Putting a `command` on tab 1 steals that slot.
+    2. **Why `setupRunPolicy` and `commandSourcePolicy` belong in Settings—NOT `orca.yaml`**: Whether Orca automatically trusts and executes repo-supplied setup scripts or tab commands is a local security decision configured in Orca **Settings**, never inside an untrusted repository file.
+    3. **256 KiB cap & duplicate-key rejection**: Files over **`256 KiB`** are ignored, and **duplicate mapping keys anywhere in `orca.yaml` cause the entire file to be rejected**.
+
+  </Step>
+  <Step>
+    #### Copy Non-Secret Ignored Files with `.worktreeinclude`
+
+    Place a `.worktreeinclude` file (using `.gitignore`-style patterns) at the repository root to copy untracked local overrides from your primary checkout into every new worktree:
+
+    ```text
+    # Good fit for non-secret local defaults and package manager configs
+    .npmrc
+    .env.development.local
+    certs/local-dev.pem
+    ```
+
+    > **Rule of thumb**: Keep `.worktreeinclude` for harmless local flags. For real API tokens, database passwords, or cloud credentials, use **Native Secrets** below so zero plaintext `.env` files sit inside worktrees.
+
+  </Step>
+</Steps>
+
+---
+
+### 2. Zero-Disk Secret Injection (`Project Settings → Secrets & environment`)
+
+Copying `.env.local` into five worktrees leaves five plaintext copies of your production or staging tokens on disk. **`Project Settings → Secrets & environment`** injects environment variables and secrets directly into spawned processes:
+
+<Tabs items={['Inline Plain Env Vars', 'OS Keychain / 1Password / AWS', '3.5s Timeout & Check Diagnostic']}>
+  <Tab value="Inline Plain Env Vars">
+    1. Open **`Project Settings → Secrets & environment`** for your project;
+    2. Paste a plain `.env` block inline (or add individual key/value pairs like `PORT=3001` or `NEXT_PUBLIC_API_URL=http://localhost:4001`);
+    3. Orca injects those variables into every agent session, terminal tab, and `scripts.setup` execution in that project without writing a `.env` file to the worktree directory.
+  </Tab>
+  <Tab value="OS Keychain / 1Password / AWS">
+    Bind secret providers **per host** so your laptop and a remote Linux host can each resolve credentials natively:
+    - **OS Keychain**: macOS Keychain, Windows Credential Manager, or Linux Secret Service;
+    - **1Password (`op://`)**: Reference entries like `` `op://<vault>/<item>/<field>` ``—resolved at spawn time and injected straight into child-process memory with **zero plaintext `.env` on disk**;
+    - **AWS Secrets Manager**: Pull secrets dynamically via your host's active AWS CLI credentials.
+  </Tab>
+  <Tab value="3.5s Timeout & Check Diagnostic">
+    To keep slow or hung secret CLIs from freezing every terminal launch, Orca enforces a **3.5-second spawn timeout** when resolving secret providers. Always click **`Check`** inside **`Project Settings → Secrets & environment`** (or verify fast non-interactive auth in a terminal first):
+
+    ```bash
+    # Verify 1Password CLI responds immediately without waiting on prompts
+    op whoami
+
+    # Verify AWS credentials / SSO session are currently active
+    aws sts get-caller-identity
+    ```
+  </Tab>
+</Tabs>
+
+---
+
+### 3. Multi-Repo Projects & Task Folders (`v1.4.292`)
+
+When your product spans sibling repositories (`api/`, `web/`, `infra/`), switching branches across three separate project windows breaks context. **`v1.4.292`** introduces first-class **Multi-Repo Projects & Task Folders**:
+
+<Steps>
+  <Step>
+    #### Open a Plain Non-Git Parent Folder
+
+    Organize sibling Git repositories inside an ordinary non-Git parent directory alongside shared root files:
+
+    ```text
+    acme-platform/             # Plain non-Git parent directory
+    ├── AGENTS.md              # Shared cross-repo instructions (loose root file)
+    ├── docker-compose.yml     # Shared local stack definition (loose root file)
+    ├── api/                   # Git repo 1
+    ├── web/                   # Git repo 2
+    └── infra/                 # Git repo 3
+    ```
+
+    Open `acme-platform/` in Orca and it automatically recognizes the member repositories and loose root files.
+
+  </Step>
+  <Step>
+    #### Spin Up Coordinated Task Folders (Aligned Branches + Symlinked Root Files)
+
+    When you create a workspace in a multi-repo project, Orca creates a **Task Folder** (for example `checkout-flow/`):
+    - **Aligned branch worktrees**: Spawns coordinated branch worktrees across chosen members (`checkout-flow/api`, `checkout-flow/web`, `checkout-flow/infra`);
+    - **Symlinked root files**: Automatically symlinks loose parent files (`AGENTS.md`, `docker-compose.yml`) into the Task Folder so every agent sees unified instructions and compose files on startup;
+    - **Per-member remotes, base branches & overrides**: Configure different remotes or base branches per repo (such as `api` from `origin/main` and `infra` from `upstream/prod`), and override which repos participate per task.
+
+  </Step>
+  <Step>
+    #### Unified Source Control, `2/3 PRs` Rollup & Project MCP Overrides
+
+    - **Unified Source Control**: Filter diffs by **`All repos`** or inspect one member repo at a time, then batch stage, commit, and push across members from one panel;
+    - **PR rollup badge (`2/3 PRs`)**: Task Folder sidebar cards aggregate member PR state into a single rollup badge (for example `2/3 PRs`) so unpushed or failing repos never slip through;
+    - **Project-level MCP overrides**: For each hosted MCP server, set a per-project policy right in Project Settings:
+      - **`Inherited`**: Follow your global/host MCP defaults;
+      - **`Off here`**: Explicitly disable that MCP server inside this project;
+      - **`Project override`**: Apply project-specific arguments or override configuration.
+
+  </Step>
+</Steps>
+
+---
+
+## ⚠️ Common Pitfalls
+
+<Callout type="error" title="1. orca.yaml Is Silently Ignored or Rejected">
+**Three common causes**:  
+1) **Duplicate mapping keys** anywhere in `orca.yaml`—strict parsing rejects the entire file;  
+2) File size exceeds **`256 KiB`**;  
+3) Placing Settings-only policies (`setupRunPolicy` or `commandSourcePolicy`) inside `orca.yaml`.  
+**Fix**: Lint for duplicate keys, move trust policies to Orca desktop Settings, and keep `orca.yaml` concise.
+</Callout>
+
+<Callout type="warn" title="2. First defaultTabs Entry Hijacks Composer Agent Launch">
+**Cause**: Adding `command` to the first item in `defaultTabs` occupies the default tab Orca expects to use when launching your selected agent from the worktree composer.  
+**Fix**: Leave `command` omitted on the first tab (`Agent`), and place dev servers, watchers, or `git status` commands in subsequent tabs.
+</Callout>
+
+<Callout type="warn" title="3. Secret Provider Times Out After 3.5 Seconds">
+**Cause**: An expired AWS SSO login or locked 1Password session stalls CLI resolution past Orca's **3.5s spawn timeout**, causing missing env vars.  
+**Fix**: Run `aws sts get-caller-identity` or `op whoami` to confirm non-interactive auth, then click **`Check`** inside **`Project Settings → Secrets & environment`**.
+</Callout>
+
+<Callout type="info" title="4. Duplicating AGENTS.md Inside Every Member Repo">
+**Best practice**: Keep shared cross-repo instructions (`AGENTS.md`) and `docker-compose.yml` in the non-Git parent folder so Orca symlinks one source of truth into every Task Folder.
+</Callout>
+
+---
+
+## ✅ Checklist & Next Steps
+
+<InteractiveChecklist
+  docId="orca-yaml-and-multirepo"
+  lang="en"
+  items={[
+    "Generated a valid orca.yaml (no duplicate keys, ≤256 KiB, first defaultTabs entry omits command) via OrcaYamlGenerator",
+    "Verified setupRunPolicy and commandSourcePolicy belong in Orca Settings rather than orca.yaml",
+    "Tested inline env vars or per-host Keychain / 1Password / AWS injection in Project Settings → Secrets & environment using Check (under 3.5s)",
+    "Know how to structure a Multi-Repo Task Folder with All repos Source Control filtering and the 2/3 PRs rollup badge"
+  ]}
+/>
+
+<Cards>
+  <Card
+    title="Previous: Worktree Deep Dive & the 4 Real Pitfalls"
+    description="Understand base refs, dependency sharing, ports, and local DB isolation fundamentals."
+    href="/en/docs/core/worktrees-and-pitfalls"
+  />
+  <Card
+    title="Next: Splits, Keyboard Navigation & Multi-Worktree Flow"
+    description="Master rounded pill tabs, auto-hide App Rail, Agents Feed filters, and keyboard jumping."
+    href="/en/docs/core/navigation-and-splits"
+  />
+</Cards>

@@ -1,18 +1,18 @@
 ---
-title: 分屏布局、快捷键与多工作区高效导航
-description: 掌握 Ghostty 风格终端分屏、按 Worktree 隔离的浏览器/编辑器标签页，以及 Quick Open (Cmd/Ctrl-P)、Jump Palette (Cmd/Ctrl-J)、+ Omnibox 与 Session Restore 的组合节奏。
+title: 分屏布局、圆角胶囊 Tabs 与多工作区导航
+description: 掌握 Ghostty 风格终端分屏、v1.4.292 圆角胶囊标签页与聚焦高亮、可自动隐藏的 App Rail、Minimal vs PR-focused 卡片风格、Agents 侧栏过滤多选、Experimental Activity Center，以及 Cmd-P / Cmd-J / + Omnibox 高速导航。
 icon: LayoutGrid
-orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
-readingTime: 8 分钟
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 9 分钟
 level: daily
 ---
 
 ## 🎯 本节目标
 
-- 掌握 Orca 的三层工作区容器模型：**Ghostty 风格终端分屏**、**编辑器标签页**与**按 Worktree 隔离的浏览器标签页**。
-- 分清并熟练使用三大键盘导航入口：**Quick Open（`Cmd/Ctrl-P`）**、**Jump Palette（`Cmd/Ctrl-J`）** 与 **新建标签页 Omnibox（`+`）**，配合 **Session Restore** 无缝续接现场。
-- 建立一套在 **10 个以上并发 Worktree** 中不迷失上下文、不重复开标签的日常操作习惯。
+- 掌握 Orca 的三层工作区容器模型：**Ghostty 风格终端分屏**、**编辑器标签页**与**按 Worktree 隔离的浏览器标签页**，并用好 **`v1.4.292` 圆角胶囊 Tabs 与聚焦高亮**。
+- 学会自定义工作区视觉密度：**右键自动隐藏 App Rail**（类 macOS Dock）、**Minimal vs PR-focused 卡片风格（`v1.4.288`）**、**Agents Sidebar Feed（`Cmd/Ctrl+F` 过滤 + `Cmd/Ctrl+Click` 多选批操作）** 与 **Experimental Activity Inbox**。
+- 分清并熟练使用三大键盘导航入口：**Quick Open（`Cmd/Ctrl-P`）**、**Jump Palette（`Cmd/Ctrl-J`）** 与 **新建标签页 Omnibox（`+`）**，配合 **Session Restore** 在 **10 个以上并发 Worktree** 中秒级切换。
 
 ## 📋 前置条件
 
@@ -23,19 +23,20 @@ level: daily
 
 <Steps>
   <Step>
-    ### 理解布局模型：Splits、Tabs 与按 Worktree 隔离的面板
+    ### 理解布局模型与 `v1.4.292` 圆角胶囊 Tabs、可折叠 App Rail
 
-    当并发任务超过 3 个时，如果所有终端和浏览器标签混在同一个全局栏里，你的注意力会迅速崩溃。Orca 把所有面板都绑定到了**当前激活的 Worktree 作用域**内：
+    当并发任务超过 3 个时，如果所有终端和浏览器标签混在同一个全局栏里，注意力会迅速崩溃。Orca 把所有面板都绑定到了**当前激活的 Worktree 作用域**内：
 
-    - **终端分屏（Ghostty 风格 Splits）**：支持水平/垂直切分多个终端窗格，保留 Ghostty 的文字渲染锐度与导入配置。典型组合是左侧窗格运行 Claude Code / Codex，右侧上下分栏分别跑 `dev server` 日志与单测。
-    - **编辑器标签页（Editor Tabs）**：只打开当前 Worktree 目录下的文件与 Diff 视图，从源头杜绝「看着 A 分支的需求，手滑改到 B 分支同名文件」的事故。
-    - **浏览器标签页（Per-Worktree Browser Tabs）**：每个 Worktree 各自维护独立的内置 Chromium 标签页与预览地址。你在 `feat/oauth` 里打开的 `localhost:3101`，切到 `ui/pricing` 后会自动变成该分支的 `localhost:3102`，互不覆盖。
+    - **终端分屏（Ghostty 风格 Splits）**：支持水平/垂直切分多个终端窗格，保留 Ghostty 的文字渲染锐度与导入配置。典型组合是左侧窗格运行 Agent，右侧上下分栏分别跑 `dev server` 与单测。
+    - **圆角胶囊 Tabs 与更清晰的激活分屏聚焦（`v1.4.292`）**：自 `v1.4.292` 起，标签页升级为更轻盈的**圆角胶囊（Rounded Pill Tabs）**，并显著增强了**当前激活分屏窗格（Active-Split Focus）**的边框/焦点提示——当你一屏拆成 3–4 个窗格时，再也不会敲下 `Cmd/Ctrl-W` 却误关掉隔壁窗格。
+    - **可自动隐藏的 App Rail（`v1.4.292`）**：如果要在笔记本小屏上并排开着「Diff + Agent + 内置浏览器」，只需**右键最左侧的 App Rail 切换自动隐藏（类似 macOS 程序坞 Dock）**——平时收起释放宝贵横向空间，鼠标移至屏幕边缘即刻滑出。
+    - **按 Worktree 隔离的编辑器与浏览器标签页**：每个 Worktree 各自维护独立的文件标签和内置 Chromium 预览地址（`feat/oauth` 的 `:3101` 与 `ui/pricing` 的 `:3102` 互不覆盖）。
   </Step>
 
   <Step>
     ### 吃透三大键盘导航器：别再用鼠标满屏翻树
 
-    很多人刚用 Orca 时会习惯性去点左侧边栏，其实 Orca 把高频跳转全部做进了三个互补的键盘入口里：
+    高频跳转全部浓缩在这三个互补的键盘入口里：
 
     | 入口与快捷键 | 作用域 | 核心能力与底层细节 | 最佳使用场景 |
     | --- | --- | --- | --- |
@@ -49,50 +50,68 @@ level: daily
   </Step>
 
   <Step>
+    ### 驾驭 10+ 并发任务：`Minimal` vs `PR-focused` 卡片、Agents Sidebar 过滤与 Activity Inbox
+
+    当同时推进 10 个以上分支时，`v1.4.288–292` 新增的侧栏管理能力能帮你彻底告别信息过载：
+
+    - **切换工作区卡片风格（`v1.4.288`）**：
+      - **`Minimal` 紧凑风格**：适合同时开 10–15 个实验分支的「竞速冲刺期」，侧栏只保留最清爽的名称与运行状态，一屏能装下更多 Worktree；
+      - **`PR-focused` 交付风格**：在每张卡片上直接醒目呈现关联 PR 编号、Review 进度与 CI 状态（含多仓 `2/3 PRs` 聚合徽标），适合收尾合代码阶段。
+    - **Agents Sidebar Feed 搜索与批量操作**：
+      - 在 **Agents 侧栏列表** 中按 **`Cmd/Ctrl + F`**，瞬间按任务名或关键词过滤出正在跑或刚完成的 Agent 会话；
+      - 按住 **`Cmd/Ctrl + Click`** **多选多个 Agent 会话**，即可一键批量归档、清理或执行统一动作，不用一条条右键点。
+    - **试用实验性 Activity Inbox**：
+      - 打开 **`Settings → Experimental → Activity Center`**，即可把散落在各个工作区、PR Checks 与 Bots 中的最新动态收拢进一个统一的活动收件箱，第一时间处理需要你介入的状态。
+  </Step>
+
+  <Step>
     ### 一套可复制的「10+ 并发 Worktree」日常工作习惯
 
-    当你同时推进多个 Bug 修复、PR 审阅和实验分支时，推荐固定下面四条习惯：
-
     1. **用 `Pinned` 固定锚点，用语义化前缀命名任务**  
-       把长期对照的 `main` 或跨周大特性 Pin 在顶部；其余临时 Worktree 优先按 `<类型>/<简短目标>` 命名（如 `fix/e2e-flaky`、`feat/stripe-webhook`），这样按 `Cmd/Ctrl-J` 敲 3 个字母就能精准命中。
+       把长期对照的 `main` 或跨周大特性 Pin 在顶部；其余临时 Worktree 优先按 `<类型>/<简短目标>` 命名（如 `fix/e2e-flaky`、`feat/stripe-webhook`），按 `Cmd/Ctrl-J` 敲 3 个字母就能精准命中。
     2. **固化「一屏三窗格」标准肌肉记忆**  
-       - 左半屏：Agent 会话或 CLI 终端；
-       - 右上窗格：Dev Server / 实时测试监听；
-       - 右下窗格或相邻 Tab：聚合 Diff 视图 / 内置 Chromium 预览。
+       左半屏：Agent 会话或 CLI 终端；右上窗格：Dev Server / 测试监听；右下窗格或相邻圆角 Tab：聚合 Diff 视图 / 内置 Chromium 预览。小屏笔记本记得右键隐藏 App Rail 腾出宽度。
     3. **习惯用 `+` Omnibox 替代手动点新 Tab 按钮再翻路径**  
-       当你不记得某个页面预览或 `Diff` 标签是不是已经开着时，直接点 `+` 敲关键词：已存在就直接跳过去，不存在就顺手打开，标签栏永远清爽可控。
+       直接点 `+` 敲关键词：已存在就聚焦跳转，不存在就顺手打开，标签栏永远清爽可控。
     4. **PR 合入后当日清场**  
-       只要某个分支已经 Merge，立刻在确认测试服务已停后清理 Worktree（让 `scripts.archive` 顺手回收临时数据库与容器），保持 `Cmd/Ctrl-J` 搜索结果始终干净。
+       只要某个分支已经 Merge，用 `Cmd/Ctrl + Click` 多选收尾清理（在 `v1.4.293+` 中删除会立即隐藏并后台触发 `scripts.archive` 回收临时库与容器），保持 `Cmd/Ctrl-J` 始终干净。
   </Step>
 </Steps>
 
 ## ⚠️ 常见错误与避坑
 
 1. **把 `Cmd/Ctrl-P` 当成跨工作区搜索，找不到另一个分支的标签**  
-   记住职责边界：**`P` = 当前 Worktree 找文件（Project file）**，**`J` = 全局跨工作区跳转（Jump across worktrees）**。跨分支找人找窗口，无脑按 `Cmd/Ctrl-J`。
+   记住职责边界：**`P` = 当前 Worktree 找文件（Project file）**，**`J` = 全局跨工作区跳转（Jump across worktrees）**。跨分支找人找窗口，按 `Cmd/Ctrl-J`。
 2. **误以为 Quick Open 搜不到 `.env.local` 或 `.source/` 目录**  
-   Quick Open 故意把被 `.gitignore` 忽略的文件放在**第二轮检索**呈现，防止海量构建缓存把你的 `.ts` / `.tsx` 源码挤到底部。多敲几字符或稍看列表下半段即可看到 `.env.local`。
-3. **攒着 20 个已合并的旧 Worktree 不删**  
-   不仅会让 `Jump Palette` 列表变得冗长，每个残留工作区里未关闭的 `dev server` 还会默默占着宿主机内存与端口。养成每合并一个 PR 就顺手归档清理的习惯。
+   Quick Open 故意把被 `.gitignore` 忽略的文件放在**第二轮检索**呈现，防止海量构建缓存把你的 `.ts` / `.tsx` 源码挤到底部。多敲几字符或看列表下半段即可看到 `.env.local`。
+3. **关闭分屏前没看 Active-Split Focus，或忘记在 Agents 侧栏用 `Cmd/Ctrl+F`**  
+   同时开 3 个分屏时，先瞄一眼 `v1.4.292` 加强的激活窗格聚焦框再按关闭快捷键；在十几个并行 Agent 中找某一条输出时，直接在 Agents 侧栏敲 `Cmd/Ctrl+F` 比肉眼滚轮快十倍。
+4. **攒着 20 个已合并的旧 Worktree 不删**  
+   不仅会让 `Jump Palette` 列表变得冗长，残留工作区里未关闭的 `dev server` 还会默默占着宿主机内存与端口。养成每合并一个 PR 就顺手归档清理的习惯。
 
 ## ✅ 实操检查与下一步
 
-检验你是否已经摆脱鼠标拖拽：
+检验你是否已经摆脱低效鼠标翻找：
 
-- [ ] 在当前 Worktree 按 `Cmd/Ctrl-P`，尝试用路径片段（如 `components/nav`）打开源码文件，并试着搜一下 `.env.local`。
-- [ ] 按 `Cmd/Ctrl-J` 跨到另一个 Worktree 的运行中标签页。
-- [ ] 打开 `+` New-tab Omnibox，试着搜索一个已经打开的标签页，确认它会直接跳转聚焦而不产生重复 Tab。
-- [ ] 用分屏组合跑通「左侧 Agent + 右侧 Dev Server / 测试」的标准工作台布局。
+<InteractiveChecklist
+  docId="navigation-and-splits"
+  items={[
+    "在当前 Worktree 按 Cmd/Ctrl-P 用路径片段打开源码并查看第二轮 .gitignore 结果，同时试过 Cmd/Ctrl-J 跨工作区跳转。",
+    "用 + New-tab Omnibox 搜索已打开的标签页，确认它会直接聚焦而不产生重复 Tab。",
+    "体验了 v1.4.292 圆角胶囊 Tabs 的聚焦指示，并尝试右键 App Rail 切换自动隐藏（以及对比 Minimal vs PR-focused 卡片风格）。",
+    "在 Agents 侧栏按 Cmd/Ctrl+F 过滤并用 Cmd/Ctrl+Click 多选操作，或按需开启了 Settings → Experimental → Activity Center。"
+  ]}
+/>
 
 <Cards>
   <Card
-    title="下一篇：Diff 审阅、AI 行内批注与 GitHub/Linear 闭环"
-    description="学习相对 start-from ref 的聚合 Diff 视图、三路冲突解决，以及 Annotate AI Diff 逐行批注回传闭环。"
+    title="下一篇：Diff 审阅、多仓 PR 汇总与交付闭环"
+    description="掌握相对 start-from ref 的聚合 Diff、Annotate AI Diff 批注、多仓 2/3 PRs 汇总、Chat/Diff 直开 HTML/MD 与手机端行内批注。"
     href="/zh/docs/core/diff-and-review"
   />
   <Card
     title="速查索引：全部快捷键与 CLI 命令速查表"
-    description="随时翻查 macOS 与 Windows/Linux 的完整键位映射。"
+    description="随时翻查 macOS 与 Windows/Linux 的完整键位映射（含 Cmd/Ctrl+F 与 /mcp）。"
     href="/zh/docs/reference/cheatsheet-and-faq"
   />
 </Cards>

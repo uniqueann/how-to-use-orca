@@ -1,0 +1,231 @@
+---
+title: orca.yaml、零落盘密钥注入与多仓 Task Folder
+description: 吃透 orca.yaml 官方合法字段与 .worktreeinclude、用 Project Settings → Secrets & environment 实现零明文落盘密钥注入，并掌握 v1.4.292 多仓项目（Multi-Repo Task Folders）、统一提交与 PR Rollup 徽标。
+icon: Wrench
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 12 分钟
+level: daily
+---
+
+## 🎯 本节目标
+
+在 [Worktree 隔离机制与 4 大高频深坑](/zh/docs/core/worktrees-and-pitfalls) 里我们认识了隔离痛点，这一节把 **团队标准化配置、安全密钥注入与多仓库协同** 一次打通：
+
+- 用仓库根目录的 **`orca.yaml`** 与 **`.worktreeinclude`** 固化建树初始化、共享缓存目录与默认分屏标签，避开 `256 KiB` 上限与重复键导致整份配置被拒的隐性陷阱；
+- 启用 **`Project Settings → Secrets & environment`**，把 **OS Keychain / AWS Secrets Manager / 1Password (`op://`)** 凭据在子进程启动时动态注入内存，**彻底告别磁盘上的明文 `.env` 文件**；
+- 在 **`v1.4.292` 多仓项目（Multi-Repo Projects & Task Folders）** 中，用一个非 Git 父目录管住 `api/`、`web/`、`infra/` 与根目录共享文档，实现对齐分支、统一 Source Control 批量提交、**`2/3 PRs` 汇总徽标** 与项目级 MCP 覆盖策略。
+
+---
+
+## 📋 前置条件
+
+- 已导入至少一个单仓或包含多个平级 Git 子仓库的普通父目录，并了解基础 Worktree 流程（[Worktree 隔离机制与 4 大高频深坑](/zh/docs/core/worktrees-and-pitfalls)）。
+- 如需对接外部密钥库，提前在本机安装并登录对应 CLI（AWS 需可用 `aws sts get-caller-identity`，1Password 需可用 `op whoami`）。
+
+---
+
+## 🛠️ 分步实操
+
+### 1. 交互式生成 `orca.yaml` 与 `.worktreeinclude`
+
+先用下方交互式配置生成器选出你的技术栈、密钥策略与默认标签页，可直接一键复制或下载合法的 `orca.yaml` / `.worktreeinclude`：
+
+<OrcaYamlGenerator lang="zh" />
+
+<Steps>
+  <Step>
+    #### 严格遵守 `orca.yaml` 官方合法字段（与 Settings 安全策略边界）
+
+    以下是 `orca.yaml` 唯一合法的顶层字段清单；**不要自创字段**，也不要把本应由本机信任策略控制的开关写进仓库文件里：
+
+    ```yaml
+    # 1) 建树初始化与删除收尾脚本
+    scripts:
+      setup: |
+        pnpm install --frozen-lockfile
+      archive: |
+        docker compose down --remove-orphans || true
+
+    # 2) Agent 启动时机：wait-for-setup（等 setup 跑完再启动） | start-immediately（立即启动）
+    setupAgentStartupPolicy: wait-for-setup
+
+    # 3) 绑定 Issue 时在 Agent 首条指令前附加的命令或引导（可选）
+    issueCommand: "/triage"
+
+    # 4) 默认标签页：注意第一个标签刻意不写 command！
+    defaultTabs:
+      - title: Agent
+        color: "#38BDF8"
+      - title: Dev Server
+        command: pnpm dev --port 3001
+        color: "#34D399"
+      - title: Git Status
+        command: git status --short
+
+    # 5) 跨 Worktree 共享的高体积目录（避免每个分支重复下载缓存）
+    worktree:
+      sharedDirectories:
+        - .cache
+        - .turbo
+        - .next/cache
+
+    # 6) Cloud VM 单工作区沙箱配方（需合并到主检出分支才会在 Run on 中出现）
+    environmentRecipes:
+      - id: dev-sandbox
+        name: Cloud Sandbox
+    ```
+
+    有三条硬规则新手极易踩中：
+    1. **为什么第一个 `defaultTabs` 刻意不写 `command`？** 当你在桌面端创建工作区并直接勾选要启动的 Agent（如 Claude Code / Codex）时，Orca 会把第一个**未配置 `command`** 的默认标签页作为该 Agent 的启动承载槽位；如果第一项硬写了阻塞命令，就会挤占默认 Agent 的落位。
+    2. **为什么 `setupRunPolicy` 和 `commandSourcePolicy` 不写在 `orca.yaml` 里？** 这两项决定「是否自动信任并运行仓库里的 setup 脚本和标签命令」，属于**安全信任边界**，只存在于 Orca 桌面端 **Settings** 中，写进仓库 `orca.yaml` 会被视为非法字段。
+    3. **大小上限与重复键零容忍**：`orca.yaml` 单文件不得超过 **`256 KiB`**；并且**文件内任意位置出现重复的 YAML mapping key，都会导致整份 `orca.yaml` 被严格校验器拒绝**。
+
+  </Step>
+  <Step>
+    #### 用 `.worktreeinclude` 同步非敏感本地忽略文件
+
+    在仓库根目录放置纯文本 `.worktreeinclude`（语法类似 `.gitignore`），Orca 会在新建 Worktree 时把主检出目录里被 Git 忽略的本地文件自动复制过去：
+
+    ```text
+    # 适合放非敏感本地构建覆盖或包管理器配置
+    .npmrc
+    .env.development.local
+    certs/local-dev.pem
+    ```
+
+    > **经验分界**：如果文件里只有无害的本地端口或构建开关，用 `.worktreeinclude` 最省事；**一旦涉及 API Key、数据库密码或云账号 Token，请改用下一节的原生 Secrets 零落盘方案**。
+
+  </Step>
+</Steps>
+
+---
+
+### 2. 用 `Project Settings → Secrets & environment` 实现零明文落盘注入
+
+传统复制 `.env.local` 的方式，每开 5 个 Worktree 就在硬盘上多出 5 份明文私钥；删工作区或跑第三方 MCP 时还存在泄漏风险。Orca 的 **`Project Settings → Secrets & environment`** 让你把环境变量与密钥托管在内存注入层：
+
+<Tabs items={['纯环境变量块', 'OS Keychain / 1Password / AWS', '3.5 秒超时与 Check 诊断']}>
+  <Tab value="纯环境变量块">
+    1. 打开项目的 **`Project Settings → Secrets & environment`**；
+    2. 直接把整段 `.env` 格式的键值对粘贴到纯环境变量区（如 `PORT=3001`、`NEXT_PUBLIC_API_URL=http://localhost:4001`）；
+    3. 这些变量会在每个 Agent 终端、普通终端及 `scripts.setup` 启动时自动注入进程环境，无需在工作目录里生成 `.env` 文件。
+  </Tab>
+  <Tab value="OS Keychain / 1Password / AWS">
+    针对真实密钥，按**运行主机（Per-host）**绑定密钥提供方（这样笔记本和远端 Linux 服务器可各自用自己的凭据源）：
+    - **OS Keychain**：直接从 macOS 钥匙串、Windows 凭据管理器或 Linux Secret Service 读取；
+    - **1Password CLI (`op://`)**：填入引用路径（例如 `` `op://<vault>/<item>/<field>` ``），Orca 在派发子进程时即时拉取明文到内存，**绝不写入磁盘 `.env`**；
+    - **AWS Secrets Manager**：配置好 AWS 密钥引用后，由本机 AWS CLI 凭证链动态拉取。
+  </Tab>
+  <Tab value="3.5 秒超时与 Check 诊断">
+    为防止远端密钥 CLI 卡死导致整个终端假死，Orca 在创建子进程解析 Secrets 时强制执行 **3.5 秒超时限制（3.5s spawn timeout）**。在启用前务必点击面板里的 **`Check`** 诊断按钮，或先在终端确认非交互式响应速度：
+
+    ```bash
+    # 验证 1Password CLI 已解锁且可非交互快速返回
+    op whoami
+
+    # 验证 AWS CLI 当前身份有效（未因 SSO 过期卡在登录确认）
+    aws sts get-caller-identity
+    ```
+  </Tab>
+</Tabs>
+
+---
+
+### 3. 多仓项目与 Task Folder 联动（`v1.4.292`）
+
+如果你的架构把后端、前端和基建拆成了平级仓库，过去开一个全栈功能要在 3 个项目间来回切分支。`v1.4.292` 正式带来了 **Multi-Repo Projects & Task Folders**：
+
+<Steps>
+  <Step>
+    #### 直接打开「非 Git 父目录」自动识别为多仓项目
+
+    假设你本地有这样一个普通父文件夹（父文件夹本身不需要 `git init`）：
+
+    ```text
+    acme-platform/             # 普通非 Git 父目录
+    ├── AGENTS.md              # 团队共享的跨仓协作规范（松散根文件）
+    ├── docker-compose.yml     # 联合启动脚本（松散根文件）
+    ├── api/                   # Git 仓库 1
+    ├── web/                   # Git 仓库 2
+    └── infra/                 # Git 仓库 3
+    ```
+
+    在 Orca 中直接打开 `acme-platform/`，Orca 会自动识别出里面的成员仓库与根目录共享文件。
+
+  </Step>
+  <Step>
+    #### 创建 Task Folder：分支对齐 + 根文件自动软链
+
+    点击新建工作区并命名任务文件夹（例如 `checkout-flow`）：
+    - **对齐分支（Aligned Branch Worktrees）**：Orca 会在 `checkout-flow/api`、`checkout-flow/web`、`checkout-flow/infra` 下同时拉出同名或按规则对齐的隔离 Worktree；
+    - **松散根文件软链（Symlinked Root Files）**：父目录下的 `AGENTS.md` 与 `docker-compose.yml` 会自动以软链接形式映射进 Task Folder，Agent 一启动就能读到全局约定与联合启动编排；
+    - **按成员定制 Remote 与基准分支**：支持在项目设置或创建时为单个成员仓指定独立的 Remote 或 `base branch`（例如 `api` 基于 `origin/main`，`infra` 基于 `upstream/prod`），并按任务覆盖参与的成员列表。
+
+  </Step>
+  <Step>
+    #### 统一 Source Control、`2/3 PRs` 汇总徽标与项目级 MCP 覆盖
+
+    - **统一 Source Control 视图**：打开右侧面板即可使用 **`All repos`** 过滤器一次性浏览所有子仓库的变更，或切到单个成员仓精修；支持**跨仓批量暂存、提交与推送**；
+    - **PR Rollup 徽标（如 `2/3 PRs`）**：左侧 Task Folder 卡片会实时聚合显示成员仓 PR 进度——一眼看出 3 个仓里哪 2 个已经建好 PR、哪 1 个还漏推分支或 CI 未过；
+    - **项目级 MCP 覆盖（Project-level MCP Overrides）**：在当前多仓项目设置中，可对每个全局托管 MCP Server 单独设为三种状态：
+      - **`Inherited`**：继承主机全局配置；
+      - **`Off here`**：在此项目中显式禁用（避免后端/敏感仓误触无关工具）；
+      - **`Project override`**：仅对当前项目启用独立参数或专属 MCP 服务。
+
+  </Step>
+</Steps>
+
+---
+
+## ⚠️ 常见错误与避坑
+
+<Callout type="error" title="1. orca.yaml 写了却完全不生效，甚至没有任何报错提示">
+**三大元凶**：  
+1) 文件内任意位置存在**重复映射键（Duplicate mapping keys）**，严格解析器会整份拒绝该 `orca.yaml`；  
+2) 文件体积超过 **`256 KiB`** 上限；  
+3) 把属于本地安全策略的 `setupRunPolicy` 或 `commandSourcePolicy` 误写进了 `orca.yaml`。  
+**排查**：用 YAML lint 检查重复键，将安全策略留在桌面端 Settings，并确保文件精简。
+</Callout>
+
+<Callout type="warn" title="2. 新建工作区后默认 Agent 没有按预期在首个标签页启动">
+**原因**：你在 `defaultTabs` 的第一项里填写了 `command`（例如写了 `npm run dev`），占用了桌面端创建工作区时的 Agent 启动默认槽位。  
+**修复**：保持 `defaultTabs` 第一项只写 `title`（和可选 `color`），**刻意留空 `command`**，把开发服务器或测试监听命令放在第二个及后续标签页中。
+</Callout>
+
+<Callout type="warn" title="3. 配置了 1Password / AWS Secrets 却提示变量缺失或启动超时">
+**原因**：Orca 对外部密钥 CLI 解析设置了 **3.5 秒** 的启动超时红线。只要 `aws` SSO 登录过期弹出交互提示，或 `op` 未与桌面端解锁联动，请求就会超过 3.5 秒被直接熔断。  
+**修复**：先在终端跑通 `op whoami` 或 `aws sts get-caller-identity`，再回到 `Project Settings → Secrets & environment` 点击 **`Check`** 确认零交互通过。
+</Callout>
+
+<Callout type="info" title="4. 在多仓子目录里各自复制 AGENTS.md，导致规范改一处漏两处">
+**正确做法**：把跨仓库约束与联调编排（`AGENTS.md`、`docker-compose.yml`）放在非 Git 父目录顶层，让 Orca 在每个 Task Folder 中自动创建软链接，维护单点真相（Single Source of Truth）。
+</Callout>
+
+---
+
+## ✅ 实操检查与下一步
+
+<InteractiveChecklist
+  docId="orca-yaml-and-multirepo"
+  lang="zh"
+  items={[
+    "用上方 OrcaYamlGenerator 生成了一份不含重复键、≤256 KiB、且第一项 defaultTabs 刻意省略 command 的 orca.yaml",
+    "分清了 setupRunPolicy / commandSourcePolicy 属于 Orca Settings 而非 orca.yaml 字段",
+    "在 Project Settings → Secrets & environment 测试过纯环境变量或 OS Keychain / 1Password / AWS 注入，并用 Check（3.5 秒超时内）验证通过",
+    "了解如何用非 Git 父目录建立 Multi-Repo Task Folder，并用 All repos 过滤与 2/3 PRs 徽标追踪多仓交付"
+  ]}
+/>
+
+<Cards>
+  <Card
+    title="上一篇：Worktree 隔离机制与 4 大高频深坑"
+    description="先搞懂 base ref、依赖、端口与本地数据库隔离的基本原理。"
+    href="/zh/docs/core/worktrees-and-pitfalls"
+  />
+  <Card
+    title="下一篇：分屏布局、快捷键与多工作区高效导航"
+    description="掌握圆角标签、可自动隐藏 App Rail、Agents Feed 与快捷键导航。"
+    href="/zh/docs/core/navigation-and-splits"
+  />
+</Cards>

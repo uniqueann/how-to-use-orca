@@ -1,21 +1,21 @@
 ---
-title: 5 分钟跑通首个 3 路并行任务
-description: 端到端走完 Add Repo → 创建 3 个海洋生物命名 Worktree → 并行跑 3 个 Agent → 审阅 Diff 发 PR，并掌握 3× 额度消耗与限流控制技巧。
+title: 5 分钟跑通首个 3 路并行任务与控本技巧
+description: 端到端走完 Add Repo → 建库中直接打字下指令 → Effort 滑块与 Queued 批量发消息 → 3 路竞速出 PR，并借助并发额度混跑计算器、Auto Account Switching (Beta) 与 DeepSeek/Copilot 状态栏监控稳住 ~3× 消耗。
 icon: Layers
-orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
-readingTime: 8 分钟
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 10 分钟
 level: beginner
 ---
 
 ## 🎯 本节目标
 
-- 在 5 分钟内跑通 Orca 最核心的工作闭环：**导入仓库 → 新建 3 个并行 Worktree → 并发调度 3 个 Agent → 对比 Diff 并只合入最优 PR**。
-- 学会识别并控制并发带来的**额度与速率限制放大效应（3 路 ≈ 3× 消耗）**，熟练使用状态栏额度监控、**Codex 账号热切换**和 **Agent 休眠（Hibernation）**。
+- 在 5 分钟内跑通 Orca 升级后的流畅并行闭环：**导入仓库 → 新建 Worktree（创建未完成即可直接输入 Prompt）→ 调节 Effort 滑块与 Queued 批量续指令 → 对比 Diff 并只合入最优 PR**。
+- 学会使用 **并发额度与混跑计算器** 估算并发负载，并用 **Auto Account Switching (Beta)**、**自定义账号命名与排序**、**DeepSeek 预付余额 / Copilot AI Credits / Antigravity 默认追踪** 以及 **Agent 休眠（Hibernation）** 稳稳控住 ~3× 额度消耗。
 
 ## 📋 前置条件
 
-- 已完成 [安装、代理配置与国产模型接入](/zh/docs/getting-started/install-and-agents)，至少有 1–3 个已登录的 CLI Agent（即使只有 1 家订阅如 Claude Code 或 Codex，也可以在 3 个 Worktree 里分别用不同 Prompt 或拆分子任务并行运行）。
+- 已完成 [安装、WSL 2.0、代理与 20+ Agent 接入](/zh/docs/getting-started/install-and-agents)，至少有 1–3 个已登录的 CLI Agent（即使只有 1 家订阅如 Claude Code 或 Codex，也可以在 3 个 Worktree 里分别用不同 Prompt 或拆分子任务并行运行）。
 - 手头有一个包含测试脚本（如 `npm test` / `pytest`）且已关联远端 `origin/main` 的 Git 仓库。
 
 ## 🛠️ 分步实操
@@ -24,7 +24,7 @@ level: beginner
   <Step>
     ### 添加仓库并确认 `base ref`
 
-    点击 Orca 左侧边栏的 **Add Repository**，选择你的本地 Git 仓库目录。
+    点击 Orca 左侧边栏的 **Add Repository**，选择你的本地 Git 仓库目录（如果是一个包含多个独立子仓的根目录，Orca 也支持识别为 Multi-Repo 项目，详见 [orca.yaml、密钥注入与多仓联动](/zh/docs/core/orca-yaml-and-multirepo)）。
 
     添加后，先看一眼仓库的 **`base ref`**（默认指向 `origin/main`）：
 
@@ -33,20 +33,22 @@ level: beginner
   </Step>
 
   <Step>
-    ### 连续创建 3 个并行 Worktree（留空自动以海洋生物命名）
+    ### 连续创建 3 个并行 Worktree——不用等建完就能直接打字！
 
     在左侧边栏点击仓库名称右侧的 **`+`** 号，连续创建 3 个独立 Worktree：
 
-    - **做方案竞速（不确定哪种改法更好）**：把名称输入框**直接留空**按回车！Orca 会自动用**海洋生物名称**（如 `narwhal`、`beluga`、`mantaray` 等主题命名）帮你生成全新分支与 Worktree，零起名负担。
+    - **做方案竞速（不确定哪种改法更好）**：把名称输入框**直接留空**按回车！Orca 会自动用**海洋生物名称**（如 `narwhal`、`beluga`、`mantaray`）帮你生成全新分支与 Worktree，零起名负担。
     - **拆分子任务并行推进**：直接输入语义化任务名，例如 `fix-oauth-pkce`、`fix-checkout-race`、`ui-pricing-grid`。
 
-    此时磁盘上已经同时存在 3 个互不干扰的完整工作目录，每个目录有各自独立的 Git 分支。
+    <Callout type="info" title="v1.4.291 零等待提速：Worktree 还在创建时即可直接输入 Prompt">
+      过去在大型仓库上执行 `git worktree add` 与 `scripts.setup` 时需要干等几秒。自 **`v1.4.291`** 起，工作区刚触发创建时聊天输入框就已就绪——**你可以在后台拉取与装包期间直接打完任务提示词并提交**，环境准备就绪后 Orca 会自动衔接启动 Agent。
+    </Callout>
   </Step>
 
   <Step>
-    ### 在 3 个 Worktree 中分别启动 Agent 并下达清晰指令
+    ### 启动 3 个 Agent：用 Effort 滑块控深度，用 Queued Messages 批量追问
 
-    分别点击这 3 个 Worktree，在每个工作区内选择你想对比的 Agent（例如 **Claude Code**、**Codex**、**Gemini CLI**），贴入同一份明确包含验收标准的指令（或者拆成 3 个独立子任务）：
+    分别点击这 3 个 Worktree，选好想对比的 Agent（例如 **Claude Code**、**Codex**、**Antigravity (`agy`) / Gemini CLI / DeepSeek Harness**），输入带明确验收标准的指令：
 
     ```text
     目标：修复结账并发提交时的重复扣款竞态问题。
@@ -56,67 +58,86 @@ level: beginner
     3. 完成后运行测试套件确认全部通过，并总结修改范围与风险点。
     ```
 
+    在并行对话过程中，善用这两个高频控制杆能大幅减少误改和 Token 浪费：
+
+    - **Effort 滑块（Effort Slider）**：按任务复杂度直接调节推理力度——简单修样式、补类型或机械替换调低 Effort，提速又省额度；遇到复杂并发锁或跨模块重构再拉高 Effort。
+    - **Queued Messages 批量发送**：当 Agent 正在执行当前轮次时，如果突然想起两条补充约束，不必粗暴打断它正在修改的代码——直接把后续指令放进 **Queued Messages 队列**，攒在一起批量发送，让 Agent 在下一轮统筹消化。
+
     <Callout type="info" title="一条让并行成功率翻倍的小技巧">
       给并行 Agent 下指令时，务必附带一条可自动验证的命令（如 `npm test` 或 `npx tsc --noEmit`）。有明确测试闭环的任务，Agent 在 `Yolo` 模式下能自己发现并修掉 80% 的低级报错。
     </Callout>
   </Step>
 
   <Step>
-    ### 成本与限流现实检查：如何控住 ~3× 额度消耗
+    ### 成本与限流现实检查：用交互式混跑计算器稳住 ~3× 消耗
 
     <Callout type="warn" title="成本与额度警告：3 路并行 ≈ 3× Token 与 Rate Limit 消耗">
-      同时跑 3 个独立 Agent 意味着**同一时间会有约 3 倍的输入上下文与输出消耗**，很容易在短短十几分钟内打满 5 小时限流窗口或每日额度。千万不要在跑复杂重构时盲目开 5–6 个无限试错的窗口！
+      同时跑 3 个独立 Agent 意味着**同一时间会有约 3 倍的输入上下文与输出消耗**，很容易在短短十几分钟内打满 5 小时限流窗口或每日额度。先用下面的计算器预估一下你的并发压力与高性价比组合！
     </Callout>
 
-    Orca 内置了三道防爆栈手段来帮你把额度花在刀刃上：
+    <QuotaMixCalculator />
 
-    1. **状态栏额度与限流实时追踪（Usage & Rate-Limit Tracking）**  
-       Orca 底部/状态栏持续展示跨供应商的 **5 小时（5-hour）/ 每日（Daily）/ 每周（Weekly）** 额度消耗窗口，目前覆盖 **Claude、Codex、Gemini、OpenCode、Kimi、MiniMax、Cursor、GLM**。当某个账户接近 **80% 阈值**时，界面会亮起醒目的 **80% 预警徽标（Warning Chip）**，提醒你提前收敛或切流。
-    2. **Codex 账号热切换（Hot-swap Codex Accounts）**  
-       如果你管理了多个 Codex 账号，当主力号接近 80% 预警或触发限流时，可以在 Orca 中直接热切换到备用账号继续新启动任务，**无需重启整个桌面端或关闭现有 Worktree**。
-    3. **Agent 休眠（Agent Hibernation）**  
-       在 3 路竞速中，只要你发现其中 1 路思路明显跑偏，或者某个后台 Worktree 暂时不需要继续消耗资源，立刻让空闲的 Agent 进入休眠状态——保留会话历史与上下文状态，停止后台无谓消耗，等需要接续时再唤醒。
+    除了在源头上选对主力编码 + 轻量审查的混合搭配，Orca `v1.4.290–292` 还内置了四重防爆栈机制：
+
+    1. **状态栏全栈额度、余额与 Credits 实时追踪**  
+       状态栏持续展示跨供应商的 **5 小时（5-hour）/ 每日（Daily）/ 每周（Weekly）** 额度窗口与 **80% 预警徽标（Warning Chip）**，除 Claude、Codex、Gemini、OpenCode、Kimi、MiniMax、Cursor、GLM 外，现已补充：
+       - **DeepSeek 预付余额（Prepaid Balance）**（配合 DeepSeek Harness 直接在状态栏盯剩余金额）；
+       - **GitHub Copilot AI Credits** 剩余点数；
+       - **Antigravity (`agy`) 默认用量追踪**。
+    2. **Auto Account Switching (Beta, `v1.4.292`) + 自定义账号命名与排序 (`v1.4.290`)**  
+       如果你配置了多个同平台账号（例如主力团队号 + 个人 Pro 号 + 备用池）：
+       - 先在账号管理中为每个账号设置清晰易懂的**自定义名称**，并拖动**调整优先级顺序**（`v1.4.290`）；
+       - 开启 **Auto Account Switching (Beta)**（`v1.4.292`）：当排在前面的主力账号触及限流或耗尽时，Orca 会按你排列的顺序自动切到下一个备用账号续跑，**不再因为半夜切号失败而白白中断长任务**。
+    3. **手动热切换账号（Hot-swap）**  
+       看到 `80%` 预警徽标时，也可以不等触顶，直接热切换到备用账号接手下一个新 Worktree，无需重启桌面端。
+    4. **Agent 休眠（Agent Hibernation）**  
+       在 3 路竞速中只要发现某一路思路跑偏，或后台 Worktree 暂时搁置，立刻让它进入休眠——保留完整上下文随时可唤醒，但立刻停止后台消耗。
   </Step>
 
   <Step>
     ### 横向对比 Diff，只把最强方案推成 PR
 
-    等 3 个 Agent 陆续完成（或状态栏从 `working` 变为完成）后：
+    等 3 个 Agent 陆续完成（状态栏从 `working` 变为完成）后：
 
     1. 依次切换到 3 个 Worktree 的 **Diff 视图**，对比改动行数、侵入范围以及测试通过情况；
     2. 选出改动最干净、边界条件处理最稳妥的那个 Worktree（比如 Worktree 2）；
     3. 在 Worktree 2 直接执行提交与推送，一键发起 **Pull Request**；
-    4. 回到另外两个落选的 Worktree，直接删除释放磁盘与工作区列表（如果里面没有任何需要保留的改动，可使用 Force Delete；详情见下一篇）。
+    4. 删除另外两个落选的 Worktree 释放磁盘（在 `v1.4.293+` 中会立即从侧栏隐藏，后台异步完成清理，告别卡顿）。
   </Step>
 </Steps>
 
 ## ⚠️ 常见错误与避坑
 
-1. **指令太模糊导致 3 个 Agent 各自“自由发挥”**  
-   例如只写「重构一下登录模块」——最后你会得到 3 份改动 40 个文件、完全无法横向对比的巨型 Diff，还白白烧掉 3× 额度。并发前请锁定明确边界与验收测试。
-2. **无视状态栏的 `80% 预警徽标` 继续开新分支**  
-   看到 `80%` 预警时，立刻检查是否有已经跑偏或空闲的分支可以休眠，或者把后续任务切到备选 Agent / 热切换备用 Codex 账号，否则 3 个分支同时在改到一半时触发限流会非常被动。
+1. **指令太模糊 + 全程把 Effort 拉到最高导致 3 倍爆仓**  
+   例如只写「重构一下登录模块」且 3 路全开高 Effort——最后会得到 3 份改动 40 个文件、完全无法横向对比的巨型 Diff，还瞬间烧光 5 小时窗口。并行前请锁定明确边界，常规子任务适当调低 Effort。
+2. **开启了 Auto Account Switching (Beta)，却没排好账号优先级和自定义名称**  
+   如果多个账号都叫默认名且顺序混乱，自动切号时可能优先切到了额度最小或计费方式不同的测试号上。花 30 秒给每个账号改名并排序，能省去后续很多账单意外。
 3. **3 个 Worktree 同时运行 `npm run dev` 全部抢 `:3000` 端口**  
-   你会发现只有第一个能打开预览，另外两个不是报 `EADDRINUSE` 退出，就是浏览器打开了第一个分支的旧页面。这个经典坑以及 `.env`、依赖和本地数据库的隔离解法，我们会在下一篇立刻彻底解决。
+   只有第一个能绑定 `:3000`，其余两个不是 `EADDRINUSE` 崩溃就是预览串分支。下一篇会带你看交互式模拟器，并用 `orca.yaml` / `.worktreeinclude` / Secrets 零落盘方案彻底解决。
 
 ## ✅ 实操检查与下一步
 
-确认你已经亲手走完以下动作：
+确认你已经亲手走完以下四项核心操作：
 
-- [ ] 成功把一个仓库加入 Orca，并确认其 `base ref` 设置正确。
-- [ ] 通过点击 `+` 创建过至少 2–3 个并行 Worktree（尝试过留空让 Orca 用海洋生物命名）。
-- [ ] 在状态栏看到过各家 Agent 的 5 小时/日/周额度监控位置。
-- [ ] 成功选出其中 1 个 Worktree 的 Diff 推进提交或 PR，并清理了其余测试 Worktree。
+<InteractiveChecklist
+  docId="first-parallel-run"
+  items={[
+    "导入仓库确认 base ref，并在新 Worktree 创建尚未完成时直接输入并提交了首个 Prompt。",
+    "实际体验过调节 Effort 滑块，以及在 Agent 运行中使用 Queued Messages 排队批量发后续指令。",
+    "在状态栏确认过自己主力模型（及 DeepSeek 余额 / Copilot Credits / Antigravity 用量）与 80% 预警位置，必要时排好了账号命名与优先级。",
+    "横向对比 2–3 个并行 Worktree 的 Diff，推成 1 个 PR 并清理掉其余实验 Worktree。"
+  ]}
+/>
 
 <Cards>
   <Card
     title="下一篇（必读）：Worktree 隔离机制与 4 大高频深坑"
-    description="内含交互式工作区模拟器！详解依赖缺失、.env 丢失、端口碰撞与共享本地数据库污染的 scripts.setup 标准解法。"
+    description="内含支持 Multi-Repo 模式的交互式模拟器！用 orca.yaml、.worktreeinclude 与无明文 Secrets 解决依赖、密钥、端口与数据库污染。"
     href="/zh/docs/core/worktrees-and-pitfalls"
   />
   <Card
-    title="延伸阅读：分屏布局、快捷键与多工作区导航"
-    description="学会用 Cmd-P、Cmd-J 和 + Omnibox 在 10+ 并发 Worktree 中秒级切换。"
-    href="/zh/docs/core/navigation-and-splits"
+    title="直达配置生成器：orca.yaml、密钥注入与多仓联动"
+    description="可视化勾选生成严格合规的 orca.yaml，并上手 Multi-Repo Task Folders。"
+    href="/zh/docs/core/orca-yaml-and-multirepo"
   />
 </Cards>

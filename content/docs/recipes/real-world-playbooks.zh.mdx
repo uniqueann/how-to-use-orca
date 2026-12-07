@@ -1,81 +1,83 @@
 ---
-title: 四大高胜率实战剧本（Playbooks）
-description: 4 套经过实战验证的 Orca 标准作业 SOP：三 Agent 竞速修 Bug、一写一审双 Agent 闭环、Design Mode 前端秒修闭环，以及远程挂机 + 手机端审批流。
+title: 五大高胜率实战剧本（Playbooks）
+description: 5 套经过实战验证的 Orca v1.4.294 标准作业 SOP：三 Agent 竞速（含 Fork/Rewind 试错）、一写一审双 Agent 闭环、Design Mode + Chat 图片批注前端秒修、远程挂机 + 手机批注审批，以及多仓联动全栈功能交付。
 icon: Flame
-orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
-readingTime: 11 分钟
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 14 分钟
 level: playbook
 ---
 
 ## 🎯 本节目标
 
-前面几节我们拆解了 Worktree、Diff 批注、Design Mode、CLI 和远程移动端。这一节把所有零件组装成 **4 套可以直接照抄上线的端到端标准作业程序（SOP）**：
+前面几节我们拆解了 Worktree、`orca.yaml`、Multi-Repo、Structured Chat、Design Mode 与远程移动端。这一节把所有零件组装成 **5 套可以直接照抄上线的端到端标准作业程序（SOP）**：
 
-1. **三 Agent 竞速修 Bug（Three-Agent Bug Race）**：同一起点、三个模型并行试错，择优发 PR 并干净清理落选分支；
-2. **一写一审双 Agent 协作（Writer + Reviewer Loop）**：不同模型交叉审计 + `Annotate AI Diff` 人工把关，大幅降低 AI 幻觉；
-3. **前端 UI 可视化秒修闭环（Design Mode + AI Diff）**：浏览器点选元素修样式，再在 Diff 里打磨细节文案与可访问性；
-4. **远程挂机开发 + 手机端审批（Unattended Remote + Mobile Approval）**：服务器跑 Bots/定时任务，手机上秒批 `Needs you` 卡点。
+1. **三 Agent 竞速修 Bug（Three-Agent Bug Race + Fork/Rewind）**：同一起点并行试错，并用 `v1.4.292` **Fork / Rewind** 在单工作区内试探分叉方案，择优发 PR 后极速清理落选分支；
+2. **一写一审双 Agent 协作（Writer + Reviewer Loop）**：跨模型只读审计 + `Annotate AI Diff` 人工把关，发现思路跑偏时直接 **Rewind** 回退；
+3. **前端 UI 可视化秒修闭环（Design Mode + 图片批注 + AI Diff）**：浏览器点选与 Chat 图片钉选双管齐下，再在 Diff 里打磨 Token 与可访问性；
+4. **远程挂机开发 + 手机端审批批注（Remote / WSL 2.0 + Mobile）**：常驻宿主与 Bots 自动处理与自动清理，手机端行内批注 Diff 与秒批 `Needs you`；
+5. **多仓全栈功能联动（Multi-Repo Fullstack Feature）**：在一个 Task Folder 内同步推进 `api/` + `web/` + `infra/`，并用统一 Source Control 与 **`2/3 PRs` 汇总徽标** 稳妥收口。
 
 ---
 
 ## 📋 前置条件
 
-- 至少已配置好 **Claude Code / Codex / Gemini CLI** 中的两款，并理解各自账号的额度消耗规则（[首次 3 路并行](/zh/docs/getting-started/first-parallel-run)）。
-- 仓库已配置好基础的 `scripts.setup`（自动复制 `.env.local`、硬链接依赖）及多 Worktree 端口隔离，避免 3 个 Agent 在本地抢同一个 `:3000` 端口或数据库（[Worktree 四大深坑](/zh/docs/core/worktrees-and-pitfalls)）。
+- 至少已配置好 **Claude Code / Codex / Antigravity (`agy`) / DeepSeek Harness / Gemini CLI** 中的两款，并理解额度预警与自动切号规则（[首个并行任务与成本控制](/zh/docs/getting-started/first-parallel-run)）。
+- 仓库已配置好 **`orca.yaml`**（`scripts.setup`、`worktree.sharedDirectories`）与 **`Project Settings → Secrets & environment`** 零落盘密钥注入，避免多 Worktree 抢 `:3000` 端口或数据库（[orca.yaml 与多仓联动](/zh/docs/core/orca-yaml-and-multirepo)）。
 
-<Callout type="warn" title="什么时候该开 3 路竞速，什么时候别开？">
-**三路竞速会消耗约 3 倍 Token 额度！** 只有在「根因不明的棘手 Bug」「跨模块重构方案拿不准」或「紧急线上救火抢时间」时才开三路竞速；常规 CRUD 需求用「一写一审」或单路更划算。
+<Callout type="warn" title="什么时候该开 3 路竞速，什么时候优先用 Fork / Rewind？">
+**三路竞速会消耗约 3 倍 Token 额度！** 只有「根因完全不明」「架构方案分歧大」或「线上紧急救火」才开 3 个并行 Worktree 竞速；如果是单一方向里的局部试错（比如比较两种缓存实现），直接在同一个 Worktree 的 Chat 里用 **`Fork`** 分叉对话，或失败后用 **`Rewind`** 回滚，能省下大量初始化时间与磁盘开销。
 </Callout>
 
 ---
 
 ## 🛠️ 分步实操
 
-<Tabs items={['剧本 1：三 Agent 竞速修 Bug', '剧本 2：一写一审双 Agent 协作', '剧本 3：Design Mode 前端秒修', '剧本 4：远程挂机 + 手机审批']}>
-  <Tab value="剧本 1：三 Agent 竞速修 Bug">
-    ### 剧本 1：三 Agent 竞速修 Bug（Three-Agent Bug Race）
+<Tabs items={['剧本 1：三路竞速 + Fork/Rewind', '剧本 2：一写一审双 Agent', '剧本 3：Design Mode 前端秒修', '剧本 4：远程挂机 + 手机审批', '剧本 5：多仓全栈功能联动']}>
+  <Tab value="剧本 1：三路竞速 + Fork/Rewind">
+    ### 剧本 1：三 Agent 竞速修 Bug（Three-Agent Bug Race + Fork/Rewind）
 
     **适用场景**：复现链路诡异的线上 Bug（如偶发竞态、认证跳转死循环、构建环境玄学报错），你不确定哪家模型思路最对路。
 
     <Steps>
       <Step>
         #### 1. 锁定同一 `start-from ref`，同时拉起 3 个 Worktree
-        在项目侧栏连续点击 3 次 `+`（或用 CLI 批量创建），确保三者都从完全相同的 `start-from ref`（例如 `origin/main`）分叉，各自绑定不同端口与 Agent：
+        在项目侧栏连续点击 3 次 `+`（或用 CLI 批量创建），确保三者都从完全相同的 `start-from ref`（例如 `origin/main`）分叉，建树时即可提前输入首条 Prompt（`v1.4.291`）：
         ```bash
-        # 示例：从同一 base branch 拉起 3 个竞速分支
         orca worktree create --repo id:<repoId> --name race-claude --base-branch origin/main --agent claude --json
         orca worktree create --repo id:<repoId> --name race-codex  --base-branch origin/main --agent codex  --json
-        orca worktree create --repo id:<repoId> --name race-gemini --base-branch origin/main --agent gemini --json
+        orca worktree create --repo id:<repoId> --name race-agy    --base-branch origin/main --agent antigravity --json
         ```
       </Step>
       <Step>
-        #### 2. 投喂同一份“可验证”的压缩提示词
-        别给开放式大长文，给出 **复现现象 + 必跑测试命令 + 禁止绕过校验** 的硬约束，例如：
+        #### 2. 投喂同一份“可验证”的压缩提示词，并用 Fork / Rewind 做局部试错
+        要求先写稳定复现测试再修根因，禁止绕过校验：
         > 复现：`npm test -- auth.pkce` 在刷新 Token 时偶发 `invalid_verifier`。请先写一个能稳定复现的单元测试，再修复根因，并确保 `npm test` 与 `npm run typecheck` 全绿。
+
+        当某个候选者在 Turn 2 改乱了状态时，不必删树重开——在 Chat 里对 Turn 1（干净复现测试节点）执行 **Fork** 测试第二种修法，或直接 **Rewind（聊天 + 工作区文件联合回滚）** 退回 Turn 1 重新出发。
       </Step>
       <Step>
         #### 3. 盯住状态栏额度，按 Diff 质量择优
-        在底部状态栏留意 Claude / Codex / Gemini 的实时窗口进度（一旦接近 **80% 预警芯片** 及时对落后者切账号或休眠）。全部跑完后，分别打开三个 Worktree 的 **Diff Viewer**：
-        - **看测试真伪**：有没有 Agent 偷偷改松了断言（如删掉失败用例）？
-        - **看改动最小原则**：谁的改动范围更克制、没有顺手改不相干文件？
+        留意状态栏的 **80% 预警芯片**、DeepSeek 预付余额或开启 **Auto Account Switching (Beta)** 防止跑断。跑完后对比三份 **Diff Viewer**：
+        - **看测试真伪**：有没有 Agent 偷偷删减或放宽断言？
+        - **看改动最小原则**：谁的改动范围最克制、没有顺手改不相干文件？
       </Step>
       <Step>
-        #### 4. 胜者发 PR，安全清理另外两个 Worktree
-        在胜出 Worktree 的 Source Control 面板提交推送并 `Create PR`；然后右键另外两个落选 Worktree 删除。如果它们有未合并提交触发了 **Preserved branches（保留分支提示）**，点击提示里的 `Review N Branches` 确认无用后勾选清理即可。
+        #### 4. 胜者发 PR，极速清理另外两个 Worktree
+        在胜出 Worktree 的 Source Control 提交推送并 `Create PR`；删除另外两个落选 Worktree（`v1.4.293+` 删除后会立即在 UI 隐藏，不阻塞操作；若触发 **Preserved branches** 提示，在 `Review N Branches` 中确认并清理即可）。
       </Step>
     </Steps>
   </Tab>
 
-  <Tab value="剧本 2：一写一审双 Agent 协作">
+  <Tab value="剧本 2：一写一审双 Agent">
     ### 剧本 2：一写一审双 Agent 协作（Writer + Reviewer Loop）
 
     **适用场景**：中大型功能开发或核心业务重构，既想保留开发速度，又想在人类 Review 前过滤掉 80% 的低级遗漏与边界 Bug。
 
     <Steps>
       <Step>
-        #### 1. Writer Agent 写入实现并打 Checkpoint
-        在 Worktree A 中用 **Claude Code**（擅长架构与大范围修改）完成初版实现与测试，并在完成时打一条 Checkpoint 标记进入待审状态：
+        #### 1. 预检 `/mcp` 与 `Plan`，Writer 写入实现并打 Checkpoint
+        在 Writer 会话发第一条指令前先敲 **`/mcp`** 核对工具挂载，切到 `Plan` 模式对好方案后再切回 `Build`（按需调高 `Effort` 滑块，途中跑偏可用 Live `Steer` 轻推）。完成初版与测试后打 Checkpoint：
         ```bash
         orca worktree set --worktree active \
           --comment "完成退款幂等逻辑与单测，等待跨模型审查" \
@@ -85,24 +87,21 @@ level: playbook
       </Step>
       <Step>
         #### 2. Reviewer Agent（换不同模型）只读审计
-        在 **同一个 Worktree A 里新开第二个终端/Chat Tab**（或在 `Settings → Experimental` 开启 Orchestration 后起一个子审校 Worker），切换为不同模型（例如让 **Codex** 审 Claude 的产出），要求它**只检查不直接覆写代码**：
+        在 **同一个 Worktree A 里新开第二个终端/Chat Tab**，切换为不同模型（例如让 **Codex** 或 **DeepSeek Harness** 审 Claude 的产出），要求它**只检查不直接覆写代码**：
         > 请执行 `git diff origin/main...HEAD`，重点审计：1) 并发/幂等竞态；2) 空值与错误码处理；3) 遗漏的测试边界。按 `文件:行号` 列出问题清单。
       </Step>
       <Step>
-        #### 3. 用 Annotate AI Diff 结合人类视角一键返修
-        人类开发者打开 Worktree A 的 **Diff Viewer**：
-        - 对照 **Attribution 装订线** 快速扫一遍 AI 改过的所有区块；
-        - 采纳 Reviewer 挑出的真问题，再补充你自己的架构/命名意见，用 **`c`** 键或拖拽逐行写进 **Annotate AI Diff**；
-        - 点击 **`Send to agent`** 把整批批注发回 Writer Agent 一次性修完；
-        - 逐条核对后点 `Resolve`，提交并推送 PR。
+        #### 3. 分级处置：小修用 `Annotate AI Diff`，大偏用 `Rewind`
+        - **如果是局部漏洞**：打开 Worktree A 的 **Diff Viewer**，对照 **Attribution 装订线**，把 Reviewer 挑出的真问题与你自己的意见用 **`c`** 键写进 **Annotate AI Diff**，点击 **`Send to agent`** 让 Writer 一并修完；
+        - **如果审出架构方向从根上就错了**：别硬打补丁——直接在 Writer 的 Chat 面板对需求确认那一步执行 **Fork** 或 **Rewind**，把对话与工作区文件干净退回起点再重做，最后 `Resolve` 并推 PR。
       </Step>
     </Steps>
   </Tab>
 
   <Tab value="剧本 3：Design Mode 前端秒修">
-    ### 剧本 3：前端 UI 可视化秒修闭环（Design Mode + AI Diff）
+    ### 剧本 3：前端 UI 可视化秒修闭环（Design Mode + 图片批注 + AI Diff）
 
-    **适用场景**：样式对齐、暗色模式对比度、响应式断点错乱、卡片间距或文案微调——一切“看截图一秒说得清、用文字描述能写两百字”的前端问题。
+    **适用场景**：样式对齐、暗色模式对比度、响应式断点错乱、卡片间距或对照设计师静态图还原页面。
 
     <Steps>
       <Step>
@@ -110,42 +109,66 @@ level: playbook
         在分屏终端用独立端口启动前端 dev server（如 `PORT=3003 npm run dev`），在同 Worktree 的内置 Chromium 浏览器访问 `http://localhost:3003`。如果页面需要登录态，提前切到配置好的 **Browser Profile**。
       </Step>
       <Step>
-        #### 2. 开启 Design Mode（`A` / `G` / `D`）攒齐问题再发
-        按 **`A`**（Annotate）点选错位的按钮或标题卡片；若遇到纯视觉溢出不好点选 DOM，按 **`D`**（Draw）直接在截图上画圈，或者在 **Annotation Tray** 攒 2~3 条 UI 批注。Orca 会自动附带元素的 Outer HTML、Computed CSS、裁剪截图和开发态 Source Map 文件行号。
+        #### 2. 活页面用 Design Mode（`A`/`G`/`D`），静态图用 Chat Image Annotate
+        - 面对**正在跑的本地网页**：按 **`A`** 点选错位 DOM，或按 **`D`** 直接画圈，在 **Annotation Tray** 攒 2~3 条后一次发送；
+        - 面对**设计师发来的 Figma 截图或真机报错截图**：直接拖进 Structured Chat，用 **`v1.4.292` Image Pin & Box Annotation** 在截图上插针编号或画框写明改动点。
       </Step>
       <Step>
-        #### 3. 热更新看效果，Diff 里做最终细节抛光
-        发送给 Agent 后，内置 Chromium 会随 Vite/Next.js 热更新即时刷新预览效果。确认视觉达标后，切回 **Diff Viewer**：
-        - 检查 Agent 是否硬编码了魔法像素值而非复用设计系统 Token；
-        - 如有微调（比如补全 `aria-label` 或换个变量名），在 Diff 里按 `c` 批注并 `Send to agent` 收尾，随后提交推 PR。
+        #### 3. 热更新与 HTML 直开核对，Diff 里做最终抛光
+        Built-in Chromium 随热更新刷新后，也可在 Chat/Diff 中直接点击打开生成的 HTML/Markdown 预览（`v1.4.287+`）。确认视觉达标后切回 **Diff Viewer**，检查是否硬编码了魔法像素值而非设计系统 Token，用 `c` 批注补齐 `aria-label` 后提交推 PR。
       </Step>
     </Steps>
   </Tab>
 
   <Tab value="剧本 4：远程挂机 + 手机审批">
-    ### 剧本 4：远程挂机开发 + 手机端审批（Unattended Remote + Mobile）
+    ### 剧本 4：远程挂机开发 + 手机端批注与审批（Remote / WSL 2.0 + Mobile）
 
-    **适用场景**：下班后跑长耗时迁移/巡检任务，或者团队在 Slack/GitHub/Linear 随时召唤你的 Bot 排查线上问题，你在外面只用手机完成关键审批。
+    **适用场景**：下班后跑长耗时迁移/巡检任务，或团队在 Slack/GitHub/Linear 召唤你的 Bot 排查问题，你在外面用手机完成审批、微调与 Diff 批注。
 
     <Steps>
       <Step>
-        #### 1. 在常驻服务器上运行 Orca 与 Bot
-        在家庭 Mac mini 或云端 Linux 主机启动桌面共享，或通过服务守护运行无头服务端（切勿暴露公网端口，仅走 Tailscale）：
+        #### 1. 在常驻服务器（或 Windows WSL 2.0 主机）运行 Orca 与 Bot
+        在 Mac mini / Linux 主机运行 `orca serve`，或在 Windows 开启 **`v1.4.292` WSL 2.0 Hosts**：
         ```bash
         orca serve --port 6768 --pairing-address 100.64.1.20 --mobile-pairing
         ```
-        确保该主机上已配置好需要值守的 **Orca Bot**（例如从“Bug investigation”模板创建），在安全设置里把权限模式设为 **`Ask for approval`**，并在 `Who can ask` 只放行受信任同事。
+        配置好 **Orca Bot**（权限设为 **`Ask for approval`**，`Who can ask` 锁死白名单）。Bot 完成后台任务后会自动清理不再需要的临时 Worker Worktree（`v1.4.288`），也支持将复杂任务项在团队成员或 Bot 间 **Handoff / Reassign（`v1.4.291`）**。
       </Step>
       <Step>
         #### 2. 触发任务并在后台 Worktree 执行
-        当定时规则（`orca automations`）到点，或同事在 Slack `#eng` 提及 `@bot` 报障时，Bot 会自动在服务器拉起一个隔离 Worker Worktree 复现问题并定位根因。
+        当定时规则（`orca automations`）到点，或同事在 Slack `#eng` 提及 `@bot` 报障时，Bot 自动拉起隔离 Worker 复现并编写修复。
       </Step>
       <Step>
-        #### 3. 收到推送后在 Orca Mobile 上秒级放行
-        一旦 Worker 走到高风险动作或需要拍板方案，它会把卡片移入 Bot Home 的 **`Needs you`** 并向手机发推送：
-        1. 在手机打开 **Orca Mobile**（iOS 或 Android `dev.orca.app`），在 `Agents` 列表确认服务器与 SSH 宿主机健康徽标正常；
-        2. 点开 **`Needs you`** 条目（或在 `Chat UI` 查看 Mermaid 流程图与上下文），点选建议回复或语音输入指令批准继续修复；
-        3. Worker 跑通测试并提好 PR 后，在手机 `Source Control` 快速扫一眼改了哪些文件，等回到电脑前再做最终合并。
+        #### 3. 在 Orca Mobile 完成审批、行内 Diff 批注与文件微调
+        1. 打开 **Orca Mobile**（iOS / Android `dev.orca.app`），在 `Agents` 列表确认主机与 SSH 健康徽标正常；
+        2. 点开 **`Needs you`** 项（或查看 `Activity Center` 汇总提醒）选择建议回复放行；
+        3. Worker 出完代码后，直接在手机端 **Source Control 里写行内 Diff 批注（`v1.4.281`）** 让 Agent 返修，或利用手机端**文件搜索/在线编辑/上传**补改一处配置文案。
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab value="剧本 5：多仓全栈功能联动">
+    ### 剧本 5：多仓全栈功能联动（`api/` + `web/` + 统一 PR Rollup，`v1.4.292`）
+
+    **适用场景**：一个业务需求同时要改后端接口仓（`api/`）、前端界面仓（`web/`）和部署配置仓（`infra/`），必须保证三者接口契约与 PR 状态严丝合缝。
+
+    <Steps>
+      <Step>
+        #### 1. 打开非 Git 父目录，拉起对齐分支的 Task Folder
+        把 `api/`、`web/`、`infra/` 与跨仓规范 `AGENTS.md`、`docker-compose.yml` 放在同一个普通父目录 `acme-platform/` 中打开：
+        - 新建 Task Folder `checkout-flow`，Orca 自动为三个子仓库创建对齐的分支 Worktree（`checkout-flow/api`、`checkout-flow/web`、`checkout-flow/infra`），并将顶层 `AGENTS.md` 与 `docker-compose.yml` 软链进任务目录；
+        - 通过 **`Project Settings → Secrets & environment`** 按主机注入共享测试密钥，零明文 `.env` 落盘。
+      </Step>
+      <Step>
+        #### 2. 跨仓并行编写 + 用 Fork/Rewind 对齐接口契约
+        先在 `api/` 用 `Plan` 模式敲定 OpenAPI/响应结构并出接口，再让 `web/` 的 Agent 对照软链里的统一 `AGENTS.md` 同步联调前端。如果联调时发现接口字段要大改，直接在对应会话中用 **Live `Steer`** 或 **Fork/Rewind** 干净回滚接口仓改动后重新同步。
+      </Step>
+      <Step>
+        #### 3. 用统一 Source Control 与 `2/3 PRs` 汇总徽标收口交付
+        打开右侧 **Unified Source Control** 面板：
+        - 用 **`All repos`** 过滤器一站式审查三个子仓的联动 Diff（确保前后端字段命名完全对齐）；
+        - 在统一面板完成跨仓批量暂存、Commit 与 Push；
+        - 紧盯左侧 Task Folder 卡片上的 **PR Rollup 徽标**（例如显示 **`2/3 PRs`** 时，立刻点开就能发现 `infra/` 仓还差一张 PR 或 CI 没绿），直到显示全员绿灯合并！
       </Step>
     </Steps>
   </Tab>
@@ -157,12 +180,12 @@ level: playbook
 
 <Callout type="warn" title="1. 三路竞速时 3 个 Agent 互相抢测试数据库或 :3000 端口">
 **现象**：第 1 个 Agent 测试全过，第 2、3 个报错 `EADDRINUSE` 或 SQLite `SQLITE_BUSY` 导致假失败，误以为另外两家模型能力不行。  
-**解决**：务必先按 [Worktree 四大深坑](/zh/docs/core/worktrees-and-pitfalls) 给每个 Worktree 隔离 `PORT` 和测试 DB 路径，再开启多路竞速。
+**解决**：务必先按 [Worktree 核心与 4 大深坑](/zh/docs/core/worktrees-and-pitfalls) 与 [orca.yaml 与多仓联动](/zh/docs/core/orca-yaml-and-multirepo) 给每个 Worktree 隔离 `PORT` 和测试 DB 路径，再开启多路竞速。
 </Callout>
 
 <Callout type="warn" title="2. 一写一审时 Reviewer 直接动手改代码，导致冲突或掩盖原问题">
 **现象**：让第二个 Agent 在同一目录里既审计又顺手改代码，结果两个终端同时写同一个文件造成混乱。  
-**解决**：给 Reviewer 的提示词必须明确 **只读审计（Read-only review，不要修改文件）**，由人类筛选批注后统一交给 Writer 在 `Annotate AI Diff` 循环里修改。
+**解决**：给 Reviewer 的提示词必须明确 **只读审计（Read-only review，不要修改文件）**，由人类筛选批注后统一交给 Writer 在 `Annotate AI Diff` 循环里修改（或直接 Rewind 回退重做）。
 </Callout>
 
 <Callout type="error" title="3. 远程挂机 Bot 设为 Full access 且放开了团队提问，导致误执行危险命令">
@@ -170,25 +193,35 @@ level: playbook
 **解决**：远程无人值守 Bot 必须开启 **`Ask for approval`** 审批模式，并通过 `Who can ask` 严格限制白名单，让危险动作卡在手机端的 `Needs you` 队列等你确认。
 </Callout>
 
+<Callout type="warn" title="4. 多仓功能只合了前端 PR，漏掉后端或基建仓的未推分支">
+**现象**：在多仓 Task Folder 里只盯着一个仓库发了 PR，结果线上报错找不到新字段。  
+**解决**：发货前必须查看 Unified Source Control 的 **`All repos`** 视图和卡片上的 **PR Rollup 徽标（如 `2/3 PRs`）**，并核对各成员仓各自的 `base branch` 设置是否一致再合并。
+</Callout>
+
 ---
 
 ## ✅ 实操检查与下一步
 
-挑一套最贴近你本周需求的剧本实际跑通一次：
-- [ ] 需要攻克疑难杂症时，尝试一次同 `start-from ref` 的 **2~3 路竞速** 并正确清理落选 Worktree；
-- [ ] 对重要模块尝试 **Claude 写 + Codex 审 + `Annotate AI Diff` 收尾** 的交叉验证；
-- [ ] 下次改 UI 样式时忍住不去翻源码，先用 **Design Mode（`A`/`D`）** 直接点选页面触发修复；
-- [ ] 将常用指令与排错方法加入书签，随时查阅速查表。
+<InteractiveChecklist
+  docId="real-world-playbooks"
+  lang="zh"
+  items={[
+    "至少用同 start-from ref 跑过一次 2~3 路竞速，或用 Chat Fork/Rewind 替代部分无谓重开完成一次方案对比",
+    "用 Writer + 只读 Reviewer（切换不同模型）配合 Annotate AI Diff 完成过一次结构化代码审查闭环",
+    "针对视觉问题试过一次「Design Mode 点选 或 Chat 图片插针框注 + AI Diff 收尾」",
+    "了解如何用 Multi-Repo Task Folder 同步开发 api/ + web/，并通过 All repos 视图与 2/3 PRs 徽标验收交付"
+  ]}
+/>
 
 <Cards>
   <Card
-    title="上一篇：四大远程计算模式与 Orca Mobile"
-    description="搭建 Tailscale + orca serve 常驻运行时，并用手机端实时接管任务。"
+    title="上一篇：WSL 2.0、远程开发与手机协同"
+    description="启用 Windows WSL 2.0、搭建 orca serve，并在手机端编辑文件与批注 Diff。"
     href="/zh/docs/advanced/remote-and-mobile"
   />
   <Card
-    title="下一篇：快捷键、CLI 速查表与常见问题排错"
-    description="交互式检索 macOS / Win / Linux 快捷键与 CLI 命令，解决端口冲突、鉴权与隐私关闭问题。"
-    href="/zh/docs/reference/cheatsheet-and-faq"
+    title="下一篇：人话版更新雷达（v1.4.286–294）"
+    description="一页看懂最新版本的痛点解法与 1 分钟开启步骤。"
+    href="/zh/docs/reference/whats-new"
   />
 </Cards>

@@ -1,80 +1,81 @@
 ---
-title: Four Battle-Tested Orca Playbooks
-description: Copy-paste SOPs for real engineering workflows—Three-Agent Bug Race, Writer+Reviewer Dual-Agent Loop, Design Mode + AI Diff UI Fix, and Unattended Remote + Mobile Approval.
+title: Five Battle-Tested Orca Playbooks
+description: Production-ready Orca v1.4.294 SOPs—Three-Agent Race with Fork/Rewind, Writer+Reviewer Loop, Design Mode + Image Annotate UI Fix, Remote/WSL 2.0 + Mobile Diff Review, and Multi-Repo Fullstack Feature delivery.
 icon: Flame
-orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
-readingTime: 11 min
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 14 min
 level: playbook
 ---
 
 ## 🎯 Goal
 
-Individual features only click when combined into repeatable workflows. This page gives you **four complete, production-ready SOP playbooks** you can run verbatim in Orca:
+Individual features compound when wired into repeatable habits. This page gives you **five end-to-end, production-ready SOP playbooks** updated for **`v1.4.294`**:
 
-1. **Three-Agent Bug Race**: Race Claude Code, Codex, and Gemini CLI from the exact same `start-from ref`, pick the cleanest fix, and safely delete losers;
-2. **Writer + Reviewer Dual-Agent Loop**: Pair one coding model with an independent cross-model auditor, then funnel findings through `Annotate AI Diff`;
-3. **Design Mode + AI Diff Frontend Fix**: Click broken UI in embedded Chromium, let hot-reload verify the patch, then polish code tokens via inline diff comments;
-4. **Unattended Remote + Mobile Approval Flow**: Keep Bots and scheduled automations running on an always-on `orca serve` host and unblock `Needs you` approvals from Orca Mobile.
+1. **Three-Agent Bug Race + Fork/Rewind**: Race models from an identical `start-from ref`, use **Fork / Rewind (`v1.4.292`)** for clean speculative pivots inside a candidate, and delete losers with non-blocking UI cleanup (`v1.4.293`);
+2. **Writer + Reviewer Dual-Agent Loop**: Cross-model read-only audit + `Annotate AI Diff`, backed by `/mcp`, live `Steer`, and clean `Rewind` when architecture drifts;
+3. **Design Mode + Image Annotate UI Fix**: Pair live Chromium DOM/CSS pointing (`A`/`G`/`D`) with **Chat Image Pin/Box Annotation (`v1.4.292`)** and direct HTML preview (`v1.4.287`);
+4. **Remote / WSL 2.0 + Mobile Approval & Diff Review**: Run 24/7 bots (`Ask for approval`, auto-cleanup `v1.4.288`, handoff `v1.4.291`) and handle `Needs you`, file edits, and **inline diff comments (`v1.4.281`)** from Orca Mobile;
+5. **Multi-Repo Fullstack Feature (`api/` + `web/`)**: Ship synchronized backend/frontend/infra changes in one Task Folder using **Unified Source Control (`All repos`)** and the **`2/3 PRs` rollup badge (`v1.4.292`)**.
 
 ---
 
 ## 📋 Prerequisites
 
-- At least two agent CLIs configured (e.g. Claude Code, Codex, or Gemini CLI), plus awareness of parallel quota burn ([Your First 3-Agent Parallel Run](/en/docs/getting-started/first-parallel-run)).
-- Repo `scripts.setup` configured for `.env.local`, dependency sharing, isolated `PORT`s, and isolated local test DBs so parallel worktrees never collide ([Worktrees & the 4 Real Pitfalls](/en/docs/core/worktrees-and-pitfalls)).
+- At least two agent CLIs configured (e.g., Claude Code, Codex, Antigravity `agy`, DeepSeek Harness, or Gemini CLI), plus awareness of rate limits and Auto Account Switching ([First Parallel Session & Cost Control](/en/docs/getting-started/first-parallel-run)).
+- `orca.yaml` (`scripts.setup`, `worktree.sharedDirectories`) and **`Project Settings → Secrets & environment`** configured so parallel worktrees never collide on `:3000` or local DBs ([orca.yaml, Secrets & Multi-Repo](/en/docs/core/orca-yaml-and-multirepo)).
 
-<Callout type="warn" title="Budget Discipline: When NOT to Run a 3-Agent Race">
-Running 3 agents simultaneously burns **~3× tokens and rate-limit windows**. Reserve 3-way races for elusive bugs, high-risk refactors, or time-critical incidents. For routine feature work, use the Writer + Reviewer loop or a single worktree.
+<Callout type="warn" title="Budget Discipline: 3-Way Race vs. Single-Worktree Fork / Rewind">
+Running 3 parallel worktrees burns **~3× tokens and rate limits**. Save 3-agent races for elusive root causes or urgent incidents. When you just want to compare two implementation ideas on the same branch, use **Chat Fork** or **Rewind (chat + files)** inside one worktree instead of spinning up extra disk copies.
 </Callout>
 
 ---
 
 ## 🛠️ Step-by-Step
 
-<Tabs items={['1. Three-Agent Bug Race', '2. Writer + Reviewer Loop', '3. Design Mode + AI Diff', '4. Remote + Mobile Approval']}>
-  <Tab value="1. Three-Agent Bug Race">
-    ### Playbook 1: Three-Agent Bug Race
+<Tabs items={['1. Race + Fork/Rewind', '2. Writer + Reviewer', '3. Design + Image Annotate', '4. Remote + Mobile', '5. Multi-Repo Fullstack']}>
+  <Tab value="1. Race + Fork/Rewind">
+    ### Playbook 1: Three-Agent Bug Race + Speculative Fork/Rewind
 
     **Best for**: Intermittent race conditions, tricky auth redirects, or obscure test failures where different models reason differently.
 
     <Steps>
       <Step>
         #### 1. Spawn 3 Worktrees From the Identical `start-from ref`
-        Click `+` three times on your repo (or use CLI) targeting the exact same `base branch` (`origin/main`), assigning one model per worktree:
+        Create 3 worktrees targeting `origin/main` (you can start typing your prompt right while worktrees finish creating, `v1.4.291`):
         ```bash
         orca worktree create --repo id:<repoId> --name race-claude --base-branch origin/main --agent claude --json
         orca worktree create --repo id:<repoId> --name race-codex  --base-branch origin/main --agent codex  --json
-        orca worktree create --repo id:<repoId> --name race-gemini --base-branch origin/main --agent gemini --json
+        orca worktree create --repo id:<repoId> --name race-agy    --base-branch origin/main --agent antigravity --json
         ```
       </Step>
       <Step>
-        #### 2. Send One Verifiable, Repro-First Prompt to All Three
+        #### 2. Send One Repro-First Prompt & Pivot Cleanly With Fork / Rewind
         Require a failing test before any fix, plus exact pass gates:
         > Repro: `npm test -- auth.pkce` intermittently throws `invalid_verifier` on token refresh. First write a deterministic test reproducing the race, then fix the root cause and verify `npm test` + `npm run typecheck` pass.
+
+        If a candidate goes off track on Turn 2, don't tear down the worktree—**Fork** from Turn 1 (clean repro turn) to test a different approach, or **Rewind (chat + workspace files)** cleanly back to Turn 1.
       </Step>
       <Step>
-        #### 3. Watch Quota & Compare Diffs Side-by-Side
-        Monitor the status-bar rate-limit meters (watch for the **80% warning chip**). Once finished, open each worktree's **Diff Viewer**:
-        - Check **test integrity**: did an agent weaken assertions to pass?
-        - Check **blast radius**: which patch solves the root cause with minimal collateral edits?
+        #### 3. Watch Quota Meters & Compare Diffs Side-by-Side
+        Watch the **80% warning chip** and prepaid balances (or enable **Auto Account Switching Beta**). In each **Diff Viewer**, verify **test integrity** (no weakened assertions) and **minimal blast radius**.
       </Step>
       <Step>
-        #### 4. Ship Winner & Clean Up Losers Safely
-        Commit, push, and `Create PR` from the winning worktree. Delete the two losing worktrees; if unmerged local commits trigger Orca's **Preserved branches** (`Review N Branches`), inspect and force-delete the discarded branches cleanly.
+        #### 4. Ship Winner & Clean Up Losers Fast
+        Commit, push, and `Create PR` from the winning worktree, then delete the losers (`v1.4.293+` hides removed worktrees immediately without blocking your sidebar; clear any **Preserved branches** via `Review N Branches`).
       </Step>
     </Steps>
   </Tab>
 
-  <Tab value="2. Writer + Reviewer Loop">
+  <Tab value="2. Writer + Reviewer">
     ### Playbook 2: Writer + Reviewer Dual-Agent Loop
 
-    **Best for**: Core business logic, security-sensitive endpoints, or non-trivial PRs where a second pair of model eyes catches edge cases early.
+    **Best for**: Core business logic, security-sensitive endpoints, or non-trivial PRs where cross-model verification catches edge cases early.
 
     <Steps>
       <Step>
-        #### 1. Writer Implements & Logs a Checkpoint
-        Have your Writer agent (for example **Claude Code**) build the feature and tests in Worktree A, then mark a checkpoint:
+        #### 1. Verify `/mcp` & `Plan`, Implement, and Log a Checkpoint
+        In your Writer chat, run **`/mcp`** before Turn 1, align on architecture in `Plan` mode before flipping to `Build` (adjusting the **Effort** slider and nudging mid-turn with live **`Steer`** if needed), then mark a checkpoint:
         ```bash
         orca worktree set --worktree active \
           --comment "implemented idempotent refund handler + tests; ready for cross-model review" \
@@ -84,24 +85,21 @@ Running 3 agents simultaneously burns **~3× tokens and rate-limit windows**. Re
       </Step>
       <Step>
         #### 2. Reviewer Audits Read-Only Using a Different Model
-        Open a second tab/terminal in the **same Worktree A** (or spawn a supervised worker if Orchestration is enabled) running a **different model** (such as **Codex**) with strict read-only audit instructions:
+        Open a second tab in the **same Worktree A** running a **different model** (such as **Codex** or **DeepSeek Harness** auditing Claude) with strict read-only rules:
         > Run `git diff origin/main...HEAD` without modifying files. Audit strictly for: 1) concurrency/idempotency races; 2) null/error-path gaps; 3) missing edge-case tests. Report findings by `file:line`.
       </Step>
       <Step>
-        #### 3. Combine Findings Into Annotate AI Diff
-        Open **Diff Viewer** in Worktree A:
-        - Scan **Attribution** markers to focus on AI-written lines;
-        - Pin valid reviewer catches plus your own architectural notes using **`c`** or multi-line `Shift` selection;
-        - Click **`Send to agent`** to dispatch one cohesive batch back to the Writer agent;
-        - Verify each hunk, click **`Resolve`**, and ship the PR.
+        #### 3. Patch via `Annotate AI Diff`—or `Rewind` If Foundational
+        - **Targeted fixes**: Open **Diff Viewer**, scan **Attribution** markers, pin valid reviewer catches + your own notes with **`c`**, and click **`Send to agent`** back to the Writer;
+        - **Foundational flaw**: Instead of piling patches onto a shaky design, **Fork** or **Rewind** the Writer back to the clean interface-design turn, regenerate cleanly, **`Resolve`**, and push the PR.
       </Step>
     </Steps>
   </Tab>
 
-  <Tab value="3. Design Mode + AI Diff">
-    ### Playbook 3: Design Mode + AI Diff Frontend Fix
+  <Tab value="3. Design + Image Annotate">
+    ### Playbook 3: Design Mode + Chat Image Annotate Frontend Fix
 
-    **Best for**: Layout drift, contrast/accessibility issues, dark-mode glitches, or responsive card spacing where pointing beats describing.
+    **Best for**: Layout drift, contrast/a11y fixes, dark-mode polish, or matching static designer screenshots pixel-for-pixel.
 
     <Steps>
       <Step>
@@ -109,40 +107,65 @@ Running 3 agents simultaneously burns **~3× tokens and rate-limit windows**. Re
         Start the dev server on its dedicated worktree port (`PORT=3003 npm run dev`) and open `http://localhost:3003` in the worktree's built-in Chromium pane (selecting the right **Browser Profile** if auth cookies are required).
       </Step>
       <Step>
-        #### 2. Queue Visual Notes in Design Mode (`A` / `G` / `D`)
-        Press **`A`** to annotate broken elements (or **`D`** to draw directly over a layout glitch), queuing 2–3 points in the **Annotation Tray** before clicking **Send**. Orca attaches outer HTML, computed CSS, cropped screenshots, and dev source map file/line pointers.
+        #### 2. Live Pages via Design Mode (`A`/`G`/`D`); Mockups via Chat Image Annotate
+        - **Running UI**: Press **`A`** (or **`D`** to draw) in Design Mode and queue 2–3 points in the **Annotation Tray**;
+        - **Static Figma/bug screenshots**: Paste the screenshot into Structured Chat and drop **numbered pins or boxes (`v1.4.292`)** straight onto the areas to adjust.
       </Step>
       <Step>
-        #### 3. Verify Hot-Reload, Then Polish Code in Diff Viewer
-        Watch the page hot-reload right inside Orca's browser split. Once visually clean, switch to **Diff Viewer** to check whether the agent introduced hardcoded pixel hacks instead of design tokens—annotate subtle token/copy/a11y tweaks with **`c`**, batch-send once, and push your PR.
+        #### 3. Verify Hot-Reload & HTML Preview, Then Polish Tokens in Diff Viewer
+        Watch hot-reload inside Orca's browser split (or open generated HTML/Markdown straight from chat/diff since `v1.4.287`), then inspect **Diff Viewer** to replace any hardcoded pixels with design tokens via **`c`** comments before pushing.
       </Step>
     </Steps>
   </Tab>
 
-  <Tab value="4. Remote + Mobile Approval">
-    ### Playbook 4: Unattended Remote + Mobile Approval Flow
+  <Tab value="4. Remote + Mobile">
+    ### Playbook 4: Remote / WSL 2.0 + Mobile Approval & Diff Review
 
-    **Best for**: Overnight migrations, CI failure triage, or team Slack/Linear requests handled on an always-on box while you approve critical steps from your phone.
+    **Best for**: Always-on background tasks on Mac/Linux servers or Windows WSL 2.0 desktops where you unblock approvals, tweak files, and review diffs from your phone.
 
     <Steps>
       <Step>
-        #### 1. Host Bots on an Always-On Server (`orca serve`)
-        Run Orca desktop or headless `orca serve` on an always-on Mac mini or Linux box inside your Tailscale tailnet:
+        #### 1. Host Bots on Always-On `orca serve` (or WSL 2.0 Host)
+        Start `orca serve` inside Tailscale (or enable **`WSL distros as hosts`** on Windows):
         ```bash
         orca serve --port 6768 --pairing-address 100.64.1.20 --mobile-pairing
         ```
-        Configure your **Orca Bot** (for example from the Bug Investigation template), set its permission mode to **`Ask for approval`**, and keep **`Who can ask`** locked to trusted teammates.
+        Enforce **`Ask for approval`** and a tight **`Who can ask`** allowlist. Completed bot runs automatically clean up finished worker worktrees (`v1.4.288`), and items can be **handed off / reassigned (`v1.4.291`)** across bots or back to humans.
       </Step>
       <Step>
         #### 2. Trigger via Schedule or Connector
-        When an `orca automations` schedule fires—or a teammate mentions `@bot` in Slack—the bot spins up an isolated worker worktree on the server, reproduces the bug, and drafts a fix.
+        Scheduled `orca automations` or `@bot` mentions in Slack spin up isolated worker worktrees to reproduce and patch issues.
       </Step>
       <Step>
-        #### 3. Unblock `Needs you` from Orca Mobile
-        When the worker reaches an approval gate or asks a product decision, it moves to **`Needs you`** and sends a push notification:
-        1. Open **Orca Mobile** (iOS / Android `dev.orca.app`), verify the host and any SSH health badges look green;
-        2. Tap the **`Needs you`** item (or inspect the Chat UI / Mermaid summary), choose a suggested reply or dictate instructions to proceed;
-        3. Review changed files in mobile **Source Control**, then do your final merge check once back at your desk.
+        #### 3. Approve, Edit Files & Leave Inline Diff Comments on Orca Mobile
+        1. Open **Orca Mobile** (iOS / Android `dev.orca.app`), verify host/SSH badges (and check `Activity Center` / `Needs you`), and tap a suggested reply or dictate approval;
+        2. Review changes in mobile **Source Control** and post **inline diff comments (`v1.4.281`)** right on changed lines—or use mobile **file search, edit, and upload** for quick config fixes before final merge back at your desk.
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab value="5. Multi-Repo Fullstack">
+    ### Playbook 5: Multi-Repo Fullstack Feature (`api/` + `web/` + Unified PR Rollup)
+
+    **Best for**: End-to-end product features spanning backend (`api/`), frontend (`web/`), and infra (`infra/`) where API contracts and PR merges must stay synchronized.
+
+    <Steps>
+      <Step>
+        #### 1. Open Non-Git Parent Folder & Launch a Coordinated Task Folder
+        Open your plain parent folder (`acme-platform/`) containing `api/`, `web/`, `infra/`, and shared root files (`AGENTS.md`, `docker-compose.yml`):
+        - Create a Task Folder (`checkout-flow`) to spin up aligned branch worktrees (`checkout-flow/api`, `checkout-flow/web`, `checkout-flow/infra`) with symlinked root `AGENTS.md` and `docker-compose.yml`;
+        - Inject shared test credentials cleanly via **`Project Settings → Secrets & environment`** (zero plaintext `.env` files on disk).
+      </Step>
+      <Step>
+        #### 2. Build Across Sibling Repos & Sync Contracts With Fork / Rewind
+        Lock the API schema in `api/` (`Plan` → `Build`), then point your `web/` agent at the symlinked `AGENTS.md` and API diff. If the contract shifts mid-stream, use live **`Steer`** or **Fork / Rewind** inside the member session rather than accumulating conflicting glue code.
+      </Step>
+      <Step>
+        #### 3. Ship Through Unified Source Control & the `2/3 PRs` Rollup Badge
+        Open **Unified Source Control**:
+        - Filter by **`All repos`** to review backend, frontend, and infra diffs together;
+        - Batch-stage, commit, and push across members from one panel;
+        - Watch the Task Folder's **PR Rollup Badge** (e.g., **`2/3 PRs`** immediately flags the third repo still missing a PR or failing CI) until all member PRs go green and merge!
       </Step>
     </Steps>
   </Tab>
@@ -152,40 +175,50 @@ Running 3 agents simultaneously burns **~3× tokens and rate-limit windows**. Re
 
 ## ⚠️ Common Pitfalls
 
-<Callout type="warn" title="1. Three-Agent Race Falsely Fails Because Worktrees Share `:3000` or One SQLite DB">
+<Callout type="warn" title="1. Three-Agent Race Falsely Fails Because Worktrees Share :3000 or One SQLite DB">
 **Symptom**: Worktree 1 passes tests while Worktrees 2 and 3 crash with `EADDRINUSE` or `SQLITE_BUSY`, skewing your model comparison.  
-**Fix**: Always enforce per-worktree `PORT` and isolated DB files/schemas before launching parallel races (see [Worktrees & the 4 Real Pitfalls](/en/docs/core/worktrees-and-pitfalls)).
+**Fix**: Always enforce per-worktree `PORT`, isolated DB schemas, and `orca.yaml` / `Secrets & environment` before launching parallel races ([Worktrees & Pitfalls](/en/docs/core/worktrees-and-pitfalls) & [orca.yaml & Multi-Repo](/en/docs/core/orca-yaml-and-multirepo)).
 </Callout>
 
 <Callout type="warn" title="2. Dual-Agent Reviewer Edits Files Simultaneously With the Writer">
 **Symptom**: Running two agents on the same worktree where both edit files causes clobbered hunks and lost context.  
-**Fix**: Explicitly restrict the Reviewer prompt to **read-only auditing** (`do not modify files`), then route accepted notes through `Annotate AI Diff` back to the Writer.
+**Fix**: Explicitly restrict the Reviewer prompt to **read-only auditing** (`do not modify files`), then route accepted notes through `Annotate AI Diff` back to the Writer (or `Rewind` cleanly).
 </Callout>
 
-<Callout type="error" title="3. Running Shared Remote Bots in `Full access` Mode">
+<Callout type="error" title="3. Running Shared Remote Bots in Full access Mode">
 **Risk**: Any external Slack/issue prompt could trigger unrestricted shell commands on your always-on host.  
 **Fix**: Enforce **`Ask for approval`** on shared or connector-backed Bots so risky tool executions pause cleanly in your mobile `Needs you` queue.
+</Callout>
+
+<Callout type="warn" title="4. Merging Frontend Before Checking the Multi-Repo 2/3 PRs Rollup & Base Branches">
+**Symptom**: Shipping the `web/` PR while `api/` or `infra/` still sits unpushed or targets the wrong per-member base branch.  
+**Fix**: Always verify the **`All repos`** Source Control filter and watch the **`PR rollup`** badge until every member repo PR is open, green, and aligned.
 </Callout>
 
 ---
 
 ## ✅ Checklist & Next Steps
 
-Pick one playbook to run on a real task this week:
-- [ ] Try a scoped 2–3 agent race from the same `start-from ref` and clean up losing worktrees/preserved branches;
-- [ ] Run a cross-model Writer + Reviewer audit coupled with `Annotate AI Diff`;
-- [ ] Fix a real UI glitch via Design Mode (`A`/`D`) without manually pasting selectors or CSS;
-- [ ] Bookmark the interactive command & troubleshooting reference below for daily triage.
+<InteractiveChecklist
+  docId="real-world-playbooks"
+  lang="en"
+  items={[
+    "Ran a scoped 2–3 agent race from one start-from ref—or used Chat Fork/Rewind inside a worktree to compare two approaches cleanly",
+    "Completed a cross-model Writer + read-only Reviewer loop paired with Annotate AI Diff",
+    "Fixed a visual UI defect using Design Mode (A/D) or Chat Image Pin/Box Annotation followed by Diff Viewer token polish",
+    "Know how to coordinate api/ + web/ inside a Multi-Repo Task Folder using All repos Source Control and the 2/3 PRs rollup badge"
+  ]}
+/>
 
 <Cards>
   <Card
-    title="Previous: Remote Compute & Orca Mobile"
-    description="Set up Tailscale + orca serve and control worktrees from iOS or Android."
+    title="Previous: WSL 2.0, Remote Compute & Orca Mobile"
+    description="Enable native Windows WSL 2.0 hosts, run orca serve, and edit files or comment on diffs from mobile."
     href="/en/docs/advanced/remote-and-mobile"
   />
   <Card
-    title="Next: Cheat Sheet, Troubleshooting & Privacy"
-    description="Searchable shortcuts & CLI commands, port/SSH/auth fixes, and exact telemetry opt-out controls."
-    href="/en/docs/reference/cheatsheet-and-faq"
+    title="Next: What's New Radar (v1.4.286–294)"
+    description="Plain-language digest of every recent feature wave and 1-minute adoption links."
+    href="/en/docs/reference/whats-new"
   />
 </Cards>

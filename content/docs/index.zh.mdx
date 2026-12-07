@@ -1,29 +1,29 @@
 ---
 title: 认识 Orca 与学习路线
-description: 理解什么是 ADE（Agent 开发环境）、BYO 订阅规则、与 Cursor/Conductor/tmux 的横向对比，以及从 Conductor 迁移与学习路线图。
+description: 理解什么是 ADE（Agent 开发环境）、BYO 订阅规则、与 Cursor/Conductor/tmux 的横向对比（含 Multi-Repo 多仓联动与 WSL 2.0 原生托管），以及 12 篇双语教程路线图。
 icon: Compass
-orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
-readingTime: 6 分钟
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 7 分钟
 level: beginner
 ---
 
-<Callout type="info" title="非官方社区实战指南（Unofficial Community Guide）">
-本站是由 Orca 一线实践者维护的**非官方社区教程**，专注补充官方未展开的工程深坑、国内网络代理、国产模型接入、成本控制与多 Agent 协作剧本，与 Stably AI / [orca.dev](https://orca.dev) 无官方隶属关系。如需下载安装包或查看官方发布日志，请访问 [orca.dev](https://orca.dev)。
+<Callout type="info" title="非官方社区实战指南（Unofficial Community Guide · 已同步至 Orca v1.4.294）">
+本站是由 Orca 一线实践者维护的**非官方社区教程**（共 **12 篇中英双语指南 / 24 篇 MDX**），专注补充官方未展开的工程深坑、国内网络代理、国产模型接入、成本控制、配置文件生成与多 Agent 协作剧本，与 Stably AI / [orca.dev](https://orca.dev) 无官方隶属关系。如需下载安装包或查看官方发布日志，请访问 [orca.dev](https://orca.dev)。
 </Callout>
 
 ## 🎯 本节目标
 
 - 分清 **ADE（Agent Development Environment）** 与传统代码编辑器（VS Code / Cursor）或单线程 AI 对话框的本质差异。
 - 明确 Orca 的 **BYO 订阅（自带模型与额度）** 机制，避免对免费开源产生误解。
-- 通过横向对比判断什么时候该用 Orca，并掌握从 **Conductor** 原地迁移至 Orca 的准确方式。
-- 根据你当前的工程经验，选定最合适的阅读路线。
+- 通过横向对比判断什么时候该用 Orca（重点看 **Multi-Repo 多仓 Task Folders** 与 **Windows WSL 2.0 原生托管**），并掌握从 **Conductor** 原地迁移至 Orca 的准确方式。
+- 看懂全站 **12 篇双语教程** 的四阶段路线图，直达互动配置生成器与更新雷达。
 
 ## 📋 前置条件
 
-- 你已经在使用（或准备使用）至少一种 CLI / 终端编码代理（如 Claude Code、Codex、Gemini CLI、Cursor CLI、OpenCode 或国内的 GLM / Kimi 方案）。
-- 熟悉基础的 Git 概念（分支、提交、Pull Request）。即使你此前从未使用过 `git worktree`，也可以直接上手 Orca——工作树的创建、跟踪和清理都由 Orca 接管。
-- 一台运行 macOS（Apple Silicon / Intel）、Windows（x64 / ARM64）或 Linux 的开发机。
+- 你已经在使用（或准备使用）至少一种 CLI / 终端编码代理（如 Claude Code、Codex、Antigravity `agy`、Gemini CLI、GitHub Copilot CLI、DeepSeek Harness、Cursor CLI、OpenCode，或国内的 GLM / Kimi / MiniMax / Qoder / Qwen 方案）。
+- 熟悉基础的 Git 概念（分支、提交、Pull Request）。即使你此前从未使用过 `git worktree`，也可以直接上手 Orca——工作树的创建、跟踪、多仓联动和后台清理都由 Orca 接管。
+- 一台运行 macOS（Apple Silicon / Intel）、Windows（x64 / ARM64，配合内置 **WSL 2.0**）或 Linux 的开发机。
 
 ## 🛠️ 分步实操
 
@@ -33,10 +33,10 @@ level: beginner
 
     传统 IDE（哪怕内置了 Copilot 或 Composer）默认围绕**单个工作目录、单个 Git 分支**设计。当你让两个 AI Agent 同时改同一份工作区时，文件覆盖、构建缓存打架和 `git status` 污染会立刻让流程失控。
 
-    **Orca（Agent Development Environment）** 把调度单元从「文件」提升到了 **「隔离工作区（Worktree）」**。在 Orca 中，每一个任务都会自动获得：
+    **Orca（Agent Development Environment）** 把调度单元从「文件」提升到了 **「隔离工作区（Worktree）」**（以及跨多个仓库的 **Multi-Repo Task Folder**）。在 Orca 中，每一个任务都会自动获得：
 
-    - **独立的 Git Worktree 与分支**：物理隔离磁盘目录，互不干扰。
-    - **独立的 Agent 会话与 Ghostty 风格终端分屏**：左边跑 Agent，右边跑 `dev server` 与测试。
+    - **独立的 Git Worktree 与分支**：物理隔离磁盘目录，互不干扰；多仓项目还能一键创建同分支名的多仓 Task Folder 并聚合 PR 进度。
+    - **结构化原生 Chat 与 Ghostty 风格终端分屏**：支持 20+ 种 Agent、图片定点圈注、对话分叉与连带文件回滚（Fork & Rewind），左边跑 Agent，右边跑 `dev server` 与测试。
     - **独立的 Diff 审阅与逐行批注器**：随时查看相对 `start-from ref` 的改动并把行级意见回传给 Agent。
     - **独立作用域的内置 Chromium 浏览器**：支持 `Design Mode` 点选页面元素直接修 UI。
   </Step>
@@ -45,10 +45,10 @@ level: beginner
     ### 弄清 BYO 订阅规则：开源免费，但不倒卖 Token
 
     <Callout type="warn" title="先看清账单边界：Orca 本身免费，但大模型额度自备">
-      Orca 是基于 **MIT 协议开源且免费** 的客户端与运行时工具（仓库位于 `stablyai/orca`），它**不内置、也不转售**任何大模型 Token。你需要 **BYO（Bring Your Own Subscription / Key）**——直接复用自己已有的 Claude Code、Codex、Gemini、Cursor 或 GLM / Kimi / MiniMax 订阅与 API 密钥。
+      Orca 是基于 **MIT 协议开源且免费** 的客户端与运行时工具（仓库位于 `stablyai/orca`），它**不内置、也不转售**任何大模型 Token。你需要 **BYO（Bring Your Own Subscription / Key）**——直接复用自己已有的 Claude Code、Codex、Antigravity、Gemini、GitHub Copilot、DeepSeek 或 GLM / Kimi / MiniMax 订阅与 API 密钥。
     </Callout>
 
-    这一设计的直接好处是**零加价、账号透明、可随时切换供应商**；同时你也必须清楚：开 3 个并行 Agent 就意味着同一时段会有大约 3 倍的上下文与速率额度消耗（详见 [5 分钟跑通首个 3 路并行任务](/zh/docs/getting-started/first-parallel-run) 中的额度预警与休眠控制）。
+    这一设计的直接好处是**零加价、账号透明、可随时切换供应商**；同时你也必须清楚：开 3 个并行 Agent 就意味着同一时段会有大约 3 倍的上下文与速率额度消耗（详见 [5 分钟跑通首个 3 路并行任务](/zh/docs/getting-started/first-parallel-run) 中的互动额度混跑计算器与自动切号控制）。
   </Step>
 
   <Step>
@@ -56,16 +56,16 @@ level: beginner
 
     很多开发者在选型时会在以下四种工作流之间犹豫。下表总结了它们在实际工程中的核心差异：
 
-    | 对比维度 | Orca | Cursor | Conductor | `tmux + git worktree` |
+    | 对比维度 | Orca (`v1.4.294`) | Cursor | Conductor | `tmux + git worktree` |
     | --- | --- | --- | --- | --- |
     | **产品定位** | 开源 ADE（多 Agent 并行工作台） | AI 增强型代码编辑器（IDE） | 早期闭源多工作区编排器（即将退场） | 纯手工终端工作流 |
-    | **开源与费用** | MIT 开源免费；自带订阅（0 加价） | 闭源订阅制；内置额度与加价机制 | 闭源，受官方停止支持时间线影响 | 免费开源，完全 DIY |
-    | **并行隔离能力** | 一键建 Worktree、海洋生物自动命名、`base ref` / `start-from ref` 管理 | 主工作区单分支为主，并行需额外窗口/工作区配置 | 支持基础 Worktree，但缺少新生态扩展 | 需手写脚本创建与清理 Worktree |
-    | **多模型编排** | 原生接管 Claude Code / Codex / Gemini / Cursor / OpenCode / Kimi / GLM | 以自研面板与内置模型路由为主 | 较封闭，扩展多 CLI 能力有限 | 完全靠命令行手动启动 |
-    | **审阅与前端闭环** | 内置聚合 Diff、`Annotate AI Diff` 批注、内置浏览器 `Design Mode` | IDE 内置行内 diff，无按 Worktree 隔离的 Design Mode | 基础 Diff 视图，无 Design Mode | 仅 `git diff` + 外部浏览器 |
-    | **远程与移动端** | 支持 SSH、远程 `orca serve`、自建云环境配方 + iOS/Android App | 依赖远程 SSH 插件，无移动端指挥台 | **Cloud 将于 2026-11-20 停服** | 仅靠 SSH + `tmux attach` |
+    | **开源与费用** | MIT 开源免费；**BYO 订阅（0 加价）** | 闭源订阅制；内置额度与加价机制 | 闭源，受官方停止支持时间线影响 | 免费开源，完全 DIY |
+    | **并行与多仓联动** | 一键建 Worktree（海洋生物命名）、**Multi-Repo Task Folders** 协同多个独立仓库与 Loose 根目录文件 | 主工作区单分支为主，多仓并行需手动开多窗口 | 支持单仓基础 Worktree，缺少原生多仓聚合视图 | 需手写脚本创建与清理 Worktree |
+    | **多模型编排** | 原生接管 Claude / Codex / `agy` / Gemini / Copilot CLI / DeepSeek / MiniMax M4 / GLM-5.2 / Qoder / Kimi 等 20+ Agent | 以自研面板与内置模型路由为主 | 较封闭，扩展多 CLI 能力有限 | 完全靠命令行手动启动 |
+    | **Windows 与远程托管** | **Windows WSL 2.0 原生托管（GA 默认开启）**、SSH、远程 `orca serve`、自建云环境 + iOS/Android App | 依赖远程 SSH 插件，无移动端指挥台 | **Cloud 将于 2026-11-20 停服** | 仅靠 SSH + `tmux attach` |
+    | **审阅与前端闭环** | 聚合 Diff、`Annotate AI Diff`、多仓 `2/3 PRs` 汇总、Chat 图片标注与分叉回滚、`Design Mode` | IDE 内置行内 diff，无按 Worktree 隔离的 Design Mode | 基础 Diff 视图，无 Design Mode | 仅 `git diff` + 外部浏览器 |
 
-    实操建议：**Orca 与 Cursor 并不冲突**。高频手写复杂架构时你可以继续用 Cursor 打开某个 Worktree 目录；需要同时推进 3–8 个独立需求、修 Bug、做 Code Review 或远程审批时，Orca 是更高效的主控台。
+    实操建议：**Orca 与 Cursor 并不冲突**。高频手写复杂架构时你可以继续用 Cursor 打开某个 Worktree 目录；需要同时推进 3–8 个独立需求、跨前后端多仓发 PR、或远程/手机审批时，Orca 是更高效的主控台。
   </Step>
 
   <Step>
@@ -77,27 +77,34 @@ level: beginner
 
     1. **原地接管现有工作区**：无需重新 `git clone`，直接在 Orca 中打开你本机原有的 `~/conductor/workspaces/<repo>/<name>` 目录即可识别并继续工作。
     2. **自动映射初始化与归档脚本**：仓库中已有的 `conductor.json` 无需全部重写，Orca 会将其中的 `setup` 和 `archive` 脚本自动映射到 Orca 的 `scripts.setup` 与 `scripts.archive` 生命周期钩子。
-    3. **保留习惯，补齐能力**：迁移后你可以继续沿用熟悉的 Worktree 目录结构，同时立刻用上 Orca 的跨工作区跳转（`Cmd/Ctrl-J`）、逐行 Diff 批注和额度预警条。
+    3. **保留习惯，补齐能力**：迁移后你可以继续沿用熟悉的 Worktree 目录结构，同时立刻用上 Orca 的跨工作区跳转（`Cmd/Ctrl-J`）、无明文落盘的密钥注入（`Secrets & environment`）、逐行 Diff 批注和自动切号控本。
   </Step>
 
   <Step>
-    ### 选择适合你的学习路线
+    ### 全站 12 篇双语教程路线图（含配置生成器与更新雷达）
+
+    全站已升级至 **12 篇中英双语实战教程**（覆盖至 Orca `v1.4.294`），按学习阶段分成 4 个板块，每篇文末都有可持久化的通关检查清单：
 
     <Cards>
       <Card
-        title="1. 新手入门（必读）"
-        description="15 分钟完成安装、解决国内终端代理与 GLM-5.2 接入，并跑通第一个 3 路并行 PR。"
+        title="1. 新手入门（第 1–3 篇）"
+        description="用交互式安装向导配好 WSL 2.0 / 代理 / agy / Copilot / 国产模型，并在 5 分钟内跑通首个 3 路并行 PR。"
         href="/zh/docs/getting-started/install-and-agents"
       />
       <Card
-        title="2. 日常高频（核心生产力）"
-        description="彻底解决 Worktree 依赖、.env 密钥、端口冲突与本地数据库污染，掌握 Cmd-P / Cmd-J 与 AI Diff 批注。"
-        href="/zh/docs/core/worktrees-and-pitfalls"
+        title="2. 日常高频 & 配置生成器（第 4–7 篇）"
+        description="攻克 Worktree 4 大深坑，使用 orca.yaml 配置生成器与 Secrets 零落盘密钥注入、多仓联动、分屏导航与 Diff 审查。"
+        href="/zh/docs/core/orca-yaml-and-multirepo"
       />
       <Card
-        title="3. 高级玩家与实战剧本"
-        description="解锁 Design Mode 可视化修前端、orca CLI 自动化、Bots 看板、远程挂机与手机端审批。"
+        title="3. 高级玩家与四大剧本（第 8–10 篇）"
+        description="解锁 Design Mode、Chat 图片圈注与 Fork/Rewind 回滚、CLI/Bots、WSL 2.0 远程与手机审批，以及 4 套高胜率 SOP。"
         href="/zh/docs/advanced/design-cli-and-bots"
+      />
+      <Card
+        title="4. 更新雷达 & 速查排错（第 11–12 篇）"
+        description="直达人话版更新雷达（v1.4.286–294）、全平台快捷键与 CLI 速查表、高频故障排查及隐私遥测关闭指南。"
+        href="/zh/docs/reference/whats-new"
       />
     </Cards>
   </Step>
@@ -106,29 +113,34 @@ level: beginner
 ## ⚠️ 常见错误与避坑
 
 1. **误把「开源免费」当成「内置无限 AI 额度」**  
-   安装好 Orca 后如果直接点开 Agent 却报错未登录，通常是因为本机尚未安装或登录对应的 CLI（如 `claude`、`codex`、`gemini`）。Orca 只负责调度和包装体验，订阅与鉴权在各家 CLI 完成。
+   安装好 Orca 后如果直接点开 Agent 却报错未登录，通常是因为本机尚未安装或登录对应的 CLI（如 `claude`、`codex`、`agy`、`gemini`）。Orca 只负责调度和包装体验，订阅与鉴权在各家 CLI 完成。
 2. **在第一天就试图完全卸载原来的 IDE**  
-   不要强迫自己用终端或内置编辑器完成所有复杂手写重构。把 Orca 当作**任务调度、并行隔离与 Diff 审阅中枢**，遇到需要深度手工精修的文件随时从工作区切回 Cursor / VS Code，两者共享同一份磁盘文件。
+   不要强迫自己用终端或内置编辑器完成所有复杂手写重构。把 Orca 当作**任务调度、并行隔离、多仓协同与 Diff 审阅中枢**，遇到需要深度手工精修的文件随时从工作区切回 Cursor / VS Code，两者共享同一份磁盘文件。
 3. **手动把 Conductor 目录强行 `cp` 到别处导致 Git worktree 元数据断裂**  
    Git worktree 内部通过 `.git` 指针文件与主仓库关联，直接整文件夹拷贝容易破坏引用。请按上文在 Orca 中原地打开 `~/conductor/workspaces/<repo>/<name>`，确认 `scripts.setup` 与 `scripts.archive` 正常生效后再做清理。
 
 ## ✅ 实操检查与下一步
 
-在进入下一节安装实操前，请先确认以下 3 件事：
+在进入下一节安装实操前，请先勾选确认以下 3 件事（进度将自动保存在浏览器本地）：
 
-- [ ] 我已经明确自己要带入 Orca 的至少一个订阅或 API 方案（Claude Code / Codex / Gemini / GLM 等）。
-- [ ] 我清楚 Orca 是围绕独立 Git Worktree 调度 Agent，而不是在单分支里让多个 AI 互相踩脚。
-- [ ] 如果是 Conductor 迁移用户，我已确认本机 `~/conductor/workspaces/<repo>/<name>` 中的未提交改动位置。
+<InteractiveChecklist
+  docId="index"
+  items={[
+    "已明确自己要带入 Orca 的至少一个订阅或 API 方案（Claude Code / Codex / agy / Copilot / DeepSeek / GLM 等）。",
+    "已理解 Orca 围绕独立 Git Worktree（及 Multi-Repo Task Folders）调度 Agent，而非单目录互踩。",
+    "如果是 Conductor 迁移用户，已确认本机 ~/conductor/workspaces/ 下的现有工作区位置或准备直接升级至 orca.yaml。"
+  ]}
+/>
 
 <Cards>
   <Card
-    title="下一篇：安装、代理配置与国产模型接入"
-    description="包含 macOS Homebrew Cask 避坑、HTTP_PROXY 与 NO_PROXY 模板，以及 Z.ai CodePlan GLM-5.2 实测配置。"
+    title="下一篇：安装、WSL 2.0、代理与 20+ Agent 接入"
+    description="内置交互式 Setup 向导！涵盖 macOS/Windows ARM/WSL 2.0、更新控制、agy CLI、Copilot CLI、DeepSeek 与 GLM-5.2 配置。"
     href="/zh/docs/getting-started/install-and-agents"
   />
   <Card
-    title="直达：5 分钟跑通首个 3 路并行任务"
-    description="先看一次完整的 Add Repo → 3 Worktrees → 对比 Diff → 发 PR 闭环流程。"
-    href="/zh/docs/getting-started/first-parallel-run"
+    title="直达工具：orca.yaml 配置生成器 & 多仓联动"
+    description="可视化生成严格合规的 orca.yaml、.worktreeinclude，以及零落盘 OS Keychain / 1Password / AWS 密钥注入。"
+    href="/zh/docs/core/orca-yaml-and-multirepo"
   />
 </Cards>

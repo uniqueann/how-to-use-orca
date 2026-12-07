@@ -38,6 +38,7 @@ interface ExplorerItem {
   shortcut?: ShortcutChord;
   commands?: string[];
   badge?: { zh: string; en: string };
+  keywords?: string[];
 }
 
 const CATEGORIES: {
@@ -101,6 +102,39 @@ const ITEMS: ExplorerItem[] = [
       mac: ['+', 'Omnibox'],
       win: ['+', 'Omnibox'],
     },
+  },
+  {
+    id: 'nav-agents-feed-filter',
+    category: 'navigation',
+    title: {
+      zh: '过滤 Agents 侧栏动态与多选批处理',
+      en: 'Filter Agents Sidebar Feed & Batch Multi-Select',
+    },
+    description: {
+      zh: '按关键词过滤 Agents 侧栏动态流；配合 Cmd/Ctrl + Click 多选多个会话并批量停止、置顶或归档（v1.4.290+）。',
+      en: 'Filter the Agents sidebar feed by keyword; pair with Cmd/Ctrl + Click to multi-select sessions and batch act (v1.4.290+).',
+    },
+    shortcut: {
+      mac: ['⌘', 'F'],
+      win: ['Ctrl', 'F'],
+    },
+    badge: { zh: 'Cmd/Ctrl + Click 多选', en: 'Cmd/Ctrl + Click' },
+    keywords: ['agents', 'sidebar', 'filter', 'multi-select', 'batch', 'cmd+f', 'ctrl+f'],
+  },
+  {
+    id: 'nav-chat-mcp',
+    category: 'navigation',
+    title: {
+      zh: '/mcp 新建对话前检查活跃 MCP 服务',
+      en: '/mcp Inspect Active MCP Servers in New Chat',
+    },
+    description: {
+      zh: '在新建 Chat 发送第一条消息前输入 /mcp，立即检查当前工作区已激活的 MCP Server 与可用工具数（v1.4.292）。',
+      en: 'Inspect active MCP servers in a new chat before sending your first message (v1.4.292).',
+    },
+    commands: ['/mcp'],
+    badge: { zh: 'v1.4.292 Chat', en: 'v1.4.292 Chat' },
+    keywords: ['mcp', 'slash', 'chat', 'servers'],
   },
 
   // Worktrees & Splits
@@ -366,6 +400,54 @@ const ITEMS: ExplorerItem[] = [
     commands: ['brew install --cask stablyai/orca/orca'],
   },
   {
+    id: 'cli-agy-install',
+    category: 'cli',
+    title: {
+      zh: '安装 Antigravity CLI（agy）',
+      en: 'Install Antigravity CLI (agy)',
+    },
+    description: {
+      zh: 'Antigravity CLI（agy）独立于 gemini CLI；macOS / Linux 运行 curl 脚本，Windows PowerShell 运行第二条 irm 命令。',
+      en: 'Install Antigravity CLI (agy, distinct from gemini CLI) on macOS/Linux via curl, or Windows PowerShell via irm.',
+    },
+    commands: [
+      'curl -fsSL https://antigravity.google/cli/install.sh | bash',
+      'irm https://antigravity.google/cli/install.ps1 | iex',
+    ],
+    badge: { zh: 'v1.4.292 agy', en: 'v1.4.292 agy' },
+    keywords: ['antigravity', 'agy', 'powershell', 'windows', 'install'],
+  },
+  {
+    id: 'cli-aws-sts',
+    category: 'cli',
+    title: {
+      zh: '校验 AWS Secrets Manager CLI 凭证',
+      en: 'Verify AWS Secrets Manager CLI Before Injection',
+    },
+    description: {
+      zh: '在 Orca 启用 AWS Secrets Manager 密钥注入前，先验证当前终端的 AWS IAM / SSO 登录身份。',
+      en: 'Verify AWS Secrets Manager CLI caller identity before Orca secret injection.',
+    },
+    commands: ['aws sts get-caller-identity'],
+    badge: { zh: 'v1.4.292 Secrets', en: 'v1.4.292 Secrets' },
+    keywords: ['aws', 'secrets', 'sts', 'iam'],
+  },
+  {
+    id: 'cli-op-whoami',
+    category: 'cli',
+    title: {
+      zh: '校验 1Password CLI（op:// 密钥注入前置）',
+      en: 'Verify 1Password CLI Before op:// Secret Injection',
+    },
+    description: {
+      zh: '在 Project Settings → Secrets & environment 引用 op:// 密钥前，先确认本机 1Password CLI 已登录解锁。',
+      en: 'Verify 1Password CLI session before Orca op:// secret injection.',
+    },
+    commands: ['op whoami'],
+    badge: { zh: 'v1.4.292 Secrets', en: 'v1.4.292 Secrets' },
+    keywords: ['1password', 'op://', 'secrets', 'whoami'],
+  },
+  {
     id: 'cli-telemetry-optout',
     category: 'cli',
     title: {
@@ -435,6 +517,7 @@ export function CheatSheetExplorer({ lang }: CheatSheetExplorerProps) {
         item.description.zh,
         item.description.en,
         ...(item.commands ?? []),
+        ...(item.keywords ?? []),
         ...(item.shortcut ? [...item.shortcut.mac, ...item.shortcut.win] : []),
       ]
         .join(' ')
@@ -480,8 +563,8 @@ export function CheatSheetExplorer({ lang }: CheatSheetExplorerProps) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
                 isZh
-                  ? '搜索快捷键、工作流或 CLI 命令（如 worktree、telemetry、Cmd+J）...'
-                  : 'Search shortcuts, workflows, or CLI commands (e.g. worktree, telemetry, Cmd+J)...'
+                  ? '搜索快捷键、工作流或 CLI 命令（如 /mcp、agy、aws、worktree、Cmd+F）...'
+                  : 'Search shortcuts, workflows, or CLI commands (e.g. /mcp, agy, aws, Cmd+F)...'
               }
               className="w-full rounded-lg border border-fd-border bg-fd-card py-2 pr-8 pl-9 text-xs text-fd-foreground placeholder:text-fd-muted-foreground focus:border-fd-primary focus:outline-none"
             />
@@ -595,6 +678,11 @@ export function CheatSheetExplorer({ lang }: CheatSheetExplorerProps) {
                           {isZh ? '隐私控制' : 'Privacy'}
                         </span>
                       ) : null}
+                      {keys && item.badge ? (
+                        <span className="inline-flex items-center rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-700 dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/10 dark:text-[#7DD3FC]">
+                          {isZh ? item.badge.zh : item.badge.en}
+                        </span>
+                      ) : null}
                     </div>
                     <p className="text-xs leading-relaxed text-fd-muted-foreground">
                       {isZh ? item.description.zh : item.description.en}
@@ -641,7 +729,9 @@ export function CheatSheetExplorer({ lang }: CheatSheetExplorerProps) {
                           className="flex items-center justify-between gap-2 rounded-lg border border-fd-border bg-fd-muted/50 px-3 py-1.5 dark:bg-[#0B0C10]"
                         >
                           <code className="min-w-0 flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap text-fd-foreground">
-                            <span className="mr-2 select-none text-fd-primary">$</span>
+                            <span className="mr-2 select-none text-fd-primary">
+                              {cmd.startsWith('/') ? 'chat>' : '$'}
+                            </span>
                             {cmd}
                           </code>
                           <button

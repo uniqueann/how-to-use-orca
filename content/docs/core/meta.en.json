@@ -2,6 +2,7 @@
   "title": "Daily Workflow",
   "pages": [
     "worktrees-and-pitfalls",
+    "orca-yaml-and-multirepo",
     "navigation-and-splits",
     "diff-and-review"
   ]

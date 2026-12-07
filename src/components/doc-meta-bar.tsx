@@ -1,4 +1,5 @@
 import { BookOpen, Calendar, Clock, Compass, Sparkles } from 'lucide-react';
+import { LearningProgressPill } from '@/components/learning-progress';
 import { LAST_UPDATED, ORCA_VERSION } from '@/lib/site';
 
 export type DocLevel = 'beginner' | 'daily' | 'advanced' | 'playbook' | 'reference';
@@ -94,10 +95,14 @@ export function DocMetaBar({
         </span>
       ) : null}
 
-      <span className="ms-auto inline-flex items-center gap-1 rounded-full border border-fd-border bg-fd-secondary/60 px-2.5 py-0.5 font-medium text-fd-secondary-foreground">
-        <Sparkles className="size-3 text-fd-primary" />
-        {isZh ? '非官方社区教程' : 'Unofficial Community Guide'}
-      </span>
+      <div className="flex flex-wrap items-center gap-1.5 sm:ms-auto">
+        <LearningProgressPill lang={isZh ? 'zh' : 'en'} />
+
+        <span className="inline-flex items-center gap-1 rounded-full border border-fd-border bg-fd-secondary/60 px-2.5 py-0.5 font-medium text-fd-secondary-foreground">
+          <Sparkles className="size-3 text-fd-primary" />
+          {isZh ? '非官方社区教程' : 'Unofficial Community Guide'}
+        </span>
+      </div>
     </div>
   );
 }

@@ -1,35 +1,64 @@
 ---
-title: Design Mode、Orca CLI、MCP 技能与 Bots 自动化
-description: 掌握内置 Chromium Design Mode 点选修 UI、Orca CLI 与 Orchestration 编排、MCP/Skills 生态，以及 7×24 待命的 Orca Bots 与插件开发。
+title: Design Mode、Structured Chat、CLI 与 Bots 自动化
+description: 掌握内置 Chromium Design Mode 点选修 UI、v1.4.294 原生 Structured Chat（图片钉选框注、Fork/Rewind、Effort、Steer 与 /mcp）、Activity Inbox、模拟器与富文档预览、Orca CLI 及 Bots 自动化。
 icon: Bot
-orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
-readingTime: 12 分钟
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 15 分钟
 level: advanced
 ---
 
 ## 🎯 本节目标
 
-当你已经能稳定并行跑 3 个以上 Worktree 后，真正的效率飞跃来自把 **浏览器预览、CLI 脚本控制、MCP/Skills 扩展、定时 Bot 值守** 全部接入同一套工作台：
+当你已经能稳定并行跑 3 个以上 Worktree 后，真正的效率飞跃来自把 **浏览器点选修图、结构化 Chat 交互、模拟器/富文件预览、CLI 脚本控制、Activity Inbox 与 7×24 Bots** 全部接入同一套工作台：
 
-- 在每个 Worktree 专属的内置 Chromium 中启用 **Design Mode**，用鼠标点选页面错位元素，自动打包 HTML、计算后样式（Computed CSS）、裁剪截图与 Source Map 给 Agent 精准修图；
-- 启用 **Orca CLI**，用确定性 JSON 命令（`orca status --json`、`orca worktree ps --json`、`orca orchestration`、`orca automations`、`orca computer`）与 **Worktree Checkpoints** 实现 Agent 间协同；
-- 用 `orca skills install` / `npx skills add` 安装版本匹配的官方技能包，并集中托管 **MCP Servers**；
-- 创建并保护可连接 Slack / GitHub / Linear / Google 的 **Orca Bots**，以及了解 `orca.dev/plugins` 社区插件开发入口。
+- 在内置 Chromium 中启用 **Design Mode**（`A` / `G` / `D`）打包 DOM/CSS/Source Map 给 Agent 修 UI；
+- 吃透支持 **20+ Agent** 的 **Structured Native Chat（`v1.4.288`–`v1.4.294`）**：**图片插针/框注（`v1.4.292`）**、**Fork 与 Rewind（同时回退对话与工作区文件，`v1.4.292`）**、**Effort 滑块**、**Build/Plan**、**`Approve for me`**、实时 **`Steer`**、**Queued messages**、**Reply** 与首轮前 **`/mcp`**；
+- 用好内置 **Mobile Emulator（iOS Simulator / Android Emulator）** 与 **Rich Viewers（HTML 沙箱 / Mermaid / PDF / 可编辑 CSV/TSV / Jupyter Notebook）**；
+- 启用 **Orca CLI**、**Agents Feed / Activity Inbox**、版本匹配 **Skills / MCP** 与具备 **任务转交（`v1.4.291`）和自动清理（`v1.4.288`）** 的 **Orca Bots**。
 
 ---
 
 ## 📋 前置条件
 
-- 已能熟练创建 Worktree 并完成基础 Diff 审查（推荐先阅读 [Diff 审查、行内批注与 PR 提交流程](/zh/docs/core/diff-and-review)）。
+- 已能熟练创建 Worktree 并完成基础 Diff 审查（推荐先阅读 [代码审查与交付闭环](/zh/docs/core/diff-and-review)）。
 - 如需让 Bot 接入 Slack、GitHub 或 Linear：提前登录 Orca 账号（Slack/GitHub/Linear/Webhook 经由 Orca Cloud 中转入站请求；纯本地对话、定时任务和 Google 直连无需登录 Orca 账号）。
-- 若要让团队成员向 Bot 提问或执行高权限操作，确保所用 Agent 支持审批模式（如 Claude Code 或 Codex 的 `Ask for approval`）。
+- 若要让团队成员向 Bot 提问或执行高权限操作，确保所用 Agent 支持审批模式（如 Claude Code、Codex 或 GitHub Copilot CLI `>= 1.0.119`）。
 
 ---
 
 ## 🛠️ 分步实操
 
-### 1. 内置浏览器 Profiles 与 Design Mode 交互修 UI
+### 1. 原生 Structured Chat 高阶掌控（`v1.4.288 – v1.4.294`）
+
+Orca 的原生 **Structured Chat** 已接入 **20+ Agent**（含 Claude Code、Codex、Antigravity `agy`、DeepSeek Harness、MiniMax M4、Qoder CLI CN、GitHub Copilot CLI、Gemini CLI 等）。先通过下方交互演示体验 `v1.4.292` 的 **图片插针框注 + Fork/Rewind 时间线回溯**：
+
+<ChatAnnotateRewindDemo lang="zh" />
+
+在真实日常对话中，善用以下这组控制杆能显著减少打断和返工：
+
+<Tabs items={['图片批注与 Fork / Rewind', '执行节奏、Steer 与队列', '/mcp 预检与 20+ Agent 差异']}>
+  <Tab value="图片批注与 Fork / Rewind">
+    - **Image Pin & Box Annotation（`v1.4.292`）**：把设计稿或报错截图拖进 Chat 后，无需再用文字描述“左上角第二个灰色按钮”，直接切换 **Drop Pin（插针标序号）** 或 **Draw Box（画框圈区域）** 并在每个标记写上修改要求，Agent 会对照精确坐标修改；
+    - **Fork（分叉探索，`v1.4.292`）**：在任意历史回合点 `Fork`，以当前上下文为起点分出一条平行对话分支试探另一种重构思路，保留原对话不被污染；
+    - **Rewind（对话 + 工作区文件联合回滚，`v1.4.292`）**：当 Agent 在第 3 轮改偏了方向，直接对第 1 或第 2 轮执行 **Rewind**——Orca 会**同时把聊天记录和工作区里的文件修改一并回退**到那一刻的干净快照，省去手工 `git reset`。
+  </Tab>
+  <Tab value="执行节奏、Steer 与队列">
+    - **Build vs Plan 模式**：先用 `Plan` 让 Agent 梳理修改清单和边界，确认无误再切回 `Build` 落盘写代码；
+    - **Effort 推理强度滑块**：简单文案或重命名调低 Effort 提速省额度，复杂并发 Bug 拉高 Effort 深度推理；
+    - **`Approve for me`**：在支持的工具链（如 GitHub Copilot CLI `>= 1.0.119`、Claude、Codex）上快速放行安全的常规工具调用；
+    - **Live `Steer`（生成中实时纠偏）**：Agent 跑偏时不用按 `Ctrl+C` 强杀重开，直接在输入框发送 `Steer` 轻推它调整方向；
+    - **Queued messages（批量排队发送）与 Reply**：在 Agent 还在执行当前轮时，预先把后续两三条指令排进队列自动批量发出；需要聚焦某一条旧输出时，用 **Reply to message** 定点引用追问。
+  </Tab>
+  <Tab value="/mcp 预检与 20+ Agent 差异">
+    - **首轮前敲 `/mcp`**：在全新的 Chat 会话发出第一条需求前，先输入 **`/mcp`** 即可查看当前工作区实际加载了哪些 MCP Server 与工具，确认项目级覆盖（`Inherited` / `Off here` / `Project override`）生效后再正式开工；
+    - **建树期间先打字（`v1.4.291`）**：新建 Worktree 后台仍在复制文件或跑 `scripts.setup` 时，Chat 输入框已经就绪，写完 Prompt 直接排队等建树完成立刻启动。
+  </Tab>
+</Tabs>
+
+---
+
+### 2. 内置浏览器 Profiles 与 Design Mode 交互修 UI
 
 先通过下方交互演示体验一次完整的「点选页面元素 → 抓取 DOM/CSS/源码位置 → 发送 Agent 修复」过程：
 
@@ -66,7 +95,16 @@ level: advanced
 
 ---
 
-### 2. Orca CLI、Orchestration 与 Worktree Checkpoints
+### 3. 内置手机模拟器与 Rich Viewers 富媒体工作区
+
+写移动端页面或数据/架构文档时，不必反复切出 Orca：
+
+- **内置 Mobile Emulator**：支持在工作区内联调 **iOS Simulator**（macOS）与 **Android Emulator**，搭配 `orca-emulator` / `orca-emulator-android` 技能以及 `orca computer` 无障碍操控指令，让 Agent 直接看模拟器状态修移动界面；
+- **Rich Viewers（富文档直开与编辑）**：直接在 Orca 标签页内打开和预览 **HTML（安全沙箱预览，且 `v1.4.287+` 支持从 Chat 与 Diff 一键直开 HTML / Markdown）**、**Mermaid 架构流程图**、**PDF 文档**、**可在线编辑的 CSV/TSV 表格** 以及 **Jupyter Notebooks（`.ipynb`）**。
+
+---
+
+### 4. Orca CLI、Orchestration 与 Worktree Checkpoints
 
 首先在 **`Settings → General → Orca CLI`** 注册命令行入口（macOS 会在 `~/.local/bin` 安装垫片，确保它在你的 `PATH` 里；Windows 安装器会自动写入 `PATH`）。Orca 在自带终端内会自动把匹配当前应用版本的 `orca` 置顶到 `PATH` 最前，防止和旧版本混用。
 
@@ -131,7 +169,7 @@ orca computer get-app-state --app "Simulator"
 
 ---
 
-### 3. 安装版本匹配的 Agent Skills 与集中管理 MCP Servers
+### 5. 安装版本匹配的 Agent Skills 与集中管理 MCP Servers
 
 Orca 官方技能采用 **「轻量发现桩（Hybrid Stub）+ 运行时动态读取」** 架构：装进 Agent 目录的 `SKILL.md` 只有几行提示词，真正需要参数细节时，Agent 会直接调本机二进制的 `orca skills get <topic>` 读取与当前 Orca 完全同版本的完整手册，彻底杜绝文档与 CLI 参数漂移。
 
@@ -153,31 +191,25 @@ orca skills update --all
 **MCP Servers 集中托管技巧（`Settings → MCP servers`）**：
 - **一键迁移现有配置**：在 `In your agents` 列表中直接把原本散落在 Claude Code / Codex 配置里的服务点 **`Move to Orca`**（自动备份原配置）或 **`Copy to Orca`**，并按主机（本机或 Remote Orca Server）分别管理。
 - **跨 Agent 共享单进程**：对命令行型 MCP Server，可在 `Advanced → Share one process across agents` 勾选共享单实例（注意此时工作目录不在特定 Worktree 内）。
-- **按仓库与 Bot 精确授权**：在 `Settings → Repository → MCP servers` 限定哪些仓库可用；对于 Bot，默认**关闭**托管 MCP 权限，需在 Bot 的 `Tools` 里显式打开 `Your MCP servers`（关掉即刻收回权限）。
+- **按项目与 Bot 精确授权**：在项目设置中可按 **`Inherited` / `Off here` / `Project override`** 三态覆盖 MCP 权限（详见 [orca.yaml 与多仓联动](/zh/docs/core/orca-yaml-and-multirepo)）；对于 Bot，默认**关闭**托管 MCP 权限，需在 Bot 的 `Tools` 里显式打开 `Your MCP servers`（关掉即刻收回权限）。
 
 ---
 
-### 4. Orca Bots：人设、记忆、看板与安全边界
+### 6. Agents Feed、Activity Inbox 与 Orca Bots 生命周期管理
 
-在侧边栏 **Bots** 区域点击 `+`（若未显示，在 `Settings → Bots → Enable bots` 开启），你可以 **从 24 套内置模板创建（`Browse templates`）** 或 **从零创建（`Start from scratch`）**：
+当并行会话和定时 Bot 同时运转时，靠人工逐个翻项目卡片会迅速失控。用好这三层汇总与 Bot 机制：
 
-1. **文件夹即记忆（Markdown 原生可读可改）**：每个 Bot 独占所在主机的一个文件夹，核心包含：
-   - **`SOUL.md`**：定义它是谁、职责边界与行为准则；
-   - **`MEMORY.md`**：跨会话持久记忆（夜间在空闲且当天有新对话时，`Memory upkeep` 会自动梳理当日对话沉淀进记忆，支持 Undo 回退；`Look around` 会在工作日每 4 小时只读巡检待办并生成建议）。
-2. **Bot Home 五段式任务看板（Items Board）**：打开 Bot 的 Home 标签即可按优先级接管：
-   - **`Needs you`**：需要你拍板、审批工具调用或补签名的阻塞项（点选建议回复或手写指示即可放行）；
-   - **`In progress`**：正在后台 Worktree 里跑工单的 Worker 进展；
-   - **`Planned`** / **`Closed`**：已排期与已归档事项；
-   - **`Automations`**：已挂接的定时调度与事件触发器（模板自带的定时规则默认处于关闭状态，选好仓库/频道后再手动启用）。
-3. **连接器（Connectors）与外部入口**：
-   - **Slack / GitHub / Linear / Webhooks**：通过 **Orca Cloud** 中继拉取请求（本机无需暴露公网端口，断网/休眠时请求最多暂存 1 天；Webhook 请求体保留 7 天排查）。需先登录 Orca 账号才能添加。
-   - **Google（Gmail / Calendar / Drive / Docs / Sheets）**：凭据保存在本地系统钥匙串中，由你的电脑**直连 Google**，不经过 Orca Cloud。
-4. **安全底线——管好「Who can ask」**：
-   - 默认仅你自己能唤醒 Bot。一旦在 `Who can ask` 中加入 Slack 同事，**对方将使用你本机上的文件、Git 凭据与 Agent 额度执行任务**（只加你放心交出键盘的人！）。
-   - 对接了邮件、外部 Issue 或多人的 Bot，务必在 Bot 设置中把默认权限从 `Full access` 切换为 **`Ask for approval`**，并关闭不必要的 Google 或 MCP 工具开关。
+1. **Agents Sidebar Feed & 实验性 Activity Inbox**：
+   - 在左侧 **Agents** 动态流中按 **`Cmd/Ctrl + F`** 即时按仓库/状态过滤会话，并可用 **`Cmd/Ctrl + Click`** 多选批量处理；
+   - 前往 **`Settings → Experimental → Activity Center`** 开启集中式 **Activity Inbox**，把需要你拍板的审批、完成通知与告警汇聚到统一收件箱。
+2. **创建与管理 Orca Bots**：在侧边栏 **Bots** 区域点击 `+`（若未显示，在 `Settings → Bots → Enable bots` 开启），可从 **24 套内置模板创建（`Browse templates`）** 或 **从零创建（`Start from scratch`）**：
+   - **文件夹即记忆（Markdown 原生可读可改）**：每个 Bot 独占所在主机的一个文件夹，包含 **`SOUL.md`**（人设与行为准则）和 **`MEMORY.md`**（跨会话持久记忆；夜间空闲且有新对话时由 `Memory upkeep` 自动整理，支持 Undo 回退；工作日每 4 小时 `Look around` 只读巡检生成建议）。
+   - **Bot Home 五段式任务看板 + 任务转交（`v1.4.291`）**：在 **`Needs you`** / **`In progress`** / **`Planned`** / **`Closed`** / **`Automations`** 中处理事项，并支持将 Bot 任务条目 **Handoff / Reassign（转交或重新指派）** 给其他执行者或升级回人工。
+   - **Bot Worktree 自动清理（`v1.4.288`）**：后台任务结束后，Orca 会**自动清理已完成的 Bot 临时 Worktree**，不再长期堆积僵尸分支目录。
+   - **连接器与「Who can ask」安全边界**：Slack / GitHub / Linear / Webhooks 通过 **Orca Cloud** 中继拉取请求（断网休眠最多暂存 1 天，Webhook 请求体保留 7 天）；Google（Gmail / Calendar / Drive / Docs / Sheets）凭据存本地钥匙串**直连 Google**。对多人可见或接入外部邮件/Issue 的 Bot，务必将权限设为 **`Ask for approval`**。
 
 <Callout type="info" title="扩展 Orca：社区插件生态（orca.dev/plugins）">
-想要主题、语法高亮、Excalidraw 编辑器、系统资源监控面板或团队自定义侧边栏？前往 [orca.dev/plugins](https://orca.dev/plugins) 浏览数百个社区插件，或用三条命令脚手架一个自己的插件：
+想要主题、语法高亮、Excalidraw 编辑器、系统资源监控面板或团队自定义侧边栏？前往 [orca.dev/plugins](https://orca.dev/plugins) 浏览数百个社区插件，或用两条命令脚手架一个自己的插件：
 
 ```bash
 orca plugin create my-panel
@@ -189,22 +221,26 @@ cd my-panel && orca plugin dev watch
 
 ## ⚠️ 常见错误与避坑
 
-<Callout type="warn" title="1. 运行 `orca orchestration` 提示 legacy command retired">
+<Callout type="warn" title="1. 运行 orca orchestration 提示 legacy command retired">
 **原因**：网上早期的教程或旧脚本还在用已退役的 `orca orchestration run`、`run-stop` 或 `coordinator-start`。  
 **修复**：先在 `Settings → Experimental` 确认开启了 Orchestration，然后运行 `orca skills get orchestration --full`，改用最新的 `run-create` → `task-create` → `worker-start` 流程。
 </Callout>
 
-<Callout type="warn" title="2. Agent 更新了 Worktree Checkpoints 却把人工写的目标覆盖掉了">
+<Callout type="warn" title="2. 分不清 Fork 与 Rewind，误把当前有效文件改回旧状态">
+**边界**：**`Fork`** 会从选定历史回合**分出一条新对话**去试新方案，保留原有上下文；而 **`Rewind`** 会**把当前对话和工作区磁盘文件一起回退**到对应回合。只想 A/B 对比新思路时优先选 `Fork`；确认当前路子走死时再点 `Rewind`。
+</Callout>
+
+<Callout type="warn" title="3. Agent 更新了 Worktree Checkpoints 却把人工写的目标覆盖掉了">
 **原因**：Agent 直接执行 `orca worktree set --comment "..."` 覆盖了原有字段。  
 **规范**：写任何脚本或提示词约束时，要求 Agent **先读后写**——先调 `orca worktree current --json` 读出已有 `comment` 中的人工目标与约束，保留有效信息后再追加阶段进展。
 </Callout>
 
-<Callout type="error" title="3. 电脑合盖休眠后，Slack 喊 Bot 没反应或 Webhook 没触发">
+<Callout type="error" title="4. 电脑合盖休眠后，Slack 喊 Bot 没反应或 Webhook 没触发">
 **原因**：Bot 实际运行在你指定的某一台电脑上；Orca 启用 `Keep computer awake` 可阻止桌面空闲休眠，但 **MacBook 合盖仍会进入系统休眠**。虽然 Orca Cloud 会暂存未投递消息最多 24 小时，但实时响应需要宿主在线。  
 **解决**：把需要 7×24 待命的 Bot 部署到常开的 Mac mini、Linux 主机或云端配合 `orca serve` 运行。
 </Callout>
 
-<Callout type="warn" title="4. 在未加审批的 Bot 上开启了团队频道事件自动化">
+<Callout type="warn" title="5. 在未加审批的 Bot 上开启了团队频道事件自动化">
 **风险**：`Event automations`（例如“当 `#eng` 有新消息时触发”）独立于 `Who can ask` 生效，频道里任何人的消息都可能触发规则，且外部邮件/Issue 内容可能携带诱导性提示词。  
 **修复**：限制触发频道与特定触发人，将 Bot 对话默认权限改为 `Ask for approval`，并按最小权限原则关闭不需要的 Google/MCP 连接器。
 </Callout>
@@ -213,20 +249,26 @@ cd my-panel && orca plugin dev watch
 
 ## ✅ 实操检查与下一步
 
-- [ ] 在本地开发服务器中开启 Design Mode（`A` / `G` / `D`），尝试用 Annotation Tray 攒两处样式反馈后一键发给 Agent 修改；
-- [ ] 在终端运行 `orca status --json` 与 `orca skills install --skill orca-cli` 确认 CLI 与版本匹配技能可用；
-- [ ] 尝试给活跃 Worktree 写一条 Checkpoint（`orca worktree set --worktree active --comment "..." --json`）；
-- [ ] 建一个本地测试 Bot，查看其目录下的 `SOUL.md` 与 `MEMORY.md` 结构，并确认 `Who can ask` 权限边界。
+<InteractiveChecklist
+  docId="design-cli-and-bots"
+  lang="zh"
+  items={[
+    "在 Design Mode（A / G / D）中通过 Annotation Tray 批量打包样式批注，并在 Structured Chat 里尝试过图片插针/框注或 Fork/Rewind",
+    "在全新 Chat 首轮之前输入 /mcp 检查挂载工具，并学会用 Effort 滑块、Build/Plan 与 Live Steer 控制执行节奏",
+    "运行 orca status --json 与 orca skills install --skill orca-cli，并开启 Settings → Experimental → Activity Center 试用了统一收件箱",
+    "建一个本地测试 Bot 查看 SOUL.md / MEMORY.md，确认 Ask for approval 与 Who can ask 边界，并了解 Bot Worktree 自动清理"
+  ]}
+/>
 
 <Cards>
   <Card
-    title="上一篇：Diff 审查、行内批注与 PR 提交流程"
-    description="掌握 Annotate AI Diff 批量返修与 GitHub/Linear/Jira 任务联动。"
+    title="上一篇：代码审查与交付闭环"
+    description="掌握 Annotate AI Diff 批量返修、HTML/MD 直开与多仓 PR 汇总。"
     href="/zh/docs/core/diff-and-review"
   />
   <Card
-    title="下一篇：远程计算模式与 Orca Mobile 移动端"
-    description="对比 Local / SSH / Remote Orca Server / Cloud VM 四种架构，用手机随时审批与救火。"
+    title="下一篇：WSL 2.0、远程开发与手机协同"
+    description="启用 Windows WSL 2.0 原生宿主、配置 orca serve，并用 Orca Mobile 在手机端改文件、批注 Diff 与远程更新。"
     href="/zh/docs/advanced/remote-and-mobile"
   />
 </Cards>

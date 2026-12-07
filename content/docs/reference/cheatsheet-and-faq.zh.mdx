@@ -1,20 +1,20 @@
 ---
 title: 快捷键速查、排错 FAQ 与隐私遥测控制
-description: 交互式检索全平台快捷键与 Orca CLI 命令，快速排查登录鉴权、额度限流、多 Worktree 端口冲突、SSH 断连、删分支失败、手机配对问题，并精确关闭遥测。
+description: 交互式检索全平台快捷键与 Orca CLI 命令，快速排查登录鉴权、额度与自动切号、端口冲突、SSH/删树、手机配对、orca.yaml 被拒、Secrets 3.5 秒超时、WSL 2.0 与 Antigravity agy 缺失，并精确关闭遥测。
 icon: LifeBuoy
-orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
-readingTime: 10 分钟
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 13 分钟
 level: reference
 ---
 
 ## 🎯 本节目标
 
-把这一页加到浏览器书签——当你忘记快捷键、终端报错 `EADDRINUSE`、Worktree 删不掉、或者想彻底确认 Orca 会收集哪些遥测数据时，直接在这里检索和按步骤排查即可。
+把这一页加到浏览器书签——当你忘记快捷键、终端报错 `EADDRINUSE`、`orca.yaml` 莫名不生效、Secrets 解析超时、WSL 1 显示不支持、找不到 `agy`、或者想彻底确认 Orca 会收集哪些遥测数据时，直接在这里检索并按步骤排查即可。
 
 ### 交互式快捷键与 CLI 速查器
 
-支持按 **macOS / Windows & Linux** 切换修饰键位、按类别筛选并一键复制高频命令：
+支持按 **macOS / Windows & Linux** 切换修饰键位、按类别筛选并一键复制高频命令（已收录 `Cmd/Ctrl + F`、`/mcp`、`agy`、`aws sts`、`op whoami` 等 `v1.4.294` 条目）：
 
 <CheatSheetExplorer lang="zh" />
 
@@ -26,8 +26,8 @@ level: reference
 1. 在系统终端或 Orca 内置终端确认运行时与 CLI 连通性：`orca status --json`；
 2. 若需提 Issue 反馈给社区或官方，通过 **`Help → Open Logs`** 打开日志目录（或使用应用内 **`Help → Send Feedback`** 拖拽截图附带日志，注意脱敏隐藏私钥与 Token）。
 
-<Callout type="info" title="排查黄金法则：先分清问题出在「Orca 本身」还是「底层 Agent / gh CLI」">
-Orca 直接调用你本机的 `claude`、`codex`、`gemini`、`git` 与 `gh`。当面板报错时，**先在普通系统终端里单跑一次对应命令**——如果系统终端也报错，修好底层 CLI 登录或网络代理即可；只有系统终端正常、Orca 内报错，才属于环境路径或运行时问题。
+<Callout type="info" title="排查黄金法则：先分清问题出在「Orca 本身」还是「底层 Agent / 密钥 / gh CLI」">
+Orca 直接调用你本机的 `claude`、`codex`、`agy`、`gemini`、`git`、`gh`、`aws` 与 `op`。当面板报错时，**先在普通系统终端里单跑一次对应命令**——如果系统终端也报错，修好底层 CLI 登录或网络代理即可；只有系统终端正常、Orca 内报错，才属于环境路径或运行时问题。
 </Callout>
 
 ---
@@ -36,7 +36,7 @@ Orca 直接调用你本机的 `claude`、`codex`、`gemini`、`git` 与 `gh`。�
 
 ### 1. 高频故障排查矩阵（Troubleshooting FAQ）
 
-<Tabs items={['登录与 CLI 鉴权', '额度限流与端口冲突', 'SSH 掉线与删除失败', '手机配对与 dev.orca.app']}>
+<Tabs items={['登录与 CLI 鉴权', '额度限流与端口冲突', 'SSH 掉线与删除失败', '手机配对与 dev.orca.app', 'orca.yaml、Secrets、WSL 2.0 与 agy']}>
   <Tab value="登录与 CLI 鉴权">
     #### Q1：GitHub PR / Checks 提示未登录、403 或提示找不到 `gh`
     按顺序执行以下命令诊断：
@@ -63,10 +63,10 @@ Orca 直接调用你本机的 `claude`、`codex`、`gemini`、`git` 与 `gh`。�
   <Tab value="额度限流与端口冲突">
     #### Q3：Agent 跑到一半突然卡住或提示接近额度上限
     - **区分两种限流**：
-      1. **AI 模型供应商限流**（Claude / Codex / Gemini / GLM / Kimi 等）：看状态栏的使用率进度与 **80% 预警芯片**（含 5 小时、每日、每周重置倒计时）。
+      1. **AI 模型供应商限流 / 余额不足**（Claude / Codex / DeepSeek 预付余额 / Copilot AI 积分 / Gemini / GLM / Kimi 等）：看状态栏的使用率进度、**80% 预警芯片**及余额提示（含 5 小时、每日、每周重置倒计时）。
       2. **GitHub REST API 限流**（5,000 次/小时，由 Orca 与终端里跑 `gh` 的 Agent 共享）：用 `gh api user -i` 查看 `X-Ratelimit-Remaining: 0` 与重置时间戳 `X-Ratelimit-Reset`，停止多余并发刷新并等待窗口重置。
     - **不丢上下文续命**：
-      - 点击状态栏的 **Codex / Claude 账号芯片** 一键热切换至备用账号（已启动进程保留原账号，新开/重启会话生效）；
+      - 开启 **`Auto Account Switching (Beta)`（`v1.4.292`）** 自动切至备用号，或手动点击状态栏的 **Codex / Claude 账号芯片** 一键热切换（支持 `v1.4.290` 自定义别名与拖拽排序）；
       - 在 `Settings → Experimental → Agent hibernation` 开启自动休眠（默认空闲 **30 分钟** 自动释放内存，下次打开 Worktree 自动无损恢复会话）。
 
     #### Q4：并行开 3 个 Worktree，前端服务报 `Error: listen EADDRINUSE :::3000`
@@ -78,12 +78,10 @@ Orca 直接调用你本机的 `claude`、`codex`、`gemini`、`git` 与 `gh`。�
     ```
     **彻底修复**：不要手动杀进程，为每个 Worktree 显式传入隔离端口（如 `:3001` / `:3002` / `:3003`）：
     ```bash
-    # 在不同 Worktree 中分别指定端口启动
     PORT=3001 npm run dev
-    # Vite 项目：
     npx vite --port 3002
     ```
-    进阶做法是在仓库 `scripts.setup` 脚本中按 Worktree 路径哈希自动分配端口写入 `.env.local`。
+    进阶做法是在仓库 `orca.yaml` 的 `scripts.setup` 脚本中按 Worktree 路径哈希自动分配端口，或通过 `Project Settings → Secrets & environment` 注入环境变量。
   </Tab>
 
   <Tab value="SSH 掉线与删除失败">
@@ -93,15 +91,53 @@ Orca 直接调用你本机的 `claude`、`codex`、`gemini`、`git` 与 `gh`。�
 
     #### Q6：创建 Worktree 失败或删除 Worktree 时删不干净
     - **创建失败**：多半是 `start-from ref` 尚未拉取到本地（执行 `git fetch origin`），或目标分支已经绑定了另一个活跃 Worktree（更换分支名或先删除旧 Worktree）。
-    - **删除失败与 `Force Delete`**：若文件夹内有未跟踪锁文件或进程占用，Git 默认拒绝删除；此时工作区会留在列表中供你重试，Orca 会出现 **`Force Delete`**（其下拉箭头提供 **`Always force delete`** 开关，可记忆为后续所有删工作区默认强制清理工作目录）。
+    - **秒级隐藏 vs `Force Delete`**：`v1.4.293` 起删除正常 Worktree 会立即从界面隐藏不阻塞前台操作；若文件夹内有未跟踪锁文件或进程占用导致 Git 拒绝删除，Orca 会保留条目并弹出 **`Force Delete`**（其下拉箭头提供 **`Always force delete`** 开关）。
     - **未合并提交触发 `Preserved branches`**：批量清理工作区时，目录会被移除，但包含未合并提交的本地分支会被 Git 安全保留，同时弹出 **`Review N Branches`** 提示——点开即可逐条核对是否强制删除该分支或继续留在仓库中。
   </Tab>
 
   <Tab value="手机配对与 dev.orca.app">
-    #### Q7：Orca Mobile 无法配对或连不上桌面端
-    - **二维码超时**：一次性配对码和二维码 **10 分钟后失效**，重新打开桌面端右上角配对弹窗生成新的即可。
-    - **Android 旧包名无法覆盖更新**：新版 Android 客户端正式采用 **`dev.orca.app`** 包名，**无法从早期旧包名版本原地升级**！请直接全新安装 `dev.orca.app` 版本（在 Chrome 等完整浏览器下载官方 APK；三星 Galaxy 若遇 `Auto Blocker` 拦截可临时关闭，装完立即恢复，不要关闭 Play Protect）。
-    - **网络切换断连**：出门由 Wi-Fi 切到 Tailscale 时不要重扫配对码——长按手机主机卡片 → **`Edit host`** 更新 IP 为 `100.x.y.z` 即可；若提示协议版本不匹配，把桌面端与手机端同时更新至最新版。
+    #### Q7：Orca Mobile 无法配对、Android 输入异常或版本不匹配
+    - **二维码超时与浏览器登录回退**：一次性配对码和二维码 **10 分钟后失效**，重新生成即可；若手机内置 webview 登录跳转失败，切换 **Browser sign-in fallback（浏览器登录回退）** 完成认证。
+    - **Android 旧包名无法覆盖更新**：新版 Android 客户端正式采用 **`dev.orca.app`** 包名，**无法从早期旧包名版本原地升级**！请直接全新安装最新 `dev.orca.app` 版本（`v1.4.293` 已修复 Android 打字与退格删除问题；三星 Galaxy 若遇 `Auto Blocker` 拦截可临时关闭，装完立即恢复，切勿关闭 Play Protect）。
+    - **网络切换与远程更新宿主**：出门由 Wi-Fi 切到蜂窝网络后新版支持 **Auto-redial 自动重拨**；切换局域网 IP 与 Tailscale `100.x.y.z` 时长按主机卡片 → **`Edit host`** 修改地址免重绑；若提示协议版本不匹配，可在手机 **`Edit computer`** 直接触发远端主机更新 Orca / Agent CLI。
+  </Tab>
+
+  <Tab value="orca.yaml、Secrets、WSL 2.0 与 agy">
+    #### Q8：`orca.yaml` 写了却被静默忽略或完全不生效
+    按顺序核对以下 4 条硬限制（详见 [orca.yaml 与多仓联动](/zh/docs/core/orca-yaml-and-multirepo)）：
+    1. **任意位置存在重复 YAML 键（Duplicate mapping keys）**：哪怕在不同层级误写了同名键，严格解析器也会**直接拒绝整份 `orca.yaml`**；
+    2. **文件超过 `256 KiB` 上限**：精简内联脚本或拆成仓库脚本文件调用；
+    3. **误写了 Settings 专属策略字段**：`setupRunPolicy` 与 `commandSourcePolicy` 属于 Orca 桌面端 **Settings** 的安全开关，**不能写在 `orca.yaml` 里**；
+    4. **`defaultTabs` 第一项写了 `command`**：占用了桌面端创建工作区时的 Agent 启动默认槽位——第一项应刻意省略 `command`。
+
+    #### Q9：`Secrets & environment` 解析超时（超过 3.5 秒）或变量未注入
+    Orca 对外部密钥 CLI（OS Keychain / AWS Secrets Manager / 1Password `op://`）设置了 **3.5 秒启动超时（3.5s spawn timeout）**。遇到超时或缺失时，先在终端跑非交互检测，再点面板的 **`Check`**：
+    ```bash
+    # 验证 AWS 当前凭据未因 SSO 过期而阻塞等待输入
+    aws sts get-caller-identity
+
+    # 验证 1Password CLI 已登录且与桌面应用解锁打通
+    op whoami
+    ```
+
+    #### Q10：Windows WSL 2.0 发行版断连、慢如蜗牛或不可选中
+    - 打开 **`Settings → Remote Orca servers → WSL distros as hosts`**（`v1.4.292` 已转正默认开启）。
+    - 在 Windows 终端运行 `wsl -l -v`：**WSL 1 发行版只会在列表里展示但无法作为 Host 运行**！用 `wsl --set-version <distro> 2` 升级到 WSL 2。
+    - 把代码仓库存放在 WSL 2 的 Linux 原生路径（如 `~/repos/...`）而非 `/mnt/c/...`，才能享受原生 Linux Git 与文件读写速度。
+
+    #### Q11：启用 Antigravity Agent 时提示找不到 `agy`（或与 `gemini` 混淆）
+    Antigravity 使用独立的 **`agy` CLI**，与 Google 的 `gemini` CLI 是两个不同二进制程序：
+    ```bash
+    # macOS / Linux 安装 Antigravity CLI (agy)
+    curl -fsSL https://antigravity.google/cli/install.sh | bash
+
+    # Windows PowerShell 安装
+    # irm https://antigravity.google/cli/install.ps1 | iex
+
+    # 确认 agy 已进入登录 Shell 的 PATH
+    which agy
+    ```
+    装好后重启终端或在 **`Settings → Agents`** 检查识别到的 `PATH` 并点击 **`Restart`**。
   </Tab>
 </Tabs>
 
@@ -114,10 +150,10 @@ Orca 直接调用你本机的 `claude`、`codex`、`gemini`、`git` 与 `gh`。�
 | 类别 | 精确包含 / 排除范围 |
 | :--- | :--- |
 | **可选产品遥测收集的内容** | 仅限产品基础使用遥测：随机生成的**伪匿名安装 ID / 会话 ID / 对话 ID（用于计数归并）**、Orca 版本号、操作系统（`darwin` / `win32` / `linux`）、CPU 架构、粗粒度系统版本、发布通道（`stable` / `rc`）、功能交互类型（不含仓库名和路径）、Agent 类型与粗粒度错误分类、Token 用量计数（provider 与 input/output/cache 数值），以及公共插件 ID。 |
-| **产品遥测严格排除的内容** | **绝不包含**任何源代码文件内容、你的 Prompt 文本、Agent 回复内容、终端标准输出、或任意本地绝对文件路径！ |
-| **独立数据流提醒（勿混淆）** | 1) 你主动配置并调用的第三方 AI 模型提供商（Anthropic / OpenAI / Google / 智谱等）会按你的模型账号协议接收上下文；2) 主动启用的 **Orca Cloud 联网功能**（如账号同步、Mobile Relay、Slack/GitHub/Linear Bot 中继）遵循独立的托管服务数据流。 |
+| **产品遥测严格排除的内容** | **绝不包含**任何源代码文件内容、你的 Prompt 文本、Agent 回复内容、终端标准输出、密钥值或任意本地绝对文件路径！ |
+| **独立数据流提醒（勿混淆）** | 1) 你主动配置并调用的第三方 AI 模型提供商（Anthropic / OpenAI / Google / DeepSeek / 智谱等）会按你的模型账号协议接收上下文；2) 主动启用的 **Orca Cloud 联网功能**（如账号同步、Mobile Relay、Slack/GitHub/Linear Bot 中继）遵循独立的托管服务数据流。 |
 
-#### 三种彻底关闭产品遥测的方法
+#### 关闭产品遥测的两种精确方式
 
 <Steps>
   <Step>
@@ -139,37 +175,47 @@ Orca 直接调用你本机的 `claude`、`codex`、`gemini`、`git` 与 `gh`。�
 
 ## ⚠️ 常见错误与避坑
 
-<Callout type="warn" title="1. 以为设置 `DO_NOT_TRACK=1` 后，Prompt 就不会发给模型供应商">
-**澄清**：`DO_NOT_TRACK=1` 和 `ORCA_TELEMETRY_DISABLED=1` 关闭的是 **Orca 自身的产品使用遥测**；你与 Claude / Codex / Gemini 对话时，代码上下文仍然会发送给你配置好的 AI 模型 API 提供商。需要零云端外发时，请改用纯本地或内网私有部署的模型网关。
+<Callout type="warn" title="1. 以为设置 DO_NOT_TRACK=1 后，Prompt 就不会发给模型供应商">
+**澄清**：`DO_NOT_TRACK=1` 和 `ORCA_TELEMETRY_DISABLED=1` 关闭的是 **Orca 自身的产品使用遥测**；你与 Claude / Codex / Gemini / DeepSeek 对话时，代码上下文仍然会发送给你配置好的 AI 模型 API 提供商。需要零云端外发时，请改用纯本地或内网私有部署的模型网关。
 </Callout>
 
-<Callout type="error" title="2. 无脑勾选 `Always force delete` 却忽略 `Preserved branches` 检查">
+<Callout type="error" title="2. 无脑勾选 Always force delete 却忽略 Preserved branches 检查">
 **风险**：强行删除 Worktree 会直接清除工作目录里尚未提交（untracked / unstaged）的修改！  
 **习惯**：删除前先在 Diff Viewer 确认没有遗漏草稿，批量清理后留意左下角的 `Review N Branches` 提示，防止把还有价值的未合并本地分支一把删光。
 </Callout>
 
-<Callout type="warn" title="3. 看到 `Settings → GitHub API Budget` 还有余额，就以为没被限流">
+<Callout type="warn" title="3. 看到 Settings → GitHub API Budget 还有余额，就以为没被限流">
 **原因**：Settings 读取的是 GitHub 免计费探针接口，常常在真实 REST 接口已经返回 `403 remaining: 0` 时仍显示有余量。排查 PR 面板失败永远以 `gh api user -i` 的真实响应头为准。
+</Callout>
+
+<Callout type="warn" title="4. 在多处重复写 orca.yaml 键或把 setupRunPolicy 写进仓库文件">
+**原因**：`orca.yaml` 任意重复键或超过 `256 KiB` 都会整份作废，且 `setupRunPolicy` / `commandSourcePolicy` 属于桌面端 Settings 信任策略；改用 `<OrcaYamlGenerator />` 校验导出，并把密钥迁到 `Secrets & environment` 配合 `Check` 诊断。
 </Callout>
 
 ---
 
 ## ✅ 实操检查与下一步
 
-- [ ] 用上方速查器验证了你当前操作系统（macOS / Windows & Linux）下 `Cmd/Ctrl-P`、`Cmd/Ctrl-J`、`A/G/D` 和 `c` 的按键组合；
-- [ ] 学会用 `orca ports --all --json` 与 `PORT=3001` 消除并行 Worktree 端口撞车；
-- [ ] 知道遇到 `Force Delete` 和 `Preserved branches` 时如何区分工作区文件清理与分支保留；
-- [ ] 根据你所在团队的安全合规要求，确认已在 `Settings → Privacy` 或 `~/.zshrc` 中按需设置 `DO_NOT_TRACK=1` / `ORCA_TELEMETRY_DISABLED=1`。
+<InteractiveChecklist
+  docId="cheatsheet-and-faq"
+  lang="zh"
+  items={[
+    "用上方 CheatSheetExplorer 检索并验证了你常用操作系统下的快捷键与 /mcp、agy、op whoami 等命令",
+    "掌握 orca.yaml 被静默忽略（重复键 / 256 KiB / 误写 setupRunPolicy）与 Secrets CLI 3.5 秒超时（aws sts / op whoami）的排查步骤",
+    "知道 Windows 下需将发行版升级到 WSL 2 且确认 agy 与 gemini CLI 各自独立安装",
+    "根据团队安全合规要求，确认已在 Settings → Privacy 或环境变量中按需配置 DO_NOT_TRACK=1 / ORCA_TELEMETRY_DISABLED=1"
+  ]}
+/>
 
 <Cards>
   <Card
-    title="回到实战剧本（4 套完整 SOP）"
-    description="把三路竞速、一写一审、Design Mode 与手机审批应用到日常开发中。"
-    href="/zh/docs/recipes/real-world-playbooks"
+    title="上一篇：人话版更新雷达（v1.4.286–294）"
+    description="一页回顾近期核心版本升级与 1 分钟迁移动作。"
+    href="/zh/docs/reference/whats-new"
   />
   <Card
-    title="回到教程首页（选学习路径）"
-    description="查看新手、日常与高阶三条完整学习路线与架构对照表。"
+    title="回到教程首页（总览 12 篇学习路线）"
+    description="查看新手、日常、高阶三条完整学习路线与全篇通关进度。"
     href="/zh/docs"
   />
 </Cards>

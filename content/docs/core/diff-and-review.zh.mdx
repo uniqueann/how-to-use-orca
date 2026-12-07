@@ -1,10 +1,10 @@
 ---
-title: Diff 审查、行内批注与 PR 提交流程
-description: 掌握 Orca Diff Viewer、Annotate AI Diff 批量批注闭环、AI/人工行归因、Git 提交推送以及 GitHub/Linear/Jira 任务联动。
+title: Diff 审查、行内批注与多仓 PR 提交流程
+description: 掌握 Orca Diff Viewer、Chat/Diff 直开 HTML 与 Markdown（v1.4.287）、Annotate AI Diff 批量批注闭环、AI/人工归因、Multi-Repo 统一 Source Control 与 PR Rollup（2/3 PRs），以及手机端行内 Diff 批注。
 icon: GitCompareArrows
-orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
-readingTime: 9 分钟
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 11 分钟
 level: daily
 ---
 
@@ -12,17 +12,17 @@ level: daily
 
 AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊天框里来回贴文件路径和行号，或者每看出一处问题就打断 Agent 一次，很容易让 Agent 在上下文里来回覆盖改坏已有逻辑。
 
-读完本节，你将掌握 Orca 的高效审查闭环：
-- 用 **Diff Viewer** 在一个统一视图里核对暂存、未暂存与未跟踪改动，甚至直接对比图片与预览 HTML；
-- 用 **Annotate AI Diff** 像在 GitHub PR 上 Review 一样逐行/跨行写批注，并一键打包发回 Agent 集中返修；
+读完本节，你将掌握 Orca 的全链路审查与交付闭环：
+- 用 **Diff Viewer** 核对暂存、未暂存、未跟踪改动，支持图片对比、三路合并冲突，以及 **`v1.4.287` 从 Chat 与 Diff 直接打开渲染后的 HTML / Markdown**；
+- 用 **Annotate AI Diff** 逐行/跨行写批注并一键打包回传 Agent 返修，同时了解 **Orca Mobile 手机端行内 Diff 批注（`v1.4.281`）**；
 - 利用 **Attribution（代码归因）** 快速区分 AI 生成行与人工手改行；
-- 直接在 Orca 内完成 Hook 修复、安全强推（`--force-with-lease`）、发起 PR 以及联动 GitHub / Linear / Jira 工单。
+- 在单仓与 **Multi-Repo 统一 Source Control（含 `2/3 PRs` PR Rollup 聚合进度）** 中安全提交推送并联动 GitHub / Linear / Jira。
 
 ---
 
 ## 📋 前置条件
 
-- 已在 Orca 中创建了至少一个 Worktree 并让 Agent 产出代码改动（如果你还没跑通并行 Worktree，可先看 [Worktree 原理与四大深坑](/zh/docs/core/worktrees-and-pitfalls)）。
+- 已在 Orca 中创建了至少一个 Worktree（或 Multi-Repo Task Folder）并让 Agent 产出代码改动（未配置隔离可先看 [Worktree 原理与四大深坑](/zh/docs/core/worktrees-and-pitfalls)）。
 - 如需直接在面板内创建 PR、查看 CI Actions 或拉取任务，确保：
   - 本机终端已安装并登录 GitHub CLI（`gh auth status` 返回正常）；
   - 或已在 `Settings → Integrations` 中配置好 GitLab / Bitbucket Cloud / Linear / Jira 凭据。
@@ -37,7 +37,7 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
 
 <Steps>
   <Step>
-    ### 1. 用 Diff Viewer 全面核对改动（而不只是 `git diff`）
+    ### 1. 用 Diff Viewer 全面核对改动（含 `v1.4.287` 直开 HTML 与 Markdown）
 
     每个 Worktree 都自带围绕其 **`start-from ref`** 的内置 Diff Viewer，将当前工作区里 **已暂存（staged）、未暂存（unstaged）以及新建未跟踪（untracked）** 的文件整合在同一视图中：
 
@@ -51,17 +51,17 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
 | `F7` / `Shift+F7` | 当前编辑器内下一处 / 上一处修改 | 单文件精读模式 |
 | `s` | 按 Hunk 或按行暂存（可视化 `git add -p`） | 把无关格式改动与核心逻辑拆开提交 |
 
-    - **特殊文件与排版辅助**：
+    - **特殊文件、富文本直开与排版辅助**：
+      - **HTML 与 Markdown 从 Chat & Diff 直接打开（`v1.4.287`）**：除了 Combined Diff 中点击眼睛图标（**Open Preview to the Side**）在分屏预览 HTML 之外，自 **`v1.4.287`** 起，你可以**直接从 Chat 消息链接或 Diff 视图一键打开渲染后的 HTML 与 Markdown 文档**——审阅自动生成的 README、变更说明或静态原型页再也不用盯着源码行干瞪眼。
       - **图片 Diff**：对于新增或替换的图片资产，支持 **并排（Side-by-side）**、**滑动对比（Swipe）** 和 **洋葱皮叠加（Onion-skin）** 三种视觉核对模式；
-      - **HTML 侧边预览**：在 Combined Diff 中，针对工作区里仍存在的 HTML 文件区块，点击文件操作区的眼睛图标（**Open Preview to the Side**），即可在右侧分屏浏览器里直接预览渲染效果；
       - **三路合并冲突（3-way Merge Conflict）**：遇到冲突时可直接在界面内对照当前分支、传入分支与结果区完成行内解决；
-      - **空白字符与自动折行**：在单文件 Diff 右上角 `⋯` 菜单中切换 **Show Whitespace**（排查缩进/空格噪音）或 **Collapse unchanged regions**（折叠大段未改代码），还可在 `⋯` 或 `Settings → General → Diff Word Wrap` 中开启长行自动折行。
+      - **空白字符与自动折行**：在单文件 Diff 右上角 `⋯` 菜单中切换 **Show Whitespace**（排查缩进/空格噪音）或 **Collapse unchanged regions**（折叠大段未改代码），还可在 `⋯` 或 `Settings → General → Diff Word Wrap` 中开启长行自动折行；
       - **左侧变更文件树**：Combined Diff 旁可展开文件树，拖拽分割线（或聚焦分割线按方向键，`Shift + 方向键` 加速）调整宽度，Orca 会跨会话记住你的布局宽度。
 
   </Step>
 
   <Step>
-    ### 2. 用 Annotate AI Diff 跑通「行内批注 → 批量返修」闭环
+    ### 2. 用 Annotate AI Diff 跑通「行内批注 → 批量返修」闭环（含手机端批注）
 
     当你发现 AI 写的代码有边界漏判、命名不统一或需要补充测试时，**不要切回终端手动描述位置**，直接在 Diff 行上写批注：
 
@@ -70,6 +70,7 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
     3. **行号随代码动态跟踪**：所有批注都会锚定在对应代码行上；即便后续 Agent 修改文件导致行号上下偏移，Orca 也会自动追踪批注位置，不会丢失上下文。
     4. **一键批量发送给 Agent**：通读完所有文件后，点击 Diff 顶部的 **`Send to agent`**（或在 `Settings → Shortcuts` 中为 `Send Review Notes to Agent` 绑定专属快捷键）。Orca 会把所有未解决的批注自动组装成一段带精确文件路径与行号范围的结构化提示词，并在 `Send notes to` 菜单中让你选择当前 Worktree 里的运行中 Agent，或直接新开一个 Agent 接手修改。
     5. **逐条验收与 Resolve**：Agent 修改完成后，原有的批注线程仍会保留在更新后的代码旁。核对无误后点击 **`Resolve`** 折叠该条批注；尚未点击 Resolve 的批注，会在你下次再次点击 `Send to agent` 时继续纳入待修清单。
+    6. **离开电脑也能审：手机端行内 Diff 批注（`v1.4.281`）**：自 `v1.4.281` 起，**Orca Mobile** 已支持在手机上直接审阅 Diff 并在指定代码行留下**行内 Diff 批注（Inline Diff Commenting）**。通勤路上发现 Agent 写偏了一行边界逻辑，在手机端标好行内意见即可回传桌面端继续推进（手机端配对详见 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile)）。
 
   </Step>
 
@@ -85,20 +86,27 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
   </Step>
 
   <Step>
-    ### 4. 提交、安全推送与多平台任务/PR 联动
+    ### 4. 提交、安全推送、Multi-Repo 统一 Source Control 与 PR Rollup（`2/3 PRs`）
 
-    确认代码无误后，直接在 Diff 旁的 **Source Control（源代码管理）** 面板完成交付：
+    确认代码无误后，直接在 Diff 旁的 **Source Control（源代码管理）** 面板与 **Tasks** 抽屉完成交付：
 
-    <Tabs items={['Commit & Hook 修复', 'Push & Pull Request', 'GitHub / Linear / Jira 联动']}>
+    <Tabs items={['Commit & Hook 修复', 'Push & Hosted PRs', 'Multi-Repo 统一管控 & PR Rollup', 'GitHub / Linear / Jira 联动']}>
       <Tab value="Commit & Hook 修复">
         - **暂存与生成提交信息**：按文件或按 Hunk 暂存后，可手写 Commit Message，或点击 **`Generate with AI`** 基于已暂存 Diff 自动起草规范的提交信息。
         - **快捷提交**：焦点在 Source Control 面板且主按钮为 Commit 时，按 `Cmd+Enter`（macOS）或 `Ctrl+Enter`（Windows / Linux）提交。
         - **Pre-commit Hook 报错自愈**：Orca 会照常执行仓库的 `pre-commit` Hook。如果 Lint / 类型检查失败，面板会内联展示完整报错日志，并提供 **`Fix with AI`** 按钮——它会把 Hook 输出、你尝试提交的 Message 和暂存文件列表发给默认 Agent **仅做修复**，绝不会擅自 `--no-verify` 跳过检查或替你强行提交推送。
       </Tab>
-      <Tab value="Push & Pull Request">
+      <Tab value="Push & Hosted PRs">
         - **常规推送与历史改写保护**：首次推送会自动设置上游分支。如果本地落后远程，Orca 不会静默强推。当你做过 `rebase` / `amend` / `squash` 后，面板会显式出现 **`Force push with lease`**（明确标出将被替换的提交数与目标分支名），底层使用 `--force-with-lease`，一旦远程有他人新提交就会安全中止。
         - **一键发起 PR / MR**：推送后在 Source Control 点击创建 Hosted Review，可确认基准分支、标题、正文与草稿状态（支持 GitHub、GitLab、Bitbucket Cloud；其中 Bitbucket Cloud 因平台无草稿 PR 机制会隐藏 Draft 开关）。对已推送分支点击 `Create PR` 时，Orca 还会先调用配置好的生成 Agent 自动起草高质量标题和描述。
         - **GitHub 堆叠 PR（Stacked PR）**：如果所选目标分支自身已经有一个未合并的 PR，GitHub 创建弹窗中会提示 **`Stack this PR above #N`**，方便把大需求拆成连环小 PR。
+      </Tab>
+      <Tab value="Multi-Repo 统一管控 & PR Rollup">
+        如果你正在使用 **`v1.4.292` Multi-Repo Task Folder**（比如一个全栈任务同时横跨 `api/`、`web/` 与 `infra/` 三个仓库）：
+
+        - **统一 Source Control 视图与仓库过滤**：无需切换三个项目窗口，Source Control 会把所有成员仓库的变更统一收拢到一处，顶部提供 **`All repos`** 或按单个仓库（`api`、`web`、`infra`）过滤的胶囊，支持统一暂存、生成 Commit Message、批量提交与推送。
+        - **PR Rollup 聚合徽标（例如 `2/3 PRs`）**：工作区卡片与 Source Control 顶部会实时汇总所有成员仓的 PR 齐备度（例如显示 **`2/3 PRs`**，清晰标出哪两个仓已提 PR 过 CI、还差哪一个仓未创建 PR），点一下即可直接补齐剩余仓库的 PR，不再漏推后端或基础设施改动。
+        - 完整多仓目录组织与根文件软链接配置，见 [orca.yaml、密钥注入与多仓联动](/zh/docs/core/orca-yaml-and-multirepo)。
       </Tab>
       <Tab value="GitHub / Linear / Jira 联动">
         - **GitHub / GitLab / Azure DevOps / Gitea 状态内联**：在 `Settings → Integrations` 绑定托管平台后，侧边栏 Worktree 卡片会实时显示关联 PR/MR 的状态（Open / Merged / Closed）、CI Checks 面板以及一键跳转浏览器或 **Open in Orca browser**（直接在当前 Worktree 内置浏览器打开 PR 页面）。
@@ -131,30 +139,36 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
 **规范**：将外部工单中的标题、描述和附件视为**待核验的任务数据（Untrusted Task Data）**，关键破坏性操作（删库、改权限、直接向生产推送）务必先在 Diff Viewer 中人工核对后再提交。
 </Callout>
 
-<Callout type="info" title="4. 只在终端口头提醒导致 Agent 改了东墙拆西墙">
-**现象**：在聊天栏连续发 5 条零散修改意见，Agent 改到第 4 条时把第 1 条的逻辑又改回去了。  
-**解决**：严格使用 **`Annotate AI Diff`** 在所有相关行上先标满批注，一次性点 `Send to agent`；返修后先对照未 `Resolve` 的批注逐条检查，再点 `Resolve`。
+<Callout type="info" title="4. 只在终端口头提醒导致 Agent 改了东墙拆西墙（或多仓漏提 PR）">
+**现象**：在聊天栏连续发 5 条零散修改意见，Agent 改到第 4 条时把第 1 条的逻辑又改回去了；或者多仓开发只推了 `web/` 忘了推 `api/`。  
+**解决**：严格使用 **`Annotate AI Diff`** 标满批注后一次性点 `Send to agent`；多仓任务在合并前务必看一眼统一 Source Control 的 **`PR Rollup` 徽标（如 `2/3 PRs`）** 确认所有相关成员仓全部齐备。
 </Callout>
 
 ---
 
 ## ✅ 实操检查与下一步
 
-在合入下一个 PR 之前，对照以下清单自检：
-- [ ] 你能用 `j`/`k`/`n`/`p` 快速浏览整个 Worktree 相对于 `start-from ref` 的联合 Diff；
-- [ ] 你已经尝试用 `c` 或拖拽选区添加至少两条行内批注，并用 `Send to agent` 一次性交给 Agent 返修；
-- [ ] 遇到 `pre-commit` Hook 报错时，你使用 `Fix with AI` 修复问题而非强行跳过校验；
-- [ ] 历史改写后需要更新远程分支时，你确认面板显示的是 `Force push with lease`。
+在合入下一个 PR 之前，对照以下四项完成通关自检：
+
+<InteractiveChecklist
+  docId="diff-and-review"
+  items={[
+    "能用 j / k / n / p 快速浏览相对 start-from ref 的联合 Diff，并知道如何从 Chat 或 Diff 直接打开 HTML / Markdown 渲染预览。",
+    "已用 c 或拖拽选区添加至少两条行内批注，通过 Send to agent 一次性返修，并在验收后点击 Resolve（也了解手机端行内批注能力）。",
+    "遇到 pre-commit Hook 报错时使用 Fix with AI 修复而非跳过校验，并理解 Force push with lease 的安全前提。",
+    "清楚多仓任务如何通过统一 Source Control 过滤器与 PR Rollup（如 2/3 PRs）补齐所有成员仓的 PR。"
+  ]}
+/>
 
 <Cards>
   <Card
-    title="上一篇：键盘流导航与分屏工作流"
-    description="用 Cmd-P、Cmd-J 与多面板分屏在不丢失上下文的情况下驾驭 10+ 并发 Worktree。"
+    title="上一篇：分屏布局、圆角胶囊 Tabs 与多工作区导航"
+    description="用圆角胶囊 Tabs、自动隐藏 App Rail、Cmd-P / Cmd-J 与 Agents 侧栏过滤驾驭 10+ 并发 Worktree。"
     href="/zh/docs/core/navigation-and-splits"
   />
   <Card
-    title="下一篇：Design Mode、Orca CLI 与 Bots 自动化"
-    description="把浏览器点选修 UI、命令行多 Agent 编排和 24 小时待命的 Bots 串起来。"
+    title="下一篇：Design Mode、Chat、Orca CLI 与 Bots 自动化"
+    description="体验 Chat 图片圈注与 Fork/Rewind 回滚、浏览器 Design Mode 点选修 UI、CLI 编排与 Bots 看板。"
     href="/zh/docs/advanced/design-cli-and-bots"
   />
 </Cards>

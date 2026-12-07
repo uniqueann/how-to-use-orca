@@ -33,45 +33,58 @@ export function LandingNavbar({ lang }: LandingNavbarProps) {
   const navLinks = [
     {
       href: `/${lang}/docs`,
-      label: isZh ? '文档 Docs' : 'Docs',
+      label: isZh ? '教程' : 'Docs',
+      desktopClass: 'inline-flex',
+    },
+    {
+      href: `/${lang}/docs/core/orca-yaml-and-multirepo`,
+      label: isZh ? '配置生成器' : 'Config Builder',
+      desktopClass: 'inline-flex',
+    },
+    {
+      href: `/${lang}/docs/reference/whats-new`,
+      label: isZh ? '更新雷达' : "What's New",
+      desktopClass: 'inline-flex',
     },
     {
       href: `/${lang}/docs/recipes/real-world-playbooks`,
-      label: isZh ? '实战 Playbooks' : 'Playbooks',
+      label: isZh ? '实战剧本' : 'Playbooks',
+      desktopClass: 'hidden xl:inline-flex',
     },
     {
       href: `/${lang}/docs/reference/cheatsheet-and-faq`,
-      label: isZh ? '速查表 Cheat Sheet' : 'Cheat Sheet',
+      label: isZh ? '速查表' : 'Cheat Sheet',
+      desktopClass: 'hidden xl:inline-flex',
     },
   ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-fd-border bg-fd-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-3 sm:px-6">
         {/* Brand + primary links */}
-        <div className="flex min-w-0 items-center gap-5 lg:gap-7">
+        <div className="flex shrink-0 items-center gap-2.5 lg:gap-4">
           <Link
             href={`/${lang}`}
-            className="inline-flex shrink-0 items-center gap-2 font-semibold tracking-tight text-fd-foreground transition-opacity hover:opacity-90"
+            className="inline-flex shrink-0 items-center gap-1.5 font-semibold tracking-tight text-fd-foreground transition-opacity hover:opacity-90 sm:gap-2"
           >
-            <OrcaLogo className="size-6.5 shrink-0 sm:size-7" />
-            <span className="whitespace-nowrap text-sm sm:text-[15px]">
+            <OrcaLogo className="size-6 shrink-0 sm:size-7" />
+            <span className="whitespace-nowrap text-[13px] sm:text-sm">
               {isZh ? 'Orca 实战指南' : 'Orca Field Guide'}
             </span>
-            <span className="hidden rounded-md border border-fd-border bg-fd-muted px-1.5 py-0.5 font-mono text-[10px] font-normal text-fd-muted-foreground xl:inline-flex">
+            <span className="hidden items-center rounded-md border border-fd-primary/30 bg-fd-primary/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-fd-primary lg:inline-flex">
               v{ORCA_VERSION}
             </span>
           </Link>
 
           <nav
             aria-label={isZh ? '主导航' : 'Primary Navigation'}
-            className="hidden items-center gap-1 md:flex"
+            className="hidden shrink-0 items-center gap-0.5 md:flex"
           >
             {navLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-foreground"
+                className={`${item.desktopClass} whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium text-fd-muted-foreground transition-colors hover:bg-fd-accent hover:text-fd-foreground lg:px-2.5 lg:text-[13px]`}
               >
                 {item.label}
               </Link>
@@ -80,19 +93,17 @@ export function LandingNavbar({ lang }: LandingNavbarProps) {
         </div>
 
         {/* Utility actions */}
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           {/* Interactive Search trigger (⌘K) */}
           <button
             type="button"
             onClick={() => setOpenSearch(true)}
+            title={isZh ? '搜索教程与命令 (⌘K)' : 'Search guides & commands (⌘K)'}
             aria-label={isZh ? '搜索教程与命令' : 'Search guides and commands'}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-fd-border bg-fd-card/85 px-2 text-xs text-fd-muted-foreground transition-colors hover:border-fd-primary/50 hover:text-fd-foreground sm:px-2.5"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-fd-border bg-fd-card/85 px-2 text-xs text-fd-muted-foreground transition-colors hover:border-fd-primary/50 hover:text-fd-foreground sm:h-9 lg:px-2.5"
           >
             <Search className="size-3.5 shrink-0 text-fd-primary" />
-            <span className="hidden whitespace-nowrap lg:inline">
-              {isZh ? '搜索教程与命令...' : 'Search guides...'}
-            </span>
-            <kbd className="hidden rounded border border-fd-border bg-fd-muted px-1.5 py-0.5 font-mono text-[10px] text-fd-muted-foreground sm:inline-block">
+            <kbd className="hidden rounded border border-fd-border bg-fd-muted px-1.5 py-0.5 font-mono text-[10px] text-fd-muted-foreground lg:inline-block">
               ⌘K
             </kbd>
           </button>
@@ -101,7 +112,7 @@ export function LandingNavbar({ lang }: LandingNavbarProps) {
           <Link
             href={isZh ? '/en' : '/zh'}
             aria-label={isZh ? 'Switch to English' : '切换至简体中文'}
-            className="inline-flex h-9 items-center justify-center rounded-lg border border-fd-border bg-fd-card/85 px-2 font-mono text-xs font-medium text-fd-foreground transition-colors hover:border-fd-primary/50 hover:text-fd-primary sm:hidden"
+            className="inline-flex h-8 items-center justify-center rounded-lg border border-fd-border bg-fd-card/85 px-2 font-mono text-xs font-medium text-fd-foreground transition-colors hover:border-fd-primary/50 hover:text-fd-primary sm:hidden"
           >
             {isZh ? 'EN' : '中文'}
           </Link>
@@ -113,7 +124,7 @@ export function LandingNavbar({ lang }: LandingNavbarProps) {
           >
             <Link
               href="/zh"
-              className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+              className={`rounded-md px-2 py-1 font-medium transition-colors ${
                 isZh
                   ? 'bg-fd-primary text-fd-primary-foreground'
                   : 'text-fd-muted-foreground hover:text-fd-foreground'
@@ -123,7 +134,7 @@ export function LandingNavbar({ lang }: LandingNavbarProps) {
             </Link>
             <Link
               href="/en"
-              className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+              className={`rounded-md px-2 py-1 font-medium transition-colors ${
                 !isZh
                   ? 'bg-fd-primary text-fd-primary-foreground'
                   : 'text-fd-muted-foreground hover:text-fd-foreground'
@@ -145,7 +156,7 @@ export function LandingNavbar({ lang }: LandingNavbarProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={isZh ? 'GitHub 仓库' : 'GitHub repository'}
-            className="inline-flex size-9 items-center justify-center rounded-lg border border-fd-border bg-fd-card/85 text-fd-muted-foreground transition-colors hover:border-fd-primary/50 hover:text-fd-foreground"
+            className="inline-flex size-8 items-center justify-center rounded-lg border border-fd-border bg-fd-card/85 text-fd-muted-foreground transition-colors hover:border-fd-primary/50 hover:text-fd-foreground sm:size-9"
           >
             <GitHubIcon className="size-4" />
           </a>
@@ -155,28 +166,34 @@ export function LandingNavbar({ lang }: LandingNavbarProps) {
             href={OFFICIAL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-9 items-center gap-1 rounded-lg border border-fd-border bg-fd-card/85 px-2.5 font-mono text-xs font-medium text-fd-foreground transition-colors hover:border-fd-primary/50 hover:text-fd-primary md:inline-flex"
+            className="hidden h-9 items-center gap-1 rounded-lg border border-fd-border bg-fd-card/85 px-2.5 font-mono text-xs font-medium text-fd-foreground transition-colors hover:border-fd-primary/50 hover:text-fd-primary lg:inline-flex"
           >
             <span>orca.dev</span>
             <ArrowUpRight className="size-3.5 text-fd-primary" />
           </a>
 
-          {/* Mobile menu button */}
+          {/* Mobile / Tablet menu button (visible whenever any nav link/badge hides below xl) */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={isZh ? '展开导航菜单' : 'Toggle navigation menu'}
-            className="inline-flex size-9 items-center justify-center rounded-lg border border-fd-border bg-fd-card/85 text-fd-muted-foreground transition-colors hover:text-fd-foreground md:hidden"
+            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border border-fd-border bg-fd-card/85 text-fd-muted-foreground transition-colors hover:text-fd-foreground sm:size-9 xl:hidden"
           >
             {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </div>
 
-      {/* Collapsible mobile nav */}
+      {/* Collapsible mobile / tablet nav */}
       {mobileOpen ? (
-        <div className="border-t border-fd-border bg-fd-background/95 px-4 py-3 md:hidden">
+        <div className="border-t border-fd-border bg-fd-background/95 px-4 py-3 xl:hidden">
+          <div className="mb-2 flex items-center justify-between px-3 py-1 text-xs text-fd-muted-foreground lg:hidden">
+            <span>{isZh ? '同步 Orca 版本' : 'Synced Orca Release'}</span>
+            <span className="rounded-md border border-fd-primary/30 bg-fd-primary/10 px-1.5 py-0.5 font-mono text-[11px] font-medium text-fd-primary">
+              v{ORCA_VERSION}
+            </span>
+          </div>
           <nav className="flex flex-col gap-1">
             {navLinks.map((item) => (
               <Link
@@ -193,7 +210,7 @@ export function LandingNavbar({ lang }: LandingNavbarProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="mt-1 inline-flex items-center justify-between rounded-lg border border-fd-border bg-fd-card px-3 py-2 font-mono text-xs font-medium text-fd-foreground"
+              className="mt-1 inline-flex items-center justify-between rounded-lg border border-fd-border bg-fd-card px-3 py-2 font-mono text-xs font-medium text-fd-foreground lg:hidden"
             >
               <span>{isZh ? 'Orca 官网 (orca.dev)' : 'Official Site (orca.dev)'}</span>
               <ArrowUpRight className="size-3.5 text-fd-primary" />

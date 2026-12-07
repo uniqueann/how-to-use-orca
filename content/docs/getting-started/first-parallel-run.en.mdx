@@ -1,21 +1,21 @@
 ---
-title: Your First 5-Minute 3-Way Parallel Run
-description: Go from adding a repo (`origin/main`) to racing 3 marine-named worktrees across Claude Code, Codex, and Gemini, reviewing diffs, shipping 1 PR, and managing 3x quota burn.
+title: Your First 5-Minute 3-Way Parallel Run & Cost Control
+description: Go from adding a repo (`origin/main`) and typing prompts before worktree creation finishes to tuning Effort, batching Queued messages, running the Quota Mix Calculator, and enabling Auto Account Switching (Beta).
 icon: Layers
-orcaVersion: 1.4.x
-updatedAt: "2026-12-04"
-readingTime: 8 min
+orcaVersion: "1.4.294"
+updatedAt: "2026-12-07"
+readingTime: 9 min
 level: beginner
 ---
 
 ## 🎯 Goal
 
-- Complete Orca's core 5-minute loop: **Add Repo → Spawn 3 Worktrees → Run 3 Agents in Parallel → Compare Diffs → Ship 1 Winning PR**.
-- Keep multi-agent costs predictable using Orca's **usage & rate-limit tracking (80% warning chips)**, **Codex account hot-swapping**, and **agent hibernation**.
+- Complete Orca's frictionless parallel loop: **Add Repo → Type Prompt While Worktrees Create (`v1.4.291`) → Tune Effort & Batch Queued Messages → Compare Diffs → Ship 1 Winning PR**.
+- Forecast and tame **~3× parallel burn** using the interactive **Quota Mix Calculator**, **Auto Account Switching (Beta)** (`v1.4.292`), **custom account naming & reordering** (`v1.4.290`), **DeepSeek prepaid balance / Copilot AI credits / Antigravity default usage tracking**, and **agent hibernation**.
 
 ## 📋 Prerequisites
 
-- Orca installed and at least 1–3 CLI agents authenticated from [Install Orca, Network Proxies & Agent Setup](/en/docs/getting-started/install-and-agents). Even with a single subscription (e.g., Claude Code only), you can still run 3 worktrees in parallel on separate subtasks or prompt variations.
+- Orca installed and at least 1–3 CLI agents authenticated from [Install Orca, WSL 2.0, Proxies & 20+ Agents](/en/docs/getting-started/install-and-agents). Even with a single subscription (e.g., Claude Code only), you can still run 3 worktrees in parallel on separate subtasks or prompt variations.
 - A local Git repository with a clean remote `origin/main` (or primary base branch) and a runnable test command.
 
 ## 🛠️ Step-by-Step
@@ -24,7 +24,7 @@ level: beginner
   <Step>
     ### Add Your Repository & Verify `base ref`
 
-    Click **Add Repository** in Orca's sidebar and select your local repo folder.
+    Click **Add Repository** in Orca's sidebar and select your local repo folder (or a plain parent folder containing multiple repos for [Multi-Repo Task Folders](/en/docs/core/orca-yaml-and-multirepo)).
 
     Inspect the repository's **`base ref`** (defaults to `origin/main`):
 
@@ -33,20 +33,22 @@ level: beginner
   </Step>
 
   <Step>
-    ### Spawn 3 Isolated Worktrees (Blank Names Auto-Pick Marine Creatures!)
+    ### Spawn 3 Parallel Worktrees—Start Typing Before Creation Finishes
 
-    Click the **`+`** icon next to your repository 3 times to create three separate worktrees:
+    Click the **`+`** icon next to your repository 3 times to spin up three isolated worktrees:
 
-    - **Racing multiple approaches on one bug**: Leave the name field **blank** and hit Enter! Orca automatically names blank worktrees after **marine creatures** (e.g., `narwhal`, `beluga`, `mantaray`), letting you spin up parallel experiments with zero naming friction.
+    - **Racing multiple approaches on one bug**: Leave the name field **blank** and hit Enter! Orca automatically names blank worktrees after **marine creatures** (e.g., `narwhal`, `beluga`, `mantaray`).
     - **Splitting distinct subtasks**: Type concise task slugs such as `feat-oauth-pkce`, `fix-checkout-race`, and `ui-pricing-grid`.
 
-    Each worktree is backed by its own Git branch and isolated directory on disk.
+    <Callout type="info" title="Zero-Wait Composer (v1.4.291): Type Immediately While Worktrees Create">
+      In large repos where `git worktree add` and `scripts.setup` take a few seconds, you no longer have to stare at a spinner. Since **`v1.4.291`**, you can **type and submit your initial prompt while the new worktree is still creating**—Orca launches the agent cleanly as soon as the workspace finishes initializing.
+    </Callout>
   </Step>
 
   <Step>
-    ### Launch 3 Agents with a Verifiable Prompt
+    ### Launch 3 Agents: Tune the Effort Slider & Batch Queued Messages
 
-    Open each worktree and start a different agent (for example **Claude Code**, **Codex**, and **Gemini CLI**), giving them clear boundaries and an automated check:
+    Open each worktree, pick a different agent to compare (for example **Claude Code**, **Codex**, and **Antigravity `agy` / Gemini CLI / DeepSeek Harness**), and send a scoped, verifiable prompt:
 
     ```text
     Goal: Fix the double-charge race condition during concurrent checkout submits.
@@ -56,26 +58,40 @@ level: beginner
     3. Run the test suite until green and summarize modified files + edge cases.
     ```
 
+    Two controls make parallel sessions noticeably faster and cheaper:
+
+    - **Effort Slider**: Dial reasoning effort down for straightforward UI tweaks or boilerplate fixes (faster responses, fewer tokens), and push it up only when chasing subtle race conditions or multi-file architecture bugs.
+    - **Queued Messages (Batch Send)**: Need to add two extra edge cases while the agent is already mid-turn? Queue follow-up notes instead of interrupting mid-edit—then send the queued batch together so the agent handles all instructions in one coherent pass.
+
     <Callout type="info" title="Pro Tip: Always Include a Concrete Test Command">
       Parallel agents under `Yolo` mode perform dramatically better when your prompt names the exact verification command (`npm test`, `pytest`, `npx tsc --noEmit`). Agents catch and repair most compilation or test regressions on their own before asking for review.
     </Callout>
   </Step>
 
   <Step>
-    ### Cost & Quota Reality Check: Taming ~3× Token Burn
+    ### Cost & Quota Reality Check: Model Your Mix Before Burning ~3×
 
     <Callout type="warn" title="Cost & Quota Warning: 3 Parallel Agents = ~3× Token & Rate-Limit Burn">
-      Running three autonomous agents concurrently burns roughly **3× the tokens and rate-limit capacity** in the same wall-clock window. Never blindly fan out 5–6 open-ended runs on massive contexts without watching your quota meters.
+      Running three autonomous agents concurrently burns roughly **3× the tokens and rate-limit capacity** in the same wall-clock window. Simulate your parallel workload and mixed coder/reviewer stack below first!
     </Callout>
 
-    Orca gives you three practical safeguards right in the UI:
+    <QuotaMixCalculator />
 
-    1. **Usage & Rate-Limit Tracking (with 80% Warning Chips)**  
-       The status bar tracks **5-hour, daily, and weekly** usage windows across **Claude, Codex, Gemini, OpenCode, Kimi, MiniMax, Cursor, and GLM**. When any provider crosses **80% consumption**, Orca surfaces an **80% warning chip** so you can pause or shift workloads before hitting a hard wall.
-    2. **Hot-Swap Codex Accounts**  
-       If you maintain multiple managed Codex accounts, you can hot-swap to another account mid-session without restarting Orca or tearing down open worktrees.
-    3. **Agent Hibernation**  
-       As soon as one branch in a 3-way race heads down a dead end—or a background worktree sits idle—hibernate the agent. Hibernation preserves session history and transcript state while halting active background resource usage until you resume.
+    Alongside pairing heavier primary coders with cost-efficient reviewers, Orca `v1.4.290`–`v1.4.292` adds four built-in safety nets:
+
+    1. **Status-Bar Usage, Prepaid Balance & Credits Tracking**  
+       The status bar tracks **5-hour, daily, and weekly** limits with **80% warning chips** across Claude, Codex, Gemini, OpenCode, Kimi, MiniMax, Cursor, and GLM—and now also tracks:
+       - **DeepSeek prepaid balance** (`DeepSeek Harness`);
+       - **GitHub Copilot AI credits**;
+       - **Antigravity (`agy`) default usage tracking**.
+    2. **Auto Account Switching (Beta, `v1.4.292`) + Custom Account Naming & Reordering (`v1.4.290`)**  
+       If you maintain multiple accounts for the same provider:
+       - Give each account a clear **custom name** (e.g., `Team-Primary`, `Personal-Pro`, `Overflow`) and **reorder priority** (`v1.4.290`);
+       - Enable **Auto Account Switching (Beta)** (`v1.4.292`) so when your top-ranked account hits exhaustion or a rate limit, Orca automatically rolls over to your next prioritized account without stalling long jobs.
+    3. **Manual Hot-Swap**  
+       When the 80% warning chip lights up, you can still hot-swap accounts mid-session without restarting Orca or closing open worktrees.
+    4. **Agent Hibernation**  
+       As soon as one branch in a 3-way race heads down a dead end—or sits idle—hibernate the agent to preserve transcript context while halting background consumption.
   </Step>
 
   <Step>
@@ -85,35 +101,42 @@ level: beginner
 
     1. Click through the 3 worktrees and open each **Diff Viewer** to compare touched lines, architectural cleanliness, and test results.
     2. Pick the strongest candidate (for instance, Worktree 2), review the final diff, commit, push, and open your **Pull Request**.
-    3. Clean up the two losing worktrees so your sidebar and disk stay lean.
+    3. Delete the two losing worktrees—in `v1.4.293+`, removed worktrees vanish from the sidebar immediately while cleanup finishes asynchronously in the background.
   </Step>
 </Steps>
 
 ## ⚠️ Common Pitfalls
 
-1. **Vague prompts across 3 branches waste 3× quota**  
-   Prompts like `"Improve authentication"` cause three agents to rewrite 30 files in incompatible ways. Lock down scope and test criteria before hitting Enter.
-2. **Ignoring the `80%` warning chip until all 3 agents stall mid-edit**  
-   When the 80% warning appears, hibernate lower-priority branches, switch to another provider, or hot-swap Codex accounts proactively.
+1. **Vague prompts + max Effort across 3 branches = instant 3× burn**  
+   Prompts like `"Improve authentication"` at maximum Effort across 3 branches produce three incompatible 40-file diffs and empty your 5-hour quota window fast. Scope down and reserve high Effort for hard problems.
+2. **Turning on Auto Account Switching (Beta) without naming or ordering accounts**  
+   If three accounts share generic names in random order, automatic failover may switch onto your smallest or wrong-billing account first. Rename and drag accounts into priority order first (`v1.4.290`).
 3. **Running `npm run dev` on port `:3000` in all 3 worktrees**  
-   Only the first server binds `:3000`; the other two crash with `EADDRINUSE` or trick you into previewing the wrong branch. We fix this—along with missing `node_modules`, `.env` files, and shared databases—in the very next guide.
+   Only the first server binds `:3000`; the other two crash with `EADDRINUSE` or preview the wrong branch. We solve this—along with native `orca.yaml`, `.worktreeinclude`, and zero-disk Secrets—in the next guide.
 
 ## ✅ Checklist & Next Steps
 
-- [ ] Repository added to Orca with the right `base ref` (e.g., `origin/main`).
-- [ ] Created 3 parallel worktrees (including blank-name marine-creature auto-naming).
-- [ ] Verified usage/rate-limit windows in Orca's status bar and located hibernation controls.
-- [ ] Shipped 1 winning diff/PR and cleaned up losing branches.
+Verify you have practiced these four V2 workflow habits:
+
+<InteractiveChecklist
+  docId="first-parallel-run"
+  items={[
+    "Added a repository with the right base ref and typed/submitted a prompt while a new worktree was still creating.",
+    "Adjusted the Effort slider intentionally and queued follow-up notes with Queued messages batch send.",
+    "Checked usage meters (including DeepSeek balance / Copilot AI credits / Antigravity usage) and configured custom account names/order if using multiple accounts.",
+    "Compared diffs across 2–3 parallel worktrees, shipped 1 winning PR, and deleted the losing branches."
+  ]}
+/>
 
 <Cards>
   <Card
     title="Next: Worktree Isolation & The 4 Real Pitfalls"
-    description="Includes our interactive Workspace Simulator! Fix missing dependencies, gitignored .env files, port collisions, and shared database state."
+    description="Upgraded Workspace Simulator with Multi-Repo mode! Learn native orca.yaml, .worktreeinclude, zero-disk Secrets, port offsets, and DB isolation."
     href="/en/docs/core/worktrees-and-pitfalls"
   />
   <Card
-    title="Up Next: Splits, Keyboard Navigation & Multi-Worktree Flow"
-    description="Navigate 10+ active worktrees effortlessly with Quick Open (Cmd/Ctrl-P), Jump Palette (Cmd/Ctrl-J), and the + Omnibox."
-    href="/en/docs/core/navigation-and-splits"
+    title="Direct Tool: Config Builder (orca.yaml, Secrets & Multi-Repo)"
+    description="Generate compliant orca.yaml configs and wire OS Keychain / 1Password / AWS Secrets without plaintext .env files."
+    href="/en/docs/core/orca-yaml-and-multirepo"
   />
 </Cards>
