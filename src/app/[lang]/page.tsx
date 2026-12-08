@@ -12,6 +12,7 @@ import {
   Layers,
   MessageSquareCode,
   MousePointerClick,
+  Puzzle,
   ShieldCheck,
   Sparkles,
   Terminal,
@@ -59,8 +60,8 @@ export async function generateMetadata({
       ? 'Orca 实战指南 — 并行 AI Agent 隔离开发工作区'
       : 'Orca Field Guide — Parallel AI Agent Development Environment',
     description: isZh
-      ? '非官方社区实战教程（15 篇双语指南 / 30 篇 MDX）：覆盖 Multi-Repo 多仓联动、Windows WSL 2.0、orca.yaml 零落盘密钥、Worktree 4 大深坑、Git Graph、Native Chat 分叉回滚、Orca Bots 与 Design Mode。'
-      : 'Unofficial community guide (15 bilingual guides / 30 MDX) for Orca — covering Multi-Repo Task Folders, WSL 2.0, orca.yaml zero-disk Secrets, worktree pitfalls, Git Graph, Native Chat Fork/Rewind, Orca Bots, and Design Mode.',
+      ? '非官方社区实战教程（16 篇双语指南 / 32 篇 MDX）：覆盖 Multi-Repo 多仓联动、Windows WSL 2.0 一键迁移、orca.yaml 审批与零落盘密钥、Settings 额度表盘与 Use reset、Antigravity 独立 ACP、871+ 插件与浏览器搬家。'
+      : 'Unofficial community guide (16 bilingual guides / 32 MDX) for Orca — covering Multi-Repo Task Folders, WSL 2.0 one-click move, orca.yaml & zero-disk Secrets, Settings usage gauges & Use reset, Antigravity isolated ACP, and 871+ Plugins + Browser Import.',
   };
 }
 
@@ -104,8 +105,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0 text-emerald-600 dark:text-[#34D399]" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v1.4.292–294 重磅更新：Multi-Repo 多仓联动 · WSL 2.0 · Chat 分叉回滚 →'
-                      : 'New in v1.4.292–294: Multi-Repo · WSL 2.0 · Chat Fork/Rewind →'}
+                      ? 'v1.4.295–299 重磅更新：额度表盘 & Use reset · 浏览器搬家 · 独立 ACP · WSL 一键迁 · 871+ 插件 →'
+                      : 'New in v1.4.295–299: Usage Gauges & Use reset · Browser Import · Isolated ACP · WSL Move · 871+ Plugins →'}
                   </span>
                 </Link>
               </div>
@@ -224,7 +225,7 @@ export default async function LangLandingPage({
           </div>
         </section>
 
-        {/* Section 2: Persistent Progress Bar + Three Learning Paths (15 Guides) */}
+        {/* Section 2: Persistent Progress Bar + Three Learning Paths (16 Guides) */}
         <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="mb-6 max-w-2xl">
             <div className="mb-2 inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-wide text-fd-primary uppercase">
@@ -238,12 +239,12 @@ export default async function LangLandingPage({
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-fd-muted-foreground sm:text-base">
               {isZh
-                ? '全站 15 篇双语教程（30 篇 MDX）均采用「目标 → 前置 → 分步实操 → 常见避坑 → 交互检查清单」结构，可直接复制命令行、orca.yaml 与代理配置。'
-                : 'All 15 bilingual guides (30 MDX) follow a practical Goal → Prerequisites → Step-by-Step → Pitfalls → Interactive Checklist blueprint with copy-ready configs.'}
+                ? '全站 16 篇双语教程（32 篇 MDX）均采用「目标 → 前置 → 分步实操 → 常见避坑 → 交互检查清单」结构，可直接复制命令行、orca.yaml 与代理配置。'
+                : 'All 16 bilingual guides (32 MDX) follow a practical Goal → Prerequisites → Step-by-Step → Pitfalls → Interactive Checklist blueprint with copy-ready configs.'}
             </p>
           </div>
 
-          {/* Persistent X / 15 Mastery Banner */}
+          {/* Persistent X / 16 Mastery Banner */}
           <div className="mb-8">
             <LearningProgressBanner lang={locale} />
           </div>
@@ -321,40 +322,77 @@ export default async function LangLandingPage({
 
             <SetupWizard lang={locale} />
 
-            {/* Compact CTA Card linking to orca.yaml & Secrets Config Builder */}
-            <div className="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-fd-primary/30 bg-fd-card p-5 shadow-xs sm:flex-row sm:items-center">
-              <div className="flex items-start gap-3.5">
-                <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-fd-primary/25 bg-fd-primary/10 text-fd-primary">
-                  <KeyRound className="size-5" />
-                </div>
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-semibold text-fd-foreground">
-                      {isZh
-                        ? 'orca.yaml & Secrets 配置生成器'
-                        : 'orca.yaml & Secrets Config Builder'}
-                    </h3>
-                    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:border-[#34D399]/30 dark:bg-[#34D399]/10 dark:text-[#34D399]">
-                      {isZh ? '零落盘密钥 + 多仓联动' : 'Zero-Disk Secrets + Multi-Repo'}
-                    </span>
+            {/* Compact CTA Cards: Config Builder + Plugin Ecosystem & Browser Import */}
+            <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <div className="flex flex-col justify-between gap-4 rounded-xl border border-fd-primary/30 bg-fd-card p-5 shadow-xs sm:flex-row sm:items-center">
+                <div className="flex items-start gap-3.5">
+                  <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-fd-primary/25 bg-fd-primary/10 text-fd-primary">
+                    <KeyRound className="size-5" />
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">
-                    {isZh
-                      ? '装好 CLI 后，一键生成标准 orca.yaml、.worktreeinclude、OS Keychain / 1Password / AWS Secrets 零落盘注入与 Multi-Repo 多仓任务夹配置。'
-                      : 'Once your CLI is ready, generate production orca.yaml, .worktreeinclude, Keychain/1Password/AWS zero-disk Secrets, and Multi-Repo Task Folder setups.'}
-                  </p>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base font-semibold text-fd-foreground">
+                        {isZh
+                          ? 'orca.yaml & Secrets 配置生成器'
+                          : 'orca.yaml & Secrets Config Builder'}
+                      </h3>
+                      <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:border-[#34D399]/30 dark:bg-[#34D399]/10 dark:text-[#34D399]">
+                        {isZh ? '零落盘密钥 + 多仓联动' : 'Zero-Disk Secrets + Multi-Repo'}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">
+                      {isZh
+                        ? '装好 CLI 后，一键生成标准 orca.yaml、.worktreeinclude、OS Keychain / 1Password / AWS Secrets 零落盘注入与 Multi-Repo 多仓任务夹配置。'
+                        : 'Once your CLI is ready, generate production orca.yaml, .worktreeinclude, Keychain/1Password/AWS zero-disk Secrets, and Multi-Repo Task Folder setups.'}
+                    </p>
+                  </div>
                 </div>
+
+                <Link
+                  href={`/${locale}/docs/core/orca-yaml-and-multirepo`}
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-fd-primary px-4 py-2.5 text-xs font-semibold text-fd-primary-foreground shadow-xs transition-opacity hover:opacity-90 sm:text-sm"
+                >
+                  <span>
+                    {isZh ? '打开配置生成器' : 'Open Config Builder'}
+                  </span>
+                  <ArrowRight className="size-4" />
+                </Link>
               </div>
 
-              <Link
-                href={`/${locale}/docs/core/orca-yaml-and-multirepo`}
-                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-fd-primary px-4 py-2.5 text-xs font-semibold text-fd-primary-foreground shadow-xs transition-opacity hover:opacity-90 sm:text-sm"
-              >
-                <span>
-                  {isZh ? '打开配置生成器' : 'Open Config Builder'}
-                </span>
-                <ArrowRight className="size-4" />
-              </Link>
+              <div className="flex flex-col justify-between gap-4 rounded-xl border border-emerald-500/30 bg-fd-card p-5 shadow-xs sm:flex-row sm:items-center dark:border-[#34D399]/30">
+                <div className="flex items-start gap-3.5">
+                  <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:border-[#34D399]/30 dark:bg-[#34D399]/10 dark:text-[#34D399]">
+                    <Puzzle className="size-5" />
+                  </div>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base font-semibold text-fd-foreground">
+                        {isZh
+                          ? '871+ 插件生态与浏览器搬家'
+                          : '871+ Plugins & Browser Import'}
+                      </h3>
+                      <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-700 dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/10 dark:text-[#7DD3FC]">
+                        PluginFinder · v1.4.297
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">
+                      {isZh
+                        ? '在交互式 PluginFinder 检索飞书/微信/中文包/Excalidraw 等 23 款精选插件，并一键导入 Chrome 扩展、1,000 条历史与 Cookie。'
+                        : 'Filter 23 curated picks across 871+ plugins in PluginFinder and import Chrome extensions, up to 1,000 history entries & cookies in one click.'}
+                    </p>
+                  </div>
+                </div>
+
+                <Link
+                  href={`/${locale}/docs/advanced/plugins-and-browser`}
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/12 px-4 py-2.5 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-500/20 sm:text-sm dark:border-[#34D399]/35 dark:bg-[#34D399]/15 dark:text-[#34D399]"
+                >
+                  <span>
+                    {isZh ? '探索插件与迁移' : 'Explore Plugins & Import'}
+                  </span>
+                  <ArrowRight className="size-4" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>

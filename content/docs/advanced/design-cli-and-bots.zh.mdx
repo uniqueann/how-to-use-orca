@@ -1,9 +1,9 @@
 ---
 title: Design Mode、Structured Chat、CLI 与 Bots 自动化
-description: 掌握内置 Chromium Design Mode 点选修 UI、v1.4.294 原生 Structured Chat（图片钉选框注、Fork/Rewind、Effort、Steer 与 /mcp）、Activity Inbox、模拟器与富文档预览、Orca CLI 及 Bots 自动化。
+description: 掌握内置 Chromium Design Mode 点选修 UI、v1.4.299 原生 Structured Chat（图片钉选框注、Fork/Rewind、Effort、Steer 与 /mcp）、Activity Inbox、模拟器与富文档预览、Orca CLI（含 linear view 与 mcp list）及 Bots 自动化。
 icon: Bot
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 15 分钟
 level: advanced
 ---
@@ -13,7 +13,7 @@ level: advanced
 当你已经能稳定并行跑 3 个以上 Worktree 后，真正的效率飞跃来自把 **浏览器点选修图、结构化 Chat 交互、模拟器/富文件预览、CLI 脚本控制、Activity Inbox 与 7×24 Bots** 全部接入同一套工作台：
 
 - 在内置 Chromium 中启用 **Design Mode**（`A` / `G` / `D`）打包 DOM/CSS/Source Map 给 Agent 修 UI；
-- 吃透支持 **20+ Agent** 的 **Structured Native Chat（`v1.4.288`–`v1.4.294`）**：**图片插针/框注（`v1.4.292`）**、**Fork 与 Rewind（同时回退对话与工作区文件，`v1.4.292`）**、**Effort 滑块**、**Build/Plan**、**`Approve for me`**、实时 **`Steer`**、**Queued messages**、**Reply** 与首轮前 **`/mcp`**；
+- 吃透支持 **20+ Agent** 的 **Structured Native Chat（`v1.4.288`–`v1.4.299`）**：**图片插针/框注（`v1.4.292`）**、**Fork 与 Rewind（同时回退对话与工作区文件，`v1.4.292`）**、**Effort 滑块**、**Build/Plan**、**`Approve for me`**、实时 **`Steer`**、**Queued messages**、**Reply** 与首轮前 **`/mcp`**；
 - 用好内置 **Mobile Emulator（iOS Simulator / Android Emulator）** 与 **Rich Viewers（HTML 沙箱 / Mermaid / PDF / 可编辑 CSV/TSV / Jupyter Notebook）**；
 - 启用 **Orca CLI**、**Agents Feed / Activity Inbox**、版本匹配 **Skills / MCP** 与具备 **任务转交（`v1.4.291`）和自动清理（`v1.4.288`）** 的 **Orca Bots**。
 
@@ -29,7 +29,7 @@ level: advanced
 
 ## 🛠️ 分步实操
 
-### 1. 原生 Structured Chat 高阶掌控（`v1.4.288 – v1.4.294`）
+### 1. 原生 Structured Chat 高阶掌控（`v1.4.288 – v1.4.299`）
 
 Orca 的原生 **Structured Chat** 已接入 **20+ Agent**（含 Claude Code、Codex、Antigravity `agy`、DeepSeek Harness、MiniMax M4、Qoder CLI CN、GitHub Copilot CLI、Gemini CLI 等）。想系统掌握按 Agent 切换 Chat/CLI、`/btw` 与通知规则，可延伸阅读专题：[Native Chat、Activity 收件箱与 Agents Feed](/zh/docs/advanced/native-chat-and-inbox)。先通过下方交互演示体验 `v1.4.292` 的 **图片插针框注 + Fork/Rewind 时间线回溯**：
 
@@ -71,9 +71,9 @@ Orca 的原生 **Structured Chat** 已接入 **20+ Agent**（含 Claude Code、C
     #### 配置 Browser Profiles（免串号、绕开登录限制）
 
     在 `Settings → Browser → Profiles` 可为浏览器创建独立身份（Cookie 罐、User-Agent、视口尺寸）：
-    - **兼容 Google 登录**：部分 Google 登录流程会拦截清洗过的 Chrome UA。勾选保留原生 Electron UA 或通过 CLI 创建：`orca tab profile create --no-ua-spoof`。
-    - **从 Chrome / Edge / Vivaldi 导入 Cookie**：Orca 只替换导入域名覆盖的 Cookie，**并刻意跳过 Google Cookie**，需要 Google 登录时请直接在该 Profile 对应的 Orca 浏览器里重新登录（若账号卡住，可在 `Settings → Browser → Session & Cookies` 点击 `Clear Google cookies…`）。
-    - **硬件安全密钥**：若使用外置 FIDO USB Key 且包含多账户，Orca 会弹出账号选择器而非直接取消。
+    - **兼容 Google 登录**：保留原生 Electron UA（默认 `Native` 身份，仅移除 Orca token）或通过 CLI 创建：`orca tab profile create --no-ua-spoof`。
+    - **一键浏览器搬家（`v1.4.297`）**：在 `Settings → Browser` 可直接导入 **Chrome/Chromium 扩展**、最多 **1,000 条多浏览器历史** 与大批量非 ASCII Cookie（**刻意跳过 Google 登录态**——若遇到 Google 卡死可点 `Clear Google cookies…`）。完整迁移与 Cloudflare/Passkey 避坑请直接查阅新专题：**[插件生态（871+）与内置浏览器迁移](/zh/docs/advanced/plugins-and-browser)**。
+    - **硬件安全密钥**：Windows 支持 Windows Hello；macOS / Linux 使用外接 FIDO USB Key 时若包含多账户，Orca 会弹出账号选择器而非直接取消。
 
   </Step>
   <Step>
@@ -124,6 +124,13 @@ orca worktree create --repo id:<repoId> --name fix-auth --issue 273 --agent code
 # 4. 读取当前终端输出 / 等待 Agent 进入等待输入状态（tui-idle）
 orca terminal list --json
 orca terminal wait --terminal <handle> --for tui-idle --timeout-ms 30000 --json
+
+# 5. Linear 自定义视图（v1.4.295）与按宿主检查 MCP 清单
+orca linear view list --model issue --json
+orca linear view show <id|url> --json
+orca linear view issues <view-id|url> --limit 50 --json
+orca linear view projects <view-id|url> --json
+orca mcp list --json --environment <name>
 ```
   </Tab>
   <Tab value="Orchestration 与 Automations">
@@ -191,7 +198,7 @@ orca skills update --all
 **MCP Servers 集中托管技巧（`Settings → MCP servers`）**：
 - **一键迁移现有配置**：在 `In your agents` 列表中直接把原本散落在 Claude Code / Codex 配置里的服务点 **`Move to Orca`**（自动备份原配置）或 **`Copy to Orca`**，并按主机（本机或 Remote Orca Server）分别管理。
 - **跨 Agent 共享单进程**：对命令行型 MCP Server，可在 `Advanced → Share one process across agents` 勾选共享单实例（注意此时工作目录不在特定 Worktree 内）。
-- **按项目与 Bot 精确授权**：在项目设置中可按 **`Inherited` / `Off here` / `Project override`** 三态覆盖 MCP 权限（详见 [orca.yaml 与多仓联动](/zh/docs/core/orca-yaml-and-multirepo)）；对于 Bot，默认**关闭**托管 MCP 权限，需在 Bot 的 `Tools` 里显式打开 `Your MCP servers`（关掉即刻收回权限）。
+- **按项目与 Bot 精确授权**：在项目设置中可按 **`Inherited` / `Off here` / `Project override`** 三态覆盖 MCP 权限（详见 [orca.yaml 与多仓联动](/zh/docs/core/orca-yaml-and-multirepo)）；对于 Bot，默认**关闭**托管 MCP 权限，需在 Bot 的 `Tools` 里显式打开 `Your MCP servers`（关掉即刻收回权限）。此外在 **`Settings → Integrations`** 中，**Linear 与 Jira 集成卡片会随顶部 Host 菜单联动**（`v1.4.295`），方便按远端/WSL 宿主核对集成状态。
 
 ---
 
@@ -208,8 +215,8 @@ orca skills update --all
    - **Bot Worktree 自动清理（`v1.4.288`）**：后台任务结束后，Orca 会**自动清理已完成的 Bot 临时 Worktree**，不再长期堆积僵尸分支目录。
    - **连接器与「Who can ask」安全边界**：Slack / GitHub / Linear / Webhooks 通过 **Orca Cloud** 中继拉取请求（断网休眠最多暂存 1 天，Webhook 请求体保留 7 天）；Google（Gmail / Calendar / Drive / Docs / Sheets）凭据存本地钥匙串**直连 Google**。对多人可见或接入外部邮件/Issue 的 Bot，务必将权限设为 **`Ask for approval`**。
 
-<Callout type="info" title="扩展 Orca：社区插件生态（orca.dev/plugins）">
-想要主题、语法高亮、Excalidraw 编辑器、系统资源监控面板或团队自定义侧边栏？前往 [orca.dev/plugins](https://orca.dev/plugins) 浏览数百个社区插件，或用两条命令脚手架一个自己的插件：
+<Callout type="info" title="扩展 Orca：871+ 插件生态与 PluginFinder 检索器（orca.dev/plugins）">
+想要中文语言包、飞书/微信/企微桥接、Excalidraw、SQLite、Docker/K8s 或主题图标？请直接前往全新专题 **[插件生态（871+）与内置浏览器迁移](/zh/docs/advanced/plugins-and-browser)** 使用交互式 **`PluginFinder`** 检索 23 款精选插件，或前往 [orca.dev/plugins](https://orca.dev/plugins) 浏览全部 871+ 插件，也可以用两条命令创建自己的插件：
 
 ```bash
 orca plugin create my-panel

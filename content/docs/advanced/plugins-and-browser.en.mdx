@@ -1,0 +1,146 @@
+---
+title: Plugin Ecosystem (871+) & Browser Import
+description: Migrate Chrome/Chromium extensions, up to 1,000 history entries, and cookies in v1.4.297, tune Native vs Cleaned browser identity and FIDO passkeys, and search 23 curated picks from 871+ Orca plugins with PluginFinder.
+icon: Puzzle
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
+readingTime: 11 min
+level: advanced
+---
+
+## 🎯 Goal
+
+Using Orca's per-worktree Chromium browser for live previews and Design Mode quickly loses momentum if every fresh workstation forces you to reinstall password-manager extensions, lose 1,000+ familiar history shortcuts, or hunt manually through hundreds of plugins. By the end of this guide, you will:
+
+- Run Orca **`v1.4.297` one-click browser migration** to import Chrome/Chromium extensions, up to **1,000 history entries** across Chrome, Brave, Edge, Arc, Vivaldi, Firefox, and Safari, plus non-ASCII cookie batches cleanly;
+- Choose the right **Browser Identity (`Native` default vs `Cleaned`)**, use **`Clear Google cookies…`** without breaking other logins, handle **Windows Hello / USB FIDO passkeys**, and set per-project **`Browser profile`** overrides;
+- Navigate **`orca.dev/plugins` (871+ plugins)** cleanly—separating **Official (`stablyai/orca-plugins`)** from **Community** packages, filtering **23 curated active picks** with the embedded **`PluginFinder`**, and recognizing when community plugins graduate into core Orca and deprecate.
+
+---
+
+## 📋 Prerequisites
+
+- Orca desktop updated to **`v1.4.297` – `v1.4.299`**.
+- Source browser profiles installed locally (Chrome/Chromium for extensions; Chrome, Brave, Edge, Arc, Vivaldi, Firefox, Safari, and others for history/cookies).
+- Behind corporate TLS inspection? Starting in `v1.4.295`, Orca automatically passes system CA certificate configuration through to `git`, `curl`, and Python `requests`.
+
+---
+
+## 🛠️ Step-by-Step
+
+### 1. Built-in Browser One-Click Migration (`v1.4.297`) & Identity Isolation
+
+Orca isolates browser tabs per worktree while letting you bring over your daily extensions, history, and session cookies in **`Settings → Browser`**:
+
+<Steps>
+  <Step>
+    #### Import Extensions, 1,000 History Entries & Cookies
+
+    Open **`Settings → Browser`** and migrate what you need:
+
+    - **Import Chrome / Chromium extensions**: Pull extensions directly from Chrome or Chromium-based browsers and enable them in `Settings → Browser`—including **1Password / Bitwarden** password managers and Chrome extension side panels;
+    - **Import up to 1,000 history entries**: Import recent browsing history (capped at **1,000 entries**) from **Chrome, Brave, Edge, Arc, Vivaldi, Firefox, Safari**, and more so URL autocomplete stays instant without bloating memory;
+    - **Reliable cookie imports**: Large cookie batches import in one pass instead of timing out, non-ASCII cookie values are preserved accurately, and completion surfaces as a single clean toast;
+    - **Sign-in browser picker (`v1.4.297`)**: When authenticating **Linear, GitHub, or Bot connectors**, pick whether to open your default external browser or Orca's built-in browser.
+
+    <Callout type="warn" title="Google Logins Are Intentionally Excluded From Cookie Imports">
+      The import menu explicitly notes **Google logins aren't imported**. Sign in to Google directly inside Orca's browser for the target host/profile. If a Google login ever gets stuck in a loop, click **`Settings → Browser → Session & Cookies → Clear Google cookies…`** to clear only Google cookies while keeping every other site signed in.
+    </Callout>
+  </Step>
+
+  <Step>
+    #### Choose Browser Identity (`Native` vs `Cleaned`), Passkeys & Project Overrides
+
+    Configure isolated identities (cookie jars, User-Agent, and viewport size) under **`Settings → Browser → Profiles`**:
+
+    | Setting | Behavior | When to Use & Caveats |
+    | :--- | :--- | :--- |
+    | **Browser Identity (`Native` default)** | **`Native`**: keeps Electron UA with the Orca token removed;<br/>**`Cleaned`**: spoofs a Chrome-shaped UA string | **Keep `Native` by default**: works reliably with **Cloudflare checks**, **Google sign-in**, and **WhatsApp Web**. Switching to `Cleaned` can trigger endless Cloudflare full-page verification loops. |
+    | **Passkeys** | **Windows Hello** works natively on Windows; **macOS & Linux** require an external **USB FIDO security key** (with multi-account picker) or password-manager extension | Plug in a hardware USB FIDO key or enable your imported 1Password / Bitwarden extension on macOS & Linux. |
+    | **Per-project `Browser profile`** | Override the active browser profile per project | Keep staging admin cookies, client tenants, and personal repos strictly separated. |
+
+    > You can also create a native-UA profile from CLI via `orca tab profile create --no-ua-spoof` (see [Design Mode, Structured Chat, CLI & Bots](/en/docs/advanced/design-cli-and-bots)).
+  </Step>
+</Steps>
+
+---
+
+### 2. Orca Plugin Ecosystem (`orca.dev/plugins`, 871+ Plugins)
+
+Beyond core features, **[orca.dev/plugins](https://orca.dev/plugins)** lists **871+ plugins** split cleanly into two tiers:
+
+- **Official plugins (`stablyai/orca-plugins`)**: Maintained and reviewed by the Orca team—covering built-in viewers (Excalidraw, SQLite Browser, Word `.docx`, Image Markup), official themes/icon packs, and lightweight utilities;
+- **Community plugins**: GitHub-hosted packages built by practitioners—covering Chinese UI translations, Feishu / WeChat / WeCom / Telegram bot bridges, quota dashboards, Docker/Kubernetes panels, DB Studio, Git Graph, and Obsidian vault browsing. Review permissions on install.
+
+Use the interactive **`PluginFinder`** below to filter **23 verified active picks** across categories, sources (**Official** vs **Community**), and keywords:
+
+<PluginFinder lang="en" />
+
+<Callout type="info" title="Community Ideas Often Graduate Into Core Orca (Watch Deprecations)">
+  Popular community plugins regularly inspire first-class native features. For example, **`hanyscz/orca-deepseek-credit`** is now marked **deprecated** because Orca **`v1.4.290+`** tracks **DeepSeek prepaid balance** natively under **`Settings → Accounts → DeepSeek API`** and in the status bar. Before installing a quota plugin, check whether core Orca already tracks that provider.
+</Callout>
+
+#### Build Your Own Team Plugin in Two Commands
+
+Want an internal release checklist, feature-flag switcher, or staging dashboard inside Orca's sidebar? Scaffold a plugin and consult the bundled reference via `orca skills get orca-plugin-authoring`:
+
+```bash
+# Scaffold a new Orca plugin workspace
+orca plugin create my-panel
+
+# Watch and hot-reload inside Orca during development
+cd my-panel && orca plugin dev watch
+```
+
+---
+
+## ⚠️ Common Pitfalls
+
+<Callout type="warn" title="1. Expecting Chrome Cookie Import to Sign In Google Automatically">
+**Cause**: Cookie migration intentionally displays **`Google logins aren't imported`** and skips Google authentication cookies.  
+**Fix**: Sign in to Google directly inside Orca for that host/profile. If a Google account gets wedged, run **`Settings → Browser → Session & Cookies → Clear Google cookies…`** without losing non-Google sessions.
+</Callout>
+
+<Callout type="warn" title="2. Getting Stuck in Cloudflare Full-Page Verification Loops">
+**Cause**: Setting a browser profile's identity to **`Cleaned`** presents a Chrome-shaped UA string that mismatches Electron's underlying fingerprint during strict Cloudflare challenges.  
+**Fix**: Switch the profile back to the default **`Native`** identity (Electron UA with the Orca token stripped), which handles Cloudflare checks, Google sign-in, and WhatsApp Web cleanly.
+</Callout>
+
+<Callout type="info" title="3. Passkeys Do Nothing on macOS or Linux Built-in Chromium">
+**Cause**: Native platform passkeys work out of the box via **Windows Hello**, whereas **macOS and Linux** builds require an external **USB FIDO security key** or an imported password manager extension.  
+**Fix**: Connect a USB FIDO key (Orca surfaces a multi-account picker when multiple credentials exist) or import your 1Password / Bitwarden Chrome extension.
+</Callout>
+
+<Callout type="warn" title="4. Installing Deprecated Quota Plugins Like hanyscz/orca-deepseek-credit">
+**Cause**: Older blog posts still recommend third-party trackers that have since been superseded by core Orca status-bar gauges.  
+**Fix**: Check **`Settings → Accounts`** (Claude/Codex gauges + `Use reset`, DeepSeek API balance, Copilot AI credits) and stick to active entries verified in `PluginFinder`.
+</Callout>
+
+---
+
+## ✅ Checklist & Next Steps
+
+<InteractiveChecklist
+  docId="plugins-and-browser"
+  lang="en"
+  items={[
+    "Imported Chrome/Chromium extensions, up to 1,000 history entries, or site cookies under Settings → Browser while noting Google logins stay excluded",
+    "Verified where Settings → Browser → Session & Cookies → Clear Google cookies… lives in case a Google session ever gets stuck",
+    "Confirmed profiles stay on the default Native identity (avoiding Cleaned Cloudflare loops) and checked USB FIDO / extension passkey requirements",
+    "Filtered the PluginFinder above by category or Official/Community source and bookmarked at least 2 plugins for your stack",
+    "Understood that core Orca now replaces older plugins such as hanyscz/orca-deepseek-credit natively in Settings → Accounts"
+  ]}
+/>
+
+<Cards>
+  <Card
+    title="Previous: Orca Bots: From Slack Ticket to Worktree"
+    description="Link projects to bots, post Slack chart/table cards, configure GitHub enterprise allowlists, and auto-tidy bot chats."
+    href="/en/docs/advanced/bots"
+  />
+  <Card
+    title="Next: WSL 2.0, Remote Compute & Orca Mobile"
+    description="Move \\wsl.localhost projects in one click (v1.4.299), use the full remote agent picker, and upload in the background from phone."
+    href="/en/docs/advanced/remote-and-mobile"
+  />
+</Cards>

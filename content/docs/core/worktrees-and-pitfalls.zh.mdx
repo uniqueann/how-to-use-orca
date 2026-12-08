@@ -2,8 +2,8 @@
 title: Worktree 隔离机制与 4 大高频深坑
 description: 掌握 base ref vs start-from ref、Pinned、v1.4.293 秒删提速、Multi-Repo Task Folders 与 Preserved branches；用原生 orca.yaml、.worktreeinclude 与 Secrets 零落盘方案彻底解决依赖、密钥、端口与本地数据库 4 大深坑。
 icon: GitBranch
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 12 分钟
 level: daily
 ---
@@ -35,7 +35,8 @@ level: daily
     | **`base ref`** | 仓库级默认基线（默认 `origin/main`），决定 Diff 对比目标与 PR 合入目标。 | 仓库主分支是 `master`、`develop` 或长期发布分支时在仓库设置修改。 |
     | **`start-from ref`** | **单次创建**新 Worktree 时从哪条分支或 Commit 切出代码。 | 基于队友未合入的 Feature 分支堆叠开发，或让 3 个 Agent 从完全相同的 Commit 起跑竞速时指定。 |
     | **Pinned Worktrees** | 将关键 Worktree 固定在左侧栏顶部，不随新建临时分支被挤下去。 | 固定你的主开发基线工作区、长期跨周大需求或对照基准线。 |
-    | **Force Delete、`v1.4.293` 秒删与 Preserved branches** | 自 **`v1.4.293`** 起，点击删除后 **Worktree 会立即从侧栏隐藏**，不再阻塞等待后台清理；如存在**本地未合并 Commit**，Orca 的 **Preserved branches** 会保留本地 Git 分支引用防止丢代码。 | 跑完 3 路竞速清理落选分支时，可通过删除下拉箭头开启 **Always force delete** 提速（注意未追踪临时文件会直接清除）。 |
+    | **Force Delete、`v1.4.293` 秒删与安全清理护栏（`v1.4.295`–`299`）** | 自 **`v1.4.293`** 起，点击删除后 **Worktree 会立即从侧栏隐藏**，不再阻塞等待后台清理；如存在**本地未合并 Commit**，Orca 的 **Preserved branches** 会保留本地 Git 分支引用防止丢代码。<br/>自 **`v1.4.295`–`299`** 起，**Workspace Cleanup** 会主动把**仍带开放 PR（Open PR）**的工作区排除在自动清理之外、**仅在分支确认已合入 base 分支后才删除分支**、清理进度可**跨重启保持**，并在 **Activity** 中汇报本次实际回收的磁盘空间。 | 跑完 3 路竞速清理落选分支时，可通过删除下拉箭头开启 **Always force delete** 提速（注意未追踪临时文件会直接清除）。 |
+    | **Offline / Fetch 失败时的旧基线兜底（`v1.4.296`）** | 当断网或远端不可达导致 Orca 无法 fetch 最新 `base branch` 时，新建 Worktree 仍会基于本机此前最近一次拉取的副本正常创建，并明确弹出告警提示。 | 飞机/高铁离线环境急着先开分支写代码时。 |
     | **Multi-Repo Task Folders (`v1.4.292`)** | 支持以普通非 Git 父目录（如 `acme-platform/`）为锚点管理 `api/`、`web/`、`infra/` 多仓，一键创建同分支名协同 Task Folder 并自动软链接根目录文件（如 `AGENTS.md`、`docker-compose.yml`）。 | 开发需要同时改后端接口、前端界面与基础设施配置的全栈需求时（完整配置见 [orca.yaml、密钥注入与多仓联动](/zh/docs/core/orca-yaml-and-multirepo)）。 |
 
     <Callout type="warn" title="关于 Always force delete 的开启建议">

@@ -1,0 +1,146 @@
+---
+title: 插件生态（871+）与内置浏览器迁移
+description: 掌握 v1.4.297 内置浏览器一键搬家（Chrome 扩展、1,000 条多浏览器历史、Cookie 与 Clear Google cookies…）、Native vs Cleaned UA 选型、FIDO/Hello 通行密钥，以及 orca.dev/plugins 871+ 官方与社区插件检索（PluginFinder）。
+icon: Puzzle
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
+readingTime: 11 分钟
+level: advanced
+---
+
+## 🎯 本节目标
+
+在多个并发 Worktree 中使用内置 Chromium 进行 Design Mode 调试与开发预览时，最烦人的重复劳动就是「每次新装或换环境都要重装 1Password 扩展、重导书签历史与本地测试账号 Cookie」，以及不知道哪些高频痛点已经有现成插件可装。学完本节你将能够：
+
+- 用 **`v1.4.297` 内置浏览器一键搬家**，从 Chrome / Chromium / Brave / Edge / Arc / Vivaldi / Firefox / Safari 导入扩展、最多 **1,000 条浏览历史** 与非 ASCII Cookie；
+- 分清 **`Native`（默认）与 `Cleaned`** 浏览器身份（User-Agent）在 Cloudflare、Google 登录与 WhatsApp Web 上的行为差异，用好 `Clear Google cookies…`、USB FIDO 通行密钥与项目级 `Browser profile` 覆盖；
+- 在 **`orca.dev/plugins`（871+ 插件生态）** 中分清官方插件（`stablyai/orca-plugins`）与社区插件边界，并通过内嵌的 **`PluginFinder`** 检索 23 款高频精选插件（中文语言包、飞书/微信/企微/Telegram 桥接、额度监控、Excalidraw/SQLite/Word、Docker/K8s/Git Graph 与主题图标），同时学会识别「已被核心吸收的退役插件」。
+
+---
+
+## 📋 前置条件
+
+- Orca 桌面端升级至 **`v1.4.297` – `v1.4.299`**。
+- 准备迁移的日常浏览器（Chrome / Chromium 扩展导入；Chrome / Brave / Edge / Arc / Vivaldi / Firefox / Safari 历史与 Cookie 导入）。
+- 如在公司内网或自签名代理环境下安装需要拉取 GitHub 的社区插件，`v1.4.295` 起 Orca 已自动把系统 CA 证书配置透传给 `git`、`curl` 与 Python `requests`。
+
+---
+
+## 🛠️ 分步实操
+
+### 1. 内置浏览器一键搬家（`v1.4.297`）与身份隔离
+
+Orca 的内置 Chromium 按 Worktree 隔离页签，同时支持在 **`Settings → Browser`** 中一键迁移常用浏览器资产，避免在新 Worktree 里「裸奔调试」：
+
+<Steps>
+  <Step>
+    #### 一键导入扩展、1,000 条多浏览器历史与 Cookie
+
+    打开 **`Settings → Browser`** 按需勾选导入项：
+
+    - **导入 Chrome / Chromium 扩展**：支持直接从 Chrome 与基于 Chromium 的浏览器导入已装扩展，并在 `Settings → Browser` 中启用；**1Password / Bitwarden 等密码管理器扩展**及 Chrome 扩展侧边栏均可正常工作；
+    - **导入最多 1,000 条多浏览器历史**：支持从 **Chrome、Brave、Edge、Arc、Vivaldi、Firefox、Safari** 等浏览器导入最近最多 **1,000 条历史记录**，既能在地址栏秒级联想常用控制台/文档链接，又不会拖慢地址栏补全速度；
+    - **更可靠的 Cookie 导入（大批量、非 ASCII 与单一提示）**：`v1.4.297` 修复了大批量 Cookie 导入易超时的问题——现在大批 Cookie 会一次性导入完成、正确支持非 ASCII 值，并合并为一条完成 Toast 提示；
+    - **Sign-in 浏览器选择器（`v1.4.297`）**：绑定 **Linear、GitHub 或 Bot 连接器**时，可自由选择用你的默认外部浏览器还是 Orca 内置浏览器完成登录授权。
+
+    <Callout type="warn" title="Google 登录不会随 Cookie 一起导入（有意安全限制）">
+      浏览器导入菜单明确提示 **Google logins aren't imported**：即使从 Chrome 导入了全部 Cookie，Google 账号登录态也不会被搬入 Orca。请在对应主机/Profile 下的 Orca 内置浏览器里直接登录一次 Google。如果遇到旧账号状态卡死或循环跳转，进入 **`Settings → Browser → Session & Cookies → Clear Google cookies…`**，它会**只清理 Google Cookie 而不影响其他已导入站点的登录态**。
+    </Callout>
+  </Step>
+
+  <Step>
+    #### 选对 Browser Identity（`Native` vs `Cleaned`）、通行密钥与项目 Profile 覆盖
+
+    在 **`Settings → Browser → Profiles`** 中可以按工作区或项目拆分独立身份（Cookie 罐、User-Agent 与视口尺寸）：
+
+    | 配置项 | 默认 / 可选行为 | 适用场景与关键提醒 |
+    | :--- | :--- | :--- |
+    | **Browser Identity（默认 `Native`）** | **`Native`**：保留 Electron 原生 UA 并仅移除其中的 Orca token；<br/>**`Cleaned`**：伪装成标准 Chrome 形态 UA | **日常强烈建议保持 `Native`**：在 Cloudflare 校验、Google 登录与 WhatsApp Web 下都最稳定；切到 `Cleaned` 反而极易在 Cloudflare 全页验证页陷入无限打转 |
+    | **Passkeys 通行密钥** | Windows 原生调用 **Windows Hello**；macOS / Linux 需使用外接 **USB FIDO 安全密钥**（支持多账户选择器）或**密码管理器扩展** | 在 macOS / Linux 上若网站要求 Passkey，优先插 USB FIDO 密钥或开启 1Password / Bitwarden 扩展接管 |
+    | **项目级 `Browser profile` 覆盖** | 在单个项目设置中指定专属 `Browser profile` | 例如把公司内部 Staging 后台与个人开源项目彻底隔开，防止测试账号 Cookie 串号 |
+
+    > 也可以使用 CLI 创建保留原生 UA 的配置：`orca tab profile create --no-ua-spoof`（参见 [Design Mode、Structured Chat、CLI 与 Bots](/zh/docs/advanced/design-cli-and-bots)）。
+  </Step>
+</Steps>
+
+---
+
+### 2. Orca 插件生态（`orca.dev/plugins`，871+ 插件）
+
+除了核心内置能力，Orca 拥有活跃的开源插件市场 **[orca.dev/plugins](https://orca.dev/plugins)**（现已收录 **871+ 插件**），按维护来源分为两类：
+
+- **官方插件（Official，`stablyai/orca-plugins`）**：由 Orca 团队维护并随官方仓库审核，覆盖文件查看器（Excalidraw、SQLite、Word `.docx`、Image Markup）、主流主题图标与官方小组件；
+- **社区插件（Community）**：收录自开发者 GitHub 仓库的独立插件，涵盖中文语言包、飞书/微信/企业微信/Telegram 桥接、多模型额度表盘、Docker/Kubernetes 管理面板与 Obsidian 知识库联动等。按需安装并留意其申请的读写与网络权限。
+
+使用下方交互式 **`PluginFinder`** 按分类、官方/社区来源或关键词筛选 **23 款经过实测校验的高频插件**（全部直连 `orca.dev/plugins` 真实条目）：
+
+<PluginFinder lang="zh" />
+
+<Callout type="info" title="社区灵感经常反哺 Orca 核心：留意已转正退役的插件">
+  不少高频需求最先以社区插件出现，随后被 Orca 官方直接内置进核心。例如 **`hanyscz/orca-deepseek-credit`** 目前已标记为 **deprecated（已退役）**——原因是 Orca **`v1.4.290+`** 已直接在 **`Settings → Accounts → DeepSeek API`** 与状态栏原生追踪 DeepSeek 预付余额，不再需要额外插件。安装额度类插件前，先确认目标版本是否已经自带对应原生能力。
+</Callout>
+
+#### 想自己写一个团队内部插件？两条命令起手
+
+如果你想把内部发布看板、审批流或私有预览器接入侧边栏，Orca 自带插件脚手架与热重载工具（建议配合内置技能 `orca skills get orca-plugin-authoring`）：
+
+```bash
+# 生成插件项目脚手架
+orca plugin create my-panel
+
+# 进入目录启动实时编译与热重载调试
+cd my-panel && orca plugin dev watch
+```
+
+---
+
+## ⚠️ 常见错误与避坑
+
+<Callout type="warn" title="1. 导入 Chrome Cookie 后发现 Gmail / Google Cloud 还是没登录">
+**原因**：Orca 在导入 Cookie 时故意排除了 Google 登录态（`Google logins aren't imported`），属于安全设计而非导入失败。  
+**修复**：直接在目标 Host / Profile 的 Orca 内置浏览器内完成一次 Google 登录；如遇异常重定向，点 **`Settings → Browser → Session & Cookies → Clear Google cookies…`** 单独重置 Google 会话。
+</Callout>
+
+<Callout type="warn" title="2. 打开某些带 Cloudflare 防护的站点一直卡在「正在验证您是否是真人」">
+**原因**：在 Profile 中把 Browser Identity 改成了 **`Cleaned`**（伪装 Chrome UA），但核心浏览器指纹仍来自 Electron，导致 Cloudflare 全页挑战循环拒绝。  
+**修复**：将 Profile 的 Browser Identity 切回默认的 **`Native`**（移除 Orca token 的原生 Electron UA），绝大多数 Cloudflare 校验、Google 登录与 WhatsApp Web 都会立刻恢复正常。
+</Callout>
+
+<Callout type="info" title="3. 在 macOS / Linux 上用内置浏览器点 Passkey 提示没有可用凭证">
+**原因**：Windows 原生对接了 Windows Hello，而 **macOS 与 Linux** 下的内置 Chromium 需要外接 **USB FIDO 安全密钥** 或已导入的 **1Password / Bitwarden 浏览器扩展**。  
+**修复**：插上物理 USB FIDO Key（支持多账户弹窗选择），或在 `Settings → Browser` 导入并开启密码管理器扩展后再试。
+</Callout>
+
+<Callout type="warn" title="4. 安装了早期的 DeepSeek 余额插件却发现和状态栏重复或失效">
+**原因**：例如 `hanyscz/orca-deepseek-credit` 已因功能并入主线而标记废弃。  
+**修复**：先检查 `Settings → Accounts` 与 `PluginFinder` 中的活跃条目，优先使用 `v1.4.290+` 原生内置的 DeepSeek / Copilot / Claude / Codex 表盘，再补充插件生态的扩展能力。
+</Callout>
+
+---
+
+## ✅ 实操检查与下一步
+
+<InteractiveChecklist
+  docId="plugins-and-browser"
+  lang="zh"
+  items={[
+    "在 Settings → Browser 尝试导入 Chrome 扩展、历史记录（最多 1,000 条）或站点 Cookie，并确认 Google 账号需在 Orca 内单独登录",
+    "了解 Google 登录卡住时如何用 Clear Google cookies… 只清理 Google 会话而不波及其他站点",
+    "确认 Profile 保持默认的 Native Identity（避免 Cleaned 在 Cloudflare 陷入验证死循环），并了解 macOS/Linux Passkey 的外接 FIDO/扩展要求",
+    "用上方 PluginFinder 按分类或官方/社区来源筛选并定位了至少 2 款适合团队的插件",
+    "明白部分社区插件（如 hanyscz/orca-deepseek-credit）已随 Orca 原生能力转正而废弃，安装前会优先核对核心功能"
+  ]}
+/>
+
+<Cards>
+  <Card
+    title="上一篇：Orca Bots 从 Slack 工单到 Worktree 交付"
+    description="了解 Bot 绑定项目、Slack 富图表/表格卡片、GitHub 企业 IP 白名单与自动整理规则。"
+    href="/zh/docs/advanced/bots"
+  />
+  <Card
+    title="下一篇：WSL 2.0、远程开发与 Orca Mobile 移动端"
+    description="体验 v1.4.299 \\wsl.localhost 一键迁入宿主、远程完整 Agent 选择器与手机端后台上传。"
+    href="/zh/docs/advanced/remote-and-mobile"
+  />
+</Cards>

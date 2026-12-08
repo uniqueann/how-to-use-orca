@@ -10,6 +10,7 @@ import { DesignModeDemo } from '@/components/design-mode-demo';
 import { InteractiveChecklist } from '@/components/interactive-checklist';
 import { LearningProgressBanner } from '@/components/learning-progress';
 import { OrcaYamlGenerator } from '@/components/orca-yaml-generator';
+import { PluginFinder } from '@/components/plugin-finder';
 import { QuotaMixCalculator } from '@/components/quota-mix-calculator';
 import { SetupWizard } from '@/components/setup-wizard';
 import { WorkspaceSimulator } from '@/components/workspace-simulator';
@@ -28,6 +29,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     DesignModeDemo,
     CheatSheetExplorer,
     OrcaYamlGenerator,
+    PluginFinder,
     SetupWizard,
     ChatAnnotateRewindDemo,
     QuotaMixCalculator,

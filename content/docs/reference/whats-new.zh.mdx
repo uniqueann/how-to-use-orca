@@ -1,86 +1,114 @@
 ---
-title: 人话版更新雷达（v1.4.286 – v1.4.294）
-description: 用「新能力 → 解决什么旧痛点 → 1 分钟开启/迁移」三段式速览 Orca v1.4.286 至 v1.4.294（含 v1.4.292 里程碑版本与 v1.4.293–294 体验打磨），直达对应实战教程。
+title: 人话版更新雷达（v1.4.286 – v1.4.299）
+description: 用「新能力 → 解决什么旧痛点 → 1 分钟开启/迁移」三段式速览 Orca v1.4.286 至 v1.4.299（含 v1.4.295–299 账号表盘与 Use reset、浏览器搬家、Antigravity 独立 ACP 与 WSL 一键迁移），直达对应实战教程。
 icon: Sparkles
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
-readingTime: 9 分钟
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
+readingTime: 11 分钟
 level: reference
 ---
 
 ## 🎯 本节目标
 
-版本更新日志往往堆满细节术语，看不出“到底对我今天干活有什么用”。本页把 **`v1.4.286` → `v1.4.294`**（重点聚焦 **`v1.4.292` 里程碑版本** 与 **`v1.4.293`–`v1.4.294` 稳定性打磨**）浓缩成可直接上手的升级雷达：
+版本更新日志往往堆满细节术语，看不出“到底对我今天干活有什么用”。本页把 **`v1.4.286` → `v1.4.299`**（重点聚焦最新 **`v1.4.295`–`v1.4.299`** 波次与 **`v1.4.292`–`v1.4.294`** 基础能力）浓缩成可直接上手的升级雷达：
 
 - 用 **「新能力 → 解决什么旧痛点 → 1 分钟开启/迁移动作」** 快速判断哪些更新值得立刻启用；
-- 每条高价值能力都直接链接到已同步至 `v1.4.294` 的详细操作章节与交互工具；
-- 避开更新后的常见兼容性坑（如 WSL 1 不受支持、`agy` 与 `gemini` 区分、Beta 功能开关位置）。
+- 每条高价值能力都直接链接到已同步至 `v1.4.299` 的详细操作章节与交互工具（含全新第 16 篇 **[插件生态与浏览器迁移](/zh/docs/advanced/plugins-and-browser)**）；
+- 避开更新后的常见兼容性坑（如 Google Cookie 不随导入迁移、WSL 1 不可用、`Cleaned` UA 触发 Cloudflare 循环等）。
 
 ---
 
 ## 📋 前置条件
 
-- 桌面端已更新至 **`v1.4.294`**（可在 `Settings → General → Updates` 设置为 `Off` / `Check` / `Install`，并在 `v1.4.287+` 独立控制 Agent CLI 更新策略；参见 [安装、代理与模型接入](/zh/docs/getting-started/install-and-agents)）。
+- 桌面端已更新至 **Orca 1.4.299**（`v1.4.299`，可在 `Settings → General → Updates` 设置为 `Off` / `Check` / `Install`，并在 `v1.4.287+` 独立控制 Agent CLI 更新策略；参见 [安装、代理与模型接入](/zh/docs/getting-started/install-and-agents)）。
 - 如果使用 **Orca Mobile** 或 **`orca serve`**，建议把客户端与服务端同步升级到同代版本，避免协议版本不匹配提示。
 
 ---
 
 ## 🛠️ 分步实操
 
-### 第一波（`v1.4.292 – v1.4.294`）：多仓协同、Chat 分叉回滚与删树提速
+### 最新一波（`v1.4.295 – v1.4.299`）：账号表盘与一键重置、浏览器搬家、WSL 迁移与 Antigravity 隔离
 
 | 维度 | 详细说明 |
 | :--- | :--- |
-| **1. Multi-Repo 多仓项目与 Task Folders（`v1.4.292`）** | **新能力**：直接打开包含 `api/`、`web/`、`infra/` 的非 Git 父目录，一次性拉起对齐分支的 Task Folder、软链根目录 `AGENTS.md`/`docker-compose.yml`、统一 Source Control（`All repos` 过滤）、**`2/3 PRs` 汇总徽标** 与项目级 MCP 覆盖（`Inherited` / `Off here` / `Project override`）。<br/>**解决什么旧痛点**：过去全栈功能横跨前后端仓库时，必须在 3 个独立窗口来回切分支、各自对齐 PR 状态。<br/>**1 分钟开启/迁移动作**：在 Orca 中直接 `Open Folder` 选择多仓父目录；详见 [orca.yaml 与多仓联动](/zh/docs/core/orca-yaml-and-multirepo)。 |
-| **2. Chat 图片钉选框注 & Fork / Rewind 回滚（`v1.4.292`）** | **新能力**：在原生 Chat 里对截图**点选插针或画框批注（Image Pin & Box）**；随时 **Fork** 对话分支试探不同方案，或 **Rewind** 同时把**聊天记录 + 工作区文件改动**一并回退到指定回合。<br/>**解决什么旧痛点**：以前 Agent 改歪了方向只能手动 `git reset` 再重开对话、重新喂上下文；截图反馈也只能干瘪描述“右上角第二个按钮”。<br/>**1 分钟开启/迁移动作**：直接在原生 Chat 对话框尝试图片批注与回合菜单里的 Fork / Rewind；先看交互演示：[Design Mode、Chat、CLI 与 Bots](/zh/docs/advanced/design-cli-and-bots)。 |
-| **3. 秒级删树体验 & Android 输入修复（`v1.4.293 – v1.4.294`）** | **新能力**：删除 Worktree 时立即从界面隐藏已移除工作区而不阻塞前台操作（`v1.4.293`）；修复 Android `dev.orca.app` 键盘打字与退格删除异常（`v1.4.293`），并完成 `v1.4.294` 综合稳定性修复。<br/>**解决什么旧痛点**：大型仓库删一个带 `node_modules` 的 Worktree 过去会卡住 UI 几秒到十几秒；Android 手机端输终端命令退格偶尔吞字。<br/>**1 分钟开启/迁移动作**：升级到 `v1.4.294` 与新版 `dev.orca.app` 自动生效；详见 [Worktree 核心与 4 大深坑](/zh/docs/core/worktrees-and-pitfalls)。 |
+| **1. Settings 账号额度表盘 + `Use reset` + 更稳自动切号（`v1.4.295` / `297` / `299`）** | **新能力**：Settings 中已保存的 Claude 与 Codex 账号卡新增实时**用量表盘（usage gauge）**、单行 **Refresh** 与行内重命名（`⋯`）；只要重置额度可用，状态栏与账号卡统一出现 **`Use reset`** 按钮；Auto Account Switching 支持在触限时选择 **Switch vs Wait**，切换前先校验登录态健康、自动跳过并记住已登出账号，且在重置到点后自动续跑对话。<br/>**解决什么旧痛点**：过去切号时常误切到登录已过期的备用号，或得分别去不同面板猜哪个号已重置可用。<br/>**1 分钟开启/迁移动作**：在 `Settings → Accounts` 刷新并检查备用号健康度，触限后点 `Use reset` 或配置 Switch/Wait；详见 [首个并行任务与成本控制](/zh/docs/getting-started/first-parallel-run)。 |
+| **2. 内置浏览器一键搬家（`v1.4.297`）** | **新能力**：支持从 Chrome 及 Chromium 系浏览器导入**扩展程序**；支持从 Chrome、Brave、Edge、Arc、Vivaldi、Firefox、Safari 等导入最多 **1,000 条浏览历史**；Cookie 导入支持大批量一次性落库、非 ASCII 字符及单条汇总提示，并在 **`Settings → Browser → Session & Cookies → Clear Google cookies…`** 提供单独清理卡住 Google 登录态的按钮；Linear / GitHub / Bot 登录支持选择外部或 Orca 内置浏览器。<br/>**解决什么旧痛点**：新装或切项目时重配密码管理器扩展和常用控制台历史耗时，且大批量 Cookie 导入易中途超时。<br/>**1 分钟开启/迁移动作**：进入 `Settings → Browser` 导入扩展/历史/Cookie（Google 登录需在目标 Host 内单独登录）；详见 [插件生态（871+）与浏览器迁移](/zh/docs/advanced/plugins-and-browser)。 |
+| **3. Antigravity 独立 ACP 隔离 + 回复中插话 + Tasks 卡片（`v1.4.295` / `299`）** | **新能力**：每个 Antigravity 对话独占独立的 ACP 服务器（上下文更轻、多开极快、干净分叉，旧对话自动无感迁移）；终端切换 Google 账号自动保存；回复中途发送的消息直达 Agent 队列并被读取，步骤清单像 Claude 与 Codex 一样渲染为 **Tasks 卡片**。<br/>**解决什么旧痛点**：多个 Antigravity 对话共享状态易互相拖慢，回复中途补需求得等本轮彻底结束。<br/>**1 分钟开启/迁移动作**：升级至 `v1.4.299` 自动对新老 Antigravity 会话生效；详见 [Native Chat、Activity 收件箱与 Agents Feed](/zh/docs/advanced/native-chat-and-inbox)。 |
+| **4. Pi 重启续跑 & Claude 原生 `/` 调用 HTTP MCP Skills（`v1.4.296`）** | **新能力**：Pi 对话（无论是空闲中、正在流式回复还是停在扩展交互弹窗）在 Orca 重启或升级后均可自动恢复衔接；在 Claude 原生 Chat 中输入 `/` 即可直接调用由 **HTTP MCP Server** 暴露的 Skills（需 Claude Code **`2.1.248+`**）。<br/>**解决什么旧痛点**：软件更新重启会打断 Pi 长时间扩展会话；Claude 原生 Chat 过去只能调本地静态 slash 命令而调不到 HTTP MCP Skills。<br/>**1 分钟开启/迁移动作**：升级本地 Claude CLI 至 `2.1.248+` 后在 Chat 敲 `/` 试跑；详见 [Native Chat、Activity 收件箱与 Agents Feed](/zh/docs/advanced/native-chat-and-inbox)。 |
+| **5. Windows `\\wsl.localhost` 一键迁入 WSL Host（`v1.4.299`）** | **新能力**：侧栏项目菜单新增 **`Move to <distro> host…`**，自动把原本挂在 `\\wsl.localhost` 的项目迁入原生 WSL Host，并自动修复曾阻碍迁移或切回 Git for Windows 的 worktree 链接；WSL 下的 Task Folders 补全完整 Source Control 视图（`v1.4.297`）；首次初始化 WSL 宿主会在后台静默下载约 **55 MB** 固定版本 Node 归档。<br/>**解决什么旧痛点**：老项目路径留在 `\\wsl.localhost` 时一搬家就断 worktree 指针，且 WSL 多仓缺少统一 Git 变更视图。<br/>**1 分钟开启/迁移动作**：在 Windows 侧栏项目右键/`⋯` 菜单选 `Move to <distro> host…`；详见 [安装、代理与模型接入](/zh/docs/getting-started/install-and-agents) 与 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile)。 |
+| **6. Rust 终端宿主转正 & 浮动工作区 / 触控板 / 文件搜索（`v1.4.296` / `299`）** | **新能力**：原生 Rust 终端宿主默认启用（启动异常时自动回退保障可用）；浮动工作区（Floating workspace）现已支持完整标签栏与分屏窗格；macOS 支持双指/三指触控板左右滑动前进/后退；右侧面板 **Files** 标签页任意位置按 **`Cmd+F` / `Ctrl+F`**（或点击放大镜图标 / 直接打字）立即跳转文件树搜索；侧栏悬停才显露标题栏按钮；新 Agent 选择器更利落（`Enter` 选首条匹配，`Cmd+Enter` 直接建树且不把 Terminal 强切回 Chat）。<br/>**解决什么旧痛点**：以前浮动窗口不能分屏、文件树搜索入口占地方，且敲 `Cmd+Enter` 建树常误切会话形态。<br/>**1 分钟开启/迁移动作**：在 Files 面板试按 `Cmd/Ctrl+F`，在 macOS 试滑触控板；详见 [分屏布局、圆角胶囊 Tabs 与多工作区导航](/zh/docs/core/navigation-and-splits)。 |
+| **7. `Project Settings` 总览 & `orca.yaml` 脚本 `Approve / Revoke`（`v1.4.296` / `299`）** | **新能力**：`Project Settings` 总览一屏列出所有项目（图标、路径、仓库/文件夹数量），并直接显示各项目 `orca.yaml` 脚本是否已授权及 **`Approve` / `Revoke`** 按钮（删除警告弹窗还带 **`Review & approve`** 快捷入口）；Workspace Cleanup 自动排除含开放 PR 的工作区、仅在分支合入 base 后才删分支，并在 Activity 汇报释放的磁盘空间。<br/>**解决什么旧痛点**：以前不知道哪个仓库偷偷放了未授权脚本，清理工作区也担心误删未合并分支或看不出省了多少硬盘。<br/>**1 分钟开启/迁移动作**：打开 `Project Settings` 一次核对各项目脚本授权；详见 [orca.yaml 与多仓联动](/zh/docs/core/orca-yaml-and-multirepo) 与 [Worktree 核心与 4 大深坑](/zh/docs/core/worktrees-and-pitfalls)。 |
+| **8. Bots 绑定项目 + Slack 富卡片 + 7 天 Wait & 企业 IP 白名单（`v1.4.295`–`299`）** | **新能力**：创建 Bot 时可直接关联项目（支持 Bot 作用域 MCP）；Bot 可向可达的 Slack 频道/私信/线程发送**图表与表格富卡片**；关闭或替换 Bot 对话时，仍在跑的工作自动交还 Home Chat；已完成的空闲侧边任务对话离开屏幕后自动关闭（保留历史）；仅带备注的 Waiting 项 **3 天** 后回访检查，默认 Wait 唤醒窗口从 30 天缩短为 **7 天**；侧栏可直接打开 Home Chat；Bot 工单图片/文件预览置顶卡片；官方公开 GitHub Enterprise IP 白名单（**`35.255.205.119`**、**`136.115.103.177`**）；新增 CLI **`orca linear view list|show|issues|projects`**。<br/>**解决什么旧痛点**：企业 GitHub 拦截未知中继 IP、Bot 侧边对话越积越多，且 30 天等待太久容易遗忘。<br/>**1 分钟开启/迁移动作**：建 Bot 时绑定目标项目并配置企业 IP 白名单；详见 [Orca Bots：从 Slack 工单到 Worktree 交付](/zh/docs/advanced/bots) 与 [Design Mode、CLI 与 Bots](/zh/docs/advanced/design-cli-and-bots)。 |
+| **9. 远程完整 Agent 选择器 + 后台附件上传 + 手机端交互（`v1.4.296`–`299`）** | **新能力**：兼容的远程服务器与 SSH 主机现支持完整 Agent 选择器（模型、Effort、参数、Chat/Terminal）；手机端向配对主机上传附件改为后台排队发送（缩略图带进度环、按序入队、失败可 **Retry**）；手机输入栏支持下一条消息建议（**右滑直接采纳**）、本人消息支持 **`Edit & resend`**，并支持在 Bot 群聊中直接开/关话题线程。<br/>**解决什么旧痛点**：过去远程/SSH 启动参数受限，手机传大图卡在发送前且只能复制重发。<br/>**1 分钟开启/迁移动作**：更新桌面/服务端与 Orca Mobile，在远程建树试用完整选择器；详见 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile)。 |
 
 ---
 
-### 第二波（`v1.4.292` 跨平台与额度）：Windows WSL 2.0 转正与自动切号
+### 第二波（`v1.4.292 – v1.4.294`）：多仓协同、Chat 分叉回滚与删树提速
 
 | 维度 | 详细说明 |
 | :--- | :--- |
-| **4. Windows WSL 2.0 Hosts 正式转正（GA，`v1.4.292` 默认开启）** | **新能力**：`Settings → Remote Orca servers → WSL distros as hosts` 默认开启，把本机 WSL 2 发行版直接作为原生 Linux 宿主（含完整远程/移动端可见性）。另在 `v1.4.283` 已补充 **Windows on Arm** 安装包。<br/>**解决什么旧痛点**：Windows 直接挂载 `/mnt/c/` 跑 Git 与大型前端构建 I/O 慢、且手配 SSH Daemon 麻烦。<br/>**1 分钟开启/迁移动作**：升级后确认发行版为 WSL 2（`wsl -l -v`，WSL 1 仅列出但不可用）；详见 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile)。 |
-| **5. Auto Account Switching（Beta）与余额/积分可视化（`v1.4.290 – v1.4.292`）** | **新能力**：额度触顶时支持 **Auto Account Switching (Beta)** 自动切号续跑（`v1.4.292`）、自定义账号别名与排序（`v1.4.290`），状态栏新增 **DeepSeek 预付余额**、**Copilot AI 积分** 与 Antigravity 默认用量监控。<br/>**解决什么旧痛点**：多路并发时一个号撞上限必须人工停下来去状态栏翻找备用号，或者盲跑不知预付余额还剩多少。<br/>**1 分钟开启/迁移动作**：添加备用账号并自定义命名排序，按需开启 Auto Account Switching；参见 [首个并行任务与成本控制](/zh/docs/getting-started/first-parallel-run)。 |
+| **10. Multi-Repo 多仓项目与 Task Folders（`v1.4.292`）** | **新能力**：直接打开包含 `api/`、`web/`、`infra/` 的非 Git 父目录，一次性拉起对齐分支的 Task Folder、软链根目录 `AGENTS.md`/`docker-compose.yml`、统一 Source Control（`All repos` 过滤）、**`2/3 PRs` 汇总徽标** 与项目级 MCP 覆盖（`Inherited` / `Off here` / `Project override`）。<br/>**解决什么旧痛点**：过去全栈功能横跨前后端仓库时，必须在 3 个独立窗口来回切分支、各自对齐 PR 状态。<br/>**1 分钟开启/迁移动作**：在 Orca 中直接 `Open Folder` 选择多仓父目录；详见 [orca.yaml 与多仓联动](/zh/docs/core/orca-yaml-and-multirepo)。 |
+| **11. Chat 图片钉选框注 & Fork / Rewind 回滚（`v1.4.292`）** | **新能力**：在原生 Chat 里对截图**点选插针或画框批注（Image Pin & Box）**；随时 **Fork** 对话分支试探不同方案，或 **Rewind** 同时把**聊天记录 + 工作区文件改动**一并回退到指定回合。<br/>**解决什么旧痛点**：以前 Agent 改歪了方向只能手动 `git reset` 再重开对话、重新喂上下文；截图反馈也只能干瘪描述“右上角第二个按钮”。<br/>**1 分钟开启/迁移动作**：直接在原生 Chat 对话框尝试图片批注与回合菜单里的 Fork / Rewind；先看交互演示：[Design Mode、Chat、CLI 与 Bots](/zh/docs/advanced/design-cli-and-bots)。 |
+| **12. 秒级删树体验 & Android 输入修复（`v1.4.293 – v1.4.294`）** | **新能力**：删除 Worktree 时立即从界面隐藏已移除工作区而不阻塞前台操作（`v1.4.293`）；修复 Android `dev.orca.app` 键盘打字与退格删除异常（`v1.4.293`），并完成 `v1.4.294` 综合稳定性修复。<br/>**解决什么旧痛点**：大型仓库删一个带 `node_modules` 的 Worktree 过去会卡住 UI 几秒到十几秒；Android 手机端输终端命令退格偶尔吞字。<br/>**1 分钟开启/迁移动作**：升级到新版桌面端与 `dev.orca.app` 自动生效；详见 [Worktree 核心与 4 大深坑](/zh/docs/core/worktrees-and-pitfalls)。 |
 
 ---
 
-### 第三波（`v1.4.288 – v1.4.292` 模型矩阵与原生 Chat）：20+ Agent 与国产模型生态
+### 第三波（`v1.4.292` 跨平台与额度）：Windows WSL 2.0 转正与自动切号
 
 | 维度 | 详细说明 |
 | :--- | :--- |
-| **6. DeepSeek Harness / MiniMax M4 / Qoder CLI CN / 企业级 Gemini / `agy` / Copilot CLI** | **新能力**：支持超过 **20+ Agent**——新增 **DeepSeek Harness** 原生对话、**MiniMax M4**（`MiniMax Code`）、**Qoder CLI CN**（`v1.4.292`）、**Qwen Code**、**Kimi Code**、**GLM-5.2**、**Enterprise Gemini CLI**（Code Assist Standard/Enterprise、Vertex AI、付费 API Key）、独立 **Antigravity CLI (`agy`)**，以及 **GitHub Copilot CLI** 的 `Build / Plan` 模式与 `Approve for me`（需 Copilot CLI `>= 1.0.119`）。<br/>**解决什么旧痛点**：国内网络与团队合规环境下选型受限，或把 Google `gemini` CLI 与 Antigravity `agy` 混淆导致启动报错。<br/>**1 分钟开启/迁移动作**：在 `SetupWizard` 选择网络与模型栈获取安装命令（`agy` 需独立安装，厂商配置以各自官方文档为准）；详见 [安装、代理与模型接入](/zh/docs/getting-started/install-and-agents)。 |
-| **7. 建树未完先打字、Effort 滑块、Live `Steer` 与 `/mcp` 预检（`v1.4.291`）** | **新能力**：新建 Worktree 后台还在 `git worktree add` 与跑 setup 时即可**提前输入首条 Prompt**（`v1.4.291`）；Chat 新增 **Effort 推理强度滑块**、**Build vs Plan 切换**、**`Approve for me`**、生成中实时纠偏 **`Steer`**、**Queued messages 批量发送**、**Reply to message 定点引用**，以及首轮发消息前先敲 **`/mcp`** 核对可用工具。<br/>**解决什么旧痛点**：过去每次新建 Worktree 要干等几秒才能打字；Agent 跑偏了只能强行中断重启，无法中途轻推或提前确认 MCP 是否挂载。<br/>**1 分钟开启/迁移动作**：新建工作区时直接开打 Prompt，在 Chat 工具栏调节 Effort 与模式；参见 [Design Mode、Chat、CLI 与 Bots](/zh/docs/advanced/design-cli-and-bots)。 |
+| **13. Windows WSL 2.0 Hosts 正式转正（GA，`v1.4.292` 默认开启）** | **新能力**：`Settings → Remote Orca servers → WSL distros as hosts` 默认开启，把本机 WSL 2 发行版直接作为原生 Linux 宿主（含完整远程/移动端可见性）。另在 `v1.4.283` 已补充 **Windows on Arm** 安装包。<br/>**解决什么旧痛点**：Windows 直接挂载 `/mnt/c/` 跑 Git 与大型前端构建 I/O 慢、且手配 SSH Daemon 麻烦。<br/>**1 分钟开启/迁移动作**：升级后确认发行版为 WSL 2（`wsl -l -v`，WSL 1 仅列出但不可用）；详见 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile)。 |
+| **14. Auto Account Switching 与余额/积分可视化（`v1.4.290 – v1.4.292`）** | **新能力**：额度触顶时支持 **Auto Account Switching** 自动切号续跑（`v1.4.292`）、自定义账号别名与排序（`v1.4.290`），状态栏新增 **DeepSeek 预付余额**、**Copilot AI 积分** 与 Antigravity 默认用量监控。<br/>**解决什么旧痛点**：多路并发时一个号撞上限必须人工停下来去状态栏翻找备用号，或者盲跑不知预付余额还剩多少。<br/>**1 分钟开启/迁移动作**：添加备用账号并自定义命名排序，按需开启 Auto Account Switching；参见 [首个并行任务与成本控制](/zh/docs/getting-started/first-parallel-run)。 |
 
 ---
 
-### 第四波（`v1.4.286 – v1.4.292` 界面、收件箱、Bots 与移动端）
+### 第四波（`v1.4.288 – v1.4.292` 模型矩阵与原生 Chat）：20+ Agent 与国产模型生态
 
 | 维度 | 详细说明 |
 | :--- | :--- |
-| **8. 圆角药丸标签、Dock 式自动隐藏 App Rail 与极简卡片（`v1.4.288 – v1.4.292`）** | **新能力**：全新 **Rounded pill tabs** 圆角标签配合更醒目的当前分屏焦点高亮（`v1.4.292`）；支持像 macOS Dock 一样右键切换 **自动隐藏 App Rail**（`v1.4.292`）；Worktree 卡片可选 **Minimal 极简** 或 **PR 导向** 样式（`v1.4.288`）。<br/>**解决什么旧痛点**：小屏笔记本同时开 4 路分屏时，很难一眼分辨焦点落在哪个窗格，左侧图标栏也占宽度。<br/>**1 分钟开启/迁移动作**：在左侧 App Rail 空白处右键开启自动隐藏，并在外观设置选择卡片风格；参见 [分屏布局、快捷键与多工作区高效导航](/zh/docs/core/navigation-and-splits)。 |
-| **9. Agents 侧边栏过滤、实验性 Activity Inbox 与 Bot 任务转交（`v1.4.288 – v1.4.292`）** | **新能力**：`Agents` 侧栏支持 `Cmd/Ctrl + F` 过滤与 `Cmd/Ctrl + Click` 多选批处理；开启 **`Settings → Experimental → Activity Center`** 获得统一活动收件箱；Bot 支持 **任务交接/重新指派（Handoff/Reassign，`v1.4.291`）** 及 **已完成 Bot Worktree 自动清理（`v1.4.288`）**。<br/>**解决什么旧痛点**：十几个并行会话 + 定时 Bot 跑完后，审批提醒分散在各个项目，且长期残留大量一次性 Bot Worktree。<br/>**1 分钟开启/迁移动作**：前往 `Settings → Experimental → Activity Center` 打开收件箱开关；详见 [Design Mode、Chat、CLI 与 Bots](/zh/docs/advanced/design-cli-and-bots)。 |
-| **10. Mobile 文件编辑/上传/建仓、行内 Diff 批注与 HTML/MD 直开** | **新能力**：手机端现已支持**搜索/编辑/上传/分享文件**、**在配对主机上远程 clone 或新建项目**、**Diff 行内批注（`v1.4.281`）**、在 **`Edit computer`** 远程触发宿主更新、**浏览器登录回退**、**会话标签侧栏**与**断线自动重拨（Auto-redial）**；桌面端支持从 Chat 和 Diff **直接预览打开 HTML / Markdown（`v1.4.287`）**，并用 `Secrets & environment` 替代明文 `.env`。<br/>**解决什么旧痛点**：出门在外只能在手机上看不能改文件或批注 Diff，遇到网络抖动要手动重连。<br/>**1 分钟开启/迁移动作**：升级 Orca Mobile 至新版，体验详情见 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile) 与 [代码审查与交付闭环](/zh/docs/core/diff-and-review)。 |
+| **15. DeepSeek Harness / MiniMax M4 / Qoder CLI CN / 企业级 Gemini / `agy` / Copilot CLI** | **新能力**：支持超过 **20+ Agent**——新增 **DeepSeek Harness** 原生对话、**MiniMax M4**（`MiniMax Code`）、**Qoder CLI CN**（`v1.4.292`）、**Qwen Code**、**Kimi Code**、**GLM-5.2**、**Enterprise Gemini CLI**（Code Assist Standard/Enterprise、Vertex AI、付费 API Key）、独立 **Antigravity CLI (`agy`)**，以及 **GitHub Copilot CLI** 的 `Build / Plan` 模式与 `Approve for me`（需 Copilot CLI `>= 1.0.119`）。<br/>**解决什么旧痛点**：国内网络与团队合规环境下选型受限，或把 Google `gemini` CLI 与 Antigravity `agy` 混淆导致启动报错。<br/>**1 分钟开启/迁移动作**：在 `SetupWizard` 选择网络与模型栈获取安装命令（`agy` 需独立安装，厂商配置以各自官方文档为准）；详见 [安装、代理与模型接入](/zh/docs/getting-started/install-and-agents)。 |
+| **16. 建树未完先打字、Effort 滑块、Live `Steer` 与 `/mcp` 预检（`v1.4.291`）** | **新能力**：新建 Worktree 后台还在 `git worktree add` 与跑 setup 时即可**提前输入首条 Prompt**（`v1.4.291`）；Chat 新增 **Effort 推理强度滑块**、**Build vs Plan 切换**、**`Approve for me`**、生成中实时纠偏 **`Steer`**、**Queued messages 批量发送**、**Reply to message 定点引用**，以及首轮发消息前先敲 **`/mcp`** 核对可用工具。<br/>**解决什么旧痛点**：过去每次新建 Worktree 要干等几秒才能打字；Agent 跑偏了只能强行中断重启，无法中途轻推或提前确认 MCP 是否挂载。<br/>**1 分钟开启/迁移动作**：新建工作区时直接开打 Prompt，在 Chat 工具栏调节 Effort 与模式；参见 [Design Mode、Chat、CLI 与 Bots](/zh/docs/advanced/design-cli-and-bots)。 |
+
+---
+
+### 第五波（`v1.4.286 – v1.4.292` 界面、收件箱、Bots 与移动端）
+
+| 维度 | 详细说明 |
+| :--- | :--- |
+| **17. 圆角药丸标签、Dock 式自动隐藏 App Rail 与极简卡片（`v1.4.288 – v1.4.292`）** | **新能力**：全新 **Rounded pill tabs** 圆角标签配合更醒目的当前分屏焦点高亮（`v1.4.292`）；支持像 macOS Dock 一样右键切换 **自动隐藏 App Rail**（`v1.4.292`）；Worktree 卡片可选 **Minimal 极简** 或 **PR 导向** 样式（`v1.4.288`）。<br/>**解决什么旧痛点**：小屏笔记本同时开 4 路分屏时，很难一眼分辨焦点落在哪个窗格，左侧图标栏也占宽度。<br/>**1 分钟开启/迁移动作**：在左侧 App Rail 空白处右键开启自动隐藏，并在外观设置选择卡片风格；参见 [分屏布局、快捷键与多工作区高效导航](/zh/docs/core/navigation-and-splits)。 |
+| **18. Agents 侧边栏过滤、实验性 Activity Inbox 与 Bot 任务转交（`v1.4.288 – v1.4.292`）** | **新能力**：`Agents` 侧栏支持 `Cmd/Ctrl + F` 过滤与 `Cmd/Ctrl + Click` 多选批处理；开启 **`Settings → Experimental → Activity Center`** 获得统一活动收件箱；Bot 支持 **任务交接/重新指派（Handoff/Reassign，`v1.4.291`）** 及 **已完成 Bot Worktree 自动清理（`v1.4.288`）**。<br/>**解决什么旧痛点**：十几个并行会话 + 定时 Bot 跑完后，审批提醒分散在各个项目，且长期残留大量一次性 Bot Worktree。<br/>**1 分钟开启/迁移动作**：前往 `Settings → Experimental → Activity Center` 打开收件箱开关；详见 [Design Mode、Chat、CLI 与 Bots](/zh/docs/advanced/design-cli-and-bots)。 |
+| **19. Mobile 文件编辑/上传/建仓、行内 Diff 批注与 HTML/MD 直开** | **新能力**：手机端现已支持**搜索/编辑/上传/分享文件**、**在配对主机上远程 clone 或新建项目**、**Diff 行内批注（`v1.4.281`）**、在 **`Edit computer`** 远程触发宿主更新、**浏览器登录回退**、**会话标签侧栏**与**断线自动重拨（Auto-redial）**；桌面端支持从 Chat 和 Diff **直接预览打开 HTML / Markdown（`v1.4.287`）**，并用 `Secrets & environment` 替代明文 `.env`。<br/>**解决什么旧痛点**：出门在外只能在手机上看不能改文件或批注 Diff，遇到网络抖动要手动重连。<br/>**1 分钟开启/迁移动作**：升级 Orca Mobile 至新版，体验详情见 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile) 与 [代码审查与交付闭环](/zh/docs/core/diff-and-review)。 |
 
 ---
 
 ## ⚠️ 常见错误与避坑
 
-<Callout type="warn" title="1. 看到 WSL 列表里有发行版，却无法作为宿主运行">
-**原因**：**WSL 1** 发行版只会在列表里展示，**不支持**作为 Orca Host 运行；必须升级到 **WSL 2**（在 Windows 终端执行 `wsl --set-version <distro> 2`）并将仓库放在 Linux 文件系统内。
+<Callout type="warn" title="1. 看到 WSL 列表里有发行版，却无法作为宿主运行（或旧 \\wsl.localhost 迁移报错）">
+**原因**：**WSL 1** 发行版只会在列表里展示，**不支持**作为 Orca Host 运行；必须升级到 **WSL 2**（在 Windows 终端执行 `wsl --set-version <distro> 2`）。  
+**迁移**：旧版放在 `\\wsl.localhost` 的项目直接用 `v1.4.299` 侧栏项目菜单 **`Move to <distro> host…`** 一键迁入，Orca 会自动修复阻塞迁移的 worktree 链接。
 </Callout>
 
-<Callout type="warn" title="2. 把 Google gemini CLI 当成 Antigravity agy CLI">
-**原因**：这是两个完全不同的命令行工具。如果只装了 `gemini` 却启用 Antigravity Agent，会提示找不到 `agy` 可执行文件。按 `install-and-agents` 指南安装独立 `agy` CLI 并确认其在 `PATH` 中。
+<Callout type="warn" title="2. 导入 Chrome Cookie 后 Google 依然未登录">
+**原因**：浏览器导入明确排除 Google 登录态（`Google logins aren't imported`）。请在目标主机/Profile 的 Orca 浏览器内直接登录 Google；如遇循环报错，点击 **`Settings → Browser → Session & Cookies → Clear Google cookies…`** 只清 Google 不清其他站点。
 </Callout>
 
-<Callout type="info" title="3. 找不到 Activity Center 或 Auto Account Switching">
-**原因**：这两项分别位于实验性或 Beta 阶段（例如 `Settings → Experimental → Activity Center` 与账号切换面板的 Beta 开关）。升级到 `v1.4.294` 后如未默认显示，先到对应设置页开启即可。
+<Callout type="info" title="3. 找不到 Activity Center 或刚升级的开关位置">
+**原因**：Activity Center 位于 **`Settings → Experimental → Activity Center`**；账号表盘与 `Use reset` 集中在 **`Settings → Accounts`** 与底部状态栏。升级到 `v1.4.299` 后请核对对应设置分组。
 </Callout>
 
 <Callout type="warn" title="4. 只升级了桌面端，忘记同步 orca serve 与手机端">
-**后果**：远程服务端与移动端采用版本化协议通信，跨大波次升级后容易触发协议不兼容提示。建议通过 **`Settings → General → Updates`** 管理桌面与 CLI 更新，并在手机端 **`Edit computer`** 保持远端一致。
+**后果**：远程服务端与移动端采用版本化协议通信，跨波次升级后容易触发协议不兼容提示。建议通过 **`Settings → General → Updates`** 管理桌面与 CLI 更新，并在手机端 **`Edit computer`** 保持远端一致。
+</Callout>
+
+---
+
+<Callout type="info" title="官方即将上线（Coming Soon）">
+以下能力已被官方列入近期路线图预览，升级后续版本时可重点关注：
+
+- **Discord 作为 Bot 连接器**（Discord as a bot connector）
+- **对话内直接切换 Agent**（Switching agents right inside a chat）
+- **一键导入全部浏览器数据**（Importing all your browser data in one step）
+- **删除工作区时自动清理 Codex Desktop 历史**（Codex Desktop history cleanup when workspaces are deleted）
 </Callout>
 
 ---
@@ -91,22 +119,22 @@ level: reference
   docId="whats-new"
   lang="zh"
   items={[
-    "确认桌面端已升级至 v1.4.294，并在 Settings → General → Updates 选好了合适更新策略（Off / Check / Install）",
-    "已了解 v1.4.292 三大核心能力：Multi-Repo Task Folders、Chat 图片批注 + Fork/Rewind，以及 Windows WSL 2.0 GA",
-    "针对常用工作流至少开启 1 项新效率功能（如 Auto Account Switching Beta、Activity Center 或右键自动隐藏 App Rail）",
-    "检查手头是否仍在使用明文 .env.local 复制，规划迁移至 Project Settings → Secrets & environment 零落盘注入"
+    "确认桌面端已升级至 v1.4.299，并在 Settings → General → Updates 选好了合适更新策略（Off / Check / Install）",
+    "在 Settings → Accounts 检查过 Claude / Codex 用量表盘、Use reset 与 Switch vs Wait 自动切号健康度",
+    "体验至少 1 项 v1.4.295–299 新能力（如 Settings → Browser 一键搬家、Antigravity 独立 ACP、Files 面板 Cmd/Ctrl+F 搜索或 Move to host…）",
+    "已收藏全新的第 16 篇插件与浏览器搬家指南（含 PluginFinder）并核对企业 GitHub IP / 项目脚本审批状态"
   ]}
 />
 
 <Cards>
   <Card
-    title="上一篇：实战剧本（Playbooks）"
+    title="上一篇：五大实战剧本（Playbooks）"
     description="把多仓联动与 Fork/Rewind 融入三路竞速与一写一审 SOP。"
     href="/zh/docs/recipes/real-world-playbooks"
   />
   <Card
-    title="下一篇：快捷键速查、排错 FAQ 与隐私遥测"
-    description="检索最新快捷键、排查 orca.yaml / Secrets / WSL 2.0 / agy 问题。"
-    href="/zh/docs/reference/cheatsheet-and-faq"
+    title="新专题：插件生态（871+）与浏览器迁移"
+    description="使用 PluginFinder 检索 23 款精选插件，完成扩展、历史与 Cookie 搬家。"
+    href="/zh/docs/advanced/plugins-and-browser"
   />
 </Cards>

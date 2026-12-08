@@ -2,8 +2,8 @@
 title: 安装 Orca、WSL 2.0、代理与 20+ Agent 接入
 description: 内置交互式安装向导！覆盖 macOS/Windows (x64 & ARM64)/Linux 安装、WSL 2.0 原生宿主、更新策略控制、Yolo vs Manual 权限、代理模板，以及 agy / Copilot / DeepSeek / MiniMax M4 / Qoder / GLM-5.2 / 企业级 Gemini 接入。
 icon: Download
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 12 分钟
 level: beginner
 ---
@@ -55,7 +55,8 @@ level: beginner
         - **Windows on Arm（ARM64，自 `v1.4.283` 起原生提供）**：骁龙 X 等 ARM Windows 设备可直接安装原生 ARM64 构建，告别转译卡顿。
 
         **Windows WSL 2.0 Hosts（自 `v1.4.292` 正式 GA 并默认开启）**：
-        - Orca 现在默认将本地 **WSL 2.0 发行版视为原生 Host**（可在 `Settings → Remote Orca servers → WSL distros as hosts` 查看或开关）。
+        - Orca 现在默认将本地 **WSL 2.0 发行版视为原生 Host**（可在 `Settings → Remote Orca servers → WSL distros as hosts` 查看或开关）；首次初始化 WSL 宿主会在后台下载约 **55 MB** 的固定版本 Node 归档，无需手工折腾环境。
+        - **旧项目一键迁入 WSL Host（`v1.4.299`）**：如果之前已经以 `\\wsl.localhost` 路径打开过项目，在侧栏项目菜单点击 **`Move to <distro> host…`** 即可把项目直接迁入原生 WSL Host，并自动修复曾阻碍迁移或切回 Git for Windows 的 worktree 链接。
         - 把团队仓库放在 WSL 2 的 Linux 文件系统（如 `~/code/...`）而非跨盘挂载的 `/mnt/c/...`，即可直接获得接近原生 Linux 的 Git 状态扫描、文件监听与终端速度。
         - 注意：**仅支持 WSL 2**；旧版 WSL 1 发行版会在列表中仅作展示，需先通过 `wsl --set-version <distro> 2` 升级后才能作为宿主机使用（完整远程与 WSL 细节见 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile)）。
       </Tab>
@@ -75,6 +76,7 @@ level: beginner
 
     - **Orca 桌面端更新模式**：提供 **`Off`（关闭检查）/ `Check`（仅提示有新版）/ `Install`（自动下载安装）** 三档开关，告别强打断更新。
     - **Agent CLI 更新控制**：可独立控制是否在 Orca 内自动更新底层 Agent CLI，避免刚调顺的插件或参数因 CLI 意外升级而改变行为。
+    - **原生 Rust 终端宿主默认启用 & 冷启动加速（`v1.4.295`–`v1.4.296`）**：Orca 现默认启用原生 **Rust 终端宿主**（若遇到极端兼容环境无法启动会自动回退，保障终端不断链），并在 Windows 与 Linux 应用更新后显著缩短冷启动耗时。
   </Step>
 
   <Step>
@@ -123,14 +125,14 @@ level: beginner
   </Step>
 
   <Step>
-    ### 接入主流与新增 Agent（`v1.4.288`–`v1.4.294`）
+    ### 接入主流与新增 Agent（`v1.4.288`–`v1.4.299`）
 
-    Orca 原生支持 **20+ 种编码 Agent**。在原有的 Claude Code、Codex、Cursor CLI、OpenCode 之外，`v1.4.288–294` 新增和强化了以下高频接入路径：
+    Orca 原生支持 **20+ 种编码 Agent**。在原有的 Claude Code、Codex、Cursor CLI、OpenCode 之外，`v1.4.288–299` 新增和强化了以下高频接入路径：
 
     <Tabs items={['Antigravity (agy) & 企业 Gemini', 'GitHub Copilot CLI', 'DeepSeek Harness', '国产模型 (GLM / MiniMax M4 / Qoder / Kimi / Qwen)']}>
       <Tab value="Antigravity (agy) & 企业 Gemini">
         **1. 区分 Antigravity CLI（`agy`）与 Gemini CLI（`gemini`）**  
-        **`agy` 与 `gemini` 是两个完全独立的 CLI 工具**，拥有各自独立的认证体系与用量追踪（Orca 已内置 Antigravity 默认用量追踪）。安装官方 **Antigravity CLI (`agy`)**：
+        **`agy` 与 `gemini` 是两个完全独立的 CLI 工具**，拥有各自独立的认证体系与用量追踪（Orca 已内置 Antigravity 默认用量追踪）。自 **`v1.4.295` / `299`** 起，每个 Antigravity Chat 会话都运行在**独立的 ACP 服务器**上（上下文更轻、多开极快、干净分叉，老对话自动迁移），在终端切换 Google 账号后也会自动保存并在后续启动时直接复用。安装官方 **Antigravity CLI (`agy`)**：
 
         ```bash
         # macOS / Linux

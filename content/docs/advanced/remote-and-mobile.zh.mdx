@@ -2,8 +2,8 @@
 title: WSL 2.0、四大远程模式与 Orca Mobile 移动端
 description: 掌握 v1.4.292 默认转正的 Windows WSL 2.0 Hosts、对比 Local/SSH/orca serve/Cloud VM 算力架构，并用 Orca Mobile（dev.orca.app）在手机端搜改传文件、远程建仓、行内 Diff 批注与远程升级宿主。
 icon: Smartphone
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 12 分钟
 level: advanced
 ---
@@ -15,13 +15,13 @@ level: advanced
 读完本节，你将能够：
 - 在 Windows 上用好 **`v1.4.292` 默认转正（GA）的 WSL 2.0 Hosts**，获得原汁原味的 Linux Git/文件系统与终端速度；
 - 清晰对比 Orca 的 **计算模式（Local / WSL 2.0 / SSH / Remote Orca Server / Cloud VM）**，用 **Tailscale + `orca serve`** 搭起 7×24 常驻算力宿主；
-- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.294` 全套更新）**：在手机上**搜索/编辑/上传/分享文件**、**在配对主机上远程 clone 或新建项目**、写 **Diff 行内批注**、从 **`Edit computer`** 远程升级宿主、利用**浏览器登录回退 / 会话侧栏 / 自动重拨**以及更流畅的 Android 输入修复。
+- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.299` 全套更新）**：在手机上**后台队列上传附件（带进度环与 Retry）、搜改传文件、消息建议右滑采纳与 `Edit & resend`、Bot 群聊线程开关、远程 clone/建仓、行内 Diff 批注**与从 **`Edit computer`** 远程升级宿主。
 
 ---
 
 ## 📋 前置条件
 
-- 一台运行最新版 Orca 桌面端（`v1.4.294`）的电脑；若搭建远程模式，还需一台你自己的 Linux VPS、Mac mini、GPU 服务器或云厂商账号（**Orca 不出售或托管商业 VPS**，所有远程算力均遵循 BYO 自备原则）。
+- 一台运行最新版 Orca 桌面端（`v1.4.299`）的电脑；若搭建远程模式，还需一台你自己的 Linux VPS、Mac mini、GPU 服务器或云厂商账号（**Orca 不出售或托管商业 VPS**，所有远程算力均遵循 BYO 自备原则）。
 - Windows 用户若启用 **WSL 2.0 Hosts**，请确认目标发行版为 **WSL 2**（PowerShell 运行 `wsl -l -v` 核对）。
 - 强烈建议在主机与客户端之间安装 **Tailscale**（或 WireGuard / 受信任内网），切勿直接把 Orca 服务端口暴露到公网。
 - 手机端安装最新版 **Orca Mobile**（iOS App Store；Android Google Play 或官方直装 APK `dev.orca.app`）。
@@ -38,8 +38,9 @@ level: advanced
 
 在 `v1.4.292` 中，**WSL 2.0 宿主正式转正（GA）且默认开启**：
 
-- **开启路径**：打开 **`Settings → Remote Orca servers → WSL distros as hosts`**（默认已勾选开启）。
-- **为什么强烈推荐 Windows 开发者使用**：把仓库放进 WSL 2 的 Linux 原生文件系统（如 `~/repos/...`，而非 `/mnt/c/...`）后，Orca 直接把 WSL 2 发行版当作原生 Linux 主机来跑 `git worktree`、终端与 Agent——**Git 与大仓依赖安装速度接近纯 Linux，无需自己配 SSH Daemon**，并且同样对远程桌面客户端与 Orca Mobile 可见！
+- **开启路径**：打开 **`Settings → Remote Orca servers → WSL distros as hosts`**（默认已勾选开启）。首次初始化 WSL 宿主会在后台下载约 **55 MB** 的固定版本 Node 归档。
+- **一键迁入旧 `\\wsl.localhost` 项目（`v1.4.299`）**：侧栏项目菜单现提供 **`Move to <distro> host…`**，自动把旧 `\\wsl.localhost` 项目迁入原生 WSL Host，并自动修复之前会阻塞迁移或切回 Git for Windows 的 worktree 链接。
+- **为什么强烈推荐 Windows 开发者使用**：把仓库放进 WSL 2 的 Linux 原生文件系统（如 `~/repos/...`，而非 `/mnt/c/...`）后，Orca 直接把 WSL 2 发行版当作原生 Linux 主机来跑 `git worktree`、终端与 Agent——**Git 与大仓依赖安装速度接近纯 Linux，无需自己配 SSH Daemon**，Task Folders 在 WSL 上同样拥有完整 Source Control 视图（`v1.4.297`），且对远程桌面与 Orca Mobile 均可见！
 - **WSL 1 vs WSL 2 硬限制**：列表里**只允许 WSL 2 发行版作为 Host 运行**；旧版 **WSL 1 发行版只会被列出（listed only）而不可用**，需先在 Windows 终端执行 `wsl --set-version <distro> 2` 升级。
 
 在新建 Worktree 时的 **`Run on`** 下拉框中，你可以混用以下运行方式：
@@ -60,7 +61,7 @@ level: advanced
   <Tab value="SSH 目标主机">
     1. 打开 **`Settings → SSH`** 添加或从 `~/.ssh/config` 导入主机（远程主机需预装 `git`）。
     2. 点击测试连接：Orca 会在首次连接时自动在远程主机部署其 **托管服务端（Managed Orca Server）**，不再因为远端缺少 Node 版本或编译工具而无法拉起终端。
-    3. 新建 Worktree 时在 `Run on` 中选择该 SSH 主机即可。
+    3. 新建 Worktree 时在 `Run on` 中选择该 SSH 主机即可——自 **`v1.4.299`** 起，兼容的 SSH 主机与 Remote Orca Server 均支持**完整 Agent 选择器**（可直接选模型、Effort 推理档位、自定义参数以及 Chat/Terminal 模式）。
     4. **注意**：SSH 模式下“运行时大脑”仍在你笔记本里；如果在多台电脑/手机之间无缝接力，请改用 `Remote Orca Server`。
   </Tab>
   <Tab value="Remote Orca Server (orca serve)">
@@ -92,7 +93,7 @@ level: advanced
       </Step>
       <Step>
         #### 在客户端配对接入
-        在笔记本 Orca 打开 `Settings → Remote Orca Servers → Add Server`，粘贴服务端生成的配对 URL（此链接等同密码，用完可随时在 `Shared Server Access` 中单点吊销）。同一台服务器可同时服务你的笔记本、浏览器和手机。
+        在笔记本 Orca 打开 `Settings → Remote Orca Servers → Add Server`，粘贴服务端生成的配对 URL（此链接等同密码，用完可随时在 `Shared Server Access` 中单点吊销）。同一台服务器可同时服务你的笔记本、浏览器和手机，并在兼容远程宿主上提供与本地一致的**完整 Agent 选择器（模型、Effort、参数、Chat/Terminal，`v1.4.299`）**。
       </Step>
     </Steps>
   </Tab>
@@ -134,11 +135,12 @@ level: advanced
 
   </Step>
   <Step>
-    #### 手机端高频救火、Diff 批注与远程更新（`v1.4.281 – v1.4.294`）
+    #### 手机端高频救火、后台上传与交互升级（`v1.4.281 – v1.4.299`）
 
     配对后，你可以在手机端完成从建仓改文件到审 Diff、升级宿主的整套闭环：
     - **跨主机 Agents 动态与会话标签侧栏（Session Tab Sidebar）**：在 `Agents` 列表统一查看桌面、WSL 2.0、Remote Orca Server 与 SSH 主机健康徽标；进入工作区后可用 **会话标签侧栏** 在 Chat UI、Terminal 与文件视图间快速切换。
-    - **文件搜索、在线编辑、上传与分享**：在深层目录树里按文件名搜索、直接编辑并保存文本文件、从手机相册/文件选择器**上传资源到工作区**，或把产物文件**分享**导出。
+    - **后台附件上传（`v1.4.297`）与文件搜改传**：向配对主机发图片/文件时可**立即发送并继续打字**——缩略图带实时**进度环**、多附件按序入队、网络异常可一键 **Retry**；同时支持目录树搜索、直接编辑文本与分享导出。
+    - **手机端 Chat 输入升级（`v1.4.296`）**：输入栏上方支持下一条消息建议（**右滑直接采纳**）、对本人已发消息执行 **`Edit & resend`**（不支持时回退为 `Copy & start new chat`），以及直接在 Bot 群聊中**打开/关闭话题线程**。
     - **在手机端远程 Clone 或新建项目**：出门突发灵感时，不用先开电脑——直接在手机上让已配对的主机执行 **Clone 仓库或创建新项目**，立刻拉起 Worktree 让 Agent 开工。
     - **行内 Diff 批注（Inline Diff Comments，`v1.4.281`）**：不仅能在手机上看变更与暂存提交，还能像桌面端一样在 Diff 具体代码行下**写行内批注**并直接发给 Agent 返修。
     - **从 `Edit computer` 远程更新 Orca 与 Agent CLI**：当远程主机版本落后时，点开手机端的 **`Edit computer`** 即可直接触发远端宿主升级 Orca 或更新 Agent CLI；在 **Accounts** 面板还可随时切换 Codex / Claude 账号并花掉 Codex 重置额度（Reset Credits）。
@@ -192,9 +194,9 @@ level: advanced
 
 <Cards>
   <Card
-    title="上一篇：Design Mode、Structured Chat、CLI 与 Bots"
-    description="打通浏览器点选修图、图片批注与 Fork/Rewind、Activity Inbox 与 Bots 值守。"
-    href="/zh/docs/advanced/design-cli-and-bots"
+    title="上一篇：插件生态（871+）与内置浏览器迁移"
+    description="使用 PluginFinder 检索 23 款精选插件，完成扩展、1,000 条历史与 Cookie 迁移。"
+    href="/zh/docs/advanced/plugins-and-browser"
   />
   <Card
     title="下一篇：五大高胜率实战剧本（Playbooks）"

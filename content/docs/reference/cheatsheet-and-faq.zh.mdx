@@ -2,8 +2,8 @@
 title: 快捷键速查、排错 FAQ 与隐私遥测控制
 description: 交互式检索全平台快捷键与 Orca CLI 命令，快速排查登录鉴权、额度与自动切号、端口冲突、SSH/删树、手机配对、orca.yaml 被拒、Secrets 3.5 秒超时、WSL 2.0 与 Antigravity agy 缺失，并精确关闭遥测。
 icon: LifeBuoy
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 13 分钟
 level: reference
 ---
@@ -14,7 +14,7 @@ level: reference
 
 ### 交互式快捷键与 CLI 速查器
 
-支持按 **macOS / Windows & Linux** 切换修饰键位、按类别筛选并一键复制高频命令（已收录 `Cmd/Ctrl + F`、`/mcp`、`agy`、`aws sts`、`op whoami` 等 `v1.4.294` 条目）：
+支持按 **macOS / Windows & Linux** 切换修饰键位、按类别筛选并一键复制高频命令（已收录 Files 标签页 `Cmd/Ctrl + F`、macOS 触控板滑动、选择器 `Enter` / `Cmd+Enter`、`orca linear view`、`orca mcp list`、`/mcp`、`agy`、`aws sts`、`op whoami` 等 `v1.4.299` 条目）：
 
 <CheatSheetExplorer lang="zh" />
 
@@ -200,7 +200,7 @@ Orca 直接调用你本机的 `claude`、`codex`、`agy`、`gemini`、`git`、`g
   docId="cheatsheet-and-faq"
   lang="zh"
   items={[
-    "用上方 CheatSheetExplorer 检索并验证了你常用操作系统下的快捷键与 /mcp、agy、op whoami 等命令",
+    "用上方 CheatSheetExplorer 检索并验证了你常用操作系统下的快捷键与 Cmd+F（Files）、linear view、mcp list、agy 等命令",
     "掌握 orca.yaml 被静默忽略（重复键 / 256 KiB / 误写 setupRunPolicy）与 Secrets CLI 3.5 秒超时（aws sts / op whoami）的排查步骤",
     "知道 Windows 下需将发行版升级到 WSL 2 且确认 agy 与 gemini CLI 各自独立安装",
     "根据团队安全合规要求，确认已在 Settings → Privacy 或环境变量中按需配置 DO_NOT_TRACK=1 / ORCA_TELEMETRY_DISABLED=1"
@@ -209,12 +209,12 @@ Orca 直接调用你本机的 `claude`、`codex`、`agy`、`gemini`、`git`、`g
 
 <Cards>
   <Card
-    title="上一篇：人话版更新雷达（v1.4.286–294）"
+    title="上一篇：人话版更新雷达（v1.4.286–299）"
     description="一页回顾近期核心版本升级与 1 分钟迁移动作。"
     href="/zh/docs/reference/whats-new"
   />
   <Card
-    title="回到教程首页（总览 12 篇学习路线）"
+    title="回到教程首页（总览 16 篇学习路线）"
     description="查看新手、日常、高阶三条完整学习路线与全篇通关进度。"
     href="/zh/docs"
   />

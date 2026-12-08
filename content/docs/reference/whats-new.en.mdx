@@ -1,88 +1,115 @@
 ---
-title: What's New Radar (v1.4.286 – v1.4.294)
-description: Plain-language digest of Orca v1.4.286 through v1.4.294—highlighting the landmark v1.4.292 release and v1.4.293–294 polish—structured as What's New, What Pain It Solves, and 1-Minute Adoption.
+title: What's New Radar (v1.4.286 – v1.4.299)
+description: Plain-language digest of Orca v1.4.286 through v1.4.299—spotlighting v1.4.295–299 (Settings usage gauges & Use reset, browser migration, Antigravity ACP isolation, WSL one-click move & Rust terminal host)—structured as What's New, Pain Solved, and 1-Minute Adoption.
 icon: Sparkles
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
-readingTime: 9 min
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
+readingTime: 11 min
 level: reference
 ---
 
 ## 🎯 Goal
 
-Release notes can feel like a wall of bullet points when all you want to know is *"what should I actually turn on today?"* This radar breaks down **`v1.4.286` → `v1.4.294`**—centering on the landmark **`v1.4.292`** milestone and **`v1.4.293`–`v1.4.294`** polish—in plain English:
+Release notes can feel like a wall of bullet points when all you want to know is *"what should I actually turn on today?"* This radar breaks down **`v1.4.286` → `v1.4.299`**—highlighting the latest **`v1.4.295`–`v1.4.299`** releases alongside **`v1.4.292`–`v1.4.294`** pillars—in plain English:
 
 - See every wave framed as **What's New → What Pain It Solves → 1-Minute Adoption**;
-- Jump straight from each capability to the updated hands-on guide and interactive tool;
-- Avoid the subtle post-upgrade traps (WSL 1 vs WSL 2, `agy` vs `gemini`, Beta/Experimental toggles).
+- Jump straight from each capability to the updated `v1.4.299` guide and interactive tool (including the new **[Plugin Ecosystem (871+) & Browser Import](/en/docs/advanced/plugins-and-browser)** chapter);
+- Avoid post-upgrade traps (Google logins excluded from cookie imports, WSL 1 vs WSL 2, `Cleaned` UA Cloudflare loops).
 
 ---
 
 ## 📋 Prerequisites
 
-- Orca desktop updated to **`v1.4.294`** (manage app & agent CLI update behavior under `Settings → General → Updates`: `Off / Check / Install`, added in `v1.4.287`; see [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents)).
+- Orca desktop updated to **Orca 1.4.299** (`v1.4.299`; manage app & agent CLI updates under `Settings → General → Updates`: `Off / Check / Install`, added in `v1.4.287`; see [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents)).
 - If you pair **Orca Mobile** or run headless **`orca serve`**, keep desktop, server, and mobile aligned so pairing protocols stay compatible.
 
 ---
 
 ## 🛠️ Step-by-Step
 
-### Wave 1 (`v1.4.292 – v1.4.294`): Multi-Repo Task Folders, Chat Fork/Rewind & Fast Removal
+### Latest Wave (`v1.4.295 – v1.4.299`): Account Gauges & Use Reset, Browser Import, WSL Move & Antigravity Isolation
 
 | Capability | What's New → Pain Solved → 1-Minute Adoption |
 | :--- | :--- |
-| **1. Multi-Repo Projects & Task Folders (`v1.4.292`)** | **What's New**: Open a plain non-Git parent directory (`api/`, `web/`, `infra/` + shared `AGENTS.md` / `docker-compose.yml`) to spawn aligned branch worktrees in one Task Folder, symlink root files automatically, filter Unified Source Control by **`All repos`**, track member PRs via the **`2/3 PRs` rollup badge**, and configure project MCP overrides (`Inherited` / `Off here` / `Project override`).<br/>**Pain Solved**: Full-stack tasks no longer force you to juggle three disconnected Orca windows and guess which repo still lacks a PR.<br/>**1-Min Adoption**: Open your parent multi-repo folder directly in Orca and follow [orca.yaml, Secrets & Multi-Repo](/en/docs/core/orca-yaml-and-multirepo). |
-| **2. Chat Image Annotate & Fork / Rewind (`v1.4.292`)** | **What's New**: Drop numbered pins or draw boxes directly on screenshots inside Structured Chat; **Fork** a turn into a parallel branch to test an idea, or **Rewind** both conversation history and workspace files back to a clean turn.<br/>**Pain Solved**: No more manually `git reset`-ing broken agent experiments or writing awkward text descriptions for UI glitches in screenshots.<br/>**1-Min Adoption**: Try the interactive sandbox in [Design Mode, Chat, CLI & Bots](/en/docs/advanced/design-cli-and-bots). |
-| **3. Instant Worktree Hiding & Android Typing Fixes (`v1.4.293 – v1.4.294`)** | **What's New**: Removing a worktree immediately hides it from the UI instead of blocking while Git cleans up disk (`v1.4.293`); Android `dev.orca.app` fixes keyboard typing and backspace/delete handling (`v1.4.293`), followed by `v1.4.294` stability polish.<br/>**Pain Solved**: Deleting heavy `node_modules` worktrees no longer stalls your sidebar, and mobile terminal editing stays responsive.<br/>**1-Min Adoption**: Update desktop + Android app; see [Worktrees & Pitfalls](/en/docs/core/worktrees-and-pitfalls). |
+| **1. Settings Account Usage Gauges + `Use reset` + Smarter Auto-Switch (`v1.4.295` / `297` / `299`)** | **What's New**: Saved Claude and Codex cards in Settings display a live **usage gauge**, per-row **Refresh**, and inline rename (`⋯`); a unified **`Use reset`** action appears across the status bar and account cards whenever a reset can refill your bucket; Auto Account Switching lets you choose **Switch vs Wait** on limit, verifies login health before switching, skips & remembers signed-out accounts, and auto-continues chats after a reset.<br/>**Pain Solved**: No more auto-switching into signed-out backup accounts or hunting across menus to spend a freshly refilled reset window.<br/>**1-Min Adoption**: Check your saved accounts under `Settings → Accounts`, click `Use reset` when available, and pick Switch vs Wait; see [First Parallel Session & Cost Control](/en/docs/getting-started/first-parallel-run). |
+| **2. Built-in Browser One-Click Migration (`v1.4.297`)** | **What's New**: Import extensions from Chrome and Chromium browsers; import up to **1,000 browsing history entries** from Chrome, Brave, Edge, Arc, Vivaldi, Firefox, Safari, and more; reliable cookie imports (large batches in one go, non-ASCII values, single toast) plus **`Settings → Browser → Session & Cookies → Clear Google cookies…`** for wedged Google sessions; pick external browser vs Orca browser for Linear, GitHub, and bot sign-in.<br/>**Pain Solved**: Moving password-manager extensions, history autocomplete, and large cookie jars into Orca's per-worktree Chromium no longer times out or forces manual re-entry.<br/>**1-Min Adoption**: Open `Settings → Browser` to import extensions, history, and cookies (remember Google logins stay excluded and must be signed in per host); see [Plugin Ecosystem (871+) & Browser Import](/en/docs/advanced/plugins-and-browser). |
+| **3. Antigravity Isolated ACP + Mid-Reply Messaging + Tasks Card (`v1.4.295` / `299`)** | **What's New**: Every Antigravity chat runs isolated on its own ACP server (lighter context, fast multi-open, clean forks, auto-migrated from older chats); terminal Google account switches auto-save; mid-reply messages go straight through where the agent reads them, and step lists render as a **Tasks card** like Claude and Codex.<br/>**Pain Solved**: Multiple open Antigravity threads stop bloating shared state, and follow-up clarifications don't wait for a long turn to end.<br/>**1-Min Adoption**: Update to `v1.4.299` for automatic migration and mid-turn messaging; see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox). |
+| **4. Pi Restart Recovery & Claude Native `/` HTTP MCP Skills (`v1.4.296`)** | **What's New**: Pi chats (idle, in-progress replies, and open extension dialogs) survive Orca restarts and updates; type `/` inside native Claude chat to invoke Skills exposed by **HTTP MCP servers** (requires Claude Code **`2.1.248+`**).<br/>**Pain Solved**: App updates no longer break active Pi workflows, and Claude chat surfaces remote HTTP MCP skills natively.<br/>**1-Min Adoption**: Update Claude Code to `2.1.248+` and type `/` inside Claude chat; see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox). |
+| **5. Windows `\\wsl.localhost` One-Click Move to WSL Host (`v1.4.299`)** | **What's New**: Sidebar project menu offers **`Move to <distro> host…`**, repairing worktree links that previously blocked moving `\\wsl.localhost` projects or switching to Git for Windows; Task Folders on WSL gain the full Source Control view (`v1.4.297`); first WSL setup downloads a pinned ~**55 MB** Node archive in the background.<br/>**Pain Solved**: Legacy `\\wsl.localhost` projects move onto native WSL hosts cleanly without manual `.git` pointer surgery.<br/>**1-Min Adoption**: Open the sidebar project menu in Windows and click `Move to <distro> host…`; see [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents) and [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile). |
+| **6. Rust Terminal Host Default & Floating Split Panes / Trackpad / File Search (`v1.4.296` / `299`)** | **What's New**: Native Rust terminal host enabled by default with automatic fallback; floating workspaces gain full tab rows and split panes; macOS 2-/3-finger trackpad swipes navigate back/forward; **`Cmd+F` / `Ctrl+F`** anywhere in the right panel's Files tab jumps to file explorer search (search box tucked behind icon or type-to-search); hover-to-reveal sidebar header controls; tidier new-agent picker (`Enter` selects top search match, `Cmd+Enter` creates immediately without flipping Terminal to Chat).<br/>**Pain Solved**: Floating windows support full split workflows, file tree search stops burning vertical space, and `Cmd+Enter` preserves Terminal mode.<br/>**1-Min Adoption**: Press `Cmd/Ctrl+F` inside the Files tab or swipe with 2/3 fingers on macOS; see [Splits, Pill Tabs & Multi-Worktree Navigation](/en/docs/core/navigation-and-splits). |
+| **7. `Project Settings` Overview & `orca.yaml` `Approve / Revoke` (`v1.4.296` / `299`)** | **What's New**: Project Settings overview lists every project (icons, paths, repo/folder counts) and displays whether each project's `orca.yaml` scripts are approved with **`Approve` / `Revoke`** buttons (plus **`Review & approve`** in the delete warning toast); Workspace Cleanup excludes open PRs, deletes branches only once merged into base, and reports reclaimed disk space in Activity.<br/>**Pain Solved**: Clear visibility into which repos have script execution permission, and zero risk of automatic cleanup touching active PR branches.<br/>**1-Min Adoption**: Review approvals in `Project Settings`; see [orca.yaml, Secrets & Multi-Repo](/en/docs/core/orca-yaml-and-multirepo) and [Worktrees & Pitfalls](/en/docs/core/worktrees-and-pitfalls). |
+| **8. Bots Linked to Projects + Slack Rich Cards + 7-Day Wait & Enterprise IP Allowlist (`v1.4.295`–`299`)** | **What's New**: Link a project when creating a bot (with bot-scoped MCP); Slack chart/table rich cards; closing/replacing a bot chat hands running work back to Home Chat; idle finished task side chats auto-close (history stays); Waiting items with only a note get a **3-day** check-back; default waits wake after **7 days** (down from 30); Home Chat opens straight from the sidebar; Bot item image/file previews render on top; GitHub Enterprise IP allowlist (**`35.255.205.119`**, **`136.115.103.177`**); new **`orca linear view list|show|issues|projects`** CLI.<br/>**Pain Solved**: Firewalled GitHub Enterprise orgs can allowlist Orca Cloud relays cleanly, and bot side chats stay tidy.<br/>**1-Min Adoption**: Link your project when creating a bot and check the IP allowlist in [Orca Bots](/en/docs/advanced/bots) & [Design Mode, CLI & Bots](/en/docs/advanced/design-cli-and-bots). |
+| **9. Full Remote Agent Picker + Background Uploads + Mobile Chat Upgrades (`v1.4.296`–`299`)** | **What's New**: Capable remote servers & SSH hosts gain the full agent picker (model, effort, args, Chat/Terminal); mobile background uploads to paired hosts send immediately with a progress ring, ordered queue, and Retry; phone composer adds next-message suggestions (swipe right to accept), **`Edit & resend`**, and bot group thread open/close.<br/>**Pain Solved**: Remote/SSH sessions match local launcher parity and large mobile image/file uploads no longer block chatting.<br/>**1-Min Adoption**: Update desktop, server, and Orca Mobile (`dev.orca.app`); see [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile). |
 
 ---
 
-### Wave 2 (`v1.4.292` Platforms & Quotas): Windows WSL 2.0 GA & Auto Account Switching
+### Wave 2 (`v1.4.292 – v1.4.294`): Multi-Repo Task Folders, Chat Fork/Rewind & Fast Removal
 
 | Capability | What's New → Pain Solved → 1-Minute Adoption |
 | :--- | :--- |
-| **4. Windows WSL 2.0 Hosts GA (`v1.4.292` ON by default)** | **What's New**: `Settings → Remote Orca servers → WSL distros as hosts` turns local WSL 2 distros into first-class Linux hosts with native Linux Git/file/terminal speed and remote/mobile visibility (plus **Windows on Arm** installer added in `v1.4.283`).<br/>**Pain Solved**: Eliminates slow cross-OS `/mnt/c/` disk I/O and the hassle of hand-configuring SSH servers on Windows.<br/>**1-Min Adoption**: Verify your distro runs **WSL 2** (`wsl -l -v`; WSL 1 distros are listed only and unsupported); see [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile). |
-| **5. Auto Account Switching (Beta) & Prepaid/Credit Meters (`v1.4.290 – v1.4.292`)** | **What's New**: **Auto Account Switching (Beta)** (`v1.4.292`) rotates to backup accounts automatically on rate limits; custom account naming & drag reordering (`v1.4.290`); status-bar tracking for **DeepSeek prepaid balance**, **Copilot AI credits**, and **Antigravity** default usage.<br/>**Pain Solved**: Parallel runs no longer stall waiting for manual status-bar clicks, and prepaid balances stay visible before runs fail.<br/>**1-Min Adoption**: Add & label backup accounts and configure policies in [First Parallel Session & Cost Control](/en/docs/getting-started/first-parallel-run). |
+| **10. Multi-Repo Projects & Task Folders (`v1.4.292`)** | **What's New**: Open a plain non-Git parent directory (`api/`, `web/`, `infra/` + shared `AGENTS.md` / `docker-compose.yml`) to spawn aligned branch worktrees in one Task Folder, symlink root files automatically, filter Unified Source Control by **`All repos`**, track member PRs via the **`2/3 PRs` rollup badge**, and configure project MCP overrides (`Inherited` / `Off here` / `Project override`).<br/>**Pain Solved**: Full-stack tasks no longer force you to juggle three disconnected Orca windows and guess which repo still lacks a PR.<br/>**1-Min Adoption**: Open your parent multi-repo folder directly in Orca and follow [orca.yaml, Secrets & Multi-Repo](/en/docs/core/orca-yaml-and-multirepo). |
+| **11. Chat Image Annotate & Fork / Rewind (`v1.4.292`)** | **What's New**: Drop numbered pins or draw boxes directly on screenshots inside Structured Chat; **Fork** a turn into a parallel branch to test an idea, or **Rewind** both conversation history and workspace files back to a clean turn.<br/>**Pain Solved**: No more manually `git reset`-ing broken agent experiments or writing awkward text descriptions for UI glitches in screenshots.<br/>**1-Min Adoption**: Try the interactive sandbox in [Design Mode, Chat, CLI & Bots](/en/docs/advanced/design-cli-and-bots). |
+| **12. Instant Worktree Hiding & Android Typing Fixes (`v1.4.293 – v1.4.294`)** | **What's New**: Removing a worktree immediately hides it from the UI instead of blocking while Git cleans up disk (`v1.4.293`); Android `dev.orca.app` fixes keyboard typing and backspace/delete handling (`v1.4.293`), followed by `v1.4.294` stability polish.<br/>**Pain Solved**: Deleting heavy `node_modules` worktrees no longer stalls your sidebar, and mobile terminal editing stays responsive.<br/>**1-Min Adoption**: Update desktop + Android app; see [Worktrees & Pitfalls](/en/docs/core/worktrees-and-pitfalls). |
 
 ---
 
-### Wave 3 (`v1.4.288 – v1.4.292` Agents & Chat Power Controls): 20+ Agents & Zero-Wait Prompting
+### Wave 3 (`v1.4.292` Platforms & Quotas): Windows WSL 2.0 GA & Auto Account Switching
 
 | Capability | What's New → Pain Solved → 1-Minute Adoption |
 | :--- | :--- |
-| **6. DeepSeek Harness, MiniMax M4, Qoder CLI CN, Enterprise Gemini, `agy` & Copilot CLI** | **What's New**: Expanded **20+ agent** lineup including **DeepSeek Harness** native chat, **MiniMax M4** (`MiniMax Code`), **Qoder CLI CN** (`v1.4.292`), **Qwen Code**, **Kimi Code**, **GLM-5.2**, **Enterprise Gemini CLI** (Code Assist Standard/Enterprise, Vertex AI, paid API keys), distinct **Antigravity CLI (`agy`)**, and **GitHub Copilot CLI** Build/Plan modes + `Approve for me` (requires Copilot CLI `>= 1.0.119`).<br/>**Pain Solved**: Broader regional & enterprise model choice without confusing `gemini` vs `agy` CLIs.<br/>**1-Min Adoption**: Generate your OS/model setup snippet in `<SetupWizard />` inside [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents). |
-| **7. Prompt While Creating Worktree, Effort Slider, `Steer` & `/mcp` (`v1.4.291`)** | **What's New**: Start typing your prompt **while a new worktree is still creating** (`v1.4.291`); dial the **Effort slider**, toggle **Build vs Plan**, use **`Approve for me`**, nudge active turns with live **`Steer`**, batch-dispatch **Queued messages**, **Reply to message**, and run **`/mcp`** before Turn 1.<br/>**Pain Solved**: Zero dead time waiting on `git worktree add`, and no more killing a long turn just to adjust direction.<br/>**1-Min Adoption**: Use live `Steer` and `/mcp` directly in Structured Chat; details in [Design Mode, Chat, CLI & Bots](/en/docs/advanced/design-cli-and-bots). |
+| **13. Windows WSL 2.0 Hosts GA (`v1.4.292` ON by default)** | **What's New**: `Settings → Remote Orca servers → WSL distros as hosts` turns local WSL 2 distros into first-class Linux hosts with native Linux Git/file/terminal speed and remote/mobile visibility (plus **Windows on Arm** installer added in `v1.4.283`).<br/>**Pain Solved**: Eliminates slow cross-OS `/mnt/c/` disk I/O and the hassle of hand-configuring SSH servers on Windows.<br/>**1-Min Adoption**: Verify your distro runs **WSL 2** (`wsl -l -v`; WSL 1 distros are listed only and unsupported); see [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile). |
+| **14. Auto Account Switching & Prepaid/Credit Meters (`v1.4.290 – v1.4.292`)** | **What's New**: **Auto Account Switching** (`v1.4.292`) rotates to backup accounts automatically on rate limits; custom account naming & drag reordering (`v1.4.290`); status-bar tracking for **DeepSeek prepaid balance**, **Copilot AI credits**, and **Antigravity** default usage.<br/>**Pain Solved**: Parallel runs no longer stall waiting for manual status-bar clicks, and prepaid balances stay visible before runs fail.<br/>**1-Min Adoption**: Add & label backup accounts and configure policies in [First Parallel Session & Cost Control](/en/docs/getting-started/first-parallel-run). |
 
 ---
 
-### Wave 4 (`v1.4.286 – v1.4.292` UI, Activity Inbox, Bots & Mobile)
+### Wave 4 (`v1.4.288 – v1.4.292` Agents & Chat Power Controls): 20+ Agents & Zero-Wait Prompting
 
 | Capability | What's New → Pain Solved → 1-Minute Adoption |
 | :--- | :--- |
-| **8. Rounded Pill Tabs, Auto-Hide App Rail & Card Styles (`v1.4.288 – v1.4.292`)** | **What's New**: **Rounded pill tabs** with sharper active-split focus (`v1.4.292`), right-click **collapsible auto-hide App Rail** like macOS Dock (`v1.4.292`), and **Minimal vs PR-focused** workspace card styles (`v1.4.288`).<br/>**Pain Solved**: Keeps laptop screens uncluttered and immediately shows which split holds keyboard focus.<br/>**1-Min Adoption**: Right-click the App Rail to toggle auto-hide; see [Splits, Quick Jump & Session Restore](/en/docs/core/navigation-and-splits). |
-| **9. Agents Feed, Activity Inbox & Bot Lifecycle (`v1.4.288 – v1.4.292`)** | **What's New**: Filter the **Agents Sidebar Feed** with `Cmd/Ctrl + F` and multi-select with `Cmd/Ctrl + Click`; opt into **`Settings → Experimental → Activity Center`**; **Bot item handoff/reassign (`v1.4.291`)** and **auto-cleanup of finished Bot worktrees (`v1.4.288`)**.<br/>**Pain Solved**: Stops completed bot worktrees from piling up on disk and gathers scattered approvals into one inbox.<br/>**1-Min Adoption**: Enable `Settings → Experimental → Activity Center`; see [Design Mode, Chat, CLI & Bots](/en/docs/advanced/design-cli-and-bots). |
-| **10. Mobile Editing, Inline Diff Comments (`v1.4.281`), HTML/MD Direct Open & Secrets** | **What's New**: Orca Mobile now supports **file search, edit, upload & share**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, **`Edit computer` remote updates**, **browser sign-in fallback**, **session tab sidebar**, and **auto-redial**; desktop adds **HTML & Markdown direct open from chat & diff (`v1.4.287`)** plus native **OS Keychain / AWS / 1Password `Secrets & environment`**.<br/>**Pain Solved**: Unblocks file fixes, repo creation, and code review comments from your phone while keeping plaintext `.env` secrets off disk.<br/>**1-Min Adoption**: Update Orca Mobile (`dev.orca.app` on Android) and visit [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile) & [Code Review & PRs](/en/docs/core/diff-and-review). |
+| **15. DeepSeek Harness, MiniMax M4, Qoder CLI CN, Enterprise Gemini, `agy` & Copilot CLI** | **What's New**: Expanded **20+ agent** lineup including **DeepSeek Harness** native chat, **MiniMax M4** (`MiniMax Code`), **Qoder CLI CN** (`v1.4.292`), **Qwen Code**, **Kimi Code**, **GLM-5.2**, **Enterprise Gemini CLI** (Code Assist Standard/Enterprise, Vertex AI, paid API keys), distinct **Antigravity CLI (`agy`)**, and **GitHub Copilot CLI** Build/Plan modes + `Approve for me` (requires Copilot CLI `>= 1.0.119`).<br/>**Pain Solved**: Broader regional & enterprise model choice without confusing `gemini` vs `agy` CLIs.<br/>**1-Min Adoption**: Generate your OS/model setup snippet in `<SetupWizard />` inside [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents). |
+| **16. Prompt While Creating Worktree, Effort Slider, `Steer` & `/mcp` (`v1.4.291`)** | **What's New**: Start typing your prompt **while a new worktree is still creating** (`v1.4.291`); dial the **Effort slider**, toggle **Build vs Plan**, use **`Approve for me`**, nudge active turns with live **`Steer`**, batch-dispatch **Queued messages**, **Reply to message**, and run **`/mcp`** before Turn 1.<br/>**Pain Solved**: Zero dead time waiting on `git worktree add`, and no more killing a long turn just to adjust direction.<br/>**1-Min Adoption**: Use live `Steer` and `/mcp` directly in Structured Chat; details in [Design Mode, Chat, CLI & Bots](/en/docs/advanced/design-cli-and-bots). |
+
+---
+
+### Wave 5 (`v1.4.286 – v1.4.292` UI, Activity Inbox, Bots & Mobile)
+
+| Capability | What's New → Pain Solved → 1-Minute Adoption |
+| :--- | :--- |
+| **17. Rounded Pill Tabs, Auto-Hide App Rail & Card Styles (`v1.4.288 – v1.4.292`)** | **What's New**: **Rounded pill tabs** with sharper active-split focus (`v1.4.292`), right-click **collapsible auto-hide App Rail** like macOS Dock (`v1.4.292`), and **Minimal vs PR-focused** workspace card styles (`v1.4.288`).<br/>**Pain Solved**: Keeps laptop screens uncluttered and immediately shows which split holds keyboard focus.<br/>**1-Min Adoption**: Right-click the App Rail to toggle auto-hide; see [Splits, Quick Jump & Session Restore](/en/docs/core/navigation-and-splits). |
+| **18. Agents Feed, Activity Inbox & Bot Lifecycle (`v1.4.288 – v1.4.292`)** | **What's New**: Filter the **Agents Sidebar Feed** with `Cmd/Ctrl + F` and multi-select with `Cmd/Ctrl + Click`; opt into **`Settings → Experimental → Activity Center`**; **Bot item handoff/reassign (`v1.4.291`)** and **auto-cleanup of finished Bot worktrees (`v1.4.288`)**.<br/>**Pain Solved**: Stops completed bot worktrees from piling up on disk and gathers scattered approvals into one inbox.<br/>**1-Min Adoption**: Enable `Settings → Experimental → Activity Center`; see [Design Mode, Chat, CLI & Bots](/en/docs/advanced/design-cli-and-bots). |
+| **19. Mobile Editing, Inline Diff Comments (`v1.4.281`), HTML/MD Direct Open & Secrets** | **What's New**: Orca Mobile now supports **file search, edit, upload & share**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, **`Edit computer` remote updates**, **browser sign-in fallback**, **session tab sidebar**, and **auto-redial**; desktop adds **HTML & Markdown direct open from chat & diff (`v1.4.287`)** plus native **OS Keychain / AWS / 1Password `Secrets & environment`**.<br/>**Pain Solved**: Unblocks file fixes, repo creation, and code review comments from your phone while keeping plaintext `.env` secrets off disk.<br/>**1-Min Adoption**: Update Orca Mobile (`dev.orca.app` on Android) and visit [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile) & [Code Review & PRs](/en/docs/core/diff-and-review). |
 
 ---
 
 ## ⚠️ Common Pitfalls
 
-<Callout type="warn" title="1. WSL Distro Appears in the List but Won't Run as a Host">
-**Cause**: **WSL 1** distributions appear in the list as unsupported and cannot host Orca worktrees.  
-**Fix**: Upgrade the distro to **WSL 2** (`wsl --set-version <distro> 2`) and keep repos inside the Linux filesystem rather than `/mnt/c/`.
+<Callout type="warn" title="1. WSL Distro Appears in the List but Won't Run (or Legacy \\wsl.localhost Paths)">
+**Cause**: **WSL 1** distributions appear in the list as unsupported and cannot host Orca worktrees; upgrade to **WSL 2** (`wsl --set-version <distro> 2`).  
+**Fix**: For existing `\\wsl.localhost` projects, use the sidebar project menu **`Move to <distro> host…`** (`v1.4.299`) to repair worktree links and move onto the native WSL host automatically.
 </Callout>
 
-<Callout type="warn" title="2. Confusing Google gemini CLI With Antigravity CLI (agy)">
-**Cause**: Antigravity runs through the separate `agy` binary rather than `gemini`.  
-**Fix**: Install `agy` explicitly as documented in [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents) and verify it is on `PATH`.
+<Callout type="warn" title="2. Google Stays Signed Out After Importing Chrome Cookies">
+**Cause**: Browser migration explicitly notes **`Google logins aren't imported`**.  
+**Fix**: Sign in to Google inside Orca for that host/profile directly. If a session gets stuck, use **`Settings → Browser → Session & Cookies → Clear Google cookies…`**.
 </Callout>
 
-<Callout type="info" title="3. Activity Center or Auto Account Switching Looks Missing">
-**Cause**: Activity Center lives under **`Settings → Experimental → Activity Center`**, and Auto Account Switching is marked **Beta**. Enable them explicitly after updating to `v1.4.294`.
+<Callout type="info" title="3. Activity Center, Usage Gauges, or Use reset Looks Missing">
+**Cause**: Activity Center lives under **`Settings → Experimental → Activity Center`**, while Claude/Codex usage gauges, per-row Refresh, and `Use reset` live under **`Settings → Accounts`** and the status bar in `v1.4.299`.
 </Callout>
 
 <Callout type="warn" title="4. Upgrading Desktop Without Updating orca serve or Orca Mobile">
 **Impact**: Remote servers and mobile apps communicate via versioned protocols; mismatched versions trigger connection blocks. Use `Settings → General → Updates` (`Off / Check / Install`) on desktop and **`Edit computer`** on mobile to keep versions aligned.
+</Callout>
+
+---
+
+<Callout type="info" title="Coming Soon (Official Roadmap)">
+Upcoming capabilities highlighted for upcoming releases:
+
+- **Discord as a bot connector**
+- **Switching agents right inside a chat**
+- **Importing all your browser data in one step**
+- **Codex Desktop history cleanup when workspaces are deleted**
 </Callout>
 
 ---
@@ -93,22 +120,22 @@ Release notes can feel like a wall of bullet points when all you want to know is
   docId="whats-new"
   lang="en"
   items={[
-    "Updated desktop to v1.4.294 and chose a clear policy under Settings → General → Updates (Off / Check / Install)",
-    "Reviewed the v1.4.292 landmark pillars: Multi-Repo Task Folders, Chat Image Annotate + Fork/Rewind, and Windows WSL 2.0 GA",
-    "Enabled at least one new daily accelerator (Auto Account Switching Beta, Experimental Activity Center, or auto-hide App Rail)",
-    "Planned a migration from plaintext .env.local copies to zero-disk Project Settings → Secrets & environment injection"
+    "Updated desktop to v1.4.299 and chose a clear policy under Settings → General → Updates (Off / Check / Install)",
+    "Checked Claude/Codex usage gauges, Use reset, and Switch vs Wait auto-switching under Settings → Accounts",
+    "Tried at least one v1.4.295–299 accelerator (Settings → Browser import, Antigravity isolated ACP, Files tab Cmd/Ctrl+F search, or Move to host…)",
+    "Bookmarked the new 16th guide on 871+ Plugins (PluginFinder) & Browser Import and verified script approvals / GitHub IP allowlists"
   ]}
 />
 
 <Cards>
   <Card
-    title="Previous: Real-World Playbooks"
+    title="Previous: Five Battle-Tested Playbooks"
     description="Apply Multi-Repo Task Folders and Fork/Rewind inside battle-tested SOPs."
     href="/en/docs/recipes/real-world-playbooks"
   />
   <Card
-    title="Next: Cheat Sheet, Troubleshooting & Privacy"
-    description="Search shortcuts and diagnose orca.yaml, Secrets timeouts, WSL 2.0, and agy PATH issues."
-    href="/en/docs/reference/cheatsheet-and-faq"
+    title="New Guide: Plugin Ecosystem (871+) & Browser Import"
+    description="Search 23 curated plugins with PluginFinder and migrate Chrome extensions, history, and cookies."
+    href="/en/docs/advanced/plugins-and-browser"
   />
 </Cards>

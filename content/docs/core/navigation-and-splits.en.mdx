@@ -2,8 +2,8 @@
 title: Splits, Pill Tabs & Multi-Worktree Navigation
 description: Organize Ghostty-styled splits, v1.4.292 rounded pill tabs with sharper active-split focus, auto-hiding App Rail, Minimal vs PR-focused cards, Agents sidebar filtering/multi-select, Experimental Activity Center, and Cmd/Ctrl-P / Cmd/Ctrl-J / + Omnibox.
 icon: LayoutGrid
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 8 min
 level: daily
 ---
@@ -27,9 +27,10 @@ level: daily
 
     Once you run three or more branches concurrently, mixing every terminal and browser tab into a single global bar creates instant confusion. Orca scopes every UI pane to the **active worktree**:
 
-    - **Terminal Splits (Ghostty-Styled)**: Split panes horizontally or vertically with crisp Ghostty-inspired rendering and imported Ghostty settings (e.g., Agent on the left, Dev Server + test watcher stacked on the right).
-    - **Rounded Pill Tabs & Clearer Active-Split Focus (`v1.4.292`)**: Tabs now render as clean **rounded pill tabs** paired with stronger active-split focus styling—so when 3–4 panes share one screen, you know immediately which pane owns keyboard focus before hitting `Cmd/Ctrl-W`.
-    - **Collapsible Auto-Hide App Rail (`v1.4.292`)**: Need maximum horizontal room on a laptop display? **Right-click the far-left App Rail to toggle auto-hide (just like the macOS Dock)**—it tucks cleanly out of the way and slides back out on hover.
+    - **Terminal Splits (Ghostty-Styled, With Icons & Status Badges)**: Split panes horizontally or vertically with crisp Ghostty-inspired rendering and imported settings. Since **`v1.4.295`**, every split pane displays its shell or app icon, and inactive panes surface compact **`Needs input`** and **`Failed`** badges.
+    - **Floating Workspaces Gain Full Tab Rows & Split Panes (`v1.4.299`)**: Popped-out floating workspaces now support full tab strips and multi-pane terminal/editor splits just like the main window.
+    - **Rounded Pill Tabs & Clearer Active-Split Focus (`v1.4.292`)**: Tabs render as clean **rounded pill tabs** paired with stronger active-split focus styling—so when 3–4 panes share one screen, you know immediately which pane owns keyboard focus before hitting `Cmd/Ctrl-W`.
+    - **Collapsible Auto-Hide App Rail & Calmer Sidebar (`v1.4.292` / `295`–`298`)**: **Right-click the far-left App Rail to toggle auto-hide (like the macOS Dock)**; when the App Rail is hidden, the activity bell sits neatly beside the new-workspace button (`v1.4.297`), and sidebar section/project header controls stay tucked behind **hover-to-reveal** states.
     - **Per-Worktree Editor & Browser Tabs**: File buffers and embedded Chromium tabs remain strictly scoped per worktree (`feat/oauth` on `:3101` never overwrites `ui/pricing` on `:3102`).
   </Step>
 
@@ -41,6 +42,8 @@ level: daily
     | **Quick Open** (`Cmd+P` / `Ctrl+P`) | **Current worktree only** | Uses **path-segment matching** (typing `auth/cb` matches `src/app/api/auth/callback/route.ts`). Surfaces tracked source files first and **gitignored files (like `.env.local`) in a second pass** so `node_modules` never buries real code. | Opening files or inspecting `.env.local` inside the active branch |
     | **Jump Palette** (`Cmd+J` / `Ctrl+J`) | **Global across all worktrees** | Searches across every worktree, recent workspaces, and open tabs in one list. | Switching context across 5–15 concurrent worktrees in seconds |
     | **New-tab Omnibox** (`+`) | **Tabs, files, URLs & agents** | Unified single-field search across open tabs, files, URLs, and agents. **Focuses an already-open tab instead of duplicating it.** | Opening anything new—or jumping back without tab clutter |
+    | **Files Tab Search** (`Cmd+F` / `Ctrl+F`) | **Right panel Files tab** | Press `Cmd+F` / `Ctrl+F` anywhere inside the right panel's **Files** tab (or click the search icon / start typing—the search box stays tucked cleanly behind the icon, `v1.4.298`/`299`). | Filtering nested folders inside the file explorer |
+    | **macOS Trackpad Swipe** (`2/3-finger swipe`) | **Orca views & built-in browser** | Two- or three-finger trackpad swipes navigate back and forward across Orca views and embedded browser history (`v1.4.296`). | Navigating docs and local previews smoothly |
 
     <Callout type="info" title="Session Restore Picks Up Where You Left Off">
       Orca's **Session Restore** saves your active worktrees, split pane geometries, open tabs, and terminal/agent session context across restarts so you never have to rebuild your layout every morning.

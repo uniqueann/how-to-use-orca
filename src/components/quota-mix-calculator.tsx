@@ -53,19 +53,19 @@ const PRIMARY_CODERS: CoderProfile[] = [
     id: 'Claude Code',
     pool: 'anthropic',
     baseWeight: 1.0,
-    meterLabel: { zh: '5h / 周限额窗口', en: '5h / Weekly Window' },
+    meterLabel: { zh: '表盘 + Use reset (v1.4.299)', en: 'Gauge + Use reset (v1.4.299)' },
   },
   {
     id: 'Codex',
     pool: 'openai',
     baseWeight: 0.95,
-    meterLabel: { zh: '5h 窗口 · 多号热切', en: '5h Window · Hot-Swap' },
+    meterLabel: { zh: '表盘 + Use reset · 自动切号', en: 'Gauge + Use reset · Auto-Switch' },
   },
   {
     id: 'Antigravity',
     pool: 'antigravity',
     baseWeight: 0.9,
-    meterLabel: { zh: '默认用量追踪 (v1.4.292)', en: 'Default Usage (v1.4.292)' },
+    meterLabel: { zh: '独立 ACP + 默认用量 (v1.4.292/295)', en: 'Isolated ACP + Default Usage (v1.4.292/295)' },
   },
   {
     id: 'DeepSeek Harness',
@@ -176,8 +176,8 @@ export function QuotaMixCalculator({ lang }: QuotaMixCalculatorProps) {
     if (primary === 'Codex' || reviewer === 'Codex') {
       list.push(
         isZh
-          ? `已接入 Codex：在 Orca 中为多账号设置自定义别名与排序（v1.4.290），并配合${autoSwitch ? '已开启的 ' : ''}Auto Account Switching (Beta, v1.4.292) 或手动热切换账号，避免单个 5 小时窗口撞墙。`
-          : `Using Codex: assign custom account names & display order (v1.4.290) and pair with ${autoSwitch ? 'active ' : ''}Auto Account Switching (Beta, v1.4.292) or manual hot-swap before a 5h bucket stalls.`,
+          ? `已接入 Codex：Settings 账号卡现带实时用量表盘、单行 Refresh 与行内改名（⋯，v1.4.299）；触顶且重置已就绪时点 Use reset，并配合${autoSwitch ? '已开启的 ' : ''}Switch vs Wait 自动切号（跳过已登出账号，重置后自动续跑）。`
+          : `Using Codex: Settings cards show a live usage gauge, per-row Refresh & inline rename (⋯, v1.4.299); click Use reset when available and pair with ${autoSwitch ? 'active ' : ''}Switch vs Wait auto-switching (skips signed-out accounts & auto-continues after reset).`,
       );
     } else if (primary === 'GitHub Copilot CLI') {
       list.push(
@@ -188,8 +188,8 @@ export function QuotaMixCalculator({ lang }: QuotaMixCalculatorProps) {
     } else if (primary === 'Antigravity') {
       list.push(
         isZh
-          ? 'Antigravity (agy) 已在 v1.4.292 起默认启用状态栏用量追踪，多路竞速时请把无关 Worktree 的构建日志精简，减少上下文膨胀。'
-          : 'Antigravity (agy) includes default status-bar usage tracking in v1.4.292; keep prompts scoped with testable targets to avoid runaway context.',
+          ? 'Antigravity (agy) 默认启用状态栏用量追踪（v1.4.292），并在 v1.4.295 起让每个对话独占独立 ACP 服务器且自动保存终端 Google 切号；请保持提示词聚焦减少上下文膨胀。'
+          : 'Antigravity (agy) includes default status-bar usage tracking (v1.4.292) and v1.4.295 isolated per-chat ACP servers + auto-saved terminal Google account switches; keep prompts scoped.',
       );
     } else if (primary === 'DeepSeek Harness') {
       list.push(
@@ -200,8 +200,8 @@ export function QuotaMixCalculator({ lang }: QuotaMixCalculatorProps) {
     } else {
       list.push(
         isZh
-          ? `主力使用 Claude Code 时，${worktrees} 路并发约带来 ${worktrees}.0× 原始上下文消耗；利用 v1.4.292 Effort 滑块与 Queued Messages 批量发送，减少碎片轮次烧额度。`
-          : `With Claude Code across ${worktrees} worktrees (~${worktrees}.0× raw burn), use the Effort slider and Queued Messages batching to avoid wasting 5h window turns on micro-prompts.`,
+          ? `主力 Claude Code ${worktrees} 路并发约 ${worktrees}.0× 消耗：Settings 账号卡可直接看用量表盘、单行 Refresh 与 Use reset（v1.4.299），配合 Effort 滑块与 Queued Messages 减少碎片轮次。`
+          : `Claude Code across ${worktrees} worktrees (~${worktrees}.0× burn): track live usage gauges, per-row Refresh & Use reset in Settings (v1.4.299), and batch turns with Effort + Queued Messages.`,
       );
     }
 
@@ -239,8 +239,8 @@ export function QuotaMixCalculator({ lang }: QuotaMixCalculatorProps) {
     } else if (!autoSwitch) {
       list.push(
         isZh
-          ? '可勾选 Auto Account Switching (Beta, v1.4.292) 并配合 80% 状态栏预警徽标；同时多用 Copilot AI Credits 或 Codex 备用号兜底高峰期。'
-          : 'Enable Auto Account Switching (Beta, v1.4.292) alongside the 80% status-bar warning chip, or keep a Codex hot-swap / Copilot AI credits fallback ready for crunch sessions.',
+          ? '可勾选 Auto Account Switching（v1.4.297/299）：限流时支持 Switch vs Wait、自动校验并跳过已登出账号、配合 Use reset 与 Settings 表盘续跑。'
+          : 'Enable Auto Account Switching (v1.4.297/299) to choose Switch vs Wait on limits, skip signed-out accounts, and pair Use reset + Settings usage gauges to keep chats running.',
       );
     } else {
       list.push(
@@ -305,7 +305,7 @@ export function QuotaMixCalculator({ lang }: QuotaMixCalculatorProps) {
                   : 'Parallel Quota & Mix Calculator'}
               </span>
               <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-sky-700 dark:border-[#38BDF8]/35 dark:bg-[#38BDF8]/10 dark:text-[#38BDF8]">
-                v1.4.292
+                v1.4.299
               </span>
             </div>
             <p className="text-xs text-fd-muted-foreground">
@@ -477,15 +477,15 @@ export function QuotaMixCalculator({ lang }: QuotaMixCalculatorProps) {
                 />
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-fd-foreground">
-                    <span>Auto Account Switching (Beta)</span>
+                    <span>Auto Account Switching</span>
                     <span className="rounded bg-sky-500/15 px-1.5 py-0.5 font-mono text-[10px] text-sky-700 dark:bg-[#38BDF8]/15 dark:text-[#38BDF8]">
-                      v1.4.292
+                      v1.4.292–299
                     </span>
                   </div>
                   <p className="mt-0.5 text-[11px] text-fd-muted-foreground">
                     {isZh
-                      ? '接近限流自动切换备用订阅号'
-                      : 'Auto-switch accounts when nearing limits'}
+                      ? 'Switch vs Wait 限流选择，跳过已登出账号并在重置后自动续跑'
+                      : 'Switch vs Wait on limit, skips signed-out accounts & auto-continues after reset'}
                   </p>
                 </div>
               </button>

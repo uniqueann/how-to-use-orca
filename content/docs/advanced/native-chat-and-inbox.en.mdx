@@ -2,15 +2,15 @@
 title: Native Chat, Activity Inbox & Agents Feed
 description: Master Orca's structured native chat (Chat UI) across 20+ agents—v1.4.292 Image Pin/Box Annotation, Fork/Rewind (chat + workspace files), DeepSeek Harness & Copilot CLI (1.0.119+), Activity Center, notifications, and the Agents feed.
 icon: MessageSquare
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 13 min
 level: advanced
 ---
 
 ## 🎯 Goal
 
-Since the `v1.4.x` line through `v1.4.294`, Orca is far more than a terminal wrapper. It gives **20+ supported agents** a **structured native chat (Chat UI)** and funnels completions, blockers, and approvals into **Activity Center** and the **Agents feed**. This chapter wires both surfaces into your daily workflow:
+Since the `v1.4.x` line through `v1.4.299`, Orca is far more than a terminal wrapper. It gives **20+ supported agents** a **structured native chat (Chat UI)** and funnels completions, blockers, and approvals into **Activity Center** and the **Agents feed**. This chapter wires both surfaces into your daily workflow:
 
 - Choose **Chat** or **CLI** per agent across Claude, Codex, Antigravity (`agy`), DeepSeek Harness, MiniMax M4, Qoder CLI CN, GitHub Copilot CLI, and 20+ supported tools;
 - Master **`v1.4.292` Image Pin & Box Annotation**, **Fork & Rewind (rolling back both chat transcript and workspace files)**, Effort slider, `/mcp`, `/btw`, `/plan` (Build vs Plan), live `Steer`, and queued messages;
@@ -21,10 +21,12 @@ Since the `v1.4.x` line through `v1.4.294`, Orca is far more than a terminal wra
 
 ## 📋 Prerequisites
 
-- Orca updated to `v1.4.294`.
-- At least one structured-chat-capable agent installed and signed in. Notable CLI minimums:
+- Orca updated to `v1.4.299`.
+- At least one structured-chat-capable agent installed and signed in. Notable CLI minimums & runtime behaviors:
+  - **Claude Code**: invoking Skills exposed by HTTP MCP servers via `/` inside Claude native chat requires Claude Code **`2.1.248+`** (`v1.4.296`);
   - **GitHub Copilot**: Copilot CLI `1.0.88+`; `Approve for me` and Build/Plan modes require **`1.0.119+`**;
-  - **DeepSeek Harness (`v1.4.290+`)**, **MiniMax M4**, **Qoder CLI CN (`v1.4.292+`)**, and **Antigravity (`agy`)**;
+  - **DeepSeek Harness (`v1.4.290+`)**, **MiniMax M4**, **Qoder CLI CN (`v1.4.292+`)**, and **Antigravity (`agy`)** (`v1.4.295`/`299` per-chat isolated ACP server + mid-reply messaging + Tasks card);
+  - **Pi** (`v1.4.296` idle chats, in-progress replies, and open extension dialogs survive Orca restarts & updates);
   - **Kimi Code** `2.5.0+`, **Qwen Code** `0.16.0+`, **Kiro CLI** `3.1.0+`.
 - For cross-device Activity read-state sync: sign in to the same Orca account and pair your phone with desktop.
 
@@ -44,7 +46,9 @@ Walk through both flagship Structured Chat workflows below—dropping pins/boxes
 
 Open **`Settings → Chat UI`** or **`Settings → Agents`** and choose **`Chat`** or **`CLI`** per supported agent:
 
-- **Chat**: new sessions open as structured chat—a transcript plus composer stored by Orca, so **the tab and conversation survive an app restart**, and you can **type your prompt while a new worktree is still creating (`v1.4.291+`)**;
+- **Chat**: new sessions open as structured chat—a transcript plus composer stored by Orca, so **the tab and conversation survive an app restart** (and since **`v1.4.296`**, **Pi chats** survive restarts and updates whether idle, replying, or showing open extension dialogs), and you can **type your prompt while a new worktree is still creating (`v1.4.291+`)**;
+- **Cleaner new-agent picker (`v1.4.298`–`v1.4.299`)**: lists only enabled & ready agents, places the Effort control beside the model list with an `Open in` switch, **`Enter`** selects the top search match and closes the list, and **`Cmd+Enter` / `Ctrl+Enter`** creates the worktree immediately without flipping Terminal to Chat;
+- **Antigravity isolated ACP & title sync (`v1.4.295`–`299`)**: each Antigravity chat runs on its own isolated **ACP server** (lighter context, fast multi-open, clean forks, auto-migrated from old chats), supports **mid-reply messaging** straight through to the agent (persisted on reopen), renders step lists as a **Tasks card** like Claude/Codex, and any ACP agent session rename updates the Orca tab title automatically (`v1.4.296`).
 - **CLI**: keeps the traditional terminal surface for full TTY access, scripts, or custom launch arguments;
 - **First run**: new users get Chat preselected; existing users keep their launch preferences, and existing conversations keep their surface;
 - **Move existing sessions**: use the tab's right-click menu or **Agent Session History** to move a supported conversation between Chat and Terminal;
@@ -69,7 +73,7 @@ Beyond Markdown/Mermaid rendering (and `v1.4.287+` direct HTML/Markdown open fro
 | **Model / Effort slider / Fast** | Pick model, effort level, or Fast option above the composer | Dial reasoning depth up or down inside one conversation |
 | **Permission picker** | `Ask for approval` / `Accept edits` / `Approve for me` / `Full access` | Tighten approvals for external input or risky repos |
 | **`/mcp`** | Inspect active MCP servers before sending Turn 1 | Verify project overrides (`Inherited` / `Off here` / `Project override`) upfront |
-| **`/` commands & skills** | Type `/` to browse commands and skills | Invoke built-ins without memorizing names |
+| **`/` commands & HTTP MCP skills** | Type `/` to browse commands and skills—including **HTTP MCP server skills** in Claude chat (`2.1.248+`, `v1.4.296`) | Invoke local or remote MCP capabilities without memorizing names |
 | **`/btw` & Reply** | `/btw` asks a side question mid-run; Reply targets a specific earlier output | Clarify details without interrupting implementation |
 | **`/plan` (Build vs Plan)** | Draft an implementation plan before switching to `Build` | Align on architecture before touching ten files |
 | **Live `Steer` & Queued messages** | Inject guidance mid-turn with `Steer`, or batch-queue follow-up messages | Redirect an agent immediately or queue steps before stepping away |

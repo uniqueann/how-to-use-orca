@@ -2,8 +2,8 @@
 title: Install Orca, WSL 2.0, Proxies & 20+ Agents
 description: Includes the interactive Setup Wizard! Cross-platform install (macOS, Windows x64/ARM64 + WSL 2.0, Linux), update controls, Yolo vs Manual permissions, NO_PROXY setup, and agy / Copilot / DeepSeek / MiniMax M4 / Qoder / GLM-5.2 / Enterprise Gemini onboarding.
 icon: Download
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 11 min
 level: beginner
 ---
@@ -13,7 +13,7 @@ level: beginner
 - Use the interactive **Setup Wizard** to generate exact install, proxy, and model commands tailored to your OS and workflow.
 - Install Orca cleanly on macOS, Windows (**Windows on Arm** + default-on **WSL 2.0 Hosts**), or Linux, and configure **Orca Updates control** (`Off / Check / Install`) plus agent CLI update controls.
 - Complete first-launch imports (`~/.claude`, `~/.codex`, Ghostty), understand `Yolo` vs `Manual` permissions, and set proxies safely without breaking `localhost`.
-- Onboard `v1.4.288`–`v1.4.294` agents cleanly: **Antigravity CLI (`agy`)**, **GitHub Copilot CLI (`>= 1.0.119`)**, **DeepSeek Harness**, **Enterprise Gemini CLI**, **MiniMax M4**, **Qoder CLI CN**, **Qwen Code**, **Kimi Code**, and **GLM-5.2**.
+- Onboard `v1.4.288`–`v1.4.299` agents cleanly: **Antigravity CLI (`agy`)**, **GitHub Copilot CLI (`>= 1.0.119`)**, **DeepSeek Harness**, **Enterprise Gemini CLI**, **MiniMax M4**, **Qoder CLI CN**, **Qwen Code**, **Kimi Code**, and **GLM-5.2**.
 
 ## 📋 Prerequisites
 
@@ -55,7 +55,8 @@ Before walking through every detail, pick your OS, network stack, and project sh
         - **Windows on Arm (`ARM64`, added in `v1.4.283`)**: Native build for Snapdragon X and ARM64 Windows devices without emulation overhead.
 
         **Windows WSL 2.0 Hosts (GA, ON by default in `v1.4.292`)**:
-        - Orca now enables WSL 2.0 host discovery by default (`Settings → Remote Orca servers → WSL distros as hosts`).
+        - Orca now enables WSL 2.0 host discovery by default (`Settings → Remote Orca servers → WSL distros as hosts`); first-time WSL host setup downloads a pinned ~**55 MB** Node archive quietly in the background.
+        - **One-click migration from `\\wsl.localhost` (`v1.4.299`)**: Open the sidebar project menu and click **`Move to <distro> host…`** to move existing `\\wsl.localhost` projects onto your WSL host and automatically repair worktree links that previously blocked moving or switching back to Git for Windows.
         - Keep repositories inside your WSL 2 Linux filesystem (e.g., `~/code/...`) rather than `/mnt/c/...` to get native Linux Git speed, file watching, and shell hook reliability.
         - Note: **WSL 2 is required**—legacy WSL 1 distros appear in the list as unsupported until upgraded (`wsl --set-version <distro> 2`). See [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile) for full host tuning.
       </Tab>
@@ -79,6 +80,7 @@ Before walking through every detail, pick your OS, network stack, and project sh
 
     - **App update mode**: Switch cleanly between **`Off`**, **`Check`** (notify only), and **`Install`** (automatic background updates).
     - **Agent CLI update control**: Independently choose whether Orca auto-updates managed agent CLIs so pinned workflows don't drift unexpectedly.
+    - **Native Rust terminal host & faster cold starts (`v1.4.295`–`v1.4.296`)**: Orca enables its native **Rust terminal host** by default (automatically falling back if unable to start) and significantly speeds up cold starts on Windows and Linux after app updates.
   </Step>
 
   <Step>
@@ -127,14 +129,14 @@ Before walking through every detail, pick your OS, network stack, and project sh
   </Step>
 
   <Step>
-    ### Onboard Modern & Regional Agents (`v1.4.288`–`v1.4.294`)
+    ### Onboard Modern & Regional Agents (`v1.4.288`–`v1.4.299`)
 
-    Orca supports **20+ coding agents**. Alongside Claude Code, Codex, Cursor CLI, and OpenCode, `v1.4.288`–`v1.4.294` added major new integrations:
+    Orca supports **20+ coding agents**. Alongside Claude Code, Codex, Cursor CLI, and OpenCode, `v1.4.288`–`v1.4.299` added and hardened major integrations:
 
     <Tabs items={['Antigravity (agy) & Enterprise Gemini', 'GitHub Copilot CLI', 'DeepSeek Harness', 'GLM-5.2 / MiniMax M4 / Qoder / Kimi / Qwen']}>
       <Tab value="Antigravity (agy) & Enterprise Gemini">
         **1. Antigravity CLI (`agy`) vs Gemini CLI (`gemini`)**  
-        **`agy` (Antigravity CLI) is a separate CLI from Google's `gemini` CLI**, with its own binary, authentication, and default usage tracking in Orca. Install **Antigravity CLI (`agy`)** via:
+        **`agy` (Antigravity CLI) is a separate CLI from Google's `gemini` CLI**, with its own binary, authentication, and default usage tracking in Orca. Starting in **`v1.4.295` / `299`**, each Antigravity chat runs isolated on its own **ACP server** (lighter context, fast multi-open, clean forks, auto-migrated from older chats), and signing in to a different Google account inside the terminal auto-saves and launches with it. Install **Antigravity CLI (`agy`)** via:
 
         ```bash
         # macOS / Linux

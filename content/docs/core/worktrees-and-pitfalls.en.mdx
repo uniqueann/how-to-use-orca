@@ -2,8 +2,8 @@
 title: Worktree Isolation & The 4 Real Pitfalls
 description: Understand base ref vs start-from ref, Pinned worktrees, v1.4.293 instant worktree removal, Multi-Repo Task Folders, and Preserved branches—plus native orca.yaml, .worktreeinclude, and zero-disk Secrets fixes for the 4 worktree pitfalls.
 icon: GitBranch
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 11 min
 level: daily
 ---
@@ -35,7 +35,8 @@ Before editing your config, explore the upgraded **interactive Workspace Simulat
     | **`base ref`** | Repo-level baseline (defaults to `origin/main`) for diff targets and PR bases. | Change in repo settings if your main integration branch is `master` or `develop`. |
     | **`start-from ref`** | **Per-worktree** origin branch or commit selected when spawning a new worktree. | Stack work onto an unmerged feature branch, or launch 3 agents from the exact same commit hash. |
     | **Pinned worktrees** | Keeps key worktrees anchored at the top of the sidebar. | Pin long-lived feature branches or a clean reference checkout so short-lived runs never bury them. |
-    | **Force Delete, `v1.4.293` Fast Removal & Preserved branches** | Since **`v1.4.293`**, deleting a worktree **hides the removed worktree immediately** instead of blocking the UI while pruning runs in the background. When **local unmerged commits** exist, Orca's **Preserved branches** guard keeps the local Git branch intact. | Enable arrow-menu **Always force delete** to tear down losing race branches faster (remember untracked scratch files inside that directory are deleted). |
+    | **Force Delete, `v1.4.293` Fast Removal & Cleanup Safeguards (`v1.4.295`–`299`)** | Since **`v1.4.293`**, deleting a worktree **hides the removed worktree immediately** instead of blocking the UI while pruning runs in the background. When **local unmerged commits** exist, **Preserved branches** keeps the local Git branch intact.<br/>In **`v1.4.295`–`299`**, **Workspace Cleanup** excludes workspaces with an **open PR**, deletes branches **only once merged into base**, **preserves cleanup progress across restarts**, and reports **reclaimed disk space in Activity**. | Enable arrow-menu **Always force delete** to tear down losing race branches faster (remember untracked scratch files inside that directory are deleted). |
+    | **Older-Base Fallback Notice (`v1.4.296`)** | If Orca cannot fetch the latest `base branch` (e.g., offline or upstream outage), the new worktree still creates cleanly from your earlier fetched copy and surfaces a clear warning. | Spinning up urgent branches while offline or behind unstable VPNs. |
     | **Multi-Repo Task Folders (`v1.4.292`)** | Anchor a plain non-Git parent folder (`acme-platform/`) holding multiple member repos (`api/`, `web/`, `infra/`) and symlinked root files (`AGENTS.md`, `docker-compose.yml`) to spawn aligned cross-repo branches in one Task Folder. | Ship full-stack features spanning backend, frontend, and infra together (see [orca.yaml, Secrets & Multi-Repo](/en/docs/core/orca-yaml-and-multirepo)). |
 
     <Callout type="warn" title="Use Always Force Delete Intentionally">

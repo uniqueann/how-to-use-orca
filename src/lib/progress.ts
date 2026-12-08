@@ -99,6 +99,13 @@ export const DOC_CATALOG: readonly DocCatalogItem[] = [
     stage: 'advanced',
   },
   {
+    id: 'plugins-and-browser',
+    slug: '/docs/advanced/plugins-and-browser',
+    zhTitle: '插件生态（871+）与浏览器迁移',
+    enTitle: 'Plugin Ecosystem (871+) & Browser Import',
+    stage: 'advanced',
+  },
+  {
     id: 'remote-and-mobile',
     slug: '/docs/advanced/remote-and-mobile',
     zhTitle: 'WSL 2.0、远程开发与手机协同',
@@ -115,8 +122,8 @@ export const DOC_CATALOG: readonly DocCatalogItem[] = [
   {
     id: 'whats-new',
     slug: '/docs/reference/whats-new',
-    zhTitle: '人话版更新雷达 (v1.4.286-294)',
-    enTitle: "What's New Radar (v1.4.286-294)",
+    zhTitle: '人话版更新雷达 (v1.4.286-299)',
+    enTitle: "What's New Radar (v1.4.286-299)",
     stage: 'reference',
   },
   {
@@ -142,6 +149,7 @@ export const DEFAULT_DOC_TOTALS: Record<string, number> = {
   'native-chat-and-inbox': 5,
   'design-cli-and-bots': 4,
   bots: 6,
+  'plugins-and-browser': 5,
   'remote-and-mobile': 4,
   'real-world-playbooks': 4,
   'whats-new': 4,

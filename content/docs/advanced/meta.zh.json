@@ -4,6 +4,7 @@
     "native-chat-and-inbox",
     "design-cli-and-bots",
     "bots",
+    "plugins-and-browser",
     "remote-and-mobile"
   ]
 }

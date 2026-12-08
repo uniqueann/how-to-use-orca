@@ -2,8 +2,8 @@
 title: orca.yaml, Zero-Disk Secrets & Multi-Repo Task Folders
 description: Master the strict orca.yaml schema and .worktreeinclude, inject OS Keychain / AWS / 1Password secrets via Project Settings → Secrets & environment with zero plaintext .env files on disk, and coordinate Multi-Repo Task Folders (v1.4.292).
 icon: Wrench
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 12 min
 level: daily
 ---
@@ -78,14 +78,14 @@ Pick your stack, secret strategy, and default tabs below to preview, copy, or do
 
     Three rules explain 90% of `orca.yaml` surprises:
     1. **Why the first `defaultTabs` entry intentionally omits `command`**: When you start an agent from Orca's desktop composer while creating a worktree, Orca reserves the first command-less tab as the launch slot for that agent. Putting a `command` on tab 1 steals that slot.
-    2. **Why `setupRunPolicy` and `commandSourcePolicy` belong in Settings—NOT `orca.yaml`**: Whether Orca automatically trusts and executes repo-supplied setup scripts or tab commands is a local security decision configured in Orca **Settings**, never inside an untrusted repository file.
+    2. **Why `setupRunPolicy` and `commandSourcePolicy` belong in Settings—NOT `orca.yaml`**: Whether Orca automatically trusts and executes repo-supplied setup scripts or tab commands is a local security decision configured in Orca **Settings**, never inside an untrusted repository file. In **`v1.4.296` / `299`**, the **`Project Settings` overview** lists every project (icons, paths, repo/folder counts) and shows script approval state with direct **`Approve` / `Revoke`** buttons (plus **`Review & approve`** inside the delete warning toast).
     3. **256 KiB cap & duplicate-key rejection**: Files over **`256 KiB`** are ignored, and **duplicate mapping keys anywhere in `orca.yaml` cause the entire file to be rejected**.
 
   </Step>
   <Step>
     #### Copy Non-Secret Ignored Files with `.worktreeinclude`
 
-    Place a `.worktreeinclude` file (using `.gitignore`-style patterns) at the repository root to copy untracked local overrides from your primary checkout into every new worktree:
+    Place a `.worktreeinclude` file (using `.gitignore`-style patterns) at the repository root to copy untracked local overrides from your primary checkout into every new worktree (as of **`v1.4.296`**, `.worktreeinclude` files also reach companion repos cleanly):
 
     ```text
     # Good fit for non-secret local defaults and package manager configs
@@ -166,7 +166,7 @@ When your product spans sibling repositories (`api/`, `web/`, `infra/`), switchi
   <Step>
     #### Unified Source Control, `2/3 PRs` Rollup & Project MCP Overrides
 
-    - **Unified Source Control**: Filter diffs by **`All repos`** or inspect one member repo at a time, then batch stage, commit, and push across members from one panel;
+    - **Unified Source Control (full WSL support in `v1.4.297`)**: Filter diffs by **`All repos`** or inspect one member repo at a time, then batch stage, commit, and push across members from one panel (including full Source Control support for Task Folders running on Windows WSL since `v1.4.297`);
     - **PR rollup badge (`2/3 PRs`)**: Task Folder sidebar cards aggregate member PR state into a single rollup badge (for example `2/3 PRs`) so unpushed or failing repos never slip through;
     - **Project-level MCP overrides**: For each hosted MCP server, set a per-project policy right in Project Settings:
       - **`Inherited`**: Follow your global/host MCP defaults;

@@ -2,8 +2,8 @@
 title: Orca Bots：从 Slack 工单到 Worktree 交付
 description: 创建、连接、恢复与保护 Orca Bots：人设与记忆、Items Board（含 v1.4.291 转交与 v1.4.287 评论附图）、Slack/GitHub/Linear/Google/Webhook 连接器、自动清理与安全边界。
 icon: Bot
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 14 分钟
 level: advanced
 ---
@@ -24,7 +24,7 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 
 ## 📋 前置条件
 
-- 已安装 Orca（`v1.4.294`），并能运行至少一个 Bot 支持的 Agent：**Claude Code、Codex、Cursor、GitHub Copilot、Antigravity (`agy`)、DeepSeek Harness、Hermes、Qwen Code、Kiro、Kimi Code、Auggie、Gemini CLI、Kilo Code、MiMo Code、Factory Droid、Goose** 等（以你所用版本的实际列表为准）。
+- 已安装 Orca（`v1.4.299`），并能运行至少一个 Bot 支持的 Agent：**Claude Code、Codex、Cursor、GitHub Copilot、Antigravity (`agy`)、DeepSeek Harness、Hermes、Qwen Code、Kiro、Kimi Code、Auggie、Gemini CLI、Kilo Code、MiMo Code、Factory Droid、Goose** 等（以你所用版本的实际列表为准）。
 - 如需接入 **Slack / GitHub / Linear / Webhooks**：先登录 Orca 账号（这些入口经由 Orca Cloud 中继，本机不需要暴露公网端口）。
 - 如需接入 **Google（Gmail / Calendar / Drive / Docs / Sheets）**：使用你自己创建的 Google Cloud 应用，登录凭据保存在本机钥匙串，直连 Google，不经过 Orca Cloud。
 - 一台可以常开的电脑。Bot 实际运行在你指定的主机上，**MacBook 合盖休眠仍会离线**。
@@ -35,9 +35,9 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 
 ### 1. 创建 Bot：模板、人设与记忆
 
-在侧边栏 **Bots** 区域点击 `+`（若未显示，在 `Settings → Bots → Enable bots` 开启），然后选择 **`Browse templates`** 从模板创建，或 **`Start from scratch`** 从零开始。
+在侧边栏 **Bots** 区域点击 `+`（若未显示，在 `Settings → Bots → Enable bots` 开启），然后选择 **`Browse templates`** 从模板创建，或 **`Start from scratch`** 从零开始。自 **`v1.4.296`** 起，创建 Bot 时可以直接**关联绑定一个项目（Link a project）**——绑定后 Bot 面板会直接展示项目上下文，并支持按 **Bot 作用域授权专属 MCP Servers**。
 
-每个 Bot 都独占所在主机的一个文件夹，核心是几个**纯 Markdown 文件**，你可以直接阅读和修改：
+你可以直接从侧边栏一键打开 Bot 的 **Home Chat**。每个 Bot 都独占所在主机的一个文件夹，核心是几个**纯 Markdown 文件**，你可以直接阅读和修改：
 
 | 文件 / 区域 | 作用 |
 | :--- | :--- |
@@ -50,9 +50,9 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 
 ---
 
-### 2. 理解 Items Board 与执行模型（含 `v1.4.287 – v1.4.291` 升级）
+### 2. 理解 Items Board 与执行模型（含 `v1.4.287 – v1.4.299` 升级）
 
-打开 Bot 的 **Home** 标签，Items Board 按优先级组织所有工作：
+打开 Bot 的 **Home** 标签（现可直接从侧边栏打开 **Home Chat**），Items Board 按优先级组织所有工作，**Agent Activity 动态按 `Needs you` → `Unread` → `Working` 优先级排序（`v1.4.296`）**：
 
 - **`Needs you`**：需要你拍板、审批工具调用、补登录或回答问题的阻塞项；
 - **`In progress`**：正在后台 Worktree 里执行的 worker；
@@ -62,9 +62,9 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 几个容易忽略但很关键的执行与协同升级：
 
 - **每个工单在独立 Worktree 中运行**。从 Bot 面板点开 worker，会直接落到它自己的 Worktree，编辑器、终端和浏览器都就位。
-- **完成的专属 Bot Worktree 自动清理（`v1.4.288+`）**：后台任务圆满结束后，Orca 会自动清理不再使用的临时 Bot 专属 Worktree，无需反复手动 `git worktree remove`。
-- **任务项转交 / 重新指派（`v1.4.291+`）**：在 Items Board 中可以把任意 Bot 任务项直接 **转交（Handoff）或重新指派（Reassign）给另一个 Bot 或指派回你自己**，也可以在群里 `@` 同组另一个 Bot 接力（「一个 Bot 复现、另一个 Bot 修复」）。
-- **工单评论支持附带图片（`v1.4.287+`）**：在 Bot 任务项评论或 `Needs you` 回复中可以直接附加截图/图片，方便把报错界面或设计稿丢给后台 Worker。
+- **完成的专属 Bot Worktree 自动清理（`v1.4.288+`）** 与 **侧边对话自动收口（`v1.4.299`）**：后台任务圆满结束后，Orca 会自动清理不再使用的临时 Bot 专属 Worktree；此外当任务完成后，空闲且离开屏幕视野的**侧边任务对话（side chats）会自动关闭但保留完整历史**。
+- **更精准的等待唤醒与交接（`v1.4.295` / `299`）**：关闭或替换一个 Bot 对话时，仍在运行的工作会**自动交还 Home Chat**；仅带备注的 Waiting 事项会在 **3 天后**回访检查，默认 Wait 唤醒周期从 30 天缩短为 **7 天**；此外支持在 Items Board 将任务**转交/重新指派**（`v1.4.291+`）或群内 `@` 接力。
+- **工单评论附图与预览置顶（`v1.4.287+` / `299`）**：在 Bot 任务项评论或 `Needs you` 回复中可以直接附加截图/图片，Bot 卡片中的图片与文件预览现**置顶展示**（`v1.4.299`）。
 - **Group 可以跨电脑**：同一组里可以包含来自不同主机的 Bot（`v1.4.271` 起）。
 - **中断可恢复**：usage limit、账号切换、崩溃或 Orca 重启后，Bot 可以继续之前的对话；开启 **`Resume work on restart`** 后，终端 worker 也能回到保存的会话。
 
@@ -72,12 +72,12 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 
 ### 3. 连接器矩阵：让团队在常用工具里派活
 
-打开 Bot 的 **Connectors** 标签，点击 **`Add a connector`**。Slack / GitHub / Linear 卡片上会显示 **`How to ask`**，明确告诉你该如何呼叫这个 Bot。
+打开 Bot 的 **Connectors** 标签，点击 **`Add a connector`**。Slack / GitHub / Linear 卡片上会显示 **`How to ask`**，明确告诉你该如何呼叫这个 Bot。自 **`v1.4.297`** 起，授权 **Linear / GitHub / Bot 工具登录**时可自由选择用你的默认外部浏览器还是 Orca 内置浏览器；此外若团队使用 **GitHub Enterprise IP 白名单**，官方中继出口 IP 为 **`35.255.205.119`** 与 **`136.115.103.177`**。
 
 | 入口 | 怎么问 | Bot 以谁的身份行动 | 经由 |
 | :--- | :--- | :--- | :--- |
-| **Slack** | 频道里 `@bot-name`，或直接私信 | Bot 自己的 Slack App | Orca Cloud |
-| **GitHub** | 在 Issue / PR 中 `@bot` | 被问到的回复用 Orca App；其他评论、评审、推送用**你的** GitHub 账号 | Orca Cloud |
+| **Slack** | 频道里 `@bot-name`，或直接私信（`v1.4.295` 起支持在可达频道/DM/线程发**图表与表格富卡片**） | Bot 自己的 Slack App | Orca Cloud |
+| **GitHub** | 在 Issue / PR 中 `@bot`（企业防火墙可放行 `35.255.205.119`、`136.115.103.177`） | 被问到的回复用 Orca App；其他评论、评审、推送用**你的** GitHub 账号 | Orca Cloud |
 | **Linear** | `@Orca <handle>`，或加上 `bot:<handle>` 标签 | 被问到的回复用 Orca App；其他操作（改状态、指派、关闭）用**你的**账号 | Orca Cloud |
 | **Google** | 不是提问入口；在新邮件 / 会议开始时触发自动化 | 以**你**的身份使用 Gmail、Calendar、Drive、Docs、Sheets | 本机直连 Google |
 | **Webhooks** | 任意脚本向 Bot 的 URL 发一个请求 | 只启动自动化，没有独立身份 | Orca Cloud |
@@ -167,8 +167,8 @@ Bot 以**你的身份**、**你的文件**、**你的 Agent 额度**工作。把
     href="/zh/docs/advanced/design-cli-and-bots"
   />
   <Card
-    title="下一篇：WSL 2.0、远程开发与手机协同"
-    description="开启 Windows WSL 2.0 原生宿主、用 orca serve 常驻运行 Bot，并在手机端实时审批与改文件。"
-    href="/zh/docs/advanced/remote-and-mobile"
+    title="下一篇：插件生态（871+）与内置浏览器迁移"
+    description="用 PluginFinder 检索 23 款精选插件，一键导入 Chrome 扩展、1,000 条历史与 Cookie。"
+    href="/zh/docs/advanced/plugins-and-browser"
   />
 </Cards>

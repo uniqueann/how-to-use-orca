@@ -2,8 +2,8 @@
 title: 5 分钟跑通首个 3 路并行任务与控本技巧
 description: 端到端走完 Add Repo → 建库中直接打字下指令 → Effort 滑块与 Queued 批量发消息 → 3 路竞速出 PR，并借助并发额度混跑计算器、Auto Account Switching (Beta) 与 DeepSeek/Copilot 状态栏监控稳住 ~3× 消耗。
 icon: Layers
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 10 分钟
 level: beginner
 ---
@@ -77,17 +77,14 @@ level: beginner
 
     <QuotaMixCalculator />
 
-    除了在源头上选对主力编码 + 轻量审查的混合搭配，Orca `v1.4.290–292` 还内置了四重防爆栈机制：
+    除了在源头上选对主力编码 + 轻量审查的混合搭配，Orca `v1.4.290–299` 还内置了四重防爆栈机制：
 
-    1. **状态栏全栈额度、余额与 Credits 实时追踪**  
-       状态栏持续展示跨供应商的 **5 小时（5-hour）/ 每日（Daily）/ 每周（Weekly）** 额度窗口与 **80% 预警徽标（Warning Chip）**，除 Claude、Codex、Gemini、OpenCode、Kimi、MiniMax、Cursor、GLM 外，现已补充：
-       - **DeepSeek 预付余额（Prepaid Balance）**（配合 DeepSeek Harness 直接在状态栏盯剩余金额）；
-       - **GitHub Copilot AI Credits** 剩余点数；
-       - **Antigravity (`agy`) 默认用量追踪**。
-    2. **Auto Account Switching (Beta, `v1.4.292`) + 自定义账号命名与排序 (`v1.4.290`)**  
+    1. **Settings 账号用量表盘、`Use reset` 与全栈额度追踪（`v1.4.295` / `299`）**  
+       在 **`Settings → Accounts`** 中，已保存的 **Claude 与 Codex 账号卡** 直接展示实时**用量表盘（usage gauge）**、单行 **Refresh** 按钮与行内重命名（`⋯`）；只要任一触限账号有可用重置窗口，状态栏与账号卡会统一弹出 **`Use reset`** 一键恢复额度。同时状态栏继续实时显示跨供应商的 5 小时/每日/每周窗口、**80% 预警徽标**、**DeepSeek 预付余额**、**GitHub Copilot AI Credits** 与 **Antigravity (`agy`) 默认用量追踪**。
+    2. **更稳的 Auto Account Switching（`v1.4.292` / `297` / `299`）+ 自定义命名排序 (`v1.4.290`)**  
        如果你配置了多个同平台账号（例如主力团队号 + 个人 Pro 号 + 备用池）：
-       - 先在账号管理中为每个账号设置清晰易懂的**自定义名称**，并拖动**调整优先级顺序**（`v1.4.290`）；
-       - 开启 **Auto Account Switching (Beta)**（`v1.4.292`）：当排在前面的主力账号触及限流或耗尽时，Orca 会按你排列的顺序自动切到下一个备用账号续跑，**不再因为半夜切号失败而白白中断长任务**。
+       - 先在账号管理中为每个账号点 `⋯` 就地重命名并拖动**调整优先级顺序**；
+       - 开启 **Auto Account Switching**：触发限流提示时可直接选择 **Switch（切到下一号）vs Wait（等待当前号重置）**；切号前 Orca 会先**校验目标账号登录态健康度**、自动跳过并记住已登出的 Claude/Codex 账号；一旦限额重置到位还会**自动续跑暂停中的对话**。
     3. **手动热切换账号（Hot-swap）**  
        看到 `80%` 预警徽标时，也可以不等触顶，直接热切换到备用账号接手下一个新 Worktree，无需重启桌面端。
     4. **Agent 休眠（Agent Hibernation）**  

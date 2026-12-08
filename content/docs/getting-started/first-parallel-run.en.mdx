@@ -2,8 +2,8 @@
 title: Your First 5-Minute 3-Way Parallel Run & Cost Control
 description: Go from adding a repo (`origin/main`) and typing prompts before worktree creation finishes to tuning Effort, batching Queued messages, running the Quota Mix Calculator, and enabling Auto Account Switching (Beta).
 icon: Layers
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 9 min
 level: beginner
 ---
@@ -77,17 +77,14 @@ level: beginner
 
     <QuotaMixCalculator />
 
-    Alongside pairing heavier primary coders with cost-efficient reviewers, Orca `v1.4.290`–`v1.4.292` adds four built-in safety nets:
+    Alongside pairing heavier primary coders with cost-efficient reviewers, Orca `v1.4.290`–`v1.4.299` provides four built-in safety nets:
 
-    1. **Status-Bar Usage, Prepaid Balance & Credits Tracking**  
-       The status bar tracks **5-hour, daily, and weekly** limits with **80% warning chips** across Claude, Codex, Gemini, OpenCode, Kimi, MiniMax, Cursor, and GLM—and now also tracks:
-       - **DeepSeek prepaid balance** (`DeepSeek Harness`);
-       - **GitHub Copilot AI credits**;
-       - **Antigravity (`agy`) default usage tracking**.
-    2. **Auto Account Switching (Beta, `v1.4.292`) + Custom Account Naming & Reordering (`v1.4.290`)**  
+    1. **Settings Usage Gauges, `Use reset` & Status-Bar Meters (`v1.4.295` / `299`)**  
+       Under **`Settings → Accounts`**, saved **Claude and Codex account cards** show a live **usage gauge**, a per-row **Refresh** button, and inline rename (`⋯`). Whenever a limit-hit account has a reset ready to refill, a unified **`Use reset`** action appears across both the status bar and account cards. The status bar also tracks **5-hour, daily, and weekly** limits, **80% warning chips**, **DeepSeek prepaid balance**, **GitHub Copilot AI credits**, and **Antigravity (`agy`) default usage**.
+    2. **Smarter Auto Account Switching (`v1.4.292` / `297` / `299`) + Custom Priority Order (`v1.4.290`)**  
        If you maintain multiple accounts for the same provider:
-       - Give each account a clear **custom name** (e.g., `Team-Primary`, `Personal-Pro`, `Overflow`) and **reorder priority** (`v1.4.290`);
-       - Enable **Auto Account Switching (Beta)** (`v1.4.292`) so when your top-ranked account hits exhaustion or a rate limit, Orca automatically rolls over to your next prioritized account without stalling long jobs.
+       - Rename accounts inline (`⋯`, e.g., `Team-Primary`, `Personal-Pro`, `Overflow`) and drag them into priority order;
+       - Enable **Auto Account Switching**: when hitting a limit, Orca lets you choose **Switch vs Wait**, checks saved login health before switching, automatically skips and remembers signed-out Claude/Codex accounts, and auto-continues paused chats once a reset arrives.
     3. **Manual Hot-Swap**  
        When the 80% warning chip lights up, you can still hot-swap accounts mid-session without restarting Orca or closing open worktrees.
     4. **Agent Hibernation**  

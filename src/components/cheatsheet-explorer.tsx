@@ -28,6 +28,8 @@ type CategoryId = 'all' | 'navigation' | 'worktrees' | 'review' | 'design' | 'cl
 interface ShortcutChord {
   mac: string[];
   win: string[];
+  macZh?: string[];
+  winZh?: string[];
 }
 
 interface ExplorerItem {
@@ -136,6 +138,44 @@ const ITEMS: ExplorerItem[] = [
     badge: { zh: 'v1.4.292 Chat', en: 'v1.4.292 Chat' },
     keywords: ['mcp', 'slash', 'chat', 'servers'],
   },
+  {
+    id: 'nav-file-explorer-search',
+    category: 'navigation',
+    title: {
+      zh: '文件树搜索（Files 标签页）',
+      en: 'File Explorer Search (Files Tab)',
+    },
+    description: {
+      zh: '在右侧面板的 Files 标签页任意位置按 Cmd+F / Ctrl+F（或点击搜索图标 / 直接打字）即可按文件名实时过滤工作区文件（v1.4.298–299）。',
+      en: 'Focus anywhere inside the right panel Files tab and press Cmd+F / Ctrl+F (or click the search icon / start typing) to filter workspace files (v1.4.298–299).',
+    },
+    shortcut: {
+      mac: ['⌘', 'F'],
+      win: ['Ctrl', 'F'],
+    },
+    badge: { zh: 'v1.4.298–299', en: 'v1.4.298–299' },
+    keywords: ['files', 'file explorer', 'search', 'tree', 'cmd+f', 'ctrl+f', 'right panel', '文件树', '文件搜索'],
+  },
+  {
+    id: 'nav-trackpad-swipe',
+    category: 'navigation',
+    title: {
+      zh: 'macOS 触控板前进/后退',
+      en: 'Trackpad Swipe Navigation',
+    },
+    description: {
+      zh: '在 macOS 上用双指或三指左右轻扫触控板，即可在 Orca 视图与内置浏览器历史间前进和后退（v1.4.296）。',
+      en: 'Two- or three-finger trackpad swipes navigate back and forward across Orca views and the built-in browser on macOS (v1.4.296).',
+    },
+    shortcut: {
+      mac: ['2/3-Finger Swipe'],
+      macZh: ['2/3 指左/右滑'],
+      win: ['macOS Only'],
+      winZh: ['仅 macOS'],
+    },
+    badge: { zh: 'v1.4.296', en: 'v1.4.296' },
+    keywords: ['trackpad', 'swipe', 'back', 'forward', 'browser', 'gesture', '触控板', '手势'],
+  },
 
   // Worktrees & Splits
   {
@@ -192,6 +232,24 @@ const ITEMS: ExplorerItem[] = [
       en: 'Use the delete arrow menu (Always force delete) for dirty worktrees; unmerged local commits stay preserved on branch.',
     },
     badge: { zh: '安全清理', en: 'Safe Cleanup' },
+  },
+  {
+    id: 'wt-picker-keys',
+    category: 'worktrees',
+    title: {
+      zh: '新建 Worktree 选择器快捷键',
+      en: 'New Worktree Picker Keys',
+    },
+    description: {
+      zh: '在新建 Agent 选择器中，Enter 会直接选中首个搜索匹配并收起列表；Cmd+Enter（Windows/Linux 为 Ctrl+Enter）立即创建 Worktree 且保持 Terminal/Chat 偏好不被切换（v1.4.299）。',
+      en: 'In the new-agent picker, Enter selects the top search match and closes the list; Cmd+Enter / Ctrl+Enter creates the worktree immediately without flipping Terminal to Chat (v1.4.299).',
+    },
+    shortcut: {
+      mac: ['Enter', 'or', '⌘', 'Enter'],
+      win: ['Enter', 'or', 'Ctrl', 'Enter'],
+    },
+    badge: { zh: 'v1.4.299', en: 'v1.4.299' },
+    keywords: ['picker', 'agent picker', 'enter', 'cmd+enter', 'ctrl+enter', 'worktree', 'terminal', 'chat', '选择器'],
   },
 
   // Review & Diff
@@ -460,6 +518,41 @@ const ITEMS: ExplorerItem[] = [
     },
     commands: ['ORCA_TELEMETRY_DISABLED=1', 'DO_NOT_TRACK=1'],
   },
+  {
+    id: 'cli-linear-views',
+    category: 'cli',
+    title: {
+      zh: 'Linear 自定义视图 CLI',
+      en: 'Linear Custom Views CLI',
+    },
+    description: {
+      zh: '在终端或 Agent 脚本里直接列出、查看 Linear 自定义视图及关联的 Issues 与 Projects（v1.4.295）。',
+      en: 'List and inspect Linear custom views along with their matching issues and projects directly from scripts or agents (v1.4.295).',
+    },
+    commands: [
+      'orca linear view list --model issue --json',
+      'orca linear view show <id|url> --json',
+      'orca linear view issues <view-id|url> --limit 50 --json',
+      'orca linear view projects <view-id|url> --json',
+    ],
+    badge: { zh: 'v1.4.295 CLI', en: 'v1.4.295 CLI' },
+    keywords: ['linear', 'view', 'linear view', 'issues', 'projects', 'cli'],
+  },
+  {
+    id: 'cli-mcp-list',
+    category: 'cli',
+    title: {
+      zh: '宿主 MCP 清单排查',
+      en: 'Host MCP Inventory',
+    },
+    description: {
+      zh: '按环境（本机 / WSL / 远程主机）导出 MCP Server 清单、传输协议、排除项与工作区级覆盖状态。',
+      en: 'Inspect MCP servers, transport, exclusions, and workspace overrides per host environment.',
+    },
+    commands: ['orca mcp list --json --environment <name>'],
+    badge: { zh: 'CLI 排查', en: 'CLI Diagnostics' },
+    keywords: ['mcp', 'mcp list', 'environment', 'host', 'transport', 'overrides', '排查'],
+  },
 ];
 
 function CategoryIcon({ category }: { category: Exclude<CategoryId, 'all'> }) {
@@ -518,7 +611,14 @@ export function CheatSheetExplorer({ lang }: CheatSheetExplorerProps) {
         item.description.en,
         ...(item.commands ?? []),
         ...(item.keywords ?? []),
-        ...(item.shortcut ? [...item.shortcut.mac, ...item.shortcut.win] : []),
+        ...(item.shortcut
+          ? [
+              ...item.shortcut.mac,
+              ...item.shortcut.win,
+              ...(item.shortcut.macZh ?? []),
+              ...(item.shortcut.winZh ?? []),
+            ]
+          : []),
       ]
         .join(' ')
         .toLowerCase();
@@ -563,8 +663,8 @@ export function CheatSheetExplorer({ lang }: CheatSheetExplorerProps) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
                 isZh
-                  ? '搜索快捷键、工作流或 CLI 命令（如 /mcp、agy、aws、worktree、Cmd+F）...'
-                  : 'Search shortcuts, workflows, or CLI commands (e.g. /mcp, agy, aws, Cmd+F)...'
+                  ? '搜索快捷键、工作流或 CLI 命令（如 Cmd+F、linear view、mcp list、agy）...'
+                  : 'Search shortcuts, workflows, or CLI commands (e.g. Cmd+F, linear view, mcp list, agy)...'
               }
               className="w-full rounded-lg border border-fd-border bg-fd-card py-2 pr-8 pl-9 text-xs text-fd-foreground placeholder:text-fd-muted-foreground focus:border-fd-primary focus:outline-none"
             />
@@ -656,8 +756,12 @@ export function CheatSheetExplorer({ lang }: CheatSheetExplorerProps) {
           filteredItems.map((item) => {
             const keys = item.shortcut
               ? platform === 'mac'
-                ? item.shortcut.mac
-                : item.shortcut.win
+                ? isZh && item.shortcut.macZh
+                  ? item.shortcut.macZh
+                  : item.shortcut.mac
+                : isZh && item.shortcut.winZh
+                  ? item.shortcut.winZh
+                  : item.shortcut.win
               : null;
 
             return (

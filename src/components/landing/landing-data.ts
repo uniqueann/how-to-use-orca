@@ -83,27 +83,27 @@ export function getLearningPaths(lang: LandingLocale): LearningPathItem[] {
     {
       id: 'advanced',
       badge: isZh
-        ? '第 9–15 篇 · 高阶、Bots、剧本与更新雷达'
-        : 'Docs 9–15 · Advanced, Bots, Playbooks & Radar',
+        ? '第 9–16 篇 · 高阶、插件生态、剧本与更新雷达'
+        : 'Docs 9–16 · Advanced, Plugins, Playbooks & Radar',
       title: isZh
-        ? 'Native Chat、Design Mode、Bots 与更新雷达'
-        : 'Native Chat, Design Mode, Bots & Radar',
+        ? 'Native Chat、Bots、871+ 插件与更新雷达'
+        : 'Native Chat, Bots, 871+ Plugins & Radar',
       description: isZh
-        ? '用 Native Chat 批注/分叉/回滚、Activity 收件箱与 Design Mode 闭环迭代，通过 orca CLI、Orca Bots（Slack → Worktree）、WSL 2.0 与手机端协同，配合 4 大实战剧本、v1.4.286–294 更新雷达与速查落地。'
-        : 'Iterate with Native Chat Fork/Rewind, Activity Inbox & Design Mode, scale with orca CLI, Bots (Slack → Worktree), WSL 2.0 & Mobile, plus 4 Playbooks, v1.4.286–294 Radar & Cheat Sheet.',
+        ? '用 Antigravity 独立 ACP、Pi 重启续跑、Design Mode 与 Orca Bots（Slack 富卡片 + 绑定项目），配合 871+ 插件生态与浏览器搬家（PluginFinder）、5 大实战剧本、v1.4.286–299 更新雷达与速查落地。'
+        : 'Scale with Antigravity isolated ACP, Pi restart recovery, Design Mode & Bots (project linking + Slack rich cards), 871+ Plugins & Browser Import (PluginFinder), 5 Playbooks, v1.4.286–299 Radar & Cheat Sheet.',
       topics: isZh
         ? [
-            'Native Chat 分叉回滚 & Activity 收件箱',
-            'Design Mode (A/G/D)、CLI 与 Orca Bots',
-            'WSL 2.0 · 4 大剧本 · 更新雷达 · 速查',
+            'Native Chat 独立 ACP · Pi 续跑 · / HTTP MCP',
+            '871+ 插件生态 (PluginFinder) & 浏览器搬家',
+            'Bots 绑定项目 · 5 大剧本 · v1.4.286–299 雷达',
           ]
         : [
-            'Native Chat Fork/Rewind & Activity Inbox',
-            'Design Mode, orca CLI & Orca Bots',
-            'WSL 2.0 · 4 Playbooks · Radar · Cheat Sheet',
+            'Isolated ACP · Pi Recovery · / HTTP MCP Skills',
+            '871+ Plugins (PluginFinder) & Browser Import',
+            'Bot Project Links · 5 Playbooks · v1.4.286–299 Radar',
           ],
       href: `/${lang}/docs/advanced/native-chat-and-inbox`,
-      cta: isZh ? '探索高阶与更新雷达' : 'Explore Advanced & Radar',
+      cta: isZh ? '探索高阶、插件与更新雷达' : 'Explore Advanced, Plugins & Radar',
       tone: 'amber',
     },
   ];
@@ -160,8 +160,8 @@ export function getComparisonRows(lang: LandingLocale): ComparisonRow[] {
     {
       dimension: isZh ? '计费、模型与切换' : 'Models & Auto-Switch',
       orca: isZh
-        ? 'MIT 开源免费 · BYO 订阅（Claude/Codex/Gemini/Antigravity/DeepSeek/GLM）+ 自动切号'
-        : 'MIT Free · BYO Plans (Claude/Codex/Gemini/Antigravity/DeepSeek/GLM) + Auto-Switch',
+        ? 'MIT 开源免费 · BYO 订阅 + Settings 额度表盘 / Use reset / Switch-vs-Wait 自动切号'
+        : 'MIT Free · BYO Plans + Settings Usage Gauges / Use reset / Switch-vs-Wait Auto-Switch',
       cursor: isZh
         ? '订阅制 + 平台打包额度，模型路由受客户端约束'
         : 'Paid subscription + bundled credits',
@@ -190,8 +190,8 @@ export function getComparisonRows(lang: LandingLocale): ComparisonRow[] {
     {
       dimension: isZh ? '配置、密钥与迁移' : 'Config, Secrets & Migration',
       orca: isZh
-        ? 'orca.yaml + Keychain/1Password/AWS 零落盘密钥 + 就地打开 ~/conductor/workspaces'
-        : 'orca.yaml + Keychain/1Password/AWS zero-disk Secrets + opens ~/conductor/workspaces in place',
+        ? 'orca.yaml 审批 + 零落盘密钥 + 871+ 插件 + 浏览器扩展/历史/Cookie 一键搬家'
+        : 'orca.yaml Approve/Revoke + zero-disk Secrets + 871+ plugins + browser import',
       cursor: isZh
         ? 'VS Code 分支插件生态，团队配置偏编辑器工作区'
         : 'VS Code fork ecosystem; workspace config bound to IDE',
@@ -234,16 +234,16 @@ export function getPitfallCards(lang: LandingLocale): PitfallCardItem[] {
     },
     {
       id: 'quota-burn',
-      tag: isZh ? '3× 额度控本' : '3× Quota Control',
+      tag: isZh ? '3× 额度控本 · v1.4.299' : '3× Quota Control · v1.4.299',
       title: isZh
-        ? '并行成本预警：Auto Account Switching 与 DeepSeek 余额追踪'
-        : 'Parallel Cost Control: Auto-Switch & DeepSeek Balance',
+        ? '并发成本预警：Settings 额度表盘、Use reset 与 Switch vs Wait'
+        : 'Parallel Cost Control: Usage Gauges, Use reset & Switch vs Wait',
       description: isZh
-        ? '同时开启 3 个 Worktree 跑 Claude Code 或 Codex，会让 5 小时窗口与周额度以 3 倍速消耗；盲目全开高推理档位或错过余额见底，很容易在 PR 收尾前撞上限流。'
-        : 'Running 3 worktrees simultaneously burns 5-hour and weekly quotas 3× faster; blind high-effort runs or missed credit drops easily throttle agents mid-PR.',
+        ? '同时开启 3 个 Worktree 跑 Claude Code 或 Codex 会以 3 倍速消耗窗口；切号时若撞上已登出备用号或错过重置刷新，更容易在 PR 收尾前断流。'
+        : 'Running 3 worktrees simultaneously burns Claude & Codex buckets 3× faster; stale signed-out backup accounts or missed resets can still stall a run mid-PR.',
       fixSummary: isZh
-        ? '解法：开启 Auto Account Switching (Beta) 自动切号 + 状态栏监控 80% 预警、Copilot Credits 与 DeepSeek 余额追踪 + Effort 滑块与闲置 Agent 休眠。'
-        : 'Fix: Enable Auto Account Switching (Beta) + watch 80% alerts, Copilot AI credits & DeepSeek prepaid balance + Effort slider & Hibernation.',
+        ? '解法：Settings 实时用量表盘 + 统一 Use reset 一键续桶 + Auto Account Switching（Switch vs Wait、跳过已登出号、重置后自动续跑）+ Effort 滑块。'
+        : 'Fix: Settings live usage gauges + unified Use reset + Switch-vs-Wait Auto Account Switching (skips signed-out accounts & auto-continues after reset) + Effort slider.',
       tone: 'amber',
       links: [
         {
@@ -254,44 +254,44 @@ export function getPitfallCards(lang: LandingLocale): PitfallCardItem[] {
     },
     {
       id: 'china-proxy-models',
-      tag: isZh ? '网络与新锐模型' : 'Proxy & New CLIs',
+      tag: isZh ? '网络 · WSL 迁移 · 独立 ACP' : 'Proxy · WSL Move · Isolated ACP',
       title: isZh
-        ? '终端代理与新锐 CLI：DeepSeek / MiniMax M4 / Qoder CN / GLM-5.2'
-        : 'Proxy & New CLIs: DeepSeek / MiniMax M4 / Qoder CN / GLM-5.2',
+        ? '终端代理、WSL 一键迁移与 Antigravity 独立 ACP 隔离'
+        : 'Proxies, WSL One-Click Move & Antigravity Isolated ACP',
       description: isZh
-        ? 'CLI Agent 不读浏览器系统代理，常在终端握手卡死；同时 v1.4.288–294 原生扩展了 DeepSeek Harness、MiniMax M4、Qoder CLI CN、GLM-5.2 与 Antigravity CLI (agy)。'
-        : 'CLI agents ignore browser proxy settings and stall unless terminal env vars match; v1.4.288–294 also expands support for DeepSeek Harness, MiniMax M4, Qoder CLI CN, GLM-5.2, and Antigravity (agy).',
+        ? 'CLI Agent 不读浏览器代理易卡握手；Windows 旧项目放在 \\\\wsl.localhost 曾阻碍迁移；Antigravity 多开若共享进程则上下文互相拖慢。'
+        : 'CLI agents ignore browser proxy settings; legacy \\\\wsl.localhost projects previously blocked host moves; shared Antigravity processes bloated multi-chat context.',
       fixSummary: isZh
-        ? '解法：对齐 HTTP_PROXY / NO_PROXY + 按安装向导接入 DeepSeek Harness、MiniMax M4、Qoder CLI CN、GLM-5.2 与 agy 并用 /status 验活。'
-        : 'Fix: Export HTTP_PROXY/NO_PROXY + configure DeepSeek Harness, MiniMax M4, Qoder CLI CN, GLM-5.2 & agy via Setup Wizard and verify with /status.',
+        ? '解法：对齐 HTTP_PROXY / NO_PROXY + 侧栏 Move to <distro> host… 自动修 worktree 链接（v1.4.299）+ Antigravity 独立 ACP 服务器与自动保存 Google 切号（v1.4.295）。'
+        : 'Fix: Export HTTP_PROXY/NO_PROXY + sidebar Move to <distro> host… with worktree link repair (v1.4.299) + Antigravity isolated ACP servers & auto-saved Google switches.',
       tone: 'sky',
       links: [
         {
-          label: isZh ? '安装、代理与 8+ 模型配置' : 'Install, Proxy & Models',
+          label: isZh ? '安装、代理与 WSL / ACP 配置' : 'Install, Proxy, WSL & ACP',
           href: `/${lang}/docs/getting-started/install-and-agents`,
         },
       ],
     },
     {
       id: 'writer-reviewer-privacy',
-      tag: isZh ? '协作 · 雷达 · 隐私' : 'Playbook · Radar · Privacy',
+      tag: isZh ? '插件 · 雷达 · 隐私' : 'Plugins · Radar · Privacy',
       title: isZh
-        ? '一写一审、v1.4.294 更新雷达与遥测隐私关闭'
-        : 'Writer/Reviewer, v1.4.294 Radar & Telemetry Opt-Out',
+        ? '871+ 插件与浏览器搬家 · v1.4.299 雷达 · 遥测关闭'
+        : '871+ Plugins & Browser Import · v1.4.299 Radar · Privacy',
       description: isZh
-        ? '同一 Agent 既写又审容易盲区漏检；同时高频迭代的版本特性需要及时跟进，企业与隐私敏感开发机也必须有确定性的遥测关闭开关。'
-        : 'Having one agent review its own patch misses edge cases; fast weekly Orca releases demand a concise feature radar while sensitive teams require deterministic telemetry opt-out.',
+        ? '每次重装环境都要重新配扩展、翻 1,000 条历史与登录态；同时高频周更需要人话雷达，企业开发机也必须有确定性的遥测关闭开关。'
+        : 'Rebuilding Chrome extensions, history, and cookies slows onboarding; weekly Orca releases need a plain-language radar while teams need deterministic telemetry opt-out.',
       fixSummary: isZh
-        ? '解法：Coder + Reviewer 双路交叉（AI Diff + Chat Fork）+ 订阅更新雷达 + 配置 ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1。'
-        : 'Fix: Dual-worktree Writer + Reviewer loop + follow What’s New Radar + set ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1.',
+        ? '解法：v1.4.297 浏览器搬家 + PluginFinder（23 精选 / 871+ 插件）+ v1.4.286–299 更新雷达 + ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1。'
+        : 'Fix: v1.4.297 Browser Import + PluginFinder (23 curated / 871+ total) + v1.4.286–299 Radar + ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1.',
       tone: 'emerald',
       links: [
         {
-          label: isZh ? '一写一审剧本' : 'Writer/Reviewer Playbook',
-          href: `/${lang}/docs/recipes/real-world-playbooks`,
+          label: isZh ? '871+ 插件与浏览器搬家' : '871+ Plugins & Browser Import',
+          href: `/${lang}/docs/advanced/plugins-and-browser`,
         },
         {
-          label: isZh ? '更新雷达 (v1.4.286–294)' : "What's New Radar",
+          label: isZh ? '更新雷达 (v1.4.286–299)' : "What's New Radar (v1.4.286–299)",
           href: `/${lang}/docs/reference/whats-new`,
         },
         {

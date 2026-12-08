@@ -2,8 +2,8 @@
 title: "Orca Bots: From Slack Ticket to Worktree"
 description: Create, connect, resume, and protect Orca Bots—identity and memory, the Items Board (v1.4.291 item handoff/reassign & v1.4.287 image comments), Slack/GitHub/Linear/Google/Webhook connectors, v1.4.288 auto-cleanup, OpenClaw/Hermes imports, and security boundaries.
 icon: Bot
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 14 min
 level: advanced
 ---
@@ -24,7 +24,7 @@ By the end of this chapter you will be able to:
 
 ## 📋 Prerequisites
 
-- Orca updated to `v1.4.294` and at least one bot-supported agent available: **Claude Code, Codex, Cursor, GitHub Copilot, Antigravity (`agy`), DeepSeek Harness, Hermes, Qwen Code, Kiro, Kimi Code, Auggie, Gemini CLI, Kilo Code, MiMo Code, Factory Droid, Goose**, and others depending on your build.
+- Orca updated to `v1.4.299` and at least one bot-supported agent available: **Claude Code, Codex, Cursor, GitHub Copilot, Antigravity (`agy`), DeepSeek Harness, Hermes, Qwen Code, Kiro, Kimi Code, Auggie, Gemini CLI, Kilo Code, MiMo Code, Factory Droid, Goose**, and others depending on your build.
 - For **Slack / GitHub / Linear / Webhooks**: sign in to an Orca account first. These entries relay through Orca Cloud, so your computer does not need an open inbound port.
 - For **Google (Gmail / Calendar / Drive / Docs / Sheets)**: use a Google Cloud app you create yourself. Credentials stay in your local keychain and connect directly to Google, not through Orca Cloud.
 - A computer that can stay awake. A bot runs on the host you choose—**closing a MacBook lid still takes it offline**.
@@ -35,9 +35,9 @@ By the end of this chapter you will be able to:
 
 ### 1. Create a Bot: Templates, Identity, and Memory
 
-Open **Bots** in the sidebar and click `+` (enable `Settings → Bots → Enable bots` if hidden). Choose **`Browse templates`** to start from a template, or **`Start from scratch`**.
+Open **Bots** in the sidebar and click `+` (enable `Settings → Bots → Enable bots` if hidden). Choose **`Browse templates`** to start from a template, or **`Start from scratch`**. Since **`v1.4.296`**, you can **link a project** right during bot creation—surfacing project context in the bot panel and enabling **bot-scoped MCP servers**.
 
-Every bot lives in a dedicated folder on its host. Its core is a set of **plain Markdown files** you can read and edit:
+You can also open a bot's **Home Chat** straight from the sidebar (`v1.4.299`). Every bot lives in a dedicated folder on its host, built around **plain Markdown files** you can read and edit:
 
 | File / Area | Purpose |
 | :--- | :--- |
@@ -50,9 +50,9 @@ You can also describe the job in the bot's chat and let it create the needed abi
 
 ---
 
-### 2. Understand the Items Board and Execution Model (`v1.4.287 – v1.4.291`)
+### 2. Understand the Items Board and Execution Model (`v1.4.287 – v1.4.299`)
 
-Open the bot's **Home** tab. The Items Board organizes all work by priority:
+Open the bot's **Home** tab (or jump straight to **Home Chat** from the sidebar). The Items Board organizes work by priority, while **Agent Activity prioritizes `Needs you` → `Unread` → `Working` (`v1.4.296`)**:
 
 - **`Needs you`**: decisions, tool approvals, sign-ins, or questions blocking the bot;
 - **`In progress`**: workers currently running in background worktrees;
@@ -62,9 +62,9 @@ Open the bot's **Home** tab. The Items Board organizes all work by priority:
 Key execution details and recent upgrades:
 
 - **Every item runs in its own worktree.** Opening a worker from the bot panel lands you in that worktree with the editor, terminal, and browser ready.
-- **Finished dedicated bot worktrees clean up automatically (`v1.4.288+`)**, so unattended bot schedules do not accumulate stale directories on disk.
-- **Reassign or hand off bot items (`v1.4.291+`)**: Hand off or reassign an Items Board task cleanly to another bot or back to yourself—and bots in the same group can also `@mention` each other ("one bot reproduces, another fixes").
-- **Attach images in bot item comments (`v1.4.287+`)**: Drop error screenshots or visual mockups directly inside bot item comment replies.
+- **Auto-cleanup & tidy side chats (`v1.4.288` / `299`)**: finished dedicated bot worktrees clean up automatically, and idle finished task side chats **auto-close once off-screen** (keeping full history).
+- **Safer handoffs & shorter wait windows (`v1.4.295` / `299`)**: closing or replacing a bot chat hands running work back to **Home Chat**; Waiting items with only a note get a **3-day** check-back, and default waits wake after **7 days** (down from 30). You can also reassign/handoff bot items (`v1.4.291+`) or `@mention` sibling bots in the same group.
+- **Top-rendered image/file previews (`v1.4.287` / `299`)**: attach screenshots or files inside item comments, with image and file previews now rendered at the top of the card (`v1.4.299`).
 - **Groups can span computers**: a single group may include bots from different hosts (since `v1.4.271`).
 - **Interruptions resume**: after a usage limit, account switch, crash, or Orca restart, a bot can continue its conversation. With **`Resume work on restart`** enabled, terminal workers can also return to their saved conversations.
 
@@ -72,12 +72,12 @@ Key execution details and recent upgrades:
 
 ### 3. Connector Matrix: Hand Over Work Where Your Team Lives
 
-Open the bot's **Connectors** tab and click **`Add a connector`**. Slack, GitHub, and Linear cards show a **`How to ask`** line explaining exactly how to reach that bot.
+Open the bot's **Connectors** tab and click **`Add a connector`**. Slack, GitHub, and Linear cards show a **`How to ask`** line explaining exactly how to reach that bot. Since **`v1.4.297`**, you can pick your external browser vs Orca's built-in browser for Linear, GitHub, and bot sign-ins; for **GitHub Enterprise IP allowlists**, permit **`35.255.205.119`** and **`136.115.103.177`**.
 
 | Entry | How to ask | Who the bot acts as | Goes through |
 | :--- | :--- | :--- | :--- |
-| **Slack** | `@bot-name` in a channel, or a direct message | The bot's own Slack app | Orca Cloud |
-| **GitHub** | `@bot` on an issue or pull request | Replies where asked use the Orca app; other comments, reviews, and pushes use **your** GitHub account | Orca Cloud |
+| **Slack** | `@bot-name` in a channel, or a direct message (`v1.4.295+` posts rich **charts & tables** to reachable channels/DMs/threads) | The bot's own Slack app | Orca Cloud |
+| **GitHub** | `@bot` on an issue or pull request (Enterprise allowlist: `35.255.205.119`, `136.115.103.177`) | Replies where asked use the Orca app; other comments, reviews, and pushes use **your** GitHub account | Orca Cloud |
 | **Linear** | `@Orca <handle>`, or the `bot:<handle>` label | Replies where asked use the Orca app; other updates, assignments, and closes use **your** account | Orca Cloud |
 | **Google** | Not an ask entry; starts automations on new mail or upcoming events | **You**, in Gmail, Calendar, Drive, Docs, and Sheets | Directly from your computer |
 | **Webhooks** | Any script POSTs to the bot's URL | Starts an automation; no identity of its own | Orca Cloud |
@@ -167,8 +167,8 @@ A bot works **as you**, with **your files** and **your agent quota**. Read this 
     href="/en/docs/advanced/design-cli-and-bots"
   />
   <Card
-    title="Next: WSL 2.0, Remote Compute & Orca Mobile"
-    description="Enable native Windows WSL 2.0 hosts, run 24/7 bots on orca serve, and approve or edit from mobile."
-    href="/en/docs/advanced/remote-and-mobile"
+    title="Next: Plugin Ecosystem (871+) & Browser Import"
+    description="Filter 23 curated picks in PluginFinder and import Chrome extensions, 1,000 history entries, and cookies."
+    href="/en/docs/advanced/plugins-and-browser"
   />
 </Cards>

@@ -79,10 +79,17 @@ const GUIDE_LIBRARY: Record<string, GuideCard> = {
   },
   whatsNew: {
     slug: '/docs/reference/whats-new',
-    zhTitle: '人话版更新雷达 (v1.4.286–294)',
-    enTitle: "What's New Radar (v1.4.286–294)",
-    zhDesc: '速览 Multi-Repo、WSL 2.0、Chat 分叉回滚与 DeepSeek 原生支持。',
-    enDesc: 'Plain-language guide to Multi-Repo, WSL 2.0, Chat Fork/Rewind & more.',
+    zhTitle: '人话版更新雷达 (v1.4.286–299)',
+    enTitle: "What's New Radar (v1.4.286–299)",
+    zhDesc: '速览账号表盘/Use reset、浏览器一键搬家、WSL 迁移与 Antigravity 隔离。',
+    enDesc: 'Plain-language guide to usage gauges/Use reset, browser import, WSL move & ACP.',
+  },
+  pluginsBrowser: {
+    slug: '/docs/advanced/plugins-and-browser',
+    zhTitle: '插件生态（871+）与浏览器迁移',
+    enTitle: 'Plugin Ecosystem (871+) & Browser Import',
+    zhDesc: 'Chrome 扩展/1,000 条历史/Cookie 搬家，以及 23 个精选插件检索。',
+    enDesc: 'Import extensions, 1,000 history entries & cookies, plus curated PluginFinder.',
   },
 };
 
@@ -158,14 +165,15 @@ export function SetupWizard({ lang }: SetupWizardProps) {
     if (os === 'windows') {
       return {
         title: isZh
-          ? 'Step 1 · Windows + WSL 2.0 安装与主机启用'
-          : 'Step 1 · Windows + WSL 2.0 Host Setup',
+          ? 'Step 1 · Windows + WSL 2.0 安装与一键迁入宿主'
+          : 'Step 1 · Windows + WSL 2.0 Host Setup & Move',
         note: isZh
-          ? 'v1.4.292 起 WSL 2.0 主机支持已正式转正并默认开启（Settings → Remote Orca servers → WSL distros as hosts）；WSL 1 仅显示列表不支持运行。建议把代码仓直接放在 WSL 2 内获得原生 Linux I/O 速度。'
-          : 'WSL 2.0 Hosts is GA & on by default in v1.4.292 (Settings → Remote Orca servers → WSL distros as hosts). Keep repos inside WSL 2 for native Git/file speed (WSL 1 unsupported).',
+          ? 'v1.4.299 起，侧栏项目菜单新增 Move to <distro> host… 可把现有 \\\\wsl.localhost 项目一键迁入 WSL Host 并自动修复 worktree 链接；首次初始化 WSL 宿主会在后台下载约 ~55 MB 固定版本 Node 归档。'
+          : 'In v1.4.299, use Move to <distro> host… in the sidebar project menu to move \\\\wsl.localhost projects onto your WSL host with automatic worktree link repair (first WSL setup downloads a pinned ~55 MB Node archive in the background).',
         code: [
           '# 1. Install Orca Windows x64 or ARM64 build from https://orca.dev',
-          '#    Then confirm Settings → Remote Orca servers → WSL distros as hosts is ON',
+          '#    Confirm Settings → Remote Orca servers → WSL distros as hosts is ON',
+          '#    Existing \\\\wsl.localhost projects: sidebar menu → Move to <distro> host…',
           '',
           '# 2. Optional: Antigravity CLI (agy) in Windows PowerShell',
           'irm https://antigravity.google/cli/install.ps1 | iex',
@@ -374,7 +382,7 @@ export function SetupWizard({ lang }: SetupWizardProps) {
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-sky-700 dark:border-[#38BDF8]/35 dark:bg-[#38BDF8]/10 dark:text-[#38BDF8]">
                 <Sparkles className="size-3" />
-                v1.4.294
+                v1.4.299
               </span>
             </div>
             <p className="text-xs text-fd-muted-foreground">
@@ -608,6 +616,34 @@ export function SetupWizard({ lang }: SetupWizardProps) {
               <code>{step2.code}</code>
             </pre>
           </div>
+        </div>
+
+        {/* Cross-OS Built-in Browser Import (v1.4.297) Migration Tip */}
+        <div className="flex flex-col justify-between gap-3 rounded-xl border border-sky-500/30 bg-sky-500/8 p-3.5 sm:flex-row sm:items-center dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/10">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-fd-foreground">
+              <Globe className="size-3.5 shrink-0 text-sky-600 dark:text-[#38BDF8]" />
+              <span>
+                {isZh
+                  ? '全平台搬家加速：内置浏览器一键导入（v1.4.297）'
+                  : 'Cross-OS Migration Tip: Built-in Browser Import (v1.4.297)'}
+              </span>
+            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-fd-muted-foreground">
+              {isZh
+                ? '在 Settings → Browser 可直接导入 Chrome/Chromium 扩展、最多 1,000 条多浏览器历史与 Cookie（Google 登录需在目标 Host 内单独登录，若卡住可用 Clear Google cookies…）。'
+                : 'Open Settings → Browser to import Chrome/Chromium extensions, up to 1,000 browsing history entries, and cookies (Google logins stay excluded and must be signed in per host).'}
+            </p>
+          </div>
+          <Link
+            href={`/${resolvedLang}/docs/advanced/plugins-and-browser`}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-sky-500/35 bg-fd-card px-3 py-1.5 text-xs font-semibold text-sky-700 transition-colors hover:border-sky-500/60 dark:border-[#38BDF8]/40 dark:bg-[#111217] dark:text-[#7DD3FC]"
+          >
+            <span>
+              {isZh ? '浏览器迁移与 871+ 插件' : 'Browser Import & 871+ Plugins'}
+            </span>
+            <ArrowRight className="size-3.5 shrink-0" />
+          </Link>
         </div>
 
         {/* 3 Recommended Guide Cards */}

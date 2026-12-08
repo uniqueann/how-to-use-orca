@@ -2,8 +2,8 @@
 title: WSL 2.0, Remote Compute & Orca Mobile
 description: Run native Linux speeds on Windows with WSL 2.0 Hosts (GA in v1.4.292), compare Local/SSH/orca serve/Cloud VM modes, and use Orca Mobile (dev.orca.app) for file editing/upload, remote project creation, inline diff comments, and host updates.
 icon: Smartphone
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 12 min
 level: advanced
 ---
@@ -15,13 +15,13 @@ When your laptop goes to sleep, Windows `/mnt/c/` disk I/O bottlenecks Git, or a
 By the end of this guide, you will:
 - Enable **Windows WSL 2.0 Hosts** (GA and ON by default in `v1.4.292`) for native Linux Git, file, and terminal speed plus remote/mobile visibility;
 - Choose accurately between **Local**, **WSL 2.0**, **SSH target**, **Remote Orca Server (`orca serve`)**, and **Cloud VM (`orca.yaml`)** modes;
-- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.294`): **search, edit, upload, and share files**, **clone or create projects on a paired computer**, post **inline diff comments (`v1.4.281`)**, run **remote CLI/Orca updates from `Edit computer`**, and rely on **browser sign-in fallback**, **session tab sidebar**, **auto-redial**, and **`v1.4.293` Android typing/delete fixes**.
+- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.299`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, and **remote CLI/Orca updates from `Edit computer`**.
 
 ---
 
 ## 📋 Prerequisites
 
-- Orca desktop updated to `v1.4.294` (and on your remote host if running `Remote Orca Server`).
+- Orca desktop updated to `v1.4.299` (and on your remote host if running `Remote Orca Server`).
 - On Windows with WSL: verify your distro is **WSL 2** (`wsl -l -v` in PowerShell).
 - Your own hardware or cloud account for remote compute (**Orca does not sell or host managed VPS infrastructure**—all compute is BYO).
 - **Tailscale** (or WireGuard / trusted LAN) connecting your devices—never expose Orca's port directly to the public internet.
@@ -39,8 +39,9 @@ Orca never locks you into hosted VMs. WSL 2.0 hosts, SSH targets, Remote Orca Se
 
 In **`v1.4.292`**, **WSL 2.0 Hosts** graduated to GA and are **enabled by default**:
 
-- **Where to find it**: **`Settings → Remote Orca servers → WSL distros as hosts`**.
-- **Why it transforms Windows workflows**: Keeping repositories inside your WSL 2 Linux filesystem (e.g., `~/repos/...` instead of `/mnt/c/...`) gives you **native Linux Git, file I/O, and terminal speed** without running a manual SSH server—and WSL 2 projects stay visible to remote desktop clients and Orca Mobile.
+- **Where to find it**: **`Settings → Remote Orca servers → WSL distros as hosts`** (first WSL setup downloads a pinned ~**55 MB** Node archive quietly in the background).
+- **One-click move from `\\wsl.localhost` (`v1.4.299`)**: Open the sidebar project menu and click **`Move to <distro> host…`** to migrate `\\wsl.localhost` projects onto your WSL host and automatically repair worktree links that previously blocked moving or switching back to Git for Windows.
+- **Why it transforms Windows workflows**: Keeping repositories inside your WSL 2 Linux filesystem (e.g., `~/repos/...` instead of `/mnt/c/...`) gives you **native Linux Git, file I/O, and terminal speed** without running a manual SSH server—and since `v1.4.297`, Task Folders on WSL get the full Source Control view plus desktop/mobile remote visibility.
 - **WSL 2 requirement**: Only **WSL 2** distributions can run as Orca hosts. **WSL 1 distros appear in the list only as unsupported**; upgrade them first via `wsl --set-version <distro> 2`.
 
 When creating a worktree, the **`Run on`** picker lets you combine all five execution models in one window:
@@ -61,7 +62,7 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
   <Tab value="SSH Targets">
     1. Configure hosts under **`Settings → SSH`** (or import `~/.ssh/config`; `git` must be installed on the remote).
     2. Test the connection: Orca automatically provisions a **Managed Orca Server** on the host, preventing old Node versions or missing build tools from breaking remote terminals.
-    3. Pick the host under **`Run on`** when creating a worktree.
+    3. Pick the host under **`Run on`** when creating a worktree—starting in **`v1.4.299`**, capable SSH targets and Remote Orca Servers support the **full agent picker** (model, effort, custom args, and Chat/Terminal choice).
     4. **Key limit**: Your laptop still owns the Orca runtime—if you want sessions to stay reachable across laptops, browsers, and phones, step up to `Remote Orca Server`.
   </Tab>
   <Tab value="Remote Orca Server (orca serve)">
@@ -93,7 +94,7 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
       </Step>
       <Step>
         #### Connect from Clients
-        On your laptop, open `Settings → Remote Orca Servers → Add Server` and paste the pairing URL (treat it like a password; revoke any grant anytime under `Shared Server Access`).
+        On your laptop, open `Settings → Remote Orca Servers → Add Server` and paste the pairing URL (treat it like a password; revoke any grant anytime under `Shared Server Access`). Capable remote servers also expose the **full agent picker** (`v1.4.299`: model, effort, args, and Chat/Terminal).
       </Step>
     </Steps>
   </Tab>
@@ -111,7 +112,7 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
 ---
 
-### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.294`)
+### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.299`)
 
 <Steps>
   <Step>
@@ -135,11 +136,12 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
   </Step>
   <Step>
-    #### Mobile Files, Remote Repo Creation, Inline Diff Comments & Remote Updates
+    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.299`)
 
     Once paired, Orca Mobile acts as a complete multi-host remote cockpit:
     - **Unified Agents feed & Session Tab Sidebar**: Monitor desktops, WSL 2.0 hosts, `orca serve` machines, and **SSH health badges** in one list, and jump across open Chat UI, Terminal, and file views using the **session tab sidebar**.
-    - **File Search, Edit, Upload & Share**: Search nested project trees, edit and save text files right on your phone, **upload** images or files into a workspace, and **share** outputs cleanly.
+    - **Background Uploads (`v1.4.297`), Search, Edit & Share**: Send messages with attachments **immediately** to paired hosts—thumbnails show a **progress ring**, queue cleanly in order, and offer **Retry** on failure; also search nested trees, edit text files, and share outputs.
+    - **Phone Chat Enhancements (`v1.4.296`)**: Swipe right to accept **next-message suggestions** in the composer, tap **`Edit & resend`** on your own messages (with `Copy & start new chat` fallback), and open or close threads directly in bot group chats.
     - **Clone or Create Projects Remotely**: Start a new repository clone or fresh project directly on any paired computer without sitting at your desk.
     - **Inline Diff Comments (`v1.4.281`)**: Inspect diffs in mobile Source Control and leave **inline review comments** directly on changed lines to bounce fixes back to your agent.
     - **Remote CLI / Orca Updates via `Edit computer` & Account Hot-Swap**: Open **`Edit computer`** on a paired host to trigger remote **Orca or agent CLI updates** right from mobile, and swap active Codex/Claude accounts (including spending **Codex reset credits**) from the Accounts view.
@@ -193,9 +195,9 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
 <Cards>
   <Card
-    title="Previous: Design Mode, Structured Chat, CLI & Bots"
-    description="Bridge Chromium previews, Chat Image Annotate & Fork/Rewind, Activity Inbox, and 24/7 Orca Bots."
-    href="/en/docs/advanced/design-cli-and-bots"
+    title="Previous: Plugin Ecosystem (871+) & Browser Import"
+    description="Search 23 curated picks in PluginFinder and import Chrome extensions, 1,000 history entries, and cookies."
+    href="/en/docs/advanced/plugins-and-browser"
   />
   <Card
     title="Next: Five Real-World Orca Playbooks"

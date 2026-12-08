@@ -2,8 +2,8 @@
 title: 分屏布局、圆角胶囊 Tabs 与多工作区导航
 description: 掌握 Ghostty 风格终端分屏、v1.4.292 圆角胶囊标签页与聚焦高亮、可自动隐藏的 App Rail、Minimal vs PR-focused 卡片风格、Agents 侧栏过滤多选、Experimental Activity Center，以及 Cmd-P / Cmd-J / + Omnibox 高速导航。
 icon: LayoutGrid
-orcaVersion: "1.4.294"
-updatedAt: "2026-12-07"
+orcaVersion: "1.4.299"
+updatedAt: "2026-12-09"
 readingTime: 9 分钟
 level: daily
 ---
@@ -27,9 +27,10 @@ level: daily
 
     当并发任务超过 3 个时，如果所有终端和浏览器标签混在同一个全局栏里，注意力会迅速崩溃。Orca 把所有面板都绑定到了**当前激活的 Worktree 作用域**内：
 
-    - **终端分屏（Ghostty 风格 Splits）**：支持水平/垂直切分多个终端窗格，保留 Ghostty 的文字渲染锐度与导入配置。典型组合是左侧窗格运行 Agent，右侧上下分栏分别跑 `dev server` 与单测。
+    - **终端分屏（Ghostty 风格 Splits，含图标与状态徽标）**：支持水平/垂直切分多个终端窗格，保留 Ghostty 的文字渲染锐度与导入配置。自 **`v1.4.295`** 起，每个分屏窗格都会显示其 Shell 或应用图标，非激活分屏还会展示紧凑的 **`Needs input`** 与 **`Failed`** 状态徽标。
+    - **浮动工作区支持完整标签栏与分屏（`v1.4.299`）**：拖出的浮动工作区（Floating workspace）现已具备完整的多标签行与分屏窗格支持，脱离主窗口也能跑满套组合。
     - **圆角胶囊 Tabs 与更清晰的激活分屏聚焦（`v1.4.292`）**：自 `v1.4.292` 起，标签页升级为更轻盈的**圆角胶囊（Rounded Pill Tabs）**，并显著增强了**当前激活分屏窗格（Active-Split Focus）**的边框/焦点提示——当你一屏拆成 3–4 个窗格时，再也不会敲下 `Cmd/Ctrl-W` 却误关掉隔壁窗格。
-    - **可自动隐藏的 App Rail（`v1.4.292`）**：如果要在笔记本小屏上并排开着「Diff + Agent + 内置浏览器」，只需**右键最左侧的 App Rail 切换自动隐藏（类似 macOS 程序坞 Dock）**——平时收起释放宝贵横向空间，鼠标移至屏幕边缘即刻滑出。
+    - **可自动隐藏的 App Rail & 更克制的侧栏（`v1.4.292` / `295`–`298`）**：如果要在笔记本小屏上并排开着「Diff + Agent + 内置浏览器」，只需**右键最左侧的 App Rail 切换自动隐藏（类似 macOS 程序坞 Dock）**——关闭 App Rail 时活动铃铛会清爽地停在新建工作区按钮旁（`v1.4.297`），且侧栏分组与 Project 标题栏按钮采用**悬停渐显（hover-to-reveal）**，视觉零噪音。
     - **按 Worktree 隔离的编辑器与浏览器标签页**：每个 Worktree 各自维护独立的文件标签和内置 Chromium 预览地址（`feat/oauth` 的 `:3101` 与 `ui/pricing` 的 `:3102` 互不覆盖）。
   </Step>
 
@@ -43,6 +44,8 @@ level: daily
     | **Quick Open** (`Cmd+P` / `Ctrl+P`) | **仅当前 Worktree** | 支持**路径分段匹配**（如敲 `auth/cb` 命中 `src/app/api/auth/callback/route.ts`）；**第一轮优先展示 Git 追踪源码，第二轮才补出 `.gitignore` 文件**（如 `.env.local`），不会被 `node_modules` 淹没。 | 在当前分支内秒开特定源码或查看 `.env.local` |
     | **Jump Palette** (`Cmd+J` / `Ctrl+J`) | **全局跨所有 Worktree** | 统一检索全部 Worktree、最近访问工作区（Recents）以及打开中的标签页。 | 在 5–15 个并行工作区之间跨分支秒切 |
     | **New-tab Omnibox** (`+`) | **当前工作区标签/文件/URL/Agent** | 在一个输入框内同时搜索**已打开标签页、代码文件、网址与 Agent 会话**；如果目标**已经打开过**，回车会直接聚焦既有标签，**不会重复开出一堆冗余 Tab**。 | 想新建终端/浏览器/打开文件，又怕开重标签时 |
+    | **Files 面板文件树搜索** (`Cmd+F` / `Ctrl+F`) | **右侧面板 Files 标签页** | 在右侧面板的 **Files** 标签页任意位置按 `Cmd+F` / `Ctrl+F`（或点击放大镜图标 / 直接开始打字，搜索框默认收在图标后不占高度），即可快速过滤文件树（`v1.4.298`/`299`）。 | 在大目录树里按文件结构找资源 |
+    | **macOS 触控板滑动** (`2/3 指左/右滑`) | **Orca 视图与内置浏览器** | 在 macOS 上用双指或三指在触控板左右滑动，可在历史视图与浏览器页面之间前进/后退（`v1.4.296`）。 | 审查文档与预览页时单手来回跳转 |
 
     <Callout type="info" title="Session Restore：重启软件也不丢布局">
       Orca 具备 **Session Restore** 能力：下次重启应用时，会自动恢复你之前打开的 Worktree 列表、分屏窗格比例、编辑器标签以及终端/Agent 会话上下文，无需每天早上手工重新摆一遍窗口。
