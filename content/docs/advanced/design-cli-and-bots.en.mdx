@@ -70,7 +70,7 @@ In the Orca desktop app, **every worktree includes its own scoped Chromium brows
 
     Configure reusable browser identities under `Settings → Browser → Profiles` (cookie jars, custom User-Agent, and viewport size):
     - **Google sign-in compatibility**: Keep the default `Native` identity (Electron UA with the Orca token removed) or create one via CLI: `orca tab profile create --no-ua-spoof`.
-    - **One-click browser migration (`v1.4.297`)**: Under `Settings → Browser`, import **Chrome/Chromium extensions**, up to **1,000 history entries**, and large non-ASCII cookie jars (**Google logins stay excluded**; use `Clear Google cookies…` for stuck sessions). For full migration & Cloudflare/passkey traps, read **[Plugin Ecosystem (871+) & Browser Import](/en/docs/advanced/plugins-and-browser)**.
+    - **Browser migration (`v1.4.297` → `v1.4.300`)**: Under `Settings → Browser`, import **Chrome/Chromium extensions**, up to **1,000 history entries**, cookies, and **`Saved passwords`** in one pass (Google session cookies import, but device-bound integrity cookies such as SIDCC / STRP / AEC are skipped, so expect one extra sign-in per host; use `Clear Google cookies…` if a session gets stuck). For full migration & Cloudflare/passkey traps, read **[Plugin Ecosystem (900+) & Browser Import](/en/docs/advanced/plugins-and-browser)**.
     - **Hardware passkeys**: Windows Hello works natively on Windows; when an external FIDO USB security key offers multiple accounts on macOS/Linux, Orca surfaces an account picker rather than canceling silently.
 
   </Step>
@@ -213,8 +213,8 @@ Stay on top of 10+ concurrent sessions and background automations with two unifi
    - **Auto-Cleanup of Finished Bot Worktrees (`v1.4.288`)**: Completed bot runs automatically clean up their temporary worker worktrees so unattended schedules do not litter disk.
    - **Connectors & "Who can ask" Guardrails**: **Slack / GitHub / Linear / Webhooks** relay via **Orca Cloud** (queuing up to 1 day while asleep; webhook payloads kept 7 days), while **Google** credentials stay in your OS keychain and connect directly. For shared bots, enforce **`Ask for approval`** and strict **`Who can ask`** allowlists.
 
-<Callout type="info" title="Extending Orca: 871+ Plugins & Interactive PluginFinder (orca.dev/plugins)">
-Looking for language packs, Feishu/WeChat/WeCom bridges, Excalidraw, SQLite Browser, Docker/Kubernetes, or themes? Jump to the dedicated **[Plugin Ecosystem (871+) & Browser Import](/en/docs/advanced/plugins-and-browser)** guide with our interactive **`PluginFinder`** (23 curated picks across 871+ plugins at [orca.dev/plugins](https://orca.dev/plugins)), or scaffold your own plugin locally:
+<Callout type="info" title="Extending Orca: 900+ Plugins & Interactive PluginFinder (orca.dev/plugins)">
+Looking for language packs, Feishu/WeChat/WeCom bridges, Excalidraw, SQLite Browser, Docker/Kubernetes, or themes? Jump to the dedicated **[Plugin Ecosystem (900+) & Browser Import](/en/docs/advanced/plugins-and-browser)** guide with our interactive **`PluginFinder`** (23 curated picks across 900+ plugins at [orca.dev/plugins](https://orca.dev/plugins)), or scaffold your own plugin locally:
 
 ```bash
 orca plugin create my-panel

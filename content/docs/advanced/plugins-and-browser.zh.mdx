@@ -1,10 +1,10 @@
 ---
-title: 插件生态（871+）与内置浏览器迁移
-description: 掌握 v1.4.297 内置浏览器一键搬家（Chrome 扩展、1,000 条多浏览器历史、Cookie 与 Clear Google cookies…）、Native vs Cleaned UA 选型、FIDO/Hello 通行密钥，以及 orca.dev/plugins 871+ 官方与社区插件检索（PluginFinder）。
+title: 插件生态（900+）与内置浏览器迁移
+description: 掌握 v1.4.300 的浏览器数据搬家（一个对话框导入 Saved passwords、Cookie、历史与扩展）、保存的登录与手动填充、Native vs Cleaned UA 选型、FIDO/Hello 通行密钥，以及 orca.dev/plugins 900+ 官方与社区插件检索（PluginFinder）。
 icon: Puzzle
-orcaVersion: "1.4.299"
-updatedAt: "2026-12-09"
-readingTime: 11 分钟
+orcaVersion: "1.4.300"
+updatedAt: "2026-12-10"
+readingTime: 12 分钟
 level: advanced
 ---
 
@@ -12,15 +12,15 @@ level: advanced
 
 在多个并发 Worktree 中使用内置 Chromium 进行 Design Mode 调试与开发预览时，最烦人的重复劳动就是「每次新装或换环境都要重装 1Password 扩展、重导书签历史与本地测试账号 Cookie」，以及不知道哪些高频痛点已经有现成插件可装。学完本节你将能够：
 
-- 用 **`v1.4.297` 内置浏览器一键搬家**，从 Chrome / Chromium / Brave / Edge / Arc / Vivaldi / Firefox / Safari 导入扩展、最多 **1,000 条浏览历史** 与非 ASCII Cookie；
+- 用 **`v1.4.300` 的 `Import from your browser` 对话框一次导入四类数据**——`Saved passwords`（默认勾选）、`Cookies`、`Browsing history`（最多 **1,000 条**）与 `Extensions`（仅 Chromium 系）——并在 `Settings → Browser → Passwords` 管理「保存的登录」（手动选择填充、`Import CSV` 与 Touch ID 复核）；
 - 分清 **`Native`（默认）与 `Cleaned`** 浏览器身份（User-Agent）在 Cloudflare、Google 登录与 WhatsApp Web 上的行为差异，用好 `Clear Google cookies…`、USB FIDO 通行密钥与项目级 `Browser profile` 覆盖；
-- 在 **`orca.dev/plugins`（871+ 插件生态）** 中分清官方插件（`stablyai/orca-plugins`）与社区插件边界，并通过内嵌的 **`PluginFinder`** 检索 23 款高频精选插件（中文语言包、飞书/微信/企微/Telegram 桥接、额度监控、Excalidraw/SQLite/Word、Docker/K8s/Git Graph 与主题图标），同时学会识别「已被核心吸收的退役插件」。
+- 在 **`orca.dev/plugins`（900+ 插件生态）** 中分清官方插件（`stablyai/orca-plugins`）与社区插件边界，并通过内嵌的 **`PluginFinder`** 检索 23 款高频精选插件（中文语言包、飞书/微信/企微/Telegram 桥接、额度监控、Excalidraw/SQLite/Word、Docker/K8s/Git Graph 与主题图标），同时学会识别「已被核心吸收的退役插件」。
 
 ---
 
 ## 📋 前置条件
 
-- Orca 桌面端升级至 **`v1.4.297` – `v1.4.299`**。
+- Orca 桌面端升级至 **`v1.4.300`**（四类数据导入对话框与「保存的登录」随 `v1.4.300` 提供；`v1.4.297` 的扩展/历史/Cookie 迁移能力仍然可用）。
 - 准备迁移的日常浏览器（Chrome / Chromium 扩展导入；Chrome / Brave / Edge / Arc / Vivaldi / Firefox / Safari 历史与 Cookie 导入）。
 - 如在公司内网或自签名代理环境下安装需要拉取 GitHub 的社区插件，`v1.4.295` 起 Orca 已自动把系统 CA 证书配置透传给 `git`、`curl` 与 Python `requests`。
 
@@ -28,23 +28,30 @@ level: advanced
 
 ## 🛠️ 分步实操
 
-### 1. 内置浏览器一键搬家（`v1.4.297`）与身份隔离
+### 1. 内置浏览器一键搬家（`v1.4.297` → `v1.4.300`）与身份隔离
 
-Orca 的内置 Chromium 按 Worktree 隔离页签，同时支持在 **`Settings → Browser`** 中一键迁移常用浏览器资产，避免在新 Worktree 里「裸奔调试」：
+Orca 的内置 Chromium 按 Worktree 隔离页签，并自 **`v1.4.300`** 起用**一个对话框**迁移常用浏览器资产，避免在新 Worktree 里「裸奔调试」：
 
 <Steps>
   <Step>
-    #### 一键导入扩展、1,000 条多浏览器历史与 Cookie
+    #### 一个对话框导入四类数据：扩展、保存的登录、历史与 Cookie
 
-    打开 **`Settings → Browser`** 按需勾选导入项：
+    打开 **`Settings → Browser`**，点击 **`Import from your browser`**（副标题 **`Choose data to bring over to the built-in browser`**），在同一个对话框里勾选要迁移的数据：
 
-    - **导入 Chrome / Chromium 扩展**：支持直接从 Chrome 与基于 Chromium 的浏览器导入已装扩展，并在 `Settings → Browser` 中启用；**1Password / Bitwarden 等密码管理器扩展**及 Chrome 扩展侧边栏均可正常工作；
+    - **`Saved passwords`（默认勾选）**：连同登录信息一起从本机浏览器导入；完成页标题为 **`Import complete`**（副标题 **`Summary for {{browser}}`**），逐类显示 `{{count}} passwords added`、`{{count}} cookies imported`、`{{count}} pages imported` 与 `{{count}} installed`，状态为 **`Imported`** / **`Imported with warnings`** / **`Failed`**，失败项可 **`Retry`**；
+    - **导入 Cookie**：`v1.4.297` 修复了大批量 Cookie 导入易超时的问题——现在大批 Cookie 会一次性导入完成、正确支持非 ASCII 值，并合并为一条完成 Toast 提示；
     - **导入最多 1,000 条多浏览器历史**：支持从 **Chrome、Brave、Edge、Arc、Vivaldi、Firefox、Safari** 等浏览器导入最近最多 **1,000 条历史记录**，既能在地址栏秒级联想常用控制台/文档链接，又不会拖慢地址栏补全速度；
-    - **更可靠的 Cookie 导入（大批量、非 ASCII 与单一提示）**：`v1.4.297` 修复了大批量 Cookie 导入易超时的问题——现在大批 Cookie 会一次性导入完成、正确支持非 ASCII 值，并合并为一条完成 Toast 提示；
+    - **导入 Chrome / Chromium 扩展（`Chromium browsers only`）**：支持直接从 Chrome 与基于 Chromium 的浏览器导入已装扩展，并在 `Settings → Browser` 中启用；**1Password / Bitwarden 等密码管理器扩展**及 Chrome 扩展侧边栏均可正常工作；
     - **Sign-in 浏览器选择器（`v1.4.297`）**：绑定 **Linear、GitHub 或 Bot 连接器**时，可自由选择用你的默认外部浏览器还是 Orca 内置浏览器完成登录授权。
 
-    <Callout type="warn" title="Google 登录不会随 Cookie 一起导入（有意安全限制）">
-      浏览器导入菜单明确提示 **Google logins aren't imported**：即使从 Chrome 导入了全部 Cookie，Google 账号登录态也不会被搬入 Orca。请在对应主机/Profile 下的 Orca 内置浏览器里直接登录一次 Google。如果遇到旧账号状态卡死或循环跳转，进入 **`Settings → Browser → Session & Cookies → Clear Google cookies…`**，它会**只清理 Google Cookie 而不影响其他已导入站点的登录态**。
+    迁移前请先 **`Close {{browser}} completely before importing`**；在远端 / SSH 场景下，**`Cookies import into {{host}}. Passwords, history, and extensions apply to local profiles only.`**
+
+    <Callout type="info" title="保存的登录（Saved logins）：不是静默自动填充">
+      导入的密码保存在 **`Settings → Browser → Passwords`**。在登录框下方，Orca 会显示 **`Saved logins`** 浮层，说明原文是 **`Saved logins for the {{profile}} profile. Orca fills one only when you pick it under a sign-in field.`**——**只有你在登录框下方手动选中某一条时才会填充**，不会静默自动填入。开关 **`Offer to save passwords`** 的说明为 **`After you sign in to a site in Orca's browser, offer to save the login.`**；也可在此处通过 **`Import from browser`** 或 **`Import CSV`** 补充导入，导入结果会区分失败 / 重复 / 冲突 / 无效 / 无法解密。系统加密不可用时页面会显示 **`Saved passwords are off on this computer`**；填充前还可要求 **Touch ID** 复核。
+    </Callout>
+
+    <Callout type="warn" title="Google 会话 Cookie 会导入，但设备绑定的完整性 Cookie 会被跳过">
+      导入时会**跳过 Google 完整性 Cookie（SIDCC / STRP / AEC）以及不可迁移域（non-transplantable-domain）的 Cookie**，但 **Google 会话 Cookie 会正常导入**。因此导入后 Google 通常仍需在对应主机 / Profile 下**补登一次**——原因是设备绑定的完整性 Cookie 未能迁移，而不是「全部 Google Cookie 被拒绝」。仅当确有被跳过的条目时，Orca 才会提示 **`Google cookies were not imported. Open a browser in Orca with this profile, then sign into Google.`**。若旧账号卡死或反复被登出，进入 **`Settings → Browser → Session & Cookies → Clear Google cookies…`** 只清理当前 Profile 的 Google Cookie，其他站点保持登录；该区块说明原文为 **`Orca imports Google session cookies and skips device-bound integrity cookies. If Google is stuck on the wrong account or keeps signing you out, clear Google cookies from the active profile, then sign in again. Other sites stay signed in.`**
     </Callout>
   </Step>
 
@@ -65,9 +72,9 @@ Orca 的内置 Chromium 按 Worktree 隔离页签，同时支持在 **`Settings 
 
 ---
 
-### 2. Orca 插件生态（`orca.dev/plugins`，871+ 插件）
+### 2. Orca 插件生态（`orca.dev/plugins`，900+ 插件）
 
-除了核心内置能力，Orca 拥有活跃的开源插件市场 **[orca.dev/plugins](https://orca.dev/plugins)**（现已收录 **871+ 插件**），按维护来源分为两类：
+除了核心内置能力，Orca 拥有活跃的开源插件市场 **[orca.dev/plugins](https://orca.dev/plugins)**（现已收录 **900+ 插件**；截至 **2026-12-10** 为 **937 个**，其中 **43 个官方 / 894 个社区**），按维护来源分为两类：
 
 - **官方插件（Official，`stablyai/orca-plugins`）**：由 Orca 团队维护并随官方仓库审核，覆盖文件查看器（Excalidraw、SQLite、Word `.docx`、Image Markup）、主流主题图标与官方小组件；
 - **社区插件（Community）**：收录自开发者 GitHub 仓库的独立插件，涵盖中文语言包、飞书/微信/企业微信/Telegram 桥接、多模型额度表盘、Docker/Kubernetes 管理面板与 Obsidian 知识库联动等。按需安装并留意其申请的读写与网络权限。
@@ -96,9 +103,9 @@ cd my-panel && orca plugin dev watch
 
 ## ⚠️ 常见错误与避坑
 
-<Callout type="warn" title="1. 导入 Chrome Cookie 后发现 Gmail / Google Cloud 还是没登录">
-**原因**：Orca 在导入 Cookie 时故意排除了 Google 登录态（`Google logins aren't imported`），属于安全设计而非导入失败。  
-**修复**：直接在目标 Host / Profile 的 Orca 内置浏览器内完成一次 Google 登录；如遇异常重定向，点 **`Settings → Browser → Session & Cookies → Clear Google cookies…`** 单独重置 Google 会话。
+<Callout type="warn" title="1. 导入 Chrome Cookie 后发现 Gmail / Google Cloud 仍需再登录一次">
+**原因**：Orca 会导入 Google **会话 Cookie**，但会跳过 **SIDCC / STRP / AEC 等设备绑定的完整性 Cookie** 以及**不可迁移域（non-transplantable-domain）**的 Cookie。少了完整性 Cookie，Google 往往要求在 Orca 内置浏览器里补登一次——这是预期行为，不是导入失败。  
+**修复**：在目标 Host / Profile 的 Orca 内置浏览器内完成一次 Google 登录即可。仅当确有被跳过的条目时才会看到 `Google cookies were not imported. Open a browser in Orca with this profile, then sign into Google.`；若账号卡在错误状态或反复登出，点 **`Settings → Browser → Session & Cookies → Clear Google cookies…`** 只重置当前 Profile 的 Google 会话，其他站点不受影响。
 </Callout>
 
 <Callout type="warn" title="2. 打开某些带 Cloudflare 防护的站点一直卡在「正在验证您是否是真人」">
@@ -124,8 +131,8 @@ cd my-panel && orca plugin dev watch
   docId="plugins-and-browser"
   lang="zh"
   items={[
-    "在 Settings → Browser 尝试导入 Chrome 扩展、历史记录（最多 1,000 条）或站点 Cookie，并确认 Google 账号需在 Orca 内单独登录",
-    "了解 Google 登录卡住时如何用 Clear Google cookies… 只清理 Google 会话而不波及其他站点",
+    "在 Settings → Browser 用 Import from your browser 一次导入 Saved passwords（默认勾选）、Cookie、历史（最多 1,000 条）或扩展，并核对逐类汇总与失败重试",
+    "理解 Google 会话 Cookie 会正常导入、设备绑定的完整性 Cookie 会被跳过，并知道卡住时用 Clear Google cookies… 只清理当前 Profile 的 Google 会话",
     "确认 Profile 保持默认的 Native Identity（避免 Cleaned 在 Cloudflare 陷入验证死循环），并了解 macOS/Linux Passkey 的外接 FIDO/扩展要求",
     "用上方 PluginFinder 按分类或官方/社区来源筛选并定位了至少 2 款适合团队的插件",
     "明白部分社区插件（如 hanyscz/orca-deepseek-credit）已随 Orca 原生能力转正而废弃，安装前会优先核对核心功能"

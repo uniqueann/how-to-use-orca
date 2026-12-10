@@ -1,38 +1,38 @@
 ---
-title: What's New Radar (v1.4.286 – v1.4.299)
-description: Plain-language digest of Orca v1.4.286 through v1.4.299—spotlighting v1.4.295–299 (Settings usage gauges & Use reset, browser migration, Antigravity ACP isolation, WSL one-click move & Rust terminal host)—structured as What's New, Pain Solved, and 1-Minute Adoption.
+title: What's New Radar (v1.4.286 – v1.4.300)
+description: Plain-language digest of Orca v1.4.286 through v1.4.300—spotlighting v1.4.295–300 (Settings usage gauges & Use reset, four-category browser import & Saved logins, cleanup previews & review persistence, Antigravity ACP isolation, WSL one-click move & Rust terminal host)—structured as What's New, Pain Solved, and 1-Minute Adoption.
 icon: Sparkles
-orcaVersion: "1.4.299"
-updatedAt: "2026-12-09"
+orcaVersion: "1.4.300"
+updatedAt: "2026-12-10"
 readingTime: 11 min
 level: reference
 ---
 
 ## 🎯 Goal
 
-Release notes can feel like a wall of bullet points when all you want to know is *"what should I actually turn on today?"* This radar breaks down **`v1.4.286` → `v1.4.299`**—highlighting the latest **`v1.4.295`–`v1.4.299`** releases alongside **`v1.4.292`–`v1.4.294`** pillars—in plain English:
+Release notes can feel like a wall of bullet points when all you want to know is *"what should I actually turn on today?"* This radar breaks down **`v1.4.286` → `v1.4.300`**—highlighting the latest **`v1.4.295`–`v1.4.300`** releases alongside **`v1.4.292`–`v1.4.294`** pillars—in plain English:
 
 - See every wave framed as **What's New → What Pain It Solves → 1-Minute Adoption**;
-- Jump straight from each capability to the updated `v1.4.299` guide and interactive tool (including the new **[Plugin Ecosystem (871+) & Browser Import](/en/docs/advanced/plugins-and-browser)** chapter);
-- Avoid post-upgrade traps (Google logins excluded from cookie imports, WSL 1 vs WSL 2, `Cleaned` UA Cloudflare loops).
+- Jump straight from each capability to the updated `v1.4.300` guide and interactive tool (including the new **[Plugin Ecosystem (900+) & Browser Import](/en/docs/advanced/plugins-and-browser)** chapter);
+- Avoid post-upgrade traps (Google device-bound integrity cookies not migrating with imports, WSL 1 vs WSL 2, `Cleaned` UA Cloudflare loops).
 
 ---
 
 ## 📋 Prerequisites
 
-- Orca desktop updated to **Orca 1.4.299** (`v1.4.299`; manage app & agent CLI updates under `Settings → General → Updates`: `Off / Check / Install`, added in `v1.4.287`; see [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents)).
+- Orca desktop updated to **Orca 1.4.300** (`v1.4.300`; manage app & agent CLI updates under `Settings → General → Updates`: `Off / Check / Install`, added in `v1.4.287`; see [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents)).
 - If you pair **Orca Mobile** or run headless **`orca serve`**, keep desktop, server, and mobile aligned so pairing protocols stay compatible.
 
 ---
 
 ## 🛠️ Step-by-Step
 
-### Latest Wave (`v1.4.295 – v1.4.299`): Account Gauges & Use Reset, Browser Import, WSL Move & Antigravity Isolation
+### Latest Wave (`v1.4.295 – v1.4.300`): Four-Category Browser Import, Cleanup Previews & Account Gauges
 
 | Capability | What's New → Pain Solved → 1-Minute Adoption |
 | :--- | :--- |
 | **1. Settings Account Usage Gauges + `Use reset` + Smarter Auto-Switch (`v1.4.295` / `297` / `299`)** | **What's New**: Saved Claude and Codex cards in Settings display a live **usage gauge**, per-row **Refresh**, and inline rename (`⋯`); a unified **`Use reset`** action appears across the status bar and account cards whenever a reset can refill your bucket; Auto Account Switching lets you choose **Switch vs Wait** on limit, verifies login health before switching, skips & remembers signed-out accounts, and auto-continues chats after a reset.<br/>**Pain Solved**: No more auto-switching into signed-out backup accounts or hunting across menus to spend a freshly refilled reset window.<br/>**1-Min Adoption**: Check your saved accounts under `Settings → Accounts`, click `Use reset` when available, and pick Switch vs Wait; see [First Parallel Session & Cost Control](/en/docs/getting-started/first-parallel-run). |
-| **2. Built-in Browser One-Click Migration (`v1.4.297`)** | **What's New**: Import extensions from Chrome and Chromium browsers; import up to **1,000 browsing history entries** from Chrome, Brave, Edge, Arc, Vivaldi, Firefox, Safari, and more; reliable cookie imports (large batches in one go, non-ASCII values, single toast) plus **`Settings → Browser → Session & Cookies → Clear Google cookies…`** for wedged Google sessions; pick external browser vs Orca browser for Linear, GitHub, and bot sign-in.<br/>**Pain Solved**: Moving password-manager extensions, history autocomplete, and large cookie jars into Orca's per-worktree Chromium no longer times out or forces manual re-entry.<br/>**1-Min Adoption**: Open `Settings → Browser` to import extensions, history, and cookies (remember Google logins stay excluded and must be signed in per host); see [Plugin Ecosystem (871+) & Browser Import](/en/docs/advanced/plugins-and-browser). |
+| **2. Built-in Browser One-Click Migration (`v1.4.297`)** | **What's New**: Import extensions from Chrome and Chromium browsers; import up to **1,000 browsing history entries** from Chrome, Brave, Edge, Arc, Vivaldi, Firefox, Safari, and more; reliable cookie imports (large batches in one go, non-ASCII values, single toast) plus **`Settings → Browser → Session & Cookies → Clear Google cookies…`** for wedged Google sessions; pick external browser vs Orca browser for Linear, GitHub, and bot sign-in.<br/>**Pain Solved**: Moving password-manager extensions, history autocomplete, and large cookie jars into Orca's per-worktree Chromium no longer times out or forces manual re-entry.<br/>**1-Min Adoption**: Open `Settings → Browser` to import extensions, history, and cookies (Google session cookies import, but device-bound integrity cookies are skipped, so expect one extra sign-in per host); see [Plugin Ecosystem (900+) & Browser Import](/en/docs/advanced/plugins-and-browser). |
 | **3. Antigravity Isolated ACP + Mid-Reply Messaging + Tasks Card (`v1.4.295` / `299`)** | **What's New**: Every Antigravity chat runs isolated on its own ACP server (lighter context, fast multi-open, clean forks, auto-migrated from older chats); terminal Google account switches auto-save; mid-reply messages go straight through where the agent reads them, and step lists render as a **Tasks card** like Claude and Codex.<br/>**Pain Solved**: Multiple open Antigravity threads stop bloating shared state, and follow-up clarifications don't wait for a long turn to end.<br/>**1-Min Adoption**: Update to `v1.4.299` for automatic migration and mid-turn messaging; see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox). |
 | **4. Pi Restart Recovery & Claude Native `/` HTTP MCP Skills (`v1.4.296`)** | **What's New**: Pi chats (idle, in-progress replies, and open extension dialogs) survive Orca restarts and updates; type `/` inside native Claude chat to invoke Skills exposed by **HTTP MCP servers** (requires Claude Code **`2.1.248+`**).<br/>**Pain Solved**: App updates no longer break active Pi workflows, and Claude chat surfaces remote HTTP MCP skills natively.<br/>**1-Min Adoption**: Update Claude Code to `2.1.248+` and type `/` inside Claude chat; see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox). |
 | **5. Windows `\\wsl.localhost` One-Click Move to WSL Host (`v1.4.299`)** | **What's New**: Sidebar project menu offers **`Move to <distro> host…`**, repairing worktree links that previously blocked moving `\\wsl.localhost` projects or switching to Git for Windows; Task Folders on WSL gain the full Source Control view (`v1.4.297`); first WSL setup downloads a pinned ~**55 MB** Node archive in the background.<br/>**Pain Solved**: Legacy `\\wsl.localhost` projects move onto native WSL hosts cleanly without manual `.git` pointer surgery.<br/>**1-Min Adoption**: Open the sidebar project menu in Windows and click `Move to <distro> host…`; see [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents) and [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile). |
@@ -40,6 +40,7 @@ Release notes can feel like a wall of bullet points when all you want to know is
 | **7. `Project Settings` Overview & `orca.yaml` `Approve / Revoke` (`v1.4.296` / `299`)** | **What's New**: Project Settings overview lists every project (icons, paths, repo/folder counts) and displays whether each project's `orca.yaml` scripts are approved with **`Approve` / `Revoke`** buttons (plus **`Review & approve`** in the delete warning toast); Workspace Cleanup excludes open PRs, deletes branches only once merged into base, and reports reclaimed disk space in Activity.<br/>**Pain Solved**: Clear visibility into which repos have script execution permission, and zero risk of automatic cleanup touching active PR branches.<br/>**1-Min Adoption**: Review approvals in `Project Settings`; see [orca.yaml, Secrets & Multi-Repo](/en/docs/core/orca-yaml-and-multirepo) and [Worktrees & Pitfalls](/en/docs/core/worktrees-and-pitfalls). |
 | **8. Bots Linked to Projects + Slack Rich Cards + 7-Day Wait & Enterprise IP Allowlist (`v1.4.295`–`299`)** | **What's New**: Link a project when creating a bot (with bot-scoped MCP); Slack chart/table rich cards; closing/replacing a bot chat hands running work back to Home Chat; idle finished task side chats auto-close (history stays); Waiting items with only a note get a **3-day** check-back; default waits wake after **7 days** (down from 30); Home Chat opens straight from the sidebar; Bot item image/file previews render on top; GitHub Enterprise IP allowlist (**`35.255.205.119`**, **`136.115.103.177`**); new **`orca linear view list|show|issues|projects`** CLI.<br/>**Pain Solved**: Firewalled GitHub Enterprise orgs can allowlist Orca Cloud relays cleanly, and bot side chats stay tidy.<br/>**1-Min Adoption**: Link your project when creating a bot and check the IP allowlist in [Orca Bots](/en/docs/advanced/bots) & [Design Mode, CLI & Bots](/en/docs/advanced/design-cli-and-bots). |
 | **9. Full Remote Agent Picker + Background Uploads + Mobile Chat Upgrades (`v1.4.296`–`299`)** | **What's New**: Capable remote servers & SSH hosts gain the full agent picker (model, effort, args, Chat/Terminal); mobile background uploads to paired hosts send immediately with a progress ring, ordered queue, and Retry; phone composer adds next-message suggestions (swipe right to accept), **`Edit & resend`**, and bot group thread open/close.<br/>**Pain Solved**: Remote/SSH sessions match local launcher parity and large mobile image/file uploads no longer block chatting.<br/>**1-Min Adoption**: Update desktop, server, and Orca Mobile (`dev.orca.app`); see [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile). |
+| **10. Four-Category Browser Import + Saved logins + Cleanup Preview & Review Persistence (`v1.4.300`)** | **What's New**: The **`Import from your browser`** dialog imports **`Saved passwords` (checked by default), `Cookies`, `Browsing history`, and `Extensions` (`Chromium browsers only`)** in one pass, with an **`Import complete`** page summarizing per category (`{{count}} passwords added` / `{{count}} cookies imported` / `{{count}} pages imported` / `{{count}} installed`), **`Imported`** / **`Imported with warnings`** / **`Failed`** statuses, and **`Retry`** for failures; **`Settings → Browser → Passwords`** adds **`Saved logins`** (fill only when you pick one under a sign-in field), **`Offer to save passwords`**, **`Import from browser` / `Import CSV`**, and optional **Touch ID** verification; Workspace Cleanup can **preview rules before enabling** them, **keeps scan results and selections across restarts**, and asks for a **`Pin and keep`** confirmation on Project-level changes; account usage gauges can be refreshed on demand.<br/>**Pain Solved**: No more splitting browser data across several imports or depending entirely on password-manager extensions for logins, and cleanup rules can be inspected before they run without losing review progress after a restart.<br/>**1-Min Adoption**: Open `Settings → Browser → Import from your browser`, check Saved logins under `Passwords`, and preview cleanup rules in Workspace Cleanup before enabling them; see [Plugin Ecosystem (900+) & Browser Import](/en/docs/advanced/plugins-and-browser) and [Worktree Isolation & The 4 Real Pitfalls](/en/docs/core/worktrees-and-pitfalls). |
 
 ---
 
@@ -88,9 +89,9 @@ Release notes can feel like a wall of bullet points when all you want to know is
 **Fix**: For existing `\\wsl.localhost` projects, use the sidebar project menu **`Move to <distro> host…`** (`v1.4.299`) to repair worktree links and move onto the native WSL host automatically.
 </Callout>
 
-<Callout type="warn" title="2. Google Stays Signed Out After Importing Chrome Cookies">
-**Cause**: Browser migration explicitly notes **`Google logins aren't imported`**.  
-**Fix**: Sign in to Google inside Orca for that host/profile directly. If a session gets stuck, use **`Settings → Browser → Session & Cookies → Clear Google cookies…`**.
+<Callout type="warn" title="2. Google Still Asks You to Sign In After Importing Chrome Cookies">
+**Cause**: Orca imports Google **session cookies**, but skips **device-bound integrity cookies such as SIDCC / STRP / AEC** and cookies from **non-transplantable domains**, so Google usually asks for one more sign-in inside Orca's browser; the `Google cookies were not imported. Open a browser in Orca with this profile, then sign into Google.` message only appears when some entries were actually skipped.  
+**Fix**: Sign in to Google once in the target host/profile. If the session loops or is stuck on the wrong account, use **`Settings → Browser → Session & Cookies → Clear Google cookies…`** to clear Google cookies for the active profile only, leaving other sites signed in.
 </Callout>
 
 <Callout type="info" title="3. Activity Center, Usage Gauges, or Use reset Looks Missing">
@@ -108,7 +109,6 @@ Upcoming capabilities highlighted for upcoming releases:
 
 - **Discord as a bot connector**
 - **Switching agents right inside a chat**
-- **Importing all your browser data in one step**
 - **Codex Desktop history cleanup when workspaces are deleted**
 </Callout>
 
@@ -120,10 +120,10 @@ Upcoming capabilities highlighted for upcoming releases:
   docId="whats-new"
   lang="en"
   items={[
-    "Updated desktop to v1.4.299 and chose a clear policy under Settings → General → Updates (Off / Check / Install)",
+    "Updated desktop to v1.4.300 and chose a clear policy under Settings → General → Updates (Off / Check / Install)",
     "Checked Claude/Codex usage gauges, Use reset, and Switch vs Wait auto-switching under Settings → Accounts",
-    "Tried at least one v1.4.295–299 accelerator (Settings → Browser import, Antigravity isolated ACP, Files tab Cmd/Ctrl+F search, or Move to host…)",
-    "Bookmarked the new 16th guide on 871+ Plugins (PluginFinder) & Browser Import and verified script approvals / GitHub IP allowlists"
+    "Tried at least one v1.4.295–300 accelerator (four-category browser import & Saved logins, Workspace Cleanup previews, Antigravity isolated ACP, Files tab Cmd/Ctrl+F search, or Move to host…)",
+    "Bookmarked the new 16th guide on 900+ Plugins (PluginFinder) & Browser Import and verified script approvals / GitHub IP allowlists"
   ]}
 />
 
@@ -134,8 +134,8 @@ Upcoming capabilities highlighted for upcoming releases:
     href="/en/docs/recipes/real-world-playbooks"
   />
   <Card
-    title="New Guide: Plugin Ecosystem (871+) & Browser Import"
-    description="Search 23 curated plugins with PluginFinder and migrate Chrome extensions, history, and cookies."
+    title="New Guide: Plugin Ecosystem (900+) & Browser Import"
+    description="Search 23 curated plugins with PluginFinder, import four data categories, and configure Saved logins."
     href="/en/docs/advanced/plugins-and-browser"
   />
 </Cards>
