@@ -72,7 +72,7 @@ Orca 的原生 **Structured Chat** 已接入 **20+ Agent**（含 Claude Code、C
 
     在 `Settings → Browser → Profiles` 可为浏览器创建独立身份（Cookie 罐、User-Agent、视口尺寸）：
     - **兼容 Google 登录**：保留原生 Electron UA（默认 `Native` 身份，仅移除 Orca token）或通过 CLI 创建：`orca tab profile create --no-ua-spoof`。
-    - **一键浏览器搬家（`v1.4.297`）**：在 `Settings → Browser` 可直接导入 **Chrome/Chromium 扩展**、最多 **1,000 条多浏览器历史** 与大批量非 ASCII Cookie（**刻意跳过 Google 登录态**——若遇到 Google 卡死可点 `Clear Google cookies…`）。完整迁移与 Cloudflare/Passkey 避坑请直接查阅新专题：**[插件生态（871+）与内置浏览器迁移](/zh/docs/advanced/plugins-and-browser)**。
+    - **浏览器搬家（`v1.4.297` → `v1.4.300`）**：在 `Settings → Browser` 可一次导入 **Chrome/Chromium 扩展**、最多 **1,000 条多浏览器历史**、Cookie 与 **`Saved passwords`**（会导入 Google 会话 Cookie，但跳过 SIDCC / STRP / AEC 等设备绑定完整性 Cookie，通常需在目标 Host 内补登一次；若遇到 Google 卡死可点 `Clear Google cookies…`）。完整迁移与 Cloudflare/Passkey 避坑请直接查阅新专题：**[插件生态（900+）与内置浏览器迁移](/zh/docs/advanced/plugins-and-browser)**。
     - **硬件安全密钥**：Windows 支持 Windows Hello；macOS / Linux 使用外接 FIDO USB Key 时若包含多账户，Orca 会弹出账号选择器而非直接取消。
 
   </Step>
@@ -215,8 +215,8 @@ orca skills update --all
    - **Bot Worktree 自动清理（`v1.4.288`）**：后台任务结束后，Orca 会**自动清理已完成的 Bot 临时 Worktree**，不再长期堆积僵尸分支目录。
    - **连接器与「Who can ask」安全边界**：Slack / GitHub / Linear / Webhooks 通过 **Orca Cloud** 中继拉取请求（断网休眠最多暂存 1 天，Webhook 请求体保留 7 天）；Google（Gmail / Calendar / Drive / Docs / Sheets）凭据存本地钥匙串**直连 Google**。对多人可见或接入外部邮件/Issue 的 Bot，务必将权限设为 **`Ask for approval`**。
 
-<Callout type="info" title="扩展 Orca：871+ 插件生态与 PluginFinder 检索器（orca.dev/plugins）">
-想要中文语言包、飞书/微信/企微桥接、Excalidraw、SQLite、Docker/K8s 或主题图标？请直接前往全新专题 **[插件生态（871+）与内置浏览器迁移](/zh/docs/advanced/plugins-and-browser)** 使用交互式 **`PluginFinder`** 检索 23 款精选插件，或前往 [orca.dev/plugins](https://orca.dev/plugins) 浏览全部 871+ 插件，也可以用两条命令创建自己的插件：
+<Callout type="info" title="扩展 Orca：900+ 插件生态与 PluginFinder 检索器（orca.dev/plugins）">
+想要中文语言包、飞书/微信/企微桥接、Excalidraw、SQLite、Docker/K8s 或主题图标？请直接前往全新专题 **[插件生态（900+）与内置浏览器迁移](/zh/docs/advanced/plugins-and-browser)** 使用交互式 **`PluginFinder`** 检索 23 款精选插件，或前往 [orca.dev/plugins](https://orca.dev/plugins) 浏览全部 900+ 插件，也可以用两条命令创建自己的插件：
 
 ```bash
 orca plugin create my-panel

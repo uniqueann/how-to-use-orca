@@ -86,21 +86,21 @@ export function getLearningPaths(lang: LandingLocale): LearningPathItem[] {
         ? '第 9–16 篇 · 高阶、插件生态、剧本与更新雷达'
         : 'Docs 9–16 · Advanced, Plugins, Playbooks & Radar',
       title: isZh
-        ? 'Native Chat、Bots、871+ 插件与更新雷达'
-        : 'Native Chat, Bots, 871+ Plugins & Radar',
+        ? 'Native Chat、Bots、900+ 插件与更新雷达'
+        : 'Native Chat, Bots, 900+ Plugins & Radar',
       description: isZh
-        ? '用 Antigravity 独立 ACP、Pi 重启续跑、Design Mode 与 Orca Bots（Slack 富卡片 + 绑定项目），配合 871+ 插件生态与浏览器搬家（PluginFinder）、5 大实战剧本、v1.4.286–299 更新雷达与速查落地。'
-        : 'Scale with Antigravity isolated ACP, Pi restart recovery, Design Mode & Bots (project linking + Slack rich cards), 871+ Plugins & Browser Import (PluginFinder), 5 Playbooks, v1.4.286–299 Radar & Cheat Sheet.',
+        ? '用 Antigravity 独立 ACP、Pi 重启续跑、Design Mode 与 Orca Bots（Slack 富卡片 + 绑定项目），配合 900+ 插件生态与浏览器搬家（PluginFinder）、5 大实战剧本、v1.4.286–300 更新雷达与速查落地。'
+        : 'Scale with Antigravity isolated ACP, Pi restart recovery, Design Mode & Bots (project linking + Slack rich cards), 900+ Plugins & Browser Import (PluginFinder), 5 Playbooks, v1.4.286–300 Radar & Cheat Sheet.',
       topics: isZh
         ? [
             'Native Chat 独立 ACP · Pi 续跑 · / HTTP MCP',
-            '871+ 插件生态 (PluginFinder) & 浏览器搬家',
-            'Bots 绑定项目 · 5 大剧本 · v1.4.286–299 雷达',
+            '900+ 插件生态 (PluginFinder) & 浏览器搬家',
+            'Bots 绑定项目 · 5 大剧本 · v1.4.286–300 雷达',
           ]
         : [
             'Isolated ACP · Pi Recovery · / HTTP MCP Skills',
-            '871+ Plugins (PluginFinder) & Browser Import',
-            'Bot Project Links · 5 Playbooks · v1.4.286–299 Radar',
+            '900+ Plugins (PluginFinder) & Browser Import',
+            'Bot Project Links · 5 Playbooks · v1.4.286–300 Radar',
           ],
       href: `/${lang}/docs/advanced/native-chat-and-inbox`,
       cta: isZh ? '探索高阶、插件与更新雷达' : 'Explore Advanced, Plugins & Radar',
@@ -190,8 +190,8 @@ export function getComparisonRows(lang: LandingLocale): ComparisonRow[] {
     {
       dimension: isZh ? '配置、密钥与迁移' : 'Config, Secrets & Migration',
       orca: isZh
-        ? 'orca.yaml 审批 + 零落盘密钥 + 871+ 插件 + 浏览器扩展/历史/Cookie 一键搬家'
-        : 'orca.yaml Approve/Revoke + zero-disk Secrets + 871+ plugins + browser import',
+        ? 'orca.yaml 审批 + 零落盘密钥 + 900+ 插件 + 浏览器扩展/历史/Cookie 一键搬家'
+        : 'orca.yaml Approve/Revoke + zero-disk Secrets + 900+ plugins + browser import',
       cursor: isZh
         ? 'VS Code 分支插件生态，团队配置偏编辑器工作区'
         : 'VS Code fork ecosystem; workspace config bound to IDE',
@@ -276,22 +276,22 @@ export function getPitfallCards(lang: LandingLocale): PitfallCardItem[] {
       id: 'writer-reviewer-privacy',
       tag: isZh ? '插件 · 雷达 · 隐私' : 'Plugins · Radar · Privacy',
       title: isZh
-        ? '871+ 插件与浏览器搬家 · v1.4.299 雷达 · 遥测关闭'
-        : '871+ Plugins & Browser Import · v1.4.299 Radar · Privacy',
+        ? '900+ 插件与浏览器搬家 · v1.4.300 雷达 · 遥测关闭'
+        : '900+ Plugins & Browser Import · v1.4.300 Radar · Privacy',
       description: isZh
         ? '每次重装环境都要重新配扩展、翻 1,000 条历史与登录态；同时高频周更需要人话雷达，企业开发机也必须有确定性的遥测关闭开关。'
         : 'Rebuilding Chrome extensions, history, and cookies slows onboarding; weekly Orca releases need a plain-language radar while teams need deterministic telemetry opt-out.',
       fixSummary: isZh
-        ? '解法：v1.4.297 浏览器搬家 + PluginFinder（23 精选 / 871+ 插件）+ v1.4.286–299 更新雷达 + ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1。'
-        : 'Fix: v1.4.297 Browser Import + PluginFinder (23 curated / 871+ total) + v1.4.286–299 Radar + ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1.',
+        ? '解法：v1.4.297 浏览器搬家 + PluginFinder（23 精选 / 900+ 插件）+ v1.4.286–300 更新雷达 + ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1。'
+        : 'Fix: v1.4.297 Browser Import + PluginFinder (23 curated / 900+ total) + v1.4.286–300 Radar + ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1.',
       tone: 'emerald',
       links: [
         {
-          label: isZh ? '871+ 插件与浏览器搬家' : '871+ Plugins & Browser Import',
+          label: isZh ? '900+ 插件与浏览器搬家' : '900+ Plugins & Browser Import',
           href: `/${lang}/docs/advanced/plugins-and-browser`,
         },
         {
-          label: isZh ? '更新雷达 (v1.4.286–299)' : "What's New Radar (v1.4.286–299)",
+          label: isZh ? '更新雷达 (v1.4.286–300)' : "What's New Radar (v1.4.286–300)",
           href: `/${lang}/docs/reference/whats-new`,
         },
         {

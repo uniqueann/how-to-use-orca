@@ -1,10 +1,10 @@
 ---
-title: Plugin Ecosystem (871+) & Browser Import
-description: Migrate Chrome/Chromium extensions, up to 1,000 history entries, and cookies in v1.4.297, tune Native vs Cleaned browser identity and FIDO passkeys, and search 23 curated picks from 871+ Orca plugins with PluginFinder.
+title: Plugin Ecosystem (900+) & Browser Import
+description: Migrate browser data in v1.4.300—Saved passwords, cookies, up to 1,000 history entries, and extensions in one dialog—manage Saved logins with manual fill, tune Native vs Cleaned browser identity and FIDO passkeys, and search 900+ Orca plugins with PluginFinder.
 icon: Puzzle
-orcaVersion: "1.4.299"
-updatedAt: "2026-12-09"
-readingTime: 11 min
+orcaVersion: "1.4.300"
+updatedAt: "2026-12-10"
+readingTime: 12 min
 level: advanced
 ---
 
@@ -12,15 +12,15 @@ level: advanced
 
 Using Orca's per-worktree Chromium browser for live previews and Design Mode quickly loses momentum if every fresh workstation forces you to reinstall password-manager extensions, lose 1,000+ familiar history shortcuts, or hunt manually through hundreds of plugins. By the end of this guide, you will:
 
-- Run Orca **`v1.4.297` one-click browser migration** to import Chrome/Chromium extensions, up to **1,000 history entries** across Chrome, Brave, Edge, Arc, Vivaldi, Firefox, and Safari, plus non-ASCII cookie batches cleanly;
+- Run the **`v1.4.300` `Import from your browser` dialog** to bring over four data categories at once—`Saved passwords` (checked by default), `Cookies`, `Browsing history` (up to **1,000 entries**), and `Extensions` (Chromium browsers only)—and manage **Saved logins** under `Settings → Browser → Passwords` (manual pick-to-fill, `Import CSV`, Touch ID verification);
 - Choose the right **Browser Identity (`Native` default vs `Cleaned`)**, use **`Clear Google cookies…`** without breaking other logins, handle **Windows Hello / USB FIDO passkeys**, and set per-project **`Browser profile`** overrides;
-- Navigate **`orca.dev/plugins` (871+ plugins)** cleanly—separating **Official (`stablyai/orca-plugins`)** from **Community** packages, filtering **23 curated active picks** with the embedded **`PluginFinder`**, and recognizing when community plugins graduate into core Orca and deprecate.
+- Navigate **`orca.dev/plugins` (900+ plugins)** cleanly—separating **Official (`stablyai/orca-plugins`)** from **Community** packages, filtering **23 curated active picks** with the embedded **`PluginFinder`**, and recognizing when community plugins graduate into core Orca and deprecate.
 
 ---
 
 ## 📋 Prerequisites
 
-- Orca desktop updated to **`v1.4.297` – `v1.4.299`**.
+- Orca desktop updated to **`v1.4.300`** (the four-category import dialog and Saved logins ship in `v1.4.300`; the `v1.4.297` extension/history/cookie migration still applies).
 - Source browser profiles installed locally (Chrome/Chromium for extensions; Chrome, Brave, Edge, Arc, Vivaldi, Firefox, Safari, and others for history/cookies).
 - Behind corporate TLS inspection? Starting in `v1.4.295`, Orca automatically passes system CA certificate configuration through to `git`, `curl`, and Python `requests`.
 
@@ -28,23 +28,30 @@ Using Orca's per-worktree Chromium browser for live previews and Design Mode qui
 
 ## 🛠️ Step-by-Step
 
-### 1. Built-in Browser One-Click Migration (`v1.4.297`) & Identity Isolation
+### 1. Built-in Browser One-Click Migration (`v1.4.297` → `v1.4.300`) & Identity Isolation
 
-Orca isolates browser tabs per worktree while letting you bring over your daily extensions, history, and session cookies in **`Settings → Browser`**:
+Orca isolates browser tabs per worktree and, starting in **`v1.4.300`**, brings over your daily browser assets through **one dialog** under **`Settings → Browser`**:
 
 <Steps>
   <Step>
-    #### Import Extensions, 1,000 History Entries & Cookies
+    #### One Dialog, Four Data Categories: Extensions, Saved Logins, History & Cookies
 
-    Open **`Settings → Browser`** and migrate what you need:
+    Open **`Settings → Browser`** and click **`Import from your browser`** (subtitle **`Choose data to bring over to the built-in browser`**), then pick what to migrate in the same dialog:
 
-    - **Import Chrome / Chromium extensions**: Pull extensions directly from Chrome or Chromium-based browsers and enable them in `Settings → Browser`—including **1Password / Bitwarden** password managers and Chrome extension side panels;
+    - **`Saved passwords` (checked by default)**: import saved logins from your local browsers; the completion page is **`Import complete`** (subtitle **`Summary for {{browser}}`**) with per-category results `{{count}} passwords added`, `{{count}} cookies imported`, `{{count}} pages imported`, and `{{count}} installed`, statuses **`Imported`** / **`Imported with warnings`** / **`Failed`**, and **`Retry`** for failed items;
+    - **Cookie import**: `v1.4.297` fixed large batches timing out—big cookie jars now import in one pass, non-ASCII cookie values are preserved accurately, and completion surfaces as a single clean toast;
     - **Import up to 1,000 history entries**: Import recent browsing history (capped at **1,000 entries**) from **Chrome, Brave, Edge, Arc, Vivaldi, Firefox, Safari**, and more so URL autocomplete stays instant without bloating memory;
-    - **Reliable cookie imports**: Large cookie batches import in one pass instead of timing out, non-ASCII cookie values are preserved accurately, and completion surfaces as a single clean toast;
+    - **Import Chrome / Chromium extensions (`Chromium browsers only`)**: Pull extensions directly from Chrome or Chromium-based browsers and enable them in `Settings → Browser`—including **1Password / Bitwarden** password managers and Chrome extension side panels;
     - **Sign-in browser picker (`v1.4.297`)**: When authenticating **Linear, GitHub, or Bot connectors**, pick whether to open your default external browser or Orca's built-in browser.
 
-    <Callout type="warn" title="Google Logins Are Intentionally Excluded From Cookie Imports">
-      The import menu explicitly notes **Google logins aren't imported**. Sign in to Google directly inside Orca's browser for the target host/profile. If a Google login ever gets stuck in a loop, click **`Settings → Browser → Session & Cookies → Clear Google cookies…`** to clear only Google cookies while keeping every other site signed in.
+    Close the source browser first—**`Close {{browser}} completely before importing`**. On remote/SSH hosts, **`Cookies import into {{host}}. Passwords, history, and extensions apply to local profiles only.`**
+
+    <Callout type="info" title="Saved logins: Pick-to-Fill, Not Silent Autofill">
+      Imported passwords live under **`Settings → Browser → Passwords`**. Under a sign-in field Orca shows the **`Saved logins`** overlay: **`Saved logins for the {{profile}} profile. Orca fills one only when you pick it under a sign-in field.`**—**nothing is filled silently; you choose an entry manually**. The **`Offer to save passwords`** toggle reads **`After you sign in to a site in Orca's browser, offer to save the login.`** You can also add logins via **`Import from browser`** or **`Import CSV`**, with results distinguishing failed / duplicate / conflict / invalid / undecryptable entries. If system encryption is unavailable, the page shows **`Saved passwords are off on this computer`**; filling can additionally require **Touch ID** verification.
+    </Callout>
+
+    <Callout type="warn" title="Google Session Cookies Import; Device-Bound Integrity Cookies Are Skipped">
+      Imports **skip Google integrity cookies (SIDCC / STRP / AEC) and cookies from non-transplantable domains**, while **Google session cookies do import normally**. That is why Google often still asks you to **sign in once more** in the target host/profile—the device-bound integrity cookies could not move, not because every Google cookie was rejected. Orca only shows **`Google cookies were not imported. Open a browser in Orca with this profile, then sign into Google.`** when some entries were actually skipped. If Google is stuck on the wrong account or keeps signing you out, use **`Settings → Browser → Session & Cookies → Clear Google cookies…`** to clear Google cookies for the active profile only, leaving other sites signed in; the section's description reads **`Orca imports Google session cookies and skips device-bound integrity cookies. If Google is stuck on the wrong account or keeps signing you out, clear Google cookies from the active profile, then sign in again. Other sites stay signed in.`**
     </Callout>
   </Step>
 
@@ -65,9 +72,9 @@ Orca isolates browser tabs per worktree while letting you bring over your daily 
 
 ---
 
-### 2. Orca Plugin Ecosystem (`orca.dev/plugins`, 871+ Plugins)
+### 2. Orca Plugin Ecosystem (`orca.dev/plugins`, 900+ Plugins)
 
-Beyond core features, **[orca.dev/plugins](https://orca.dev/plugins)** lists **871+ plugins** split cleanly into two tiers:
+Beyond core features, **[orca.dev/plugins](https://orca.dev/plugins)** lists **900+ plugins**—**937 as of 2026-12-10** (43 official / 894 community)—split cleanly into two tiers:
 
 - **Official plugins (`stablyai/orca-plugins`)**: Maintained and reviewed by the Orca team—covering built-in viewers (Excalidraw, SQLite Browser, Word `.docx`, Image Markup), official themes/icon packs, and lightweight utilities;
 - **Community plugins**: GitHub-hosted packages built by practitioners—covering Chinese UI translations, Feishu / WeChat / WeCom / Telegram bot bridges, quota dashboards, Docker/Kubernetes panels, DB Studio, Git Graph, and Obsidian vault browsing. Review permissions on install.
@@ -96,9 +103,9 @@ cd my-panel && orca plugin dev watch
 
 ## ⚠️ Common Pitfalls
 
-<Callout type="warn" title="1. Expecting Chrome Cookie Import to Sign In Google Automatically">
-**Cause**: Cookie migration intentionally displays **`Google logins aren't imported`** and skips Google authentication cookies.  
-**Fix**: Sign in to Google directly inside Orca for that host/profile. If a Google account gets wedged, run **`Settings → Browser → Session & Cookies → Clear Google cookies…`** without losing non-Google sessions.
+<Callout type="warn" title="1. Gmail / Google Cloud Still Asks You to Sign In After Importing Chrome Cookies">
+**Cause**: Orca imports Google **session cookies**, but skips **device-bound integrity cookies such as SIDCC / STRP / AEC** and cookies from **non-transplantable domains**. Without the integrity cookies, Google usually asks for one more sign-in inside Orca's browser—expected behavior, not a failed import.  
+**Fix**: Sign in to Google once in the target host/profile. The message `Google cookies were not imported. Open a browser in Orca with this profile, then sign into Google.` only appears when some entries were actually skipped. If the account is stuck or keeps signing out, use **`Settings → Browser → Session & Cookies → Clear Google cookies…`** to reset Google cookies for the active profile only, leaving other sites signed in.
 </Callout>
 
 <Callout type="warn" title="2. Getting Stuck in Cloudflare Full-Page Verification Loops">
@@ -124,8 +131,8 @@ cd my-panel && orca plugin dev watch
   docId="plugins-and-browser"
   lang="en"
   items={[
-    "Imported Chrome/Chromium extensions, up to 1,000 history entries, or site cookies under Settings → Browser while noting Google logins stay excluded",
-    "Verified where Settings → Browser → Session & Cookies → Clear Google cookies… lives in case a Google session ever gets stuck",
+    "Imported Saved passwords (checked by default), cookies, up to 1,000 history entries, or extensions via Import from your browser, and reviewed the per-category summary and Retry path",
+    "Understood that Google session cookies import while device-bound integrity cookies are skipped, and where Clear Google cookies… resets only the active profile's Google session",
     "Confirmed profiles stay on the default Native identity (avoiding Cleaned Cloudflare loops) and checked USB FIDO / extension passkey requirements",
     "Filtered the PluginFinder above by category or Official/Community source and bookmarked at least 2 plugins for your stack",
     "Understood that core Orca now replaces older plugins such as hanyscz/orca-deepseek-credit natively in Settings → Accounts"

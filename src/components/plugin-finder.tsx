@@ -432,8 +432,8 @@ export function PluginFinder({ lang }: PluginFinderProps) {
               <span className="inline-flex items-center gap-1 rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-sky-700 dark:border-[#38BDF8]/35 dark:bg-[#38BDF8]/10 dark:text-[#7DD3FC]">
                 <Sparkles className="size-3" />
                 {isZh
-                  ? `orca.dev/plugins 871+ · 收录 ${PLUGINS.length} 精选`
-                  : `871+ on orca.dev/plugins · ${PLUGINS.length} Curated`}
+                  ? `orca.dev/plugins 900+ · 收录 ${PLUGINS.length} 精选`
+                  : `900+ on orca.dev/plugins · ${PLUGINS.length} Curated`}
               </span>
             </div>
             <p className="mt-0.5 text-xs text-fd-muted-foreground">
