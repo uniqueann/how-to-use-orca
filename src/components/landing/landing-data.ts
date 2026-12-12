@@ -89,18 +89,18 @@ export function getLearningPaths(lang: LandingLocale): LearningPathItem[] {
         ? 'Native Chat、Bots、900+ 插件与更新雷达'
         : 'Native Chat, Bots, 900+ Plugins & Radar',
       description: isZh
-        ? '用 Antigravity 独立 ACP、Pi 重启续跑、Design Mode 与 Orca Bots（Slack 富卡片 + 绑定项目），配合 900+ 插件生态与浏览器搬家（PluginFinder）、5 大实战剧本、v1.4.286–300 更新雷达与速查落地。'
-        : 'Scale with Antigravity isolated ACP, Pi restart recovery, Design Mode & Bots (project linking + Slack rich cards), 900+ Plugins & Browser Import (PluginFinder), 5 Playbooks, v1.4.286–300 Radar & Cheat Sheet.',
+        ? '用 Antigravity 独立 ACP、Pi 重启续跑、Design Mode 与 Orca Bots（Slack 富卡片 + 绑定项目），配合 900+ 插件生态与浏览器搬家（PluginFinder）、5 大实战剧本、v1.4.286–304 更新雷达与速查落地。'
+        : 'Scale with Antigravity isolated ACP, Pi restart recovery, Design Mode & Bots (project linking + Slack rich cards), 900+ Plugins & Browser Import (PluginFinder), 5 Playbooks, v1.4.286–304 Radar & Cheat Sheet.',
       topics: isZh
         ? [
             'Native Chat 独立 ACP · Pi 续跑 · / HTTP MCP',
             '900+ 插件生态 (PluginFinder) & 浏览器搬家',
-            'Bots 绑定项目 · 5 大剧本 · v1.4.286–300 雷达',
+            'Bots 绑定项目 · 5 大剧本 · v1.4.286–304 雷达',
           ]
         : [
             'Isolated ACP · Pi Recovery · / HTTP MCP Skills',
             '900+ Plugins (PluginFinder) & Browser Import',
-            'Bot Project Links · 5 Playbooks · v1.4.286–300 Radar',
+            'Bot Project Links · 5 Playbooks · v1.4.286–304 Radar',
           ],
       href: `/${lang}/docs/advanced/native-chat-and-inbox`,
       cta: isZh ? '探索高阶、插件与更新雷达' : 'Explore Advanced, Plugins & Radar',
@@ -276,14 +276,14 @@ export function getPitfallCards(lang: LandingLocale): PitfallCardItem[] {
       id: 'writer-reviewer-privacy',
       tag: isZh ? '插件 · 雷达 · 隐私' : 'Plugins · Radar · Privacy',
       title: isZh
-        ? '900+ 插件与浏览器搬家 · v1.4.300 雷达 · 遥测关闭'
-        : '900+ Plugins & Browser Import · v1.4.300 Radar · Privacy',
+        ? '900+ 插件与浏览器搬家 · v1.4.304 雷达 · 遥测关闭'
+        : '900+ Plugins & Browser Import · v1.4.304 Radar · Privacy',
       description: isZh
         ? '每次重装环境都要重新配扩展、翻 1,000 条历史与登录态；同时高频周更需要人话雷达，企业开发机也必须有确定性的遥测关闭开关。'
         : 'Rebuilding Chrome extensions, history, and cookies slows onboarding; weekly Orca releases need a plain-language radar while teams need deterministic telemetry opt-out.',
       fixSummary: isZh
-        ? '解法：v1.4.297 浏览器搬家 + PluginFinder（23 精选 / 900+ 插件）+ v1.4.286–300 更新雷达 + ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1。'
-        : 'Fix: v1.4.297 Browser Import + PluginFinder (23 curated / 900+ total) + v1.4.286–300 Radar + ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1.',
+        ? '解法：v1.4.297 浏览器搬家 + PluginFinder（23 精选 / 900+ 插件）+ v1.4.286–304 更新雷达 + ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1。'
+        : 'Fix: v1.4.297 Browser Import + PluginFinder (23 curated / 900+ total) + v1.4.286–304 Radar + ORCA_TELEMETRY_DISABLED=1 / DO_NOT_TRACK=1.',
       tone: 'emerald',
       links: [
         {
@@ -291,7 +291,7 @@ export function getPitfallCards(lang: LandingLocale): PitfallCardItem[] {
           href: `/${lang}/docs/advanced/plugins-and-browser`,
         },
         {
-          label: isZh ? '更新雷达 (v1.4.286–300)' : "What's New Radar (v1.4.286–300)",
+          label: isZh ? '更新雷达 (v1.4.286–304)' : "What's New Radar (v1.4.286–304)",
           href: `/${lang}/docs/reference/whats-new`,
         },
         {

@@ -1,33 +1,33 @@
 ---
-title: 人话版更新雷达（v1.4.286 – v1.4.300）
-description: 用「新能力 → 解决什么旧痛点 → 1 分钟开启/迁移」三段式速览 Orca v1.4.286 至 v1.4.300（含 v1.4.295–300 账号表盘与 Use reset、浏览器四类数据导入与 Saved logins、清理预览与复核持久化、Antigravity 独立 ACP 与 WSL 一键迁移），直达对应实战教程。
+title: 人话版更新雷达（v1.4.286 – v1.4.304）
+description: 用「新能力 → 解决什么旧痛点 → 1 分钟开启/迁移」三段式速览 Orca v1.4.286 至 v1.4.304（含 v1.4.304 对话内切换 Agent、终端触限自动切号与 Bot 级 model/effort，以及 v1.4.295–300 账号表盘与 Use reset、浏览器四类数据导入与 Saved logins、清理预览与复核持久化），直达对应实战教程。
 icon: Sparkles
-orcaVersion: "1.4.300"
-updatedAt: "2026-12-10"
+orcaVersion: "1.4.304"
+updatedAt: "2026-12-12"
 readingTime: 11 分钟
 level: reference
 ---
 
 ## 🎯 本节目标
 
-版本更新日志往往堆满细节术语，看不出“到底对我今天干活有什么用”。本页把 **`v1.4.286` → `v1.4.300`**（重点聚焦最新 **`v1.4.295`–`v1.4.300`** 波次与 **`v1.4.292`–`v1.4.294`** 基础能力）浓缩成可直接上手的升级雷达：
+版本更新日志往往堆满细节术语，看不出“到底对我今天干活有什么用”。本页把 **`v1.4.286` → `v1.4.304`**（重点聚焦最新 **`v1.4.304`** 与 **`v1.4.295`–`v1.4.300`** 波次，以及 **`v1.4.292`–`v1.4.294`** 基础能力）浓缩成可直接上手的升级雷达：
 
 - 用 **「新能力 → 解决什么旧痛点 → 1 分钟开启/迁移动作」** 快速判断哪些更新值得立刻启用；
-- 每条高价值能力都直接链接到已同步至 `v1.4.300` 的详细操作章节与交互工具（含全新第 16 篇 **[插件生态与浏览器迁移](/zh/docs/advanced/plugins-and-browser)**）；
+- 每条高价值能力都直接链接到已同步至 `v1.4.304` 的详细操作章节与交互工具（含全新第 16 篇 **[插件生态与浏览器迁移](/zh/docs/advanced/plugins-and-browser)**）；
 - 避开更新后的常见兼容性坑（如 Google 设备绑定完整性 Cookie 不随导入迁移、WSL 1 不可用、`Cleaned` UA 触发 Cloudflare 循环等）。
 
 ---
 
 ## 📋 前置条件
 
-- 桌面端已更新至 **Orca 1.4.300**（`v1.4.300`，可在 `Settings → General → Updates` 设置为 `Off` / `Check` / `Install`，并在 `v1.4.287+` 独立控制 Agent CLI 更新策略；参见 [安装、代理与模型接入](/zh/docs/getting-started/install-and-agents)）。
+- 桌面端已更新至 **Orca 1.4.304**（`v1.4.304`，可在 `Settings → General → Updates` 设置为 `Off` / `Check` / `Install`，并在 `v1.4.287+` 独立控制 Agent CLI 更新策略；参见 [安装、代理与模型接入](/zh/docs/getting-started/install-and-agents)）。
 - 如果使用 **Orca Mobile** 或 **`orca serve`**，建议把客户端与服务端同步升级到同代版本，避免协议版本不匹配提示。
 
 ---
 
 ## 🛠️ 分步实操
 
-### 最新一波（`v1.4.295 – v1.4.300`）：四类浏览器数据导入、清理预览与复核持久化、账号表盘
+### 最新一波（`v1.4.295 – v1.4.304`）：对话内切换 Agent、终端触限自动切号与 Bot 级定制
 
 | 维度 | 详细说明 |
 | :--- | :--- |
@@ -38,9 +38,10 @@ level: reference
 | **5. Windows `\\wsl.localhost` 一键迁入 WSL Host（`v1.4.299`）** | **新能力**：侧栏项目菜单新增 **`Move to <distro> host…`**，自动把原本挂在 `\\wsl.localhost` 的项目迁入原生 WSL Host，并自动修复曾阻碍迁移或切回 Git for Windows 的 worktree 链接；WSL 下的 Task Folders 补全完整 Source Control 视图（`v1.4.297`）；首次初始化 WSL 宿主会在后台静默下载约 **55 MB** 固定版本 Node 归档。<br/>**解决什么旧痛点**：老项目路径留在 `\\wsl.localhost` 时一搬家就断 worktree 指针，且 WSL 多仓缺少统一 Git 变更视图。<br/>**1 分钟开启/迁移动作**：在 Windows 侧栏项目右键/`⋯` 菜单选 `Move to <distro> host…`；详见 [安装、代理与模型接入](/zh/docs/getting-started/install-and-agents) 与 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile)。 |
 | **6. Rust 终端宿主转正 & 浮动工作区 / 触控板 / 文件搜索（`v1.4.296` / `299`）** | **新能力**：原生 Rust 终端宿主默认启用（启动异常时自动回退保障可用）；浮动工作区（Floating workspace）现已支持完整标签栏与分屏窗格；macOS 支持双指/三指触控板左右滑动前进/后退；右侧面板 **Files** 标签页任意位置按 **`Cmd+F` / `Ctrl+F`**（或点击放大镜图标 / 直接打字）立即跳转文件树搜索；侧栏悬停才显露标题栏按钮；新 Agent 选择器更利落（`Enter` 选首条匹配，`Cmd+Enter` 直接建树且不把 Terminal 强切回 Chat）。<br/>**解决什么旧痛点**：以前浮动窗口不能分屏、文件树搜索入口占地方，且敲 `Cmd+Enter` 建树常误切会话形态。<br/>**1 分钟开启/迁移动作**：在 Files 面板试按 `Cmd/Ctrl+F`，在 macOS 试滑触控板；详见 [分屏布局、圆角胶囊 Tabs 与多工作区导航](/zh/docs/core/navigation-and-splits)。 |
 | **7. `Project Settings` 总览 & `orca.yaml` 脚本 `Approve / Revoke`（`v1.4.296` / `299`）** | **新能力**：`Project Settings` 总览一屏列出所有项目（图标、路径、仓库/文件夹数量），并直接显示各项目 `orca.yaml` 脚本是否已授权及 **`Approve` / `Revoke`** 按钮（删除警告弹窗还带 **`Review & approve`** 快捷入口）；Workspace Cleanup 自动排除含开放 PR 的工作区、仅在分支合入 base 后才删分支，并在 Activity 汇报释放的磁盘空间。<br/>**解决什么旧痛点**：以前不知道哪个仓库偷偷放了未授权脚本，清理工作区也担心误删未合并分支或看不出省了多少硬盘。<br/>**1 分钟开启/迁移动作**：打开 `Project Settings` 一次核对各项目脚本授权；详见 [orca.yaml 与多仓联动](/zh/docs/core/orca-yaml-and-multirepo) 与 [Worktree 核心与 4 大深坑](/zh/docs/core/worktrees-and-pitfalls)。 |
-| **8. Bots 绑定项目 + Slack 富卡片 + 7 天 Wait & 企业 IP 白名单（`v1.4.295`–`299`）** | **新能力**：创建 Bot 时可直接关联项目（支持 Bot 作用域 MCP）；Bot 可向可达的 Slack 频道/私信/线程发送**图表与表格富卡片**；关闭或替换 Bot 对话时，仍在跑的工作自动交还 Home Chat；已完成的空闲侧边任务对话离开屏幕后自动关闭（保留历史）；仅带备注的 Waiting 项 **3 天** 后回访检查，默认 Wait 唤醒窗口从 30 天缩短为 **7 天**；侧栏可直接打开 Home Chat；Bot 工单图片/文件预览置顶卡片；官方公开 GitHub Enterprise IP 白名单（**`35.255.205.119`**、**`136.115.103.177`**）；新增 CLI **`orca linear view list|show|issues|projects`**。<br/>**解决什么旧痛点**：企业 GitHub 拦截未知中继 IP、Bot 侧边对话越积越多，且 30 天等待太久容易遗忘。<br/>**1 分钟开启/迁移动作**：建 Bot 时绑定目标项目并配置企业 IP 白名单；详见 [Orca Bots：从 Slack 工单到 Worktree 交付](/zh/docs/advanced/bots) 与 [Design Mode、CLI 与 Bots](/zh/docs/advanced/design-cli-and-bots)。 |
+| **8. Bots 绑定项目 + Slack 富卡片 + 7 天 Wait & 企业 IP 白名单（`v1.4.295`–`299`）** | **新能力**：创建 Bot 时可直接关联项目（支持 Bot 作用域 MCP）；Bot 可向可达的 Slack 频道/私信/线程发送**图表与表格富卡片**；关闭或替换 Bot 对话时，仍在跑的工作自动交还 Home Chat；后台安静运行的侧边任务对话 **7 天无活动**后自动关闭（保留历史，已打开标签不变；**`v1.4.304`**）；仅带备注的 Waiting 项 **3 天** 后回访检查，默认 Wait 唤醒窗口从 30 天缩短为 **7 天**；侧栏可直接打开 Home Chat；Bot 工单图片/文件预览置顶卡片；官方公开 GitHub Enterprise IP 白名单（**`35.255.205.119`**、**`136.115.103.177`**）；新增 CLI **`orca linear view list|show|issues|projects`**。<br/>**解决什么旧痛点**：企业 GitHub 拦截未知中继 IP、Bot 侧边对话越积越多，且 30 天等待太久容易遗忘。<br/>**1 分钟开启/迁移动作**：建 Bot 时绑定目标项目并配置企业 IP 白名单；详见 [Orca Bots：从 Slack 工单到 Worktree 交付](/zh/docs/advanced/bots) 与 [Design Mode、CLI 与 Bots](/zh/docs/advanced/design-cli-and-bots)。 |
 | **9. 远程完整 Agent 选择器 + 后台附件上传 + 手机端交互（`v1.4.296`–`299`）** | **新能力**：兼容的远程服务器与 SSH 主机现支持完整 Agent 选择器（模型、Effort、参数、Chat/Terminal）；手机端向配对主机上传附件改为后台排队发送（缩略图带进度环、按序入队、失败可 **Retry**）；手机输入栏支持下一条消息建议（**右滑直接采纳**）、本人消息支持 **`Edit & resend`**，并支持在 Bot 群聊中直接开/关话题线程。<br/>**解决什么旧痛点**：过去远程/SSH 启动参数受限，手机传大图卡在发送前且只能复制重发。<br/>**1 分钟开启/迁移动作**：更新桌面/服务端与 Orca Mobile，在远程建树试用完整选择器；详见 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile)。 |
 | **10. 一次导入四类浏览器数据 + Saved passwords + 清理预览与复核持久化（`v1.4.300`）** | **新能力**：`Settings → Browser → Import from your browser` 对话框可一次勾选 **`Saved passwords`（默认勾选）、`Cookies`、`Browsing history`、`Extensions`（`Chromium browsers only`）**，完成页 **`Import complete`** 按类汇总（`{{count}} passwords added` / `{{count}} cookies imported` / `{{count}} pages imported` / `{{count}} installed`），失败项可 **`Retry`**；`Settings → Browser → Passwords` 提供 **`Saved logins`**（在登录框下方手动选择才填充）、**`Offer to save passwords`**、**`Import from browser` / `Import CSV`** 与可选的 **Touch ID** 复核；Workspace Cleanup 支持**未启用规则先预览**、**扫描结果与勾选跨重启保留**，Project 级变更新增 **`Pin and keep`** 确认；账号用量表盘可手动刷新。<br/>**解决什么旧痛点**：浏览器数据不必再分多次导入、登录态也不必完全依赖密码管理器扩展；清理规则在开启前就能看清影响范围，重开设置也不会丢掉复核进度。<br/>**1 分钟开启/迁移动作**：打开 `Settings → Browser → Import from your browser` 一次导入四类数据，再到 `Passwords` 检查 Saved logins；清理侧在 Workspace Cleanup 里先预览再开启。详见 [插件生态（900+）与浏览器迁移](/zh/docs/advanced/plugins-and-browser) 与 [Worktree 隔离机制与 4 大高频深坑](/zh/docs/core/worktrees-and-pitfalls)。 |
+| **11. 对话内切换 Agent + 终端触限自动切号 + Bot 级定制（`v1.4.304`）** | **新能力**：在 chat composer 的 Agent 选择器里可直接换成另一个已安装的 Agent，**停留在同一个对话**；排队中的切换会等当前回复结束后再生效，**审批设置（approval settings）会保留**，需要先更新远端宿主 Agent 的选项会被标注出来。Claude、Codex、Antigravity 的**终端与终端 worker** 现也能在触限时自动切号继续跑；用量追踪新增 **Grok Build 2.0**、**Z.ai**、**BigModel Team Coding Plans** 与 **Cursor 2.x CLI**，每个账号条下方直接显示**重置时间**。Bot Settings 可为每个 Bot 单独指定 **model** 与 **effort**；在 Bot 之间切换会**恢复上次打开的侧边对话 / 线程**；后台安静的侧边对话 **7 天后自动关闭**（历史保留、已打开标签不变），**删除 Bot 会一并清理其 chats 与 worktrees**。<br/>**解决什么旧痛点**：换 Agent 不必重开对话或丢审批上下文；纯终端任务不再因一个账号触限而整体停摆；不同 Bot 终于能按任务调推理档位，侧边对话也不会无限堆积。<br/>**1 分钟开启/迁移动作**：在 Chat 顶部 Agent 选择器直接切换试一次；到 `Settings → Accounts` 查看新增供应商与重置时间；在 Bot Settings 为常驻 Bot 设好 model / effort；详见 [Native Chat、Activity 收件箱与 Agents Feed](/zh/docs/advanced/native-chat-and-inbox)、[首个并行任务与成本控制](/zh/docs/getting-started/first-parallel-run) 与 [Orca Bots](/zh/docs/advanced/bots)。 |
 
 ---
 
@@ -108,7 +109,6 @@ level: reference
 以下能力已被官方列入近期路线图预览，升级后续版本时可重点关注：
 
 - **Discord 作为 Bot 连接器**（Discord as a bot connector）
-- **对话内直接切换 Agent**（Switching agents right inside a chat）
 - **删除工作区时自动清理 Codex Desktop 历史**（Codex Desktop history cleanup when workspaces are deleted）
 </Callout>
 
@@ -120,9 +120,9 @@ level: reference
   docId="whats-new"
   lang="zh"
   items={[
-    "确认桌面端已升级至 v1.4.300，并在 Settings → General → Updates 选好了合适更新策略（Off / Check / Install）",
+    "确认桌面端已升级至 v1.4.304，并在 Settings → General → Updates 选好了合适更新策略（Off / Check / Install）",
     "在 Settings → Accounts 检查过 Claude / Codex 用量表盘、Use reset 与 Switch vs Wait 自动切号健康度",
-    "体验至少 1 项 v1.4.295–300 新能力（如 Settings → Browser 四类数据导入与 Saved logins、Workspace Cleanup 预览、Antigravity 独立 ACP、Files 面板 Cmd/Ctrl+F 搜索或 Move to host…）",
+    "体验至少 1 项 v1.4.304 新能力（如在对话内直接切换 Agent、终端触限自动切号、Bot Settings 的 model/effort，或 v1.4.295–300 的四类数据导入与 Saved logins、Workspace Cleanup 预览、Antigravity 独立 ACP）",
     "已收藏全新的第 16 篇插件与浏览器搬家指南（含 PluginFinder）并核对企业 GitHub IP / 项目脚本审批状态"
   ]}
 />

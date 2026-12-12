@@ -1,33 +1,33 @@
 ---
-title: What's New Radar (v1.4.286 – v1.4.300)
-description: Plain-language digest of Orca v1.4.286 through v1.4.300—spotlighting v1.4.295–300 (Settings usage gauges & Use reset, four-category browser import & Saved logins, cleanup previews & review persistence, Antigravity ACP isolation, WSL one-click move & Rust terminal host)—structured as What's New, Pain Solved, and 1-Minute Adoption.
+title: What's New Radar (v1.4.286 – v1.4.304)
+description: Plain-language digest of Orca v1.4.286 through v1.4.304—spotlighting v1.4.304 (switch agents mid-chat, terminal limit auto-switching & four new usage providers, per-bot model/effort) plus v1.4.295–300 (Settings usage gauges & Use reset, four-category browser import & Saved logins, cleanup previews & review persistence)—structured as What's New, Pain Solved, and 1-Minute Adoption.
 icon: Sparkles
-orcaVersion: "1.4.300"
-updatedAt: "2026-12-10"
+orcaVersion: "1.4.304"
+updatedAt: "2026-12-12"
 readingTime: 11 min
 level: reference
 ---
 
 ## 🎯 Goal
 
-Release notes can feel like a wall of bullet points when all you want to know is *"what should I actually turn on today?"* This radar breaks down **`v1.4.286` → `v1.4.300`**—highlighting the latest **`v1.4.295`–`v1.4.300`** releases alongside **`v1.4.292`–`v1.4.294`** pillars—in plain English:
+Release notes can feel like a wall of bullet points when all you want to know is *"what should I actually turn on today?"* This radar breaks down **`v1.4.286` → `v1.4.304`**—highlighting the latest **`v1.4.304`** release alongside the **`v1.4.295`–`v1.4.300`** wave and **`v1.4.292`–`v1.4.294`** pillars—in plain English:
 
 - See every wave framed as **What's New → What Pain It Solves → 1-Minute Adoption**;
-- Jump straight from each capability to the updated `v1.4.300` guide and interactive tool (including the new **[Plugin Ecosystem (900+) & Browser Import](/en/docs/advanced/plugins-and-browser)** chapter);
+- Jump straight from each capability to the updated `v1.4.304` guide and interactive tool (including the new **[Plugin Ecosystem (900+) & Browser Import](/en/docs/advanced/plugins-and-browser)** chapter);
 - Avoid post-upgrade traps (Google device-bound integrity cookies not migrating with imports, WSL 1 vs WSL 2, `Cleaned` UA Cloudflare loops).
 
 ---
 
 ## 📋 Prerequisites
 
-- Orca desktop updated to **Orca 1.4.300** (`v1.4.300`; manage app & agent CLI updates under `Settings → General → Updates`: `Off / Check / Install`, added in `v1.4.287`; see [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents)).
+- Orca desktop updated to **Orca 1.4.304** (`v1.4.304`; manage app & agent CLI updates under `Settings → General → Updates`: `Off / Check / Install`, added in `v1.4.287`; see [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents)).
 - If you pair **Orca Mobile** or run headless **`orca serve`**, keep desktop, server, and mobile aligned so pairing protocols stay compatible.
 
 ---
 
 ## 🛠️ Step-by-Step
 
-### Latest Wave (`v1.4.295 – v1.4.300`): Four-Category Browser Import, Cleanup Previews & Account Gauges
+### Latest Wave (`v1.4.295 – v1.4.304`): Switch Agents Mid-Chat, Terminal Limit Auto-Switching & Per-Bot Customization
 
 | Capability | What's New → Pain Solved → 1-Minute Adoption |
 | :--- | :--- |
@@ -38,9 +38,10 @@ Release notes can feel like a wall of bullet points when all you want to know is
 | **5. Windows `\\wsl.localhost` One-Click Move to WSL Host (`v1.4.299`)** | **What's New**: Sidebar project menu offers **`Move to <distro> host…`**, repairing worktree links that previously blocked moving `\\wsl.localhost` projects or switching to Git for Windows; Task Folders on WSL gain the full Source Control view (`v1.4.297`); first WSL setup downloads a pinned ~**55 MB** Node archive in the background.<br/>**Pain Solved**: Legacy `\\wsl.localhost` projects move onto native WSL hosts cleanly without manual `.git` pointer surgery.<br/>**1-Min Adoption**: Open the sidebar project menu in Windows and click `Move to <distro> host…`; see [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents) and [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile). |
 | **6. Rust Terminal Host Default & Floating Split Panes / Trackpad / File Search (`v1.4.296` / `299`)** | **What's New**: Native Rust terminal host enabled by default with automatic fallback; floating workspaces gain full tab rows and split panes; macOS 2-/3-finger trackpad swipes navigate back/forward; **`Cmd+F` / `Ctrl+F`** anywhere in the right panel's Files tab jumps to file explorer search (search box tucked behind icon or type-to-search); hover-to-reveal sidebar header controls; tidier new-agent picker (`Enter` selects top search match, `Cmd+Enter` creates immediately without flipping Terminal to Chat).<br/>**Pain Solved**: Floating windows support full split workflows, file tree search stops burning vertical space, and `Cmd+Enter` preserves Terminal mode.<br/>**1-Min Adoption**: Press `Cmd/Ctrl+F` inside the Files tab or swipe with 2/3 fingers on macOS; see [Splits, Pill Tabs & Multi-Worktree Navigation](/en/docs/core/navigation-and-splits). |
 | **7. `Project Settings` Overview & `orca.yaml` `Approve / Revoke` (`v1.4.296` / `299`)** | **What's New**: Project Settings overview lists every project (icons, paths, repo/folder counts) and displays whether each project's `orca.yaml` scripts are approved with **`Approve` / `Revoke`** buttons (plus **`Review & approve`** in the delete warning toast); Workspace Cleanup excludes open PRs, deletes branches only once merged into base, and reports reclaimed disk space in Activity.<br/>**Pain Solved**: Clear visibility into which repos have script execution permission, and zero risk of automatic cleanup touching active PR branches.<br/>**1-Min Adoption**: Review approvals in `Project Settings`; see [orca.yaml, Secrets & Multi-Repo](/en/docs/core/orca-yaml-and-multirepo) and [Worktrees & Pitfalls](/en/docs/core/worktrees-and-pitfalls). |
-| **8. Bots Linked to Projects + Slack Rich Cards + 7-Day Wait & Enterprise IP Allowlist (`v1.4.295`–`299`)** | **What's New**: Link a project when creating a bot (with bot-scoped MCP); Slack chart/table rich cards; closing/replacing a bot chat hands running work back to Home Chat; idle finished task side chats auto-close (history stays); Waiting items with only a note get a **3-day** check-back; default waits wake after **7 days** (down from 30); Home Chat opens straight from the sidebar; Bot item image/file previews render on top; GitHub Enterprise IP allowlist (**`35.255.205.119`**, **`136.115.103.177`**); new **`orca linear view list|show|issues|projects`** CLI.<br/>**Pain Solved**: Firewalled GitHub Enterprise orgs can allowlist Orca Cloud relays cleanly, and bot side chats stay tidy.<br/>**1-Min Adoption**: Link your project when creating a bot and check the IP allowlist in [Orca Bots](/en/docs/advanced/bots) & [Design Mode, CLI & Bots](/en/docs/advanced/design-cli-and-bots). |
+| **8. Bots Linked to Projects + Slack Rich Cards + 7-Day Wait & Enterprise IP Allowlist (`v1.4.295`–`299`)** | **What's New**: Link a project when creating a bot (with bot-scoped MCP); Slack chart/table rich cards; closing/replacing a bot chat hands running work back to Home Chat; quiet background side chats close after **7 days of inactivity** (history stays, open tabs untouched; **`v1.4.304`**); Waiting items with only a note get a **3-day** check-back; default waits wake after **7 days** (down from 30); Home Chat opens straight from the sidebar; Bot item image/file previews render on top; GitHub Enterprise IP allowlist (**`35.255.205.119`**, **`136.115.103.177`**); new **`orca linear view list|show|issues|projects`** CLI.<br/>**Pain Solved**: Firewalled GitHub Enterprise orgs can allowlist Orca Cloud relays cleanly, and bot side chats stay tidy.<br/>**1-Min Adoption**: Link your project when creating a bot and check the IP allowlist in [Orca Bots](/en/docs/advanced/bots) & [Design Mode, CLI & Bots](/en/docs/advanced/design-cli-and-bots). |
 | **9. Full Remote Agent Picker + Background Uploads + Mobile Chat Upgrades (`v1.4.296`–`299`)** | **What's New**: Capable remote servers & SSH hosts gain the full agent picker (model, effort, args, Chat/Terminal); mobile background uploads to paired hosts send immediately with a progress ring, ordered queue, and Retry; phone composer adds next-message suggestions (swipe right to accept), **`Edit & resend`**, and bot group thread open/close.<br/>**Pain Solved**: Remote/SSH sessions match local launcher parity and large mobile image/file uploads no longer block chatting.<br/>**1-Min Adoption**: Update desktop, server, and Orca Mobile (`dev.orca.app`); see [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile). |
 | **10. Four-Category Browser Import + Saved logins + Cleanup Preview & Review Persistence (`v1.4.300`)** | **What's New**: The **`Import from your browser`** dialog imports **`Saved passwords` (checked by default), `Cookies`, `Browsing history`, and `Extensions` (`Chromium browsers only`)** in one pass, with an **`Import complete`** page summarizing per category (`{{count}} passwords added` / `{{count}} cookies imported` / `{{count}} pages imported` / `{{count}} installed`), **`Imported`** / **`Imported with warnings`** / **`Failed`** statuses, and **`Retry`** for failures; **`Settings → Browser → Passwords`** adds **`Saved logins`** (fill only when you pick one under a sign-in field), **`Offer to save passwords`**, **`Import from browser` / `Import CSV`**, and optional **Touch ID** verification; Workspace Cleanup can **preview rules before enabling** them, **keeps scan results and selections across restarts**, and asks for a **`Pin and keep`** confirmation on Project-level changes; account usage gauges can be refreshed on demand.<br/>**Pain Solved**: No more splitting browser data across several imports or depending entirely on password-manager extensions for logins, and cleanup rules can be inspected before they run without losing review progress after a restart.<br/>**1-Min Adoption**: Open `Settings → Browser → Import from your browser`, check Saved logins under `Passwords`, and preview cleanup rules in Workspace Cleanup before enabling them; see [Plugin Ecosystem (900+) & Browser Import](/en/docs/advanced/plugins-and-browser) and [Worktree Isolation & The 4 Real Pitfalls](/en/docs/core/worktrees-and-pitfalls). |
+| **11. Switch Agents Mid-Chat + Terminal Limit Auto-Switching + Per-Bot Customization (`v1.4.304`)** | **What's New**: Switch to another installed agent right from the chat composer and **stay in the same conversation**; a queued switch applies after the current reply finishes, **approval settings carry over**, and options that need an agent update on the remote host are flagged. **Terminals and terminal workers** for Claude, Codex, and Antigravity now auto-switch accounts on a usage limit and keep running; usage tracking adds **Grok Build 2.0**, **Z.ai**, **BigModel Team Coding Plans**, and **Cursor 2.x CLI**, with each account row showing its **reset time**. **Bot Settings** can assign a dedicated **model** and **effort** per bot; switching between bots **restores the last side chat/thread**; quiet background side chats **close after 7 days** (history kept, open tabs stay put), and **deleting a bot cleans up its chats and worktrees**.<br/>**Pain Solved**: No more reopening a conversation or losing approval context just to change agents; terminal-only work no longer stalls on one account's limit; each bot can finally match its reasoning depth to the job, and side chats stop piling up forever.<br/>**1-Min Adoption**: Try switching agents in the Chat composer; check the new providers and reset times under `Settings → Accounts`; set model/effort in Bot Settings; see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox), [First Parallel Session & Cost Control](/en/docs/getting-started/first-parallel-run), and [Orca Bots](/en/docs/advanced/bots). |
 
 ---
 
@@ -108,7 +109,6 @@ Release notes can feel like a wall of bullet points when all you want to know is
 Upcoming capabilities highlighted for upcoming releases:
 
 - **Discord as a bot connector**
-- **Switching agents right inside a chat**
 - **Codex Desktop history cleanup when workspaces are deleted**
 </Callout>
 
@@ -120,9 +120,9 @@ Upcoming capabilities highlighted for upcoming releases:
   docId="whats-new"
   lang="en"
   items={[
-    "Updated desktop to v1.4.300 and chose a clear policy under Settings → General → Updates (Off / Check / Install)",
+    "Updated desktop to v1.4.304 and chose a clear policy under Settings → General → Updates (Off / Check / Install)",
     "Checked Claude/Codex usage gauges, Use reset, and Switch vs Wait auto-switching under Settings → Accounts",
-    "Tried at least one v1.4.295–300 accelerator (four-category browser import & Saved logins, Workspace Cleanup previews, Antigravity isolated ACP, Files tab Cmd/Ctrl+F search, or Move to host…)",
+    "Tried at least one v1.4.304 capability (switching agents mid-chat, terminal limit auto-switching, per-bot model/effort, or a v1.4.295–300 accelerator such as four-category browser import & Saved logins, Workspace Cleanup previews, or Antigravity isolated ACP)",
     "Bookmarked the new 16th guide on 900+ Plugins (PluginFinder) & Browser Import and verified script approvals / GitHub IP allowlists"
   ]}
 />

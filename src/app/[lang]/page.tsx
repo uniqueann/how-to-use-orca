@@ -105,8 +105,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0 text-emerald-600 dark:text-[#34D399]" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v1.4.295–300 重磅更新：额度表盘 & Use reset · 浏览器四类数据导入 · 独立 ACP · WSL 一键迁 · 900+ 插件 →'
-                      : 'New in v1.4.295–300: Usage Gauges & Use reset · Four-Category Browser Import · Isolated ACP · WSL Move · 900+ Plugins →'}
+                      ? 'v1.4.304 重磅更新：对话内切换 Agent · 终端触限自动切号 · Bot 级 model/effort · 900+ 插件 →'
+                      : 'New in v1.4.304: Switch Agents Mid-Chat · Terminal Limit Auto-Switch · Per-Bot Model & Effort · 900+ Plugins →'}
                   </span>
                 </Link>
               </div>
@@ -372,7 +372,7 @@ export default async function LangLandingPage({
                           : '900+ Plugins & Browser Import'}
                       </h3>
                       <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-700 dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/10 dark:text-[#7DD3FC]">
-                        PluginFinder · v1.4.300
+                        PluginFinder · v1.4.304
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">

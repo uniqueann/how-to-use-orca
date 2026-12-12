@@ -77,14 +77,14 @@ level: beginner
 
     <QuotaMixCalculator />
 
-    Alongside pairing heavier primary coders with cost-efficient reviewers, Orca `v1.4.290`–`v1.4.299` provides four built-in safety nets:
+    Alongside pairing heavier primary coders with cost-efficient reviewers, Orca `v1.4.290`–`v1.4.304` provides four built-in safety nets:
 
     1. **Settings Usage Gauges, `Use reset` & Status-Bar Meters (`v1.4.295` / `299`)**  
-       Under **`Settings → Accounts`**, saved **Claude and Codex account cards** show a live **usage gauge**, a per-row **Refresh** button, and inline rename (`⋯`). Whenever a limit-hit account has a reset ready to refill, a unified **`Use reset`** action appears across both the status bar and account cards. The status bar also tracks **5-hour, daily, and weekly** limits, **80% warning chips**, **DeepSeek prepaid balance**, **GitHub Copilot AI credits**, and **Antigravity (`agy`) default usage**.
+       Under **`Settings → Accounts`**, saved **Claude and Codex account cards** show a live **usage gauge**, a per-row **Refresh** button, and inline rename (`⋯`). Whenever a limit-hit account has a reset ready to refill, a unified **`Use reset`** action appears across both the status bar and account cards. The status bar also tracks **5-hour, daily, and weekly** limits, **80% warning chips**, **DeepSeek prepaid balance**, **GitHub Copilot AI credits**, and **Antigravity (`agy`) default usage**. Since **`v1.4.304`**, usage tracking adds **Grok Build 2.0**, **Z.ai**, **BigModel Team Coding Plans**, and **Cursor 2.x CLI**, and each account row shows its **reset time** so you no longer have to open a detail view to estimate it.
     2. **Smarter Auto Account Switching (`v1.4.292` / `297` / `299`) + Custom Priority Order (`v1.4.290`)**  
        If you maintain multiple accounts for the same provider:
        - Rename accounts inline (`⋯`, e.g., `Team-Primary`, `Personal-Pro`, `Overflow`) and drag them into priority order;
-       - Enable **Auto Account Switching**: when hitting a limit, Orca lets you choose **Switch vs Wait**, checks saved login health before switching, automatically skips and remembers signed-out Claude/Codex accounts, and auto-continues paused chats once a reset arrives.
+       - Enable **Auto Account Switching**: when hitting a limit, Orca lets you choose **Switch vs Wait**, checks saved login health before switching, automatically skips and remembers signed-out Claude/Codex accounts, and auto-continues paused chats once a reset arrives. Since **`v1.4.304`**, auto-switching also covers **Claude, Codex, and Antigravity terminals and terminal workers**—limit hits there now switch accounts and keep running instead of forcing a manual restart.
     3. **Manual Hot-Swap**  
        When the 80% warning chip lights up, you can still hot-swap accounts mid-session without restarting Orca or closing open worktrees.
     4. **Agent Hibernation**  

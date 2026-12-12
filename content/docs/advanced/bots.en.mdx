@@ -46,11 +46,11 @@ You can also open a bot's **Home Chat** straight from the sidebar (`v1.4.299`). 
 | **Abilities** | Skills the bot can use; skills from an imported app map to abilities |
 | **Automations** | Schedules and event triggers; **template schedules start paused** until you pick a repo or channel |
 
-You can also describe the job in the bot's chat and let it create the needed abilities and automations. Anything that will run automatically is confirmed with you first.
+You can also describe the job in the bot's chat and let it create the needed abilities and automations. Anything that will run automatically is confirmed with you first. Since **`v1.4.304`**, **Bot Settings** can assign a dedicated **model** and **effort** per bot—keep always-on watch bots on a lighter model and raise reasoning only for heavy jobs—and switching between bots **restores the last side chat/thread you had open**.
 
 ---
 
-### 2. Understand the Items Board and Execution Model (`v1.4.287 – v1.4.299`)
+### 2. Understand the Items Board and Execution Model (`v1.4.287 – v1.4.304`)
 
 Open the bot's **Home** tab (or jump straight to **Home Chat** from the sidebar). The Items Board organizes work by priority, while **Agent Activity prioritizes `Needs you` → `Unread` → `Working` (`v1.4.296`)**:
 
@@ -62,7 +62,7 @@ Open the bot's **Home** tab (or jump straight to **Home Chat** from the sidebar)
 Key execution details and recent upgrades:
 
 - **Every item runs in its own worktree.** Opening a worker from the bot panel lands you in that worktree with the editor, terminal, and browser ready.
-- **Auto-cleanup & tidy side chats (`v1.4.288` / `299`)**: finished dedicated bot worktrees clean up automatically, and idle finished task side chats **auto-close once off-screen** (keeping full history).
+- **Auto-cleanup & tidy side chats (`v1.4.288` / `v1.4.304`)**: finished dedicated bot worktrees clean up automatically, and quiet background task side chats **close after 7 days of inactivity** (full history stays, and tabs you already have open are left untouched).
 - **Safer handoffs & shorter wait windows (`v1.4.295` / `299`)**: closing or replacing a bot chat hands running work back to **Home Chat**; Waiting items with only a note get a **3-day** check-back, and default waits wake after **7 days** (down from 30). You can also reassign/handoff bot items (`v1.4.291+`) or `@mention` sibling bots in the same group.
 - **Top-rendered image/file previews (`v1.4.287` / `299`)**: attach screenshots or files inside item comments, with image and file previews now rendered at the top of the card (`v1.4.299`).
 - **Groups can span computers**: a single group may include bots from different hosts (since `v1.4.271`).
@@ -114,6 +114,7 @@ A bot works **as you**, with **your files** and **your agent quota**. Read this 
 - **Bots reachable by others or reading outside content**: switch them to **`Ask for approval`**. With Codex this means read-only until a request is approved; already-open conversations keep their own mode.
 - **Where data lives**: `SOUL.md`, `MEMORY.md`, abilities, and chat history stay on the bot's host. Slack / GitHub / Linear / Webhooks relay through Orca Cloud (undelivered requests queue for up to a day; webhook bodies are kept for up to 7 days). Google credentials stay in your local keychain and connect directly.
 - **Turning a bot off**: `Settings → Bots` hides it and stops new messages and automation runs; its folder, memory, and chats remain.
+- **Deleting a bot (`v1.4.304`)**: deleting also cleans up that bot's **chats and worktrees** and cannot be undone; use the "turn off" path above when you only want to pause it.
 
 <Callout type="error" title="Event automations are independent of Who can ask">
 `Event automations` (for example, "when there is a new message in `#eng`") ignore `Who can ask`: anyone in the channel can trigger the rule, and inbound email/issue content may carry prompt-injection text. Restrict rules to specific channels and senders, switch the bot to `Ask for approval`, and disable unused Google/MCP connectors on a least-privilege basis.
