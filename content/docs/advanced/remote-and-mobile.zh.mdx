@@ -41,6 +41,7 @@ level: advanced
 - **开启路径**：打开 **`Settings → Remote Orca servers → WSL distros as hosts`**（默认已勾选开启）。首次初始化 WSL 宿主会在后台下载约 **55 MB** 的固定版本 Node 归档。
 - **一键迁入旧 `\\wsl.localhost` 项目（`v1.4.299`）**：侧栏项目菜单现提供 **`Move to <distro> host…`**，自动把旧 `\\wsl.localhost` 项目迁入原生 WSL Host，并自动修复之前会阻塞迁移或切回 Git for Windows 的 worktree 链接。
 - **为什么强烈推荐 Windows 开发者使用**：把仓库放进 WSL 2 的 Linux 原生文件系统（如 `~/repos/...`，而非 `/mnt/c/...`）后，Orca 直接把 WSL 2 发行版当作原生 Linux 主机来跑 `git worktree`、终端与 Agent——**Git 与大仓依赖安装速度接近纯 Linux，无需自己配 SSH Daemon**，Task Folders 在 WSL 上同样拥有完整 Source Control 视图（`v1.4.297`），且对远程桌面与 Orca Mobile 均可见！
+- **项目留在 C: 盘、运行时进 WSL（`v1.4.306`）**：如果暂时不想把仓库迁出 Windows 文件系统，项目可以继续放在 **C: 盘**，而它的 **agents、terminals 与 hooks** 在你选定的 **WSL 发行版**里运行——保留熟悉的 Windows 路径，同时用上 Linux 工具链（追求极致 Git 与装包速度时，仍建议把仓库放进 WSL 原生文件系统）。
 - **WSL 1 vs WSL 2 硬限制**：列表里**只允许 WSL 2 发行版作为 Host 运行**；旧版 **WSL 1 发行版只会被列出（listed only）而不可用**，需先在 Windows 终端执行 `wsl --set-version <distro> 2` 升级。
 
 在新建 Worktree 时的 **`Run on`** 下拉框中，你可以混用以下运行方式：
@@ -109,6 +110,10 @@ level: advanced
   </Tab>
 </Tabs>
 
+<Callout type="info" title="远端预测性本地回显（`v1.4.306`）">
+  在 **`Settings → Terminal`** 开启 **Remote predictive local echo** 后，慢速 SSH 与远端宿主上也能**即时看到自己敲下的字符**，不必等一个网络往返才出现。支持 **Auto / Always** 两种模式，可对所有宿主或仅选定宿主生效，预测文本的外观也可单独调整；Auto 会按链路情况自动启用，Always 则始终开启。
+</Callout>
+
 <Callout type="info" title="远端宿主的 MCP 登录可在浏览器完成（`v1.4.304`）">
   当远端宿主上的 MCP Server 需要 OAuth 登录时，Orca 现在会给出**浏览器登录入口**，在客户端浏览器里完成授权即可，不必在无桌面的服务器上手动搬运凭据或临时开图形界面。
 </Callout>
@@ -147,6 +152,7 @@ level: advanced
     - **手机端 Chat 输入升级（`v1.4.296`）**：输入栏上方支持下一条消息建议（**右滑直接采纳**）、对本人已发消息执行 **`Edit & resend`**（不支持时回退为 `Copy & start new chat`），以及直接在 Bot 群聊中**打开/关闭话题线程**。
     - **在手机端远程 Clone 或新建项目**：出门突发灵感时，不用先开电脑——直接在手机上让已配对的主机执行 **Clone 仓库或创建新项目**，立刻拉起 Worktree 让 Agent 开工。
     - **行内 Diff 批注（Inline Diff Comments，`v1.4.281`）**：不仅能在手机上看变更与暂存提交，还能像桌面端一样在 Diff 具体代码行下**写行内批注**并直接发给 Agent 返修。
+    - **手机端 GitLab MR（`v1.4.306`）**：手机 PR 面板现在会在 GitHub PR 旁**并列显示 GitLab MR**，包含评论、job 日志、reviewers 与操作项；需要把手机端升级到兼容版本。
     - **从 `Edit computer` 远程更新 Orca 与 Agent CLI**：当远程主机版本落后时，点开手机端的 **`Edit computer`** 即可直接触发远端宿主升级 Orca 或更新 Agent CLI；在 **Accounts** 面板还可随时切换 Codex / Claude 账号并花掉 Codex 重置额度（Reset Credits）。
 
   </Step>
