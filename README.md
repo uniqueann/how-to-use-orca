@@ -1,4 +1,4 @@
-# How to Use Orca · Orca 中文与英文实战教程（V2.1 · v1.4.304）
+# How to Use Orca · Orca 中文与英文实战教程（V2.1 · v1.4.306）
 
 > **⚠️ Unofficial Community Guide / 非官方社区实战教程**  
 > 本项目是由开发者社区维护的 **非官方** Orca 使用指南，与 Stably AI / Orca 官方无隶属关系。  
@@ -14,11 +14,11 @@
 
 [Orca](https://orca.dev) 是一个开源的 **Agent Development Environment (ADE)**：用真正的 Git Worktree 隔离每一个并发 AI Agent（已支持 **20+ Agent**，覆盖 Claude Code、Codex、Antigravity `agy`、DeepSeek Harness、MiniMax M4、Qoder CLI CN、GitHub Copilot CLI、Enterprise Gemini CLI、GLM-5.2、Kimi、Qwen Code 等），并把 **Multi-Repo 多仓联动**、**WSL 2.0 原生宿主**、内置 Chromium **Design Mode**、**Structured Native Chat**、**Activity Center**、**Annotate AI Diff**、**Orca CLI**、**Bots** 与 **Mobile 移动端** 串进同一个工作台。
 
-**V2.1 全面同步至 `Orca v1.4.304`（2026-12-12），包含 16 篇双语实战指南（32 个 MDX 文件）与 7 大交互式工程工具**：
+**V2.1 全面同步至 `Orca v1.4.306`（2026-12-13），包含 16 篇双语实战指南（32 个 MDX 文件）与 7 大交互式工程工具**：
 
 1. **零落盘密钥、`orca.yaml` 审批与多仓联动（`v1.4.292` / `296` / `299`）**：系统讲透 `orca.yaml` 官方合法字段（`256 KiB` 上限、重复键整份拒收、`Project Settings` 总览与脚本 `Approve / Revoke`）、`Project Settings → Secrets & environment`（OS Keychain / 1Password `op://` / AWS Secrets Manager 3.5 秒零明文注入）与 **Multi-Repo Task Folders**（对齐分支、软链根文件、统一 Source Control（含 WSL）、`2/3 PRs` 汇总徽标）。
 2. **账号表盘、`Use reset` 与 Switch-vs-Wait 自动切号（`v1.4.295` / `297` / `299`）**：Settings 中的 Claude/Codex 账号卡实时呈现用量表盘与单行 Refresh，状态栏与账号卡统一 `Use reset` 续桶；Auto Account Switching 支持 Switch vs Wait、切前校验登录态、跳过已登出账号并在重置后自动续跑。
-3. **900+ 插件生态、浏览器一键搬家、WSL 迁移与独立 ACP（`v1.4.295`–`304`）**：新增第 16 篇专题 [`plugins-and-browser`](/zh/docs/advanced/plugins-and-browser) 与交互式 **`PluginFinder`**（23 款精选官方/社区插件），详解 `v1.4.297` Chrome 扩展/1,000 条历史/Cookie 搬家（含 `Clear Google cookies…`）、`v1.4.299` Windows `\\wsl.localhost` 一键 `Move to <distro> host…`、Antigravity 独立 ACP 隔离与 Pi 重启续跑；`v1.4.304` 起还支持对话内直接切换 Agent、终端触限自动切号与 Bot 级 model/effort。
+3. **900+ 插件生态、浏览器一键搬家、WSL 迁移与独立 ACP（`v1.4.295`–`306`）**：新增第 16 篇专题 [`plugins-and-browser`](/zh/docs/advanced/plugins-and-browser) 与交互式 **`PluginFinder`**（23 款精选官方/社区插件），详解 `v1.4.297` Chrome 扩展/1,000 条历史/Cookie 搬家（含 `Clear Google cookies…`）、`v1.4.299` Windows `\\wsl.localhost` 一键 `Move to <distro> host…`、Antigravity 独立 ACP 隔离与 Pi 重启续跑；`v1.4.304` 起还支持对话内直接切换 Agent、终端触限自动切号与 Bot 级 model/effort；`v1.4.306` 起支持视频帧批注、远端预测回显、项目留 C: 盘跑在 WSL、手机 GitLab MR 与 Antigravity/远端用量扩展。
 4. **5 套可直接复用的实战剧本（Playbooks）**：三路竞速（含 **Fork/Rewind** 试错）、一写一审、Design Mode + 图片批注前端秒修、远程/WSL 2.0 + 手机端审批/后台上传/行内 Diff 批注，以及 **多仓全栈功能联动**。
 5. **7 个交互式工程组件 + 16 篇通关进度持久化**：
    - **`SetupWizard`**：30 秒按系统/网络模型栈/项目形态生成起手配置（含 `Move to <distro> host…` 与浏览器迁移指引）；
@@ -49,7 +49,7 @@
 | **12. 插件生态与浏览器迁移 Plugins & Browser** | `/zh/docs/advanced/plugins-and-browser` | `/en/docs/advanced/plugins-and-browser` | **`PluginFinder`**（23 精选 / 900+ 插件）与 `v1.4.297` Chrome 扩展 / 1,000 条历史 / Cookie 一键搬家 |
 | **13. 远程与移动 Remote & Mobile** | `/zh/docs/advanced/remote-and-mobile` | `/en/docs/advanced/remote-and-mobile` | **WSL 2.0 一键迁入**、远程完整 Agent 选择器、`orca serve` 与 Mobile 后台上传/建议右滑 |
 | **14. 实战剧本 Playbooks** | `/zh/docs/recipes/real-world-playbooks` | `/en/docs/recipes/real-world-playbooks` | 5 套端到端 SOP（含多仓联动与 Fork/Rewind 试错） |
-| **15. 更新雷达 What's New** | `/zh/docs/reference/whats-new` | `/en/docs/reference/whats-new` | `v1.4.286–304` 人话版波次速览 + Coming Soon 预览 |
+| **15. 更新雷达 What's New** | `/zh/docs/reference/whats-new` | `/en/docs/reference/whats-new` | `v1.4.286–306` 人话版波次速览 + Coming Soon 预览 |
 | **16. 速查与排错 Reference** | `/zh/docs/reference/cheatsheet-and-faq` | `/en/docs/reference/cheatsheet-and-faq` | `CheatSheetExplorer`、`orca.yaml`/Secrets/WSL 2.0/`agy` 排错与遥测关闭 |
 
 ---
@@ -87,7 +87,7 @@ how-to-use-orca/
 │   ├── core/                      # Worktree 深坑、orca.yaml 与多仓联动、分屏导航、内置编辑器/Git Graph、Diff 审查
 │   ├── advanced/                  # Native Chat、Design Mode/CLI、Orca Bots、900+ 插件与浏览器搬家、WSL 2.0/远程与移动端
 │   ├── recipes/                   # 5 套端到端实战剧本
-│   └── reference/                 # 更新雷达 (v1.4.286–304)、交互式速查器、排错 FAQ 与隐私控制
+│   └── reference/                 # 更新雷达 (v1.4.286–306)、交互式速查器、排错 FAQ 与隐私控制
 ├── src/
 │   ├── app/                       # Next.js App Router ([lang] 静态双语路由与静态搜索 JSON)
 │   ├── components/                # SetupWizard、OrcaYamlGenerator、QuotaMixCalculator、

@@ -1,33 +1,33 @@
 ---
-title: What's New Radar (v1.4.286 – v1.4.304)
-description: Plain-language digest of Orca v1.4.286 through v1.4.304—spotlighting v1.4.304 (switch agents mid-chat, terminal limit auto-switching & four new usage providers, per-bot model/effort) plus v1.4.295–300 (Settings usage gauges & Use reset, four-category browser import & Saved logins, cleanup previews & review persistence)—structured as What's New, Pain Solved, and 1-Minute Adoption.
+title: What's New Radar (v1.4.286 – v1.4.306)
+description: "Plain-language digest of Orca v1.4.286 through v1.4.306—spotlighting v1.4.306 (video frame annotation, remote predictive echo, WSL-hosted C: projects, mobile GitLab MRs & Antigravity/remote usage) plus v1.4.304 (switch agents mid-chat, terminal limit auto-switching & per-bot model/effort) and v1.4.295–300 (Settings usage gauges & Use reset, four-category browser import & Saved logins, cleanup previews & review persistence)—structured as What's New, Pain Solved, and 1-Minute Adoption."
 icon: Sparkles
-orcaVersion: "1.4.304"
-updatedAt: "2026-12-12"
+orcaVersion: "1.4.306"
+updatedAt: "2026-12-13"
 readingTime: 11 min
 level: reference
 ---
 
 ## 🎯 Goal
 
-Release notes can feel like a wall of bullet points when all you want to know is *"what should I actually turn on today?"* This radar breaks down **`v1.4.286` → `v1.4.304`**—highlighting the latest **`v1.4.304`** release alongside the **`v1.4.295`–`v1.4.300`** wave and **`v1.4.292`–`v1.4.294`** pillars—in plain English:
+Release notes can feel like a wall of bullet points when all you want to know is *"what should I actually turn on today?"* This radar breaks down **`v1.4.286` → `v1.4.306`**—highlighting the latest **`v1.4.306`** and **`v1.4.304`** releases alongside the **`v1.4.295`–`v1.4.300`** wave and **`v1.4.292`–`v1.4.294`** pillars—in plain English:
 
 - See every wave framed as **What's New → What Pain It Solves → 1-Minute Adoption**;
-- Jump straight from each capability to the updated `v1.4.304` guide and interactive tool (including the new **[Plugin Ecosystem (900+) & Browser Import](/en/docs/advanced/plugins-and-browser)** chapter);
+- Jump straight from each capability to the updated `v1.4.306` guide and interactive tool (including the new **[Plugin Ecosystem (900+) & Browser Import](/en/docs/advanced/plugins-and-browser)** chapter);
 - Avoid post-upgrade traps (Google device-bound integrity cookies not migrating with imports, WSL 1 vs WSL 2, `Cleaned` UA Cloudflare loops).
 
 ---
 
 ## 📋 Prerequisites
 
-- Orca desktop updated to **Orca 1.4.304** (`v1.4.304`; manage app & agent CLI updates under `Settings → General → Updates`: `Off / Check / Install`, added in `v1.4.287`; see [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents)).
+- Orca desktop updated to **Orca 1.4.306** (`v1.4.306`; manage app & agent CLI updates under `Settings → General → Updates`: `Off / Check / Install`, added in `v1.4.287`; see [Install, Proxy & Agent Setup](/en/docs/getting-started/install-and-agents)).
 - If you pair **Orca Mobile** or run headless **`orca serve`**, keep desktop, server, and mobile aligned so pairing protocols stay compatible.
 
 ---
 
 ## 🛠️ Step-by-Step
 
-### Latest Wave (`v1.4.295 – v1.4.304`): Switch Agents Mid-Chat, Terminal Limit Auto-Switching & Per-Bot Customization
+### Latest Wave (`v1.4.295 – v1.4.306`): Video Frame Annotation, Remote Predictive Echo & WSL-Hosted C: Projects
 
 | Capability | What's New → Pain Solved → 1-Minute Adoption |
 | :--- | :--- |
@@ -42,6 +42,7 @@ Release notes can feel like a wall of bullet points when all you want to know is
 | **9. Full Remote Agent Picker + Background Uploads + Mobile Chat Upgrades (`v1.4.296`–`299`)** | **What's New**: Capable remote servers & SSH hosts gain the full agent picker (model, effort, args, Chat/Terminal); mobile background uploads to paired hosts send immediately with a progress ring, ordered queue, and Retry; phone composer adds next-message suggestions (swipe right to accept), **`Edit & resend`**, and bot group thread open/close.<br/>**Pain Solved**: Remote/SSH sessions match local launcher parity and large mobile image/file uploads no longer block chatting.<br/>**1-Min Adoption**: Update desktop, server, and Orca Mobile (`dev.orca.app`); see [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile). |
 | **10. Four-Category Browser Import + Saved logins + Cleanup Preview & Review Persistence (`v1.4.300`)** | **What's New**: The **`Import from your browser`** dialog imports **`Saved passwords` (checked by default), `Cookies`, `Browsing history`, and `Extensions` (`Chromium browsers only`)** in one pass, with an **`Import complete`** page summarizing per category (`{{count}} passwords added` / `{{count}} cookies imported` / `{{count}} pages imported` / `{{count}} installed`), **`Imported`** / **`Imported with warnings`** / **`Failed`** statuses, and **`Retry`** for failures; **`Settings → Browser → Passwords`** adds **`Saved logins`** (fill only when you pick one under a sign-in field), **`Offer to save passwords`**, **`Import from browser` / `Import CSV`**, and optional **Touch ID** verification; Workspace Cleanup can **preview rules before enabling** them, **keeps scan results and selections across restarts**, and asks for a **`Pin and keep`** confirmation on Project-level changes; account usage gauges can be refreshed on demand.<br/>**Pain Solved**: No more splitting browser data across several imports or depending entirely on password-manager extensions for logins, and cleanup rules can be inspected before they run without losing review progress after a restart.<br/>**1-Min Adoption**: Open `Settings → Browser → Import from your browser`, check Saved logins under `Passwords`, and preview cleanup rules in Workspace Cleanup before enabling them; see [Plugin Ecosystem (900+) & Browser Import](/en/docs/advanced/plugins-and-browser) and [Worktree Isolation & The 4 Real Pitfalls](/en/docs/core/worktrees-and-pitfalls). |
 | **11. Switch Agents Mid-Chat + Terminal Limit Auto-Switching + Per-Bot Customization (`v1.4.304`)** | **What's New**: Switch to another installed agent right from the chat composer and **stay in the same conversation**; a queued switch applies after the current reply finishes, **approval settings carry over**, and options that need an agent update on the remote host are flagged. **Terminals and terminal workers** for Claude, Codex, and Antigravity now auto-switch accounts on a usage limit and keep running; usage tracking adds **Grok Build 2.0**, **Z.ai**, **BigModel Team Coding Plans**, and **Cursor 2.x CLI**, with each account row showing its **reset time**. **Bot Settings** can assign a dedicated **model** and **effort** per bot; switching between bots **restores the last side chat/thread**; quiet background side chats **close after 7 days** (history kept, open tabs stay put), and **deleting a bot cleans up its chats and worktrees**.<br/>**Pain Solved**: No more reopening a conversation or losing approval context just to change agents; terminal-only work no longer stalls on one account's limit; each bot can finally match its reasoning depth to the job, and side chats stop piling up forever.<br/>**1-Min Adoption**: Try switching agents in the Chat composer; check the new providers and reset times under `Settings → Accounts`; set model/effort in Bot Settings; see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox), [First Parallel Session & Cost Control](/en/docs/getting-started/first-parallel-run), and [Orca Bots](/en/docs/advanced/bots). |
+| **22. Video Frame Annotation + Remote Predictive Echo + WSL-Hosted C: Projects + Mobile GitLab MRs + Usage Expansion (`v1.4.306`)** | **What's New**: Pause a video linked in a chat reply and annotate exact frames with **pins, boxes, and notes**—each annotated moment reaches the agent as a **timestamped image**; **`Settings → Terminal`** adds **remote predictive local echo** (Auto / Always, all or selected hosts, adjustable prediction appearance) so keystrokes appear instantly on slow SSH and remote hosts; Windows projects can stay on the **C: drive** while their **agents, terminals, and hooks** run inside a chosen **WSL distro**; the mobile PR panel now lists **GitLab MRs** next to GitHub PRs with comments, job logs, reviewers, and actions (requires a compatible mobile build); usage tracking covers **saved Antigravity accounts** and shows **Cursor & Copilot** usage on **remote machines**. Fixes: images pasted into a new chat are no longer lost while the workspace is being created, terminal reconnects stop duplicating lines, and Codex / OpenCode model lists refresh on demand (15 minutes); **Windows ARM64 stays on `v1.4.305` for this release**.<br/>**Pain Solved**: Video bugs had to be described in words, slow SSH typing lagged behind, Linux toolchains meant moving repos off C:, mobile missed GitLab review flows, and per-account/remote usage was scattered.<br/>**1-Min Adoption**: Annotate a paused video in Chat; enable predictive echo under `Settings → Terminal`; create a worktree with `Run on` set to your WSL distro; update the mobile app for GitLab MRs; see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox), [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile), and [First Parallel Session & Cost Control](/en/docs/getting-started/first-parallel-run). |
 
 ---
 
@@ -120,9 +121,9 @@ Upcoming capabilities highlighted for upcoming releases:
   docId="whats-new"
   lang="en"
   items={[
-    "Updated desktop to v1.4.304 and chose a clear policy under Settings → General → Updates (Off / Check / Install)",
-    "Checked Claude/Codex usage gauges, Use reset, and Switch vs Wait auto-switching under Settings → Accounts",
-    "Tried at least one v1.4.304 capability (switching agents mid-chat, terminal limit auto-switching, per-bot model/effort, or a v1.4.295–300 accelerator such as four-category browser import & Saved logins, Workspace Cleanup previews, or Antigravity isolated ACP)",
+    "Updated desktop to v1.4.306 and chose a clear policy under Settings → General → Updates (Off / Check / Install)",
+    "Checked Claude/Codex usage gauges, Use reset, and Switch vs Wait auto-switching under Settings → Accounts, including Antigravity accounts and remote Cursor / Copilot usage",
+    "Tried at least one v1.4.306 capability (annotating a video frame in Chat, remote predictive echo, running a C: project inside WSL, or a v1.4.304 feature such as switching agents mid-chat, terminal limit auto-switching, and per-bot model/effort)",
     "Bookmarked the new 16th guide on 900+ Plugins (PluginFinder) & Browser Import and verified script approvals / GitHub IP allowlists"
   ]}
 />

@@ -42,6 +42,7 @@ In **`v1.4.292`**, **WSL 2.0 Hosts** graduated to GA and are **enabled by defaul
 - **Where to find it**: **`Settings → Remote Orca servers → WSL distros as hosts`** (first WSL setup downloads a pinned ~**55 MB** Node archive quietly in the background).
 - **One-click move from `\\wsl.localhost` (`v1.4.299`)**: Open the sidebar project menu and click **`Move to <distro> host…`** to migrate `\\wsl.localhost` projects onto your WSL host and automatically repair worktree links that previously blocked moving or switching back to Git for Windows.
 - **Why it transforms Windows workflows**: Keeping repositories inside your WSL 2 Linux filesystem (e.g., `~/repos/...` instead of `/mnt/c/...`) gives you **native Linux Git, file I/O, and terminal speed** without running a manual SSH server—and since `v1.4.297`, Task Folders on WSL get the full Source Control view plus desktop/mobile remote visibility.
+- **Keep projects on the C: drive, run inside WSL (`v1.4.306`)**: If you do not want to move a repository out of the Windows filesystem, the project can stay on **C:** while its **agents, terminals, and hooks** run inside a chosen **WSL distro**—familiar Windows paths, Linux toolchains (for maximum Git and install speed, keeping the repo on the WSL Linux filesystem is still recommended).
 - **WSL 2 requirement**: Only **WSL 2** distributions can run as Orca hosts. **WSL 1 distros appear in the list only as unsupported**; upgrade them first via `wsl --set-version <distro> 2`.
 
 When creating a worktree, the **`Run on`** picker lets you combine all five execution models in one window:
@@ -110,6 +111,10 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
   </Tab>
 </Tabs>
 
+<Callout type="info" title="Remote Predictive Local Echo (`v1.4.306`)">
+  Turn on **Remote predictive local echo** under **`Settings → Terminal`** to **see keystrokes immediately** on slow SSH connections and remote hosts instead of waiting a full network round trip. Pick **Auto** or **Always**, apply it to all hosts or only selected hosts, and adjust the prediction appearance; Auto enables itself based on link conditions while Always keeps it on.
+</Callout>
+
 <Callout type="info" title="MCP Logins on Remote Hosts Can Finish in the Browser (`v1.4.304`)">
   When an MCP server on a remote host needs OAuth, Orca now offers a **browser sign-in entry** so you can authorize from your client browser—no need to shuttle credentials by hand or spin up a GUI on a headless server.
 </Callout>
@@ -148,6 +153,7 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
     - **Phone Chat Enhancements (`v1.4.296`)**: Swipe right to accept **next-message suggestions** in the composer, tap **`Edit & resend`** on your own messages (with `Copy & start new chat` fallback), and open or close threads directly in bot group chats.
     - **Clone or Create Projects Remotely**: Start a new repository clone or fresh project directly on any paired computer without sitting at your desk.
     - **Inline Diff Comments (`v1.4.281`)**: Inspect diffs in mobile Source Control and leave **inline review comments** directly on changed lines to bounce fixes back to your agent.
+    - **GitLab MRs on Mobile (`v1.4.306`)**: The mobile PR panel now lists **GitLab merge requests** right next to GitHub PRs, including comments, job logs, reviewers, and actions—update the mobile app to a compatible build.
     - **Remote CLI / Orca Updates via `Edit computer` & Account Hot-Swap**: Open **`Edit computer`** on a paired host to trigger remote **Orca or agent CLI updates** right from mobile, and swap active Codex/Claude accounts (including spending **Codex reset credits**) from the Accounts view.
 
   </Step>
