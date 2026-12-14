@@ -36,7 +36,7 @@ Before editing your config, explore the upgraded **interactive Workspace Simulat
     | **`start-from ref`** | **Per-worktree** origin branch or commit selected when spawning a new worktree. | Stack work onto an unmerged feature branch, or launch 3 agents from the exact same commit hash. |
     | **Default host (`v1.4.304`)** | Under **`Settings → General → Workspaces`**, set a **default host** for new worktrees (local / WSL 2.0 / SSH / Remote Orca Server) instead of picking `Run on` every time. | You usually develop on one always-on host or WSL 2.0 and only occasionally need another machine. |
     | **Pinned worktrees** | Keeps key worktrees anchored at the top of the sidebar. | Pin long-lived feature branches or a clean reference checkout so short-lived runs never bury them. |
-    | **Force Delete, `v1.4.293` Fast Removal & Cleanup Safeguards (`v1.4.295`–`300`)** | Since **`v1.4.293`**, deleting a worktree **hides the removed worktree immediately** instead of blocking the UI while pruning runs in the background. When **local unmerged commits** exist, **Preserved branches** keeps the local Git branch intact.<br/>In **`v1.4.295`–`300`**, **Workspace Cleanup** excludes workspaces with an **open PR**, deletes branches **only once merged into base**, **preserves cleanup progress across restarts**, and reports **reclaimed disk space in Activity**; starting in **`v1.4.300`**, cleanup rules that are not enabled yet support **previews**, and **review state persists across restarts**; since **`v1.4.304`**, it also recognizes and removes branches **merged via squash or rebase**, leaving genuinely unmerged branches untouched. | Enable arrow-menu **Always force delete** to tear down losing race branches faster (remember untracked scratch files inside that directory are deleted). |
+    | **Force Delete, `v1.4.293` Fast Removal & Cleanup Safeguards (`v1.4.295`–`300`)** | Since **`v1.4.293`**, deleting a worktree **hides the removed worktree immediately** instead of blocking the UI while pruning runs in the background. When **local unmerged commits** exist, **Preserved branches** keeps the local Git branch intact.<br/>In **`v1.4.295`–`300`**, **Workspace Cleanup** excludes workspaces with an **open PR**, deletes branches **only once merged into base**, **preserves cleanup progress across restarts**, and reports **reclaimed disk space in Activity**; starting in **`v1.4.300`**, cleanup rules that are not enabled yet support **previews**, and **review state persists across restarts**; since **`v1.4.304`**, it also recognizes and removes branches **merged via squash or rebase**, leaving genuinely unmerged branches untouched; since **`v1.4.308`**, you can **review matches and pin workspaces** before freeing disk space. | Enable arrow-menu **Always force delete** to tear down losing race branches faster (remember untracked scratch files inside that directory are deleted). |
     | **Older-Base Fallback Notice (`v1.4.296`)** | If Orca cannot fetch the latest `base branch` (e.g., offline or upstream outage), the new worktree still creates cleanly from your earlier fetched copy and surfaces a clear warning. | Spinning up urgent branches while offline or behind unstable VPNs. |
     | **Multi-Repo Task Folders (`v1.4.292`)** | Anchor a plain non-Git parent folder (`acme-platform/`) holding multiple member repos (`api/`, `web/`, `infra/`) and symlinked root files (`AGENTS.md`, `docker-compose.yml`) to spawn aligned cross-repo branches in one Task Folder. | Ship full-stack features spanning backend, frontend, and infra together (see [orca.yaml, Secrets & Multi-Repo](/en/docs/core/orca-yaml-and-multirepo)). |
 
@@ -44,12 +44,13 @@ Before editing your config, explore the upgraded **interactive Workspace Simulat
       Even though `v1.4.293` makes worktree deletion feel instantaneous, Force Delete removes untracked temporary files immediately—only committed Git history is protected by **Preserved branches**.
     </Callout>
 
-    #### Workspace Cleanup Previews, Review Persistence & `Pin and keep` (`v1.4.300` / `v1.4.304`)
+    #### Workspace Cleanup Previews, Review Persistence & `Pin and keep` (`v1.4.300` / `v1.4.304` / `v1.4.308`)
 
     - **Preview before enabling**: Cleanup rules that are not enabled yet can preview which workspaces they would match, so you can confirm the impact before turning them on;
     - **Review state survives restarts**: Scan results and checked selections are still there after closing and reopening settings—no need to rescan every time;
     - **Project-level changes ask for `Pin and keep`**: Editing cleanup at the Project level now adds a **`Pin and keep`** confirmation so workspaces you need to keep are not swept away by mistake;
-    - **Squash / rebase merges are recognized (`v1.4.304`)**: Workspace Cleanup now also deletes local branches **merged into base via squash or rebase**, instead of mistaking them for unmerged work; **genuinely unmerged branches stay untouched**.
+    - **Squash / rebase merges are recognized (`v1.4.304`)**: Workspace Cleanup now also deletes local branches **merged into base via squash or rebase**, instead of mistaking them for unmerged work; **genuinely unmerged branches stay untouched**;
+    - **Review first, pin what to keep (`v1.4.308`)**: Before actually freeing disk space you can **review the matched workspaces**, **pin the ones you want to keep**, and confirm deletion only afterwards—so branches still in use are not swept away.
   </Step>
 
   <Step>
@@ -220,7 +221,8 @@ Confirm your primary repository has all four isolation layers in place:
     "Repository uses a valid orca.yaml with scripts.setup / scripts.archive, sharedDirectories caches, and setupAgentStartupPolicy.",
     "Secrets are injected via Project Settings → Secrets & environment (zero plaintext .env) or non-secret files copied via .worktreeinclude / cp.",
     "Running 2+ dev servers simultaneously binds distinct ports with zero EADDRINUSE conflicts.",
-    "Database migrations or container seeds in one worktree stay isolated, and Preserved branches recovery is clear."
+    "Database migrations or container seeds in one worktree stay isolated, and Preserved branches recovery is clear.",
+    "Reviewed cleanup matches, pinned workspaces to keep, and only then freed disk space in Workspace Cleanup (v1.4.308)."
   ]}
 />
 

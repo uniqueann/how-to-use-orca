@@ -15,7 +15,7 @@ When your laptop goes to sleep, Windows `/mnt/c/` disk I/O bottlenecks Git, or a
 By the end of this guide, you will:
 - Enable **Windows WSL 2.0 Hosts** (GA and ON by default in `v1.4.292`) for native Linux Git, file, and terminal speed plus remote/mobile visibility;
 - Choose accurately between **Local**, **WSL 2.0**, **SSH target**, **Remote Orca Server (`orca serve`)**, and **Cloud VM (`orca.yaml`)** modes;
-- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.299`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, and **remote CLI/Orca updates from `Edit computer`**.
+- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.308`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, and **remote CLI/Orca updates from `Edit computer`**.
 
 ---
 
@@ -121,7 +121,7 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
 ---
 
-### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.299`)
+### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.308`)
 
 <Steps>
   <Step>
@@ -142,12 +142,14 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
     ```
     Scan the terminal QR code or paste the link inside **Orca Mobile → Pair**.
     - **Auto-redial & switching endpoints (`Edit host`)**: Orca Mobile uses **auto-redial** to recover seamlessly across Wi-Fi/cellular handoffs. When changing from home LAN IP to Tailscale `100.x.y.z`, open the host card's `⋯ → Edit host` and update the address without re-pairing.
+    - **Headless-server browser pairing (`v1.4.308`)**: You can also complete mobile pairing from a **browser on the headless server**, so the server itself needs no extra GUI.
 
   </Step>
   <Step>
-    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.299`)
+    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.308`)
 
     Once paired, Orca Mobile acts as a complete multi-host remote cockpit:
+    - **Cleaner phone Chat & Home (`v1.4.308`)**: Background updates are **grouped and collapsed**, **`Needs you`** cards are easier to understand, **Home lists agents running on relayed paired servers**, and over-the-air updates apply after **reopening the app**.
     - **Unified Agents feed & Session Tab Sidebar**: Monitor desktops, WSL 2.0 hosts, `orca serve` machines, and **SSH health badges** in one list, and jump across open Chat UI, Terminal, and file views using the **session tab sidebar**.
     - **Background Uploads (`v1.4.297`), Search, Edit & Share**: Send messages with attachments **immediately** to paired hosts—thumbnails show a **progress ring**, queue cleanly in order, and offer **Retry** on failure; also search nested trees, edit text files, and share outputs.
     - **Phone Chat Enhancements (`v1.4.296`)**: Swipe right to accept **next-message suggestions** in the composer, tap **`Edit & resend`** on your own messages (with `Copy & start new chat` fallback), and open or close threads directly in bot group chats.
@@ -199,13 +201,14 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
     "Know when to use Local, Windows WSL 2.0 Host (WSL 2 required; WSL 1 unsupported), SSH, Remote Orca Server, or Cloud VM",
     "Verified headless orca serve uses a reachable Tailscale/LAN --pairing-address instead of 127.0.0.1",
     "Paired Orca Mobile (iOS or Android dev.orca.app) and tested file search/edit/upload, remote project creation, or inline diff comments",
+    "Tried the cleaner v1.4.308 phone Chat (grouped background updates, Needs you cards) and Home relay-agent list, and know OTA updates need an app reopen",
     "Know how to swap endpoints via Edit host without re-pairing and trigger remote host updates via Edit computer"
   ]}
 />
 
 <Cards>
   <Card
-    title="Previous: Plugin Ecosystem (900+) & Browser Import"
+    title="Previous: Plugin Ecosystem (1000+) & Browser Import"
     description="Search 23 curated picks in PluginFinder and import Saved passwords, extensions, 1,000 history entries, and cookies in one dialog."
     href="/en/docs/advanced/plugins-and-browser"
   />

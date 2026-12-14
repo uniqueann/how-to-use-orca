@@ -60,8 +60,8 @@ export async function generateMetadata({
       ? 'Orca 实战指南 — 并行 AI Agent 隔离开发工作区'
       : 'Orca Field Guide — Parallel AI Agent Development Environment',
     description: isZh
-      ? '非官方社区实战教程（16 篇双语指南 / 32 篇 MDX）：覆盖 Multi-Repo 多仓联动、Windows WSL 2.0 一键迁移、orca.yaml 审批与零落盘密钥、Settings 额度表盘与 Use reset、Antigravity 独立 ACP、900+ 插件与浏览器四类数据导入。'
-      : 'Unofficial community guide (16 bilingual guides / 32 MDX) for Orca — covering Multi-Repo Task Folders, WSL 2.0 one-click move, orca.yaml & zero-disk Secrets, Settings usage gauges & Use reset, Antigravity isolated ACP, and 900+ Plugins + four-category Browser Import.',
+      ? '非官方社区实战教程（16 篇双语指南 / 32 篇 MDX）：覆盖 Multi-Repo 多仓联动、Windows WSL 2.0 一键迁移、orca.yaml 审批与零落盘密钥、Settings 额度表盘与 Use reset、Antigravity 独立 ACP、1000+ 插件与浏览器四类数据导入。'
+      : 'Unofficial community guide (16 bilingual guides / 32 MDX) for Orca — covering Multi-Repo Task Folders, WSL 2.0 one-click move, orca.yaml & zero-disk Secrets, Settings usage gauges & Use reset, Antigravity isolated ACP, and 1000+ Plugins + four-category Browser Import.',
   };
 }
 
@@ -105,8 +105,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0 text-emerald-600 dark:text-[#34D399]" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v1.4.306 重磅更新：视频帧批注 · 远端预测回显 · WSL 跨盘项目 · 手机 GitLab MR →'
-                      : 'New in v1.4.306: Video Frame Annotation · Remote Predictive Echo · WSL-Hosted Projects · Mobile GitLab MRs →'}
+                      ? 'v1.4.308 重磅更新：Chat 内联 MCP Apps · Linux 托盘常驻 · 手机端更清爽 · 登录信息导入 →'
+                      : 'New in v1.4.308: MCP Apps in Chat · Linux Tray · Cleaner Mobile · Browser Login Import →'}
                   </span>
                 </Link>
               </div>
@@ -368,17 +368,17 @@ export default async function LangLandingPage({
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-base font-semibold text-fd-foreground">
                         {isZh
-                          ? '900+ 插件生态与浏览器搬家'
-                          : '900+ Plugins & Browser Import'}
+                          ? '1000+ 插件生态与浏览器搬家'
+                          : '1000+ Plugins & Browser Import'}
                       </h3>
                       <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-700 dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/10 dark:text-[#7DD3FC]">
-                        PluginFinder · v1.4.306
+                        PluginFinder · v1.4.308
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">
                       {isZh
                         ? '在交互式 PluginFinder 检索飞书/微信/中文包/Excalidraw 等 23 款精选插件，并用一个对话框导入 Saved passwords、Chrome 扩展、1,000 条历史与 Cookie。'
-                        : 'Filter 23 curated picks across 900+ plugins in PluginFinder and import Saved passwords, Chrome extensions, up to 1,000 history entries & cookies in one dialog.'}
+                        : 'Filter 23 curated picks across 1000+ plugins in PluginFinder and import Saved passwords, Chrome extensions, up to 1,000 history entries & cookies in one dialog.'}
                     </p>
                   </div>
                 </div>

@@ -101,8 +101,8 @@ export const DOC_CATALOG: readonly DocCatalogItem[] = [
   {
     id: 'plugins-and-browser',
     slug: '/docs/advanced/plugins-and-browser',
-    zhTitle: '插件生态（900+）与浏览器迁移',
-    enTitle: 'Plugin Ecosystem (900+) & Browser Import',
+    zhTitle: '插件生态（1000+）与浏览器迁移',
+    enTitle: 'Plugin Ecosystem (1000+) & Browser Import',
     stage: 'advanced',
   },
   {
@@ -122,8 +122,8 @@ export const DOC_CATALOG: readonly DocCatalogItem[] = [
   {
     id: 'whats-new',
     slug: '/docs/reference/whats-new',
-    zhTitle: '人话版更新雷达 (v1.4.286-306)',
-    enTitle: "What's New Radar (v1.4.286-306)",
+    zhTitle: '人话版更新雷达 (v1.4.286-308)',
+    enTitle: "What's New Radar (v1.4.286-308)",
     stage: 'reference',
   },
   {

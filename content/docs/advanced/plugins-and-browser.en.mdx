@@ -1,6 +1,6 @@
 ---
-title: Plugin Ecosystem (900+) & Browser Import
-description: Migrate browser data in v1.4.300—Saved passwords, cookies, up to 1,000 history entries, and extensions in one dialog—manage Saved logins with manual fill, tune Native vs Cleaned browser identity and FIDO passkeys, and search 900+ Orca plugins with PluginFinder.
+title: Plugin Ecosystem (1000+) & Browser Import
+description: Migrate browser data in v1.4.300—Saved passwords, cookies, up to 1,000 history entries, and extensions in one dialog—manage Saved logins with manual fill, tune Native vs Cleaned browser identity and FIDO passkeys, and search 1000+ Orca plugins with PluginFinder.
 icon: Puzzle
 orcaVersion: "1.4.300"
 updatedAt: "2026-12-10"
@@ -14,7 +14,7 @@ Using Orca's per-worktree Chromium browser for live previews and Design Mode qui
 
 - Run the **`v1.4.300` `Import from your browser` dialog** to bring over four data categories at once—`Saved passwords` (checked by default), `Cookies`, `Browsing history` (up to **1,000 entries**), and `Extensions` (Chromium browsers only)—and manage **Saved logins** under `Settings → Browser → Passwords` (manual pick-to-fill, `Import CSV`, Touch ID verification);
 - Choose the right **Browser Identity (`Native` default vs `Cleaned`)**, use **`Clear Google cookies…`** without breaking other logins, handle **Windows Hello / USB FIDO passkeys**, and set per-project **`Browser profile`** overrides;
-- Navigate **`orca.dev/plugins` (900+ plugins)** cleanly—separating **Official (`stablyai/orca-plugins`)** from **Community** packages, filtering **23 curated active picks** with the embedded **`PluginFinder`**, and recognizing when community plugins graduate into core Orca and deprecate.
+- Navigate **`orca.dev/plugins` (1000+ plugins)** cleanly—separating **Official (`stablyai/orca-plugins`)** from **Community** packages, filtering **23 curated active picks** with the embedded **`PluginFinder`**, and recognizing when community plugins graduate into core Orca and deprecate.
 
 ---
 
@@ -42,7 +42,8 @@ Orca isolates browser tabs per worktree and, starting in **`v1.4.300`**, brings 
     - **Cookie import**: `v1.4.297` fixed large batches timing out—big cookie jars now import in one pass, non-ASCII cookie values are preserved accurately, and completion surfaces as a single clean toast;
     - **Import up to 1,000 history entries**: Import recent browsing history (capped at **1,000 entries**) from **Chrome, Brave, Edge, Arc, Vivaldi, Firefox, Safari**, and more so URL autocomplete stays instant without bloating memory;
     - **Import Chrome / Chromium extensions (`Chromium browsers only`)**: Pull extensions directly from Chrome or Chromium-based browsers and enable them in `Settings → Browser`—including **1Password / Bitwarden** password managers and Chrome extension side panels;
-    - **Sign-in browser picker (`v1.4.297`)**: When authenticating **Linear, GitHub, or Bot connectors**, pick whether to open your default external browser or Orca's built-in browser.
+    - **Sign-in browser picker (`v1.4.297`)**: When authenticating **Linear, GitHub, or Bot connectors**, pick whether to open your default external browser or Orca's built-in browser;
+    - **Import logins during sign-in (`v1.4.308`)**: While signing in, you can **import that site's login from another browser**; pick **specific sites** to bring over and **refresh them later**. Chrome / Brave / Vivaldi imports now also work on **recent Linux desktops**, and imported logins **survive an Orca restart**.
 
     Close the source browser first—**`Close {{browser}} completely before importing`**. On remote/SSH hosts, **`Cookies import into {{host}}. Passwords, history, and extensions apply to local profiles only.`**
 
@@ -72,9 +73,9 @@ Orca isolates browser tabs per worktree and, starting in **`v1.4.300`**, brings 
 
 ---
 
-### 2. Orca Plugin Ecosystem (`orca.dev/plugins`, 900+ Plugins)
+### 2. Orca Plugin Ecosystem (`orca.dev/plugins`, 1000+ Plugins)
 
-Beyond core features, **[orca.dev/plugins](https://orca.dev/plugins)** lists **900+ plugins**—**43 official plus 900+ community and growing**—split cleanly into two tiers:
+Beyond core features, **[orca.dev/plugins](https://orca.dev/plugins)** lists **1000+ plugins**—**46 official plus nearly a thousand community plugins and growing**—split cleanly into two tiers:
 
 - **Official plugins (`stablyai/orca-plugins`)**: Maintained and reviewed by the Orca team—covering built-in viewers (Excalidraw, SQLite Browser, Word `.docx`, Image Markup), official themes/icon packs, and lightweight utilities;
 - **Community plugins**: GitHub-hosted packages built by practitioners—covering Chinese UI translations, Feishu / WeChat / WeCom / Telegram bot bridges, quota dashboards, Docker/Kubernetes panels, DB Studio, Git Graph, and Obsidian vault browsing. Review permissions on install.
@@ -132,6 +133,7 @@ cd my-panel && orca plugin dev watch
   lang="en"
   items={[
     "Imported Saved passwords (checked by default), cookies, up to 1,000 history entries, or extensions via Import from your browser, and reviewed the per-category summary and Retry path",
+    "Tried importing a site's login from another browser during sign-in (specific sites, refresh later) and confirmed imported logins survive an Orca restart",
     "Understood that Google session cookies import while device-bound integrity cookies are skipped, and where Clear Google cookies… resets only the active profile's Google session",
     "Confirmed profiles stay on the default Native identity (avoiding Cleaned Cloudflare loops) and checked USB FIDO / extension passkey requirements",
     "Filtered the PluginFinder above by category or Official/Community source and bookmarked at least 2 plugins for your stack",

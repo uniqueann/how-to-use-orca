@@ -13,7 +13,7 @@ level: advanced
 Since the `v1.4.x` line through `v1.4.299`, Orca is far more than a terminal wrapper. It gives **20+ supported agents** a **structured native chat (Chat UI)** and funnels completions, blockers, and approvals into **Activity Center** and the **Agents feed**. This chapter wires both surfaces into your daily workflow:
 
 - Choose **Chat** or **CLI** per agent across Claude, Codex, Antigravity (`agy`), DeepSeek Harness, MiniMax M4, Qoder CLI CN, GitHub Copilot CLI, and 20+ supported tools;
-- Master **`v1.4.292` Image Pin & Box Annotation** and **`v1.4.306` video frame annotation**, **Fork & Rewind (rolling back both chat transcript and workspace files)**, Effort slider, `/mcp`, `/btw`, `/plan` (Build vs Plan), live `Steer`, and queued messages;
+- Master **`v1.4.292` Image Pin & Box Annotation** and **`v1.4.306` video frame annotation**, **Fork & Rewind (rolling back both chat transcript and workspace files)**, Effort slider, `/mcp`, `/btw`, `/plan` (Build vs Plan), live `Steer`, and queued messages—plus **`v1.4.308` inline MCP apps** (charts and diagrams rendered right beneath tool calls, with updates back to the agent, file saves, and full-screen expansion);
 - Enable **Activity Center** to handle finished turns, waiting agents, Bot `Needs you` items, and access requests in one inbox;
 - Use the **Agents feed** (`Cmd/Ctrl+F` filter + multi-select) and notification controls so you never miss what needs your input when away from your desk.
 
@@ -75,12 +75,15 @@ Beyond Markdown/Mermaid rendering (and `v1.4.287+` direct HTML/Markdown open fro
 | **Model / Effort slider / Fast** | Pick model, effort level, or Fast option above the composer | Dial reasoning depth up or down inside one conversation |
 | **Permission picker** | `Ask for approval` / `Accept edits` / `Approve for me` / `Full access` | Tighten approvals for external input or risky repos |
 | **`/mcp`** | Inspect active MCP servers before sending Turn 1 | Verify project overrides (`Inherited` / `Off here` / `Project override`) upfront |
+| **Inline MCP apps (`v1.4.308`)** | Interactive MCP apps (charts, diagrams) render directly beneath tool calls in Claude / Codex chat, can send updates back to the agent, save files, and expand to full screen | See visualization results while you chat without switching apps |
 | **`/` commands & HTTP MCP skills** | Type `/` to browse commands and skills—including **HTTP MCP server skills** in Claude chat (`2.1.248+`, `v1.4.296`) | Invoke local or remote MCP capabilities without memorizing names |
 | **`/btw` & Reply** | `/btw` asks a side question mid-run; Reply targets a specific earlier output | Clarify details without interrupting implementation |
-| **`/plan` (Build vs Plan)** | Draft an implementation plan before switching to `Build` | Align on architecture before touching ten files |
+| **`/plan` (Build vs Plan)** | Draft an implementation plan before switching to `Build`; type **`/plan` with a prompt** to switch modes and submit in one step (`v1.4.308`) | Align on architecture before touching ten files |
 | **Live `Steer` & Queued messages** | Inject guidance mid-turn with `Steer`, or batch-queue follow-up messages | Redirect an agent immediately or queue steps before stepping away |
 
 **Video frame annotation (`v1.4.306`)**: videos linked in a chat reply can now be **paused on an exact frame** and annotated with **pins, boxes, and notes**—each annotated moment reaches the agent as a **timestamped image**. Instead of describing "the button dies around second 12", draw on that exact frame.
+
+**Inline MCP apps (`v1.4.308`)**: when an agent invokes an interactive MCP app (charts, diagrams) inside **Claude or Codex** chat, the app now **renders directly beneath the tool call** without leaving the conversation; it can **send updates back to the agent**, **save files**, and **expand to full screen**. Run `/mcp` before your first turn to confirm the session has a server that ships an app UI.
 
 <Callout type="warn" title="Copilot Build / Plan and Approve for me">
 GitHub Copilot Chat offers **Build** and **Plan** modes; `Approve for me` requires Copilot CLI **`1.0.119+`**. Models appear after the CLI starts; plans without a model choice use `Auto`.
@@ -156,6 +159,7 @@ Notification settings worth knowing:
   items={[
     "Under Settings → Chat UI / Agents, set one frequent agent to Chat and left another on CLI",
     "Tried Image Pin/Box Annotation or Fork/Rewind (chat + workspace files) in Chat, plus /mcp, /btw, or /plan",
+    "Opened an interactive MCP app inside Claude / Codex chat (v1.4.308) and tried sending an update back, saving a file, and full-screen expansion",
     "Enabled Settings → Experimental → Activity Center and resolved one waiting-on-you item",
     "Filtered the Agents feed with Cmd/Ctrl+F and batch-marked two rows as read",
     "Disabled one unneeded notification category under Settings → Notifications while keeping agent-finished pings"
