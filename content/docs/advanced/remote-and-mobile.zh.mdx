@@ -15,7 +15,7 @@ level: advanced
 读完本节，你将能够：
 - 在 Windows 上用好 **`v1.4.292` 默认转正（GA）的 WSL 2.0 Hosts**，获得原汁原味的 Linux Git/文件系统与终端速度；
 - 清晰对比 Orca 的 **计算模式（Local / WSL 2.0 / SSH / Remote Orca Server / Cloud VM）**，用 **Tailscale + `orca serve`** 搭起 7×24 常驻算力宿主；
-- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.299` 全套更新）**：在手机上**后台队列上传附件（带进度环与 Retry）、搜改传文件、消息建议右滑采纳与 `Edit & resend`、Bot 群聊线程开关、远程 clone/建仓、行内 Diff 批注**与从 **`Edit computer`** 远程升级宿主。
+- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.308` 全套更新）**：在手机上**后台队列上传附件（带进度环与 Retry）、搜改传文件、消息建议右滑采纳与 `Edit & resend`、Bot 群聊线程开关、远程 clone/建仓、行内 Diff 批注**与从 **`Edit computer`** 远程升级宿主。
 
 ---
 
@@ -120,7 +120,7 @@ level: advanced
 
 ---
 
-### 3. 安装、配对与 Orca Mobile 全能移动端工作流
+### 3. 安装、配对与 Orca Mobile 全能移动端工作流（`v1.4.281` – `v1.4.308`）
 
 <Steps>
   <Step>
@@ -141,12 +141,14 @@ level: advanced
     ```
     手机打开 Orca Mobile → `Pair` 扫码或粘贴链接即可。
     - **自动重拨（Auto-redial）与 `Edit host` 切换地址**：进出电梯、从家里 Wi-Fi 切到 5G 时，新版手机端会自动尝试重连恢复流；若需手动把地址从局域网 IP 切到 Tailscale `100.x.y.z`，长按主机卡片（或点 `⋯`）→ **`Edit host`** 直接修改保存，**无需重新扫码配对**。
+    - **无头服务器浏览器配对（`v1.4.308`）**：也可以在**无头服务器上的浏览器**里完成手机配对流程，服务器不需要额外图形界面。
 
   </Step>
   <Step>
-    #### 手机端高频救火、后台上传与交互升级（`v1.4.281 – v1.4.299`）
+    #### 手机端高频救火、后台上传与交互升级（`v1.4.281 – v1.4.308`）
 
     配对后，你可以在手机端完成从建仓改文件到审 Diff、升级宿主的整套闭环：
+    - **更清爽的手机端 Chat 与 Home（`v1.4.308`）**：后台更新会**分组折叠**、`Needs you` 卡片更易读；**Home 会列出通过 relay 配对的服务器上运行的 Agent**；OTA 更新需要**重开 App** 才会生效。
     - **跨主机 Agents 动态与会话标签侧栏（Session Tab Sidebar）**：在 `Agents` 列表统一查看桌面、WSL 2.0、Remote Orca Server 与 SSH 主机健康徽标；进入工作区后可用 **会话标签侧栏** 在 Chat UI、Terminal 与文件视图间快速切换。
     - **后台附件上传（`v1.4.297`）与文件搜改传**：向配对主机发图片/文件时可**立即发送并继续打字**——缩略图带实时**进度环**、多附件按序入队、网络异常可一键 **Retry**；同时支持目录树搜索、直接编辑文本与分享导出。
     - **手机端 Chat 输入升级（`v1.4.296`）**：输入栏上方支持下一条消息建议（**右滑直接采纳**）、对本人已发消息执行 **`Edit & resend`**（不支持时回退为 `Copy & start new chat`），以及直接在 Bot 群聊中**打开/关闭话题线程**。
@@ -198,13 +200,14 @@ level: advanced
     "能准确区分 Local、WSL 2.0 Host（需 WSL 2 非 WSL 1）、SSH Target、Remote Orca Server 与 Cloud VM 的适用场景",
     "已验证无头 orca serve 使用 Tailscale/内网可达的 --pairing-address 而非 127.0.0.1",
     "已配对最新版 Orca Mobile（iOS 或 Android dev.orca.app），试用过文件搜索/编辑/上传、远程建仓或行内 Diff 批注",
+    "体验过 v1.4.308 更清爽的手机端 Chat（后台更新分组、Needs you 卡片）与 Home 中的 relay Agent 列表，并知道 OTA 更新需重开 App",
     "知道切网络时用 Edit host 改地址免重绑，并可用 Edit computer 远程触发配对主机上的 Orca/CLI 更新"
   ]}
 />
 
 <Cards>
   <Card
-    title="上一篇：插件生态（900+）与内置浏览器迁移"
+    title="上一篇：插件生态（1000+）与内置浏览器迁移"
     description="使用 PluginFinder 检索 23 款精选插件，一个对话框完成 Saved passwords、扩展、1,000 条历史与 Cookie 迁移。"
     href="/zh/docs/advanced/plugins-and-browser"
   />

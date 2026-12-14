@@ -1,6 +1,6 @@
 ---
-title: 插件生态（900+）与内置浏览器迁移
-description: 掌握 v1.4.300 的浏览器数据搬家（一个对话框导入 Saved passwords、Cookie、历史与扩展）、保存的登录与手动填充、Native vs Cleaned UA 选型、FIDO/Hello 通行密钥，以及 orca.dev/plugins 900+ 官方与社区插件检索（PluginFinder）。
+title: 插件生态（1000+）与内置浏览器迁移
+description: 掌握 v1.4.300 的浏览器数据搬家（一个对话框导入 Saved passwords、Cookie、历史与扩展）、保存的登录与手动填充、Native vs Cleaned UA 选型、FIDO/Hello 通行密钥，以及 orca.dev/plugins 1000+ 官方与社区插件检索（PluginFinder）。
 icon: Puzzle
 orcaVersion: "1.4.300"
 updatedAt: "2026-12-10"
@@ -14,7 +14,7 @@ level: advanced
 
 - 用 **`v1.4.300` 的 `Import from your browser` 对话框一次导入四类数据**——`Saved passwords`（默认勾选）、`Cookies`、`Browsing history`（最多 **1,000 条**）与 `Extensions`（仅 Chromium 系）——并在 `Settings → Browser → Passwords` 管理「保存的登录」（手动选择填充、`Import CSV` 与 Touch ID 复核）；
 - 分清 **`Native`（默认）与 `Cleaned`** 浏览器身份（User-Agent）在 Cloudflare、Google 登录与 WhatsApp Web 上的行为差异，用好 `Clear Google cookies…`、USB FIDO 通行密钥与项目级 `Browser profile` 覆盖；
-- 在 **`orca.dev/plugins`（900+ 插件生态）** 中分清官方插件（`stablyai/orca-plugins`）与社区插件边界，并通过内嵌的 **`PluginFinder`** 检索 23 款高频精选插件（中文语言包、飞书/微信/企微/Telegram 桥接、额度监控、Excalidraw/SQLite/Word、Docker/K8s/Git Graph 与主题图标），同时学会识别「已被核心吸收的退役插件」。
+- 在 **`orca.dev/plugins`（1000+ 插件生态）** 中分清官方插件（`stablyai/orca-plugins`）与社区插件边界，并通过内嵌的 **`PluginFinder`** 检索 23 款高频精选插件（中文语言包、飞书/微信/企微/Telegram 桥接、额度监控、Excalidraw/SQLite/Word、Docker/K8s/Git Graph 与主题图标），同时学会识别「已被核心吸收的退役插件」。
 
 ---
 
@@ -42,7 +42,8 @@ Orca 的内置 Chromium 按 Worktree 隔离页签，并自 **`v1.4.300`** 起用
     - **导入 Cookie**：`v1.4.297` 修复了大批量 Cookie 导入易超时的问题——现在大批 Cookie 会一次性导入完成、正确支持非 ASCII 值，并合并为一条完成 Toast 提示；
     - **导入最多 1,000 条多浏览器历史**：支持从 **Chrome、Brave、Edge、Arc、Vivaldi、Firefox、Safari** 等浏览器导入最近最多 **1,000 条历史记录**，既能在地址栏秒级联想常用控制台/文档链接，又不会拖慢地址栏补全速度；
     - **导入 Chrome / Chromium 扩展（`Chromium browsers only`）**：支持直接从 Chrome 与基于 Chromium 的浏览器导入已装扩展，并在 `Settings → Browser` 中启用；**1Password / Bitwarden 等密码管理器扩展**及 Chrome 扩展侧边栏均可正常工作；
-    - **Sign-in 浏览器选择器（`v1.4.297`）**：绑定 **Linear、GitHub 或 Bot 连接器**时，可自由选择用你的默认外部浏览器还是 Orca 内置浏览器完成登录授权。
+    - **Sign-in 浏览器选择器（`v1.4.297`）**：绑定 **Linear、GitHub 或 Bot 连接器**时，可自由选择用你的默认外部浏览器还是 Orca 内置浏览器完成登录授权；
+    - **登录过程中导入登录信息（`v1.4.308`）**：**登录流程中**即可从另一个浏览器**导入该站点的登录信息**，也可以**只选择具体站点**导入、**稍后刷新**；Chrome / Brave / Vivaldi 的导入现在在**较新的 Linux 桌面**上也可用，且已导入的登录信息会**跨 Orca 重启保留**。
 
     迁移前请先 **`Close {{browser}} completely before importing`**；在远端 / SSH 场景下，**`Cookies import into {{host}}. Passwords, history, and extensions apply to local profiles only.`**
 
@@ -72,9 +73,9 @@ Orca 的内置 Chromium 按 Worktree 隔离页签，并自 **`v1.4.300`** 起用
 
 ---
 
-### 2. Orca 插件生态（`orca.dev/plugins`，900+ 插件）
+### 2. Orca 插件生态（`orca.dev/plugins`，1000+ 插件）
 
-除了核心内置能力，Orca 拥有活跃的开源插件市场 **[orca.dev/plugins](https://orca.dev/plugins)**（现已收录 **900+ 插件**：官方插件 **43 个**，社区插件 **900+ 并持续增长**），按维护来源分为两类：
+除了核心内置能力，Orca 拥有活跃的开源插件市场 **[orca.dev/plugins](https://orca.dev/plugins)**（现已收录 **1000+ 插件**：官方插件 **46 个**，社区插件**近千个并持续增长**），按维护来源分为两类：
 
 - **官方插件（Official，`stablyai/orca-plugins`）**：由 Orca 团队维护并随官方仓库审核，覆盖文件查看器（Excalidraw、SQLite、Word `.docx`、Image Markup）、主流主题图标与官方小组件；
 - **社区插件（Community）**：收录自开发者 GitHub 仓库的独立插件，涵盖中文语言包、飞书/微信/企业微信/Telegram 桥接、多模型额度表盘、Docker/Kubernetes 管理面板与 Obsidian 知识库联动等。按需安装并留意其申请的读写与网络权限。
@@ -132,6 +133,7 @@ cd my-panel && orca plugin dev watch
   lang="zh"
   items={[
     "在 Settings → Browser 用 Import from your browser 一次导入 Saved passwords（默认勾选）、Cookie、历史（最多 1,000 条）或扩展，并核对逐类汇总与失败重试",
+    "在登录流程中试过从另一个浏览器导入登录信息（可只选具体站点、稍后刷新），并确认导入结果跨 Orca 重启保留",
     "理解 Google 会话 Cookie 会正常导入、设备绑定的完整性 Cookie 会被跳过，并知道卡住时用 Clear Google cookies… 只清理当前 Profile 的 Google 会话",
     "确认 Profile 保持默认的 Native Identity（避免 Cleaned 在 Cloudflare 陷入验证死循环），并了解 macOS/Linux Passkey 的外接 FIDO/扩展要求",
     "用上方 PluginFinder 按分类或官方/社区来源筛选并定位了至少 2 款适合团队的插件",

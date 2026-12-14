@@ -79,15 +79,15 @@ const GUIDE_LIBRARY: Record<string, GuideCard> = {
   },
   whatsNew: {
     slug: '/docs/reference/whats-new',
-    zhTitle: '人话版更新雷达 (v1.4.286–306)',
-    enTitle: "What's New Radar (v1.4.286–306)",
+    zhTitle: '人话版更新雷达 (v1.4.286–308)',
+    enTitle: "What's New Radar (v1.4.286–308)",
     zhDesc: '速览账号表盘/Use reset、浏览器一键搬家、WSL 迁移与 Antigravity 隔离。',
     enDesc: 'Plain-language guide to usage gauges/Use reset, browser import, WSL move & ACP.',
   },
   pluginsBrowser: {
     slug: '/docs/advanced/plugins-and-browser',
-    zhTitle: '插件生态（900+）与浏览器迁移',
-    enTitle: 'Plugin Ecosystem (900+) & Browser Import',
+    zhTitle: '插件生态（1000+）与浏览器迁移',
+    enTitle: 'Plugin Ecosystem (1000+) & Browser Import',
     zhDesc: 'Chrome 扩展/1,000 条历史/Cookie 搬家，以及 23 个精选插件检索。',
     enDesc: 'Import extensions, 1,000 history entries & cookies, plus curated PluginFinder.',
   },
@@ -640,7 +640,7 @@ export function SetupWizard({ lang }: SetupWizardProps) {
             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-sky-500/35 bg-fd-card px-3 py-1.5 text-xs font-semibold text-sky-700 transition-colors hover:border-sky-500/60 dark:border-[#38BDF8]/40 dark:bg-[#111217] dark:text-[#7DD3FC]"
           >
             <span>
-              {isZh ? '浏览器迁移与 900+ 插件' : 'Browser Import & 900+ Plugins'}
+              {isZh ? '浏览器迁移与 1000+ 插件' : 'Browser Import & 1000+ Plugins'}
             </span>
             <ArrowRight className="size-3.5 shrink-0" />
           </Link>

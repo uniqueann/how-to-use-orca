@@ -71,6 +71,8 @@ Before walking through every detail, pick your OS, network stack, and project sh
         # Example for AppImage
         chmod +x Orca-*.AppImage && ./Orca-*.AppImage
         ```
+
+        Since **`v1.4.308`**, Linux desktop users can enable **`Settings → Appearance` → `Minimize to Tray on Close`** so Orca keeps running in the system tray after closing the window; unread counts appear on the **Ubuntu Dock** and **KDE Plasma** (see [Splits & Multi-Worktree Navigation](/en/docs/core/navigation-and-splits)).
       </Tab>
     </Tabs>
 
@@ -80,7 +82,7 @@ Before walking through every detail, pick your OS, network stack, and project sh
 
     - **App update mode**: Switch cleanly between **`Off`**, **`Check`** (notify only), and **`Install`** (automatic background updates).
     - **Agent CLI update control**: Independently choose whether Orca auto-updates managed agent CLIs so pinned workflows don't drift unexpectedly.
-    - **Native Rust terminal host & faster cold starts (`v1.4.295`–`v1.4.296`)**: Orca enables its native **Rust terminal host** by default (automatically falling back if unable to start) and significantly speeds up cold starts on Windows and Linux after app updates.
+    - **Native Rust terminal host & faster cold starts (`v1.4.295`–`v1.4.296`)**: Orca enables its native **Rust terminal host** by default (automatically falling back if unable to start) and significantly speeds up cold starts on Windows and Linux after app updates; since **`v1.4.308`**, open **terminals stay connected across app updates** instead of dropping on restart.
   </Step>
 
   <Step>

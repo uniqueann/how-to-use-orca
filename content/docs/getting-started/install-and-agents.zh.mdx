@@ -67,6 +67,8 @@ level: beginner
         - **AppImage**（通用免安装，记得 `chmod +x Orca-*.AppImage`）
         - **`.deb`**（Ubuntu / Debian：`sudo apt install ./orca_*.deb`）
         - **`.rpm`**（Fedora / RHEL：`sudo dnf install ./orca-*.rpm`）
+
+        Linux 桌面用户自 **`v1.4.308`** 起可在 **`Settings → Appearance`** 勾选 **`Minimize to Tray on Close`**，让 Orca 关闭窗口后继续在系统托盘运行；未读计数会显示在 **Ubuntu Dock** 与 **KDE Plasma** 上（详见 [分屏布局与多工作区导航](/zh/docs/core/navigation-and-splits)）。
       </Tab>
     </Tabs>
 
@@ -76,7 +78,7 @@ level: beginner
 
     - **Orca 桌面端更新模式**：提供 **`Off`（关闭检查）/ `Check`（仅提示有新版）/ `Install`（自动下载安装）** 三档开关，告别强打断更新。
     - **Agent CLI 更新控制**：可独立控制是否在 Orca 内自动更新底层 Agent CLI，避免刚调顺的插件或参数因 CLI 意外升级而改变行为。
-    - **原生 Rust 终端宿主默认启用 & 冷启动加速（`v1.4.295`–`v1.4.296`）**：Orca 现默认启用原生 **Rust 终端宿主**（若遇到极端兼容环境无法启动会自动回退，保障终端不断链），并在 Windows 与 Linux 应用更新后显著缩短冷启动耗时。
+    - **原生 Rust 终端宿主默认启用 & 冷启动加速（`v1.4.295`–`v1.4.296`）**：Orca 现默认启用原生 **Rust 终端宿主**（若遇到极端兼容环境无法启动会自动回退，保障终端不断链），并在 Windows 与 Linux 应用更新后显著缩短冷启动耗时；自 **`v1.4.308`** 起，应用更新后已打开的**终端会保持连接**，不再随重启断开。
   </Step>
 
   <Step>

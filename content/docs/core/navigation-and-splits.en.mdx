@@ -31,6 +31,7 @@ level: daily
     - **Floating Workspaces Gain Full Tab Rows & Split Panes (`v1.4.299`)**: Popped-out floating workspaces now support full tab strips and multi-pane terminal/editor splits just like the main window.
     - **Rounded Pill Tabs & Clearer Active-Split Focus (`v1.4.292`)**: Tabs render as clean **rounded pill tabs** paired with stronger active-split focus styling—so when 3–4 panes share one screen, you know immediately which pane owns keyboard focus before hitting `Cmd/Ctrl-W`.
     - **Collapsible Auto-Hide App Rail & Calmer Sidebar (`v1.4.292` / `295`–`298`)**: **Right-click the far-left App Rail to toggle auto-hide (like the macOS Dock)**; when the App Rail is hidden, the activity bell sits neatly beside the new-workspace button (`v1.4.297`), and sidebar section/project header controls stay tucked behind **hover-to-reveal** states.
+    - **Linux Tray & Unread Counts (`v1.4.308`)**: Enable **`Settings → Appearance` → `Minimize to Tray on Close`** so Orca keeps running in the **Linux system tray** after you close the window (background runs and Bots stay alive); unread counts now also appear on the **Ubuntu Dock** and **KDE Plasma**.
     - **Per-Worktree Editor & Browser Tabs**: File buffers and embedded Chromium tabs remain strictly scoped per worktree (`feat/oauth` on `:3101` never overwrites `ui/pricing` on `:3102`).
     - **Per-Site Width Fit in Narrow Splits (`v1.4.304`)**: In a narrow browser split, wide pages can now **adapt to the split width on a per-site basis**, so sprawling dashboards and docs stop overflowing horizontally without constant manual zooming.
   </Step>
@@ -103,7 +104,8 @@ Verify you have moved past manual sidebar hunting:
     "Used Cmd/Ctrl-P path-segment matching inside an active worktree (plus second-pass gitignored results) and jumped across worktrees with Cmd/Ctrl-J.",
     "Tested the + New-tab Omnibox to focus an existing tab without creating duplicates.",
     "Tried v1.4.292 rounded pill tabs active-split focus, right-click App Rail auto-hide, and Minimal vs PR-focused card styles.",
-    "Filtered the Agents sidebar with Cmd/Ctrl+F, tested Cmd/Ctrl+Click multi-select, or explored Settings → Experimental → Activity Center."
+    "Filtered the Agents sidebar with Cmd/Ctrl+F, tested Cmd/Ctrl+Click multi-select, or explored Settings → Experimental → Activity Center.",
+    "Enabled Minimize to Tray on Close under Settings → Appearance on Linux (v1.4.308) and confirmed the tray plus Ubuntu Dock / KDE Plasma unread counts."
   ]}
 />
 

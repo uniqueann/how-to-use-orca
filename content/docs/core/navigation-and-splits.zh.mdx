@@ -31,6 +31,7 @@ level: daily
     - **浮动工作区支持完整标签栏与分屏（`v1.4.299`）**：拖出的浮动工作区（Floating workspace）现已具备完整的多标签行与分屏窗格支持，脱离主窗口也能跑满套组合。
     - **圆角胶囊 Tabs 与更清晰的激活分屏聚焦（`v1.4.292`）**：自 `v1.4.292` 起，标签页升级为更轻盈的**圆角胶囊（Rounded Pill Tabs）**，并显著增强了**当前激活分屏窗格（Active-Split Focus）**的边框/焦点提示——当你一屏拆成 3–4 个窗格时，再也不会敲下 `Cmd/Ctrl-W` 却误关掉隔壁窗格。
     - **可自动隐藏的 App Rail & 更克制的侧栏（`v1.4.292` / `295`–`298`）**：如果要在笔记本小屏上并排开着「Diff + Agent + 内置浏览器」，只需**右键最左侧的 App Rail 切换自动隐藏（类似 macOS 程序坞 Dock）**——关闭 App Rail 时活动铃铛会清爽地停在新建工作区按钮旁（`v1.4.297`），且侧栏分组与 Project 标题栏按钮采用**悬停渐显（hover-to-reveal）**，视觉零噪音。
+    - **Linux 系统托盘与未读计数（`v1.4.308`）**：在 **`Settings → Appearance`** 勾选 **`Minimize to Tray on Close`** 后，关闭窗口时 Orca 会继续在 **Linux 系统托盘**运行（后台任务与 Bots 不断线）；未读计数也会显示在 **Ubuntu Dock** 与 **KDE Plasma** 上。
     - **按 Worktree 隔离的编辑器与浏览器标签页**：每个 Worktree 各自维护独立的文件标签和内置 Chromium 预览地址（`feat/oauth` 的 `:3101` 与 `ui/pricing` 的 `:3102` 互不覆盖）。
     - **窄分屏网页按站点适配宽度（`v1.4.304`）**：内置浏览器在很窄的分屏里可以按**站点**适配宽度，宽后台 / 文档页面不再横向溢出，也不必反复手动缩放。
   </Step>
@@ -105,7 +106,8 @@ level: daily
     "在当前 Worktree 按 Cmd/Ctrl-P 用路径片段打开源码并查看第二轮 .gitignore 结果，同时试过 Cmd/Ctrl-J 跨工作区跳转。",
     "用 + New-tab Omnibox 搜索已打开的标签页，确认它会直接聚焦而不产生重复 Tab。",
     "体验了 v1.4.292 圆角胶囊 Tabs 的聚焦指示，并尝试右键 App Rail 切换自动隐藏（以及对比 Minimal vs PR-focused 卡片风格）。",
-    "在 Agents 侧栏按 Cmd/Ctrl+F 过滤并用 Cmd/Ctrl+Click 多选操作，或按需开启了 Settings → Experimental → Activity Center。"
+    "在 Agents 侧栏按 Cmd/Ctrl+F 过滤并用 Cmd/Ctrl+Click 多选操作，或按需开启了 Settings → Experimental → Activity Center。",
+    "在 Linux 上开启 Settings → Appearance 的 Minimize to Tray on Close（v1.4.308），并确认托盘常驻与 Ubuntu Dock / KDE Plasma 未读计数。"
   ]}
 />
 
