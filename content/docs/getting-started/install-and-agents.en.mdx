@@ -59,6 +59,7 @@ Before walking through every detail, pick your OS, network stack, and project sh
         - **One-click migration from `\\wsl.localhost` (`v1.4.299`)**: Open the sidebar project menu and click **`Move to <distro> host…`** to move existing `\\wsl.localhost` projects onto your WSL host and automatically repair worktree links that previously blocked moving or switching back to Git for Windows.
         - Keep repositories inside your WSL 2 Linux filesystem (e.g., `~/code/...`) rather than `/mnt/c/...` to get native Linux Git speed, file watching, and shell hook reliability.
         - Note: **WSL 2 is required**—legacy WSL 1 distros appear in the list as unsupported until upgraded (`wsl --set-version <distro> 2`). See [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile) for full host tuning.
+        - **Windows terminal key fixes (`v1.4.309`)**: Windows terminals restore `Ctrl+Backspace` and `AltGr` bracket keys (such as `AltGr+7/8/9/0`).
       </Tab>
 
       <Tab value="Linux">
@@ -117,6 +118,8 @@ Before walking through every detail, pick your OS, network stack, and project sh
 
     After editing `~/.zshrc`, run `source ~/.zshrc` and **fully quit and relaunch Orca** so spawned terminals and agents inherit the environment.
 
+    **What in-app proxy settings cover (`v1.4.309`)**: Orca's proxy settings now also apply to **update checks, Telegram and Lark Bots, phone push notifications, and downloads**—keep the `NO_PROXY` loopback exclusions above so local previews and IPC stay direct.
+
     If `git fetch` or `git clone` needs its own proxy rule:
 
     ```bash
@@ -151,6 +154,8 @@ Before walking through every detail, pick your OS, network stack, and project sh
         ```
 
         Restart your terminal and relaunch Orca so `PATH` picks up `agy --version`.
+
+        **`v1.4.309` update**: If an Antigravity chat runs on a **Gemini API key or gcloud** instead of your **Google plan**, Orca now shows a **warning** so API billing isn't mistaken for plan usage; **`agy` 1.5** terminal sign-ins also work on **macOS**.
 
         **2. Enterprise Gemini CLI**  
         Beyond standard personal login, Orca supports **Gemini Code Assist Standard / Enterprise**, **Vertex AI**, and **paid API keys**—ideal for organizations enforcing enterprise billing or GCP governance. Check Google Cloud / Gemini CLI official docs for exact project and region env vars.
@@ -223,7 +228,7 @@ Check off these four setup milestones before running parallel agents:
   items={[
     "Orca is installed cleanly (including Windows ARM64 / WSL 2.0 if applicable) and Updates Control is set to Off, Check, or Install.",
     "Home-folder access is granted, ~/.claude / ~/.codex / Ghostty settings imported, and Yolo vs Manual permissions verified.",
-    "If behind a proxy, NO_PROXY=localhost,127.0.0.1 is active and confirmed via env | grep -i proxy inside Orca.",
+    "If behind a proxy, NO_PROXY=localhost,127.0.0.1 is active and confirmed via env | grep -i proxy inside Orca, and you know v1.4.309 proxy settings also cover update checks, Telegram and Lark Bots, phone push, and downloads.",
     "At least one agent (Claude, Codex, agy, Copilot >= 1.0.119, DeepSeek Harness, GLM-5.2, etc.) is authenticated and verified."
   ]}
 />

@@ -33,6 +33,7 @@ level: daily
     - **可自动隐藏的 App Rail & 更克制的侧栏（`v1.4.292` / `295`–`298`）**：如果要在笔记本小屏上并排开着「Diff + Agent + 内置浏览器」，只需**右键最左侧的 App Rail 切换自动隐藏（类似 macOS 程序坞 Dock）**——关闭 App Rail 时活动铃铛会清爽地停在新建工作区按钮旁（`v1.4.297`），且侧栏分组与 Project 标题栏按钮采用**悬停渐显（hover-to-reveal）**，视觉零噪音。
     - **Linux 系统托盘与未读计数（`v1.4.308`）**：在 **`Settings → Appearance`** 勾选 **`Minimize to Tray on Close`** 后，关闭窗口时 Orca 会继续在 **Linux 系统托盘**运行（后台任务与 Bots 不断线）；未读计数也会显示在 **Ubuntu Dock** 与 **KDE Plasma** 上。
     - **按 Worktree 隔离的编辑器与浏览器标签页**：每个 Worktree 各自维护独立的文件标签和内置 Chromium 预览地址（`feat/oauth` 的 `:3101` 与 `ui/pricing` 的 `:3102` 互不覆盖）。
+    - **浏览器链接打开方式（`v1.4.309`）**：可以自行选择点击链接时在**分屏**中打开还是打开**新标签页**，按你的多窗格审查或单页阅读习惯决定。
     - **窄分屏网页按站点适配宽度（`v1.4.304`）**：内置浏览器在很窄的分屏里可以按**站点**适配宽度，宽后台 / 文档页面不再横向溢出，也不必反复手动缩放。
   </Step>
 
@@ -48,6 +49,8 @@ level: daily
     | **New-tab Omnibox** (`+`) | **当前工作区标签/文件/URL/Agent** | 在一个输入框内同时搜索**已打开标签页、代码文件、网址与 Agent 会话**；如果目标**已经打开过**，回车会直接聚焦既有标签，**不会重复开出一堆冗余 Tab**。 | 想新建终端/浏览器/打开文件，又怕开重标签时 |
     | **Files 面板文件树搜索** (`Cmd+F` / `Ctrl+F`) | **右侧面板 Files 标签页** | 在右侧面板的 **Files** 标签页任意位置按 `Cmd+F` / `Ctrl+F`（或点击放大镜图标 / 直接开始打字，搜索框默认收在图标后不占高度），即可快速过滤文件树（`v1.4.298`/`299`）。 | 在大目录树里按文件结构找资源 |
     | **macOS 触控板滑动** (`2/3 指左/右滑`) | **Orca 视图与内置浏览器** | 在 macOS 上用双指或三指在触控板左右滑动，可在历史视图与浏览器页面之间前进/后退（`v1.4.296`）。 | 审查文档与预览页时单手来回跳转 |
+
+    - **带重音字符的名称更好搜（`v1.4.309`）**：搜索与文件链接现在能更可靠地匹配带重音字符的名称（如 `café`、`naïve`），跨语言文件名不再容易漏搜。
 
     <Callout type="info" title="Session Restore：重启软件也不丢布局">
       Orca 具备 **Session Restore** 能力：下次重启应用时，会自动恢复你之前打开的 Worktree 列表、分屏窗格比例、编辑器标签以及终端/Agent 会话上下文，无需每天早上手工重新摆一遍窗口。
@@ -107,7 +110,8 @@ level: daily
     "用 + New-tab Omnibox 搜索已打开的标签页，确认它会直接聚焦而不产生重复 Tab。",
     "体验了 v1.4.292 圆角胶囊 Tabs 的聚焦指示，并尝试右键 App Rail 切换自动隐藏（以及对比 Minimal vs PR-focused 卡片风格）。",
     "在 Agents 侧栏按 Cmd/Ctrl+F 过滤并用 Cmd/Ctrl+Click 多选操作，或按需开启了 Settings → Experimental → Activity Center。",
-    "在 Linux 上开启 Settings → Appearance 的 Minimize to Tray on Close（v1.4.308），并确认托盘常驻与 Ubuntu Dock / KDE Plasma 未读计数。"
+    "在 Linux 上开启 Settings → Appearance 的 Minimize to Tray on Close（v1.4.308），并确认托盘常驻与 Ubuntu Dock / KDE Plasma 未读计数。",
+    "试过 v1.4.309 的浏览器链接分屏 / 新标签页打开方式，并确认带重音字符的文件名在搜索与文件链接中能正常命中。"
   ]}
 />
 

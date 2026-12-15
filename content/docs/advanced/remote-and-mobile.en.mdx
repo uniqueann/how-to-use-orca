@@ -15,7 +15,7 @@ When your laptop goes to sleep, Windows `/mnt/c/` disk I/O bottlenecks Git, or a
 By the end of this guide, you will:
 - Enable **Windows WSL 2.0 Hosts** (GA and ON by default in `v1.4.292`) for native Linux Git, file, and terminal speed plus remote/mobile visibility;
 - Choose accurately between **Local**, **WSL 2.0**, **SSH target**, **Remote Orca Server (`orca serve`)**, and **Cloud VM (`orca.yaml`)** modes;
-- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.308`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, and **remote CLI/Orca updates from `Edit computer`**.
+- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.309`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, and **remote CLI/Orca updates from `Edit computer`**.
 
 ---
 
@@ -43,6 +43,7 @@ In **`v1.4.292`**, **WSL 2.0 Hosts** graduated to GA and are **enabled by defaul
 - **One-click move from `\\wsl.localhost` (`v1.4.299`)**: Open the sidebar project menu and click **`Move to <distro> host…`** to migrate `\\wsl.localhost` projects onto your WSL host and automatically repair worktree links that previously blocked moving or switching back to Git for Windows.
 - **Why it transforms Windows workflows**: Keeping repositories inside your WSL 2 Linux filesystem (e.g., `~/repos/...` instead of `/mnt/c/...`) gives you **native Linux Git, file I/O, and terminal speed** without running a manual SSH server—and since `v1.4.297`, Task Folders on WSL get the full Source Control view plus desktop/mobile remote visibility.
 - **Keep projects on the C: drive, run inside WSL (`v1.4.306`)**: If you do not want to move a repository out of the Windows filesystem, the project can stay on **C:** while its **agents, terminals, and hooks** run inside a chosen **WSL distro**—familiar Windows paths, Linux toolchains (for maximum Git and install speed, keeping the repo on the WSL Linux filesystem is still recommended).
+- **Paired-machine browser tabs open in WSL workspaces again (`v1.4.309`)**: Browser tabs from paired machines that failed to open in WSL workspaces are fixed in this release.
 - **WSL 2 requirement**: Only **WSL 2** distributions can run as Orca hosts. **WSL 1 distros appear in the list only as unsupported**; upgrade them first via `wsl --set-version <distro> 2`.
 
 When creating a worktree, the **`Run on`** picker lets you combine all five execution models in one window:
@@ -121,7 +122,7 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
 ---
 
-### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.308`)
+### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.309`)
 
 <Steps>
   <Step>
@@ -146,9 +147,10 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
   </Step>
   <Step>
-    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.308`)
+    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.309`)
 
     Once paired, Orca Mobile acts as a complete multi-host remote cockpit:
+    - **Larger, tidier phone Chat with message actions (`v1.4.309`)**: Messages are larger and better organized; **long-press your own messages** for actions, and **open image attachments at full size**. Update Orca on desktop and **reopen the phone app**; Home screen wording changes arrive with the next app-store update.
     - **Cleaner phone Chat & Home (`v1.4.308`)**: Background updates are **grouped and collapsed**, **`Needs you`** cards are easier to understand, **Home lists agents running on relayed paired servers**, and over-the-air updates apply after **reopening the app**.
     - **Unified Agents feed & Session Tab Sidebar**: Monitor desktops, WSL 2.0 hosts, `orca serve` machines, and **SSH health badges** in one list, and jump across open Chat UI, Terminal, and file views using the **session tab sidebar**.
     - **Background Uploads (`v1.4.297`), Search, Edit & Share**: Send messages with attachments **immediately** to paired hosts—thumbnails show a **progress ring**, queue cleanly in order, and offer **Retry** on failure; also search nested trees, edit text files, and share outputs.
@@ -202,6 +204,7 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
     "Verified headless orca serve uses a reachable Tailscale/LAN --pairing-address instead of 127.0.0.1",
     "Paired Orca Mobile (iOS or Android dev.orca.app) and tested file search/edit/upload, remote project creation, or inline diff comments",
     "Tried the cleaner v1.4.308 phone Chat (grouped background updates, Needs you cards) and Home relay-agent list, and know OTA updates need an app reopen",
+    "Tried v1.4.309 phone Chat with larger messages, long-press actions on your own messages, and full-size image attachments, and know to update desktop and reopen the app",
     "Know how to swap endpoints via Edit host without re-pairing and trigger remote host updates via Edit computer"
   ]}
 />

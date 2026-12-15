@@ -59,6 +59,7 @@ level: beginner
         - **旧项目一键迁入 WSL Host（`v1.4.299`）**：如果之前已经以 `\\wsl.localhost` 路径打开过项目，在侧栏项目菜单点击 **`Move to <distro> host…`** 即可把项目直接迁入原生 WSL Host，并自动修复曾阻碍迁移或切回 Git for Windows 的 worktree 链接。
         - 把团队仓库放在 WSL 2 的 Linux 文件系统（如 `~/code/...`）而非跨盘挂载的 `/mnt/c/...`，即可直接获得接近原生 Linux 的 Git 状态扫描、文件监听与终端速度。
         - 注意：**仅支持 WSL 2**；旧版 WSL 1 发行版会在列表中仅作展示，需先通过 `wsl --set-version <distro> 2` 升级后才能作为宿主机使用（完整远程与 WSL 细节见 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile)）。
+        - **Windows 终端按键修复（`v1.4.309`）**：Windows 终端恢复 `Ctrl+Backspace` 与 `AltGr` 括号键（如 `AltGr+7/8/9/0` 输入括号）。
       </Tab>
 
       <Tab value="Linux">
@@ -113,6 +114,8 @@ level: beginner
 
     如果你只需要让 HTTP/HTTPS 走代理（避免某些 Node/Rust 工具不兼容 `socks5://`），可以只保留 `HTTP_PROXY`、`HTTPS_PROXY` 和 `NO_PROXY`。修改后执行 `source ~/.zshrc`，**完全退出并重启 Orca** 使其加载新环境。
 
+    **应用内代理的作用范围（`v1.4.309`）**：Orca 的代理设置现在同时作用于**更新检查、Telegram 与 Lark Bots、手机推送通知与下载**；配合上面的 `NO_PROXY` 排除本地回环，让这些后台流量按预期走代理的同时不影响本地预览与 IPC。
+
     如果 `git clone` / `git fetch` 拉取 GitHub 仓库超时，可单独为 Git 设置代理（同样替换为你自己的实际端口）：
 
     ```bash
@@ -147,6 +150,8 @@ level: beginner
         ```
 
         装完后重启终端（及 Orca）确认 `agy --version` 在 `PATH` 中可见即可直接选用。
+
+        **`v1.4.309` 更新**：如果 Antigravity 对话实际使用 **Gemini API key 或 gcloud** 凭据，而不是你的 **Google 套餐**，Orca 会显示**警告**，避免把 API 计费误当成套餐额度；`agy` **1.5** 的终端登录现在在 **macOS** 上也可用。
 
         **2. 企业级 Gemini CLI（Enterprise Gemini CLI）**  
         除了个人 Google 账号登录，Orca 现已完善支持 **Gemini Code Assist Standard / Enterprise**、**Vertex AI** 以及 **付费 API Keys（Paid API keys）** 模式，适合需要企业合规审计或固定 GCP 计费的项目。具体项目 ID、区域与认证环境变量请以 Google Cloud / Gemini CLI 最新官方文档为准。
@@ -219,7 +224,7 @@ level: beginner
   items={[
     "已通过正确的安装包或 Homebrew Cask 装好 Orca（Windows 用户确认 ARM64/WSL 2.0 就绪），并设置好期望的 Orca Updates Control 模式。",
     "已确认 ~/.claude、~/.codex 或 Ghostty 配置成功导入，并检查了 Agent Permissions（Yolo vs Manual）。",
-    "如需代理，已在 Orca 终端跑通 env | grep -i proxy 并确认包含 NO_PROXY=localhost,127.0.0.1。",
+    "如需代理，已在 Orca 终端跑通 env | grep -i proxy 并确认包含 NO_PROXY=localhost,127.0.0.1，并了解 v1.4.309 代理设置也作用于更新检查、Telegram 与 Lark Bots、手机推送与下载。",
     "至少完成一个目标 Agent（Claude / Codex / agy / Copilot ≥1.0.119 / DeepSeek / GLM-5.2 等）的登录或 /status 验证。"
   ]}
 />

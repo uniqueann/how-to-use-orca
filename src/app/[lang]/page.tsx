@@ -105,8 +105,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0 text-emerald-600 dark:text-[#34D399]" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v1.4.308 重磅更新：Chat 内联 MCP Apps · Linux 托盘常驻 · 手机端更清爽 · 登录信息导入 →'
-                      : 'New in v1.4.308: MCP Apps in Chat · Linux Tray · Cleaner Mobile · Browser Login Import →'}
+                      ? 'v1.4.309 重磅更新：编辑器代码导航 · 手机端 Chat 更清爽 · 飞书/Lark Bots · 浏览器与代理控制 →'
+                      : 'New in v1.4.309: Editor Code Navigation · Clearer Phone Chat · Feishu/Lark Bots · Browser & Proxy Controls →'}
                   </span>
                 </Link>
               </div>
@@ -372,7 +372,7 @@ export default async function LangLandingPage({
                           : '1000+ Plugins & Browser Import'}
                       </h3>
                       <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-700 dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/10 dark:text-[#7DD3FC]">
-                        PluginFinder · v1.4.308
+                        PluginFinder · v1.4.309
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">

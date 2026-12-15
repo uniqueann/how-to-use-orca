@@ -36,8 +36,10 @@ Orca 不只是「终端 + Worktree」：它内置了够用的编辑与 Git 审�
 在文件浏览器中单击文件即可打开内置的 **Monaco 编辑器**：
 
 - 支持语法高亮、多光标、查找替换、括号匹配与基础代码补全；
+- **代码导航（`v1.4.309`）**：开箱即用支持**跳转到定义（Go to Definition）**、**查找引用（Find References）**、**文件大纲（Outline）** 与**悬浮信息（Hover）**，在**远端宿主**上同样可用；
+- **Vim 键位（`v1.4.309`）**：可在**文件菜单**或**编辑器设置**中开启，对**文件与 Diff** 均生效；
 - **Autosave** 会在你停止输入后自动保存，不需要反复 `Cmd/Ctrl+S`；
-- 适合快速修 typo、改配置、调一行样式；复杂重构仍然建议切回 Cursor / VS Code——它们操作的是同一份磁盘文件，改完 Orca 会自动刷新。
+- 适合快速修 typo、改配置、调一行样式，以及跳转定义与查看引用；复杂重构仍然建议切回 Cursor / VS Code——它们操作的是同一份磁盘文件，改完 Orca 会自动刷新。
 
 <Callout type="info" title="自动保存与 Agent 并发修改">
 当 Agent 也在同一 Worktree 中改文件时，编辑器会以磁盘上的最新内容为准。如果你正在手动编辑一个文件，而 Agent 同时重写了它，请先看清 Diff 再继续输入，避免把 Agent 的改动覆盖掉。
@@ -104,6 +106,7 @@ Git 审查与交付入口就在工作区手边（多仓项目还支持在 Unifie
 
 - **`Create PR`** 按钮就在**分支名旁边**，不必先翻到某个角落；
 - **Changes** 文件列表旁提供文件级控件，可以更快地暂存、丢弃或打开文件；
+- **丢弃已暂存更改不再误删未暂存编辑（`v1.4.309`）**：丢弃全部**已暂存更改**时，**未暂存**的编辑会被保留，可以放心分批清理；
 - 可以从 **Changes** 直接打开 **Graph** 与 **commit diff**；
 - 结合 [代码审查与交付闭环](/zh/docs/core/diff-and-review)，形成「看 Diff → 行内批注 → 回传 Agent → 提交 PR」的闭环。
 
@@ -140,6 +143,7 @@ Git 审查与交付入口就在工作区手边（多仓项目还支持在 Unifie
   lang="zh"
   items={[
     "用 Monaco 编辑器修改一个文件，确认 Autosave 生效且 Changes 中能看到改动",
+    "试过 v1.4.309 的跳转定义、查找引用、文件大纲与悬浮信息，并按需开启文件与 Diff 的 Vim 键位",
     "打开一个 Markdown 文件切到预览模式，并了解从 Chat / Diff 直开 HTML（v1.4.287）及 CSV/TSV、Jupyter 查看器能力",
     "用 Git Graph 查看当前分支历史，并在临时 Worktree 中试一次 Cherry-pick / Revert",
     "开启 Settings → Editor 的 inline git blame，查看某行的作者与日期",

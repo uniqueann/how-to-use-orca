@@ -1,6 +1,6 @@
 ---
 title: Orca Bots：从 Slack 工单到 Worktree 交付
-description: 创建、连接、恢复与保护 Orca Bots：人设与记忆、Items Board（含 v1.4.291 转交与 v1.4.287 评论附图）、Slack/GitHub/Linear/Google/Webhook 连接器、自动清理与安全边界。
+description: 创建、连接、恢复与保护 Orca Bots：人设与记忆、Items Board（含 v1.4.291 转交与 v1.4.287 评论附图）、Slack/GitHub/Linear/Google/Webhook 与飞书/Lark 原生连接器、自动清理与安全边界。
 icon: Bot
 orcaVersion: "1.4.299"
 updatedAt: "2026-12-09"
@@ -74,6 +74,8 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 
 打开 Bot 的 **Connectors** 标签，点击 **`Add a connector`**。Slack / GitHub / Linear 卡片上会显示 **`How to ask`**，明确告诉你该如何呼叫这个 Bot。自 **`v1.4.297`** 起，授权 **Linear / GitHub / Bot 工具登录**时可自由选择用你的默认外部浏览器还是 Orca 内置浏览器；此外若团队使用 **GitHub Enterprise IP 白名单**，官方中继出口 IP 为 **`35.255.205.119`** 与 **`136.115.103.177`**。
 
+自 **`v1.4.309`** 起，Bots 还可以通过 **Connectors** 直接接入**飞书（Feishu）或 Lark 的群聊与话题线程**，且**无需登录 Orca Cloud**：连接器运行在你自己的电脑或**配对宿主**上。这是 Orca 的原生连接器能力，不要和插件市场中社区维护的飞书桥接插件混淆——需要飞书 / Lark 接入时优先走原生 Connectors 即可。
+
 | 入口 | 怎么问 | Bot 以谁的身份行动 | 经由 |
 | :--- | :--- | :--- | :--- |
 | **Slack** | 频道里 `@bot-name`，或直接私信（`v1.4.295` 起支持在可达频道/DM/线程发**图表与表格富卡片**） | Bot 自己的 Slack App | Orca Cloud |
@@ -81,6 +83,7 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 | **Linear** | `@Orca <handle>`，或加上 `bot:<handle>` 标签 | 被问到的回复用 Orca App；其他操作（改状态、指派、关闭）用**你的**账号 | Orca Cloud |
 | **Google** | 不是提问入口；在新邮件 / 会议开始时触发自动化 | 以**你**的身份使用 Gmail、Calendar、Drive、Docs、Sheets | 本机直连 Google |
 | **Webhooks** | 任意脚本向 Bot 的 URL 发一个请求 | 只启动自动化，没有独立身份 | Orca Cloud |
+| **飞书 / Lark** | 在飞书或 Lark 的群聊与话题线程中使用 Bot | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.309`） | 本机 / 配对宿主 |
 
 除了上面这些「入口」，Bot 还可以通过 MCP servers 与 Composio 在你的其他工具里行动：**Sentry、Vercel、Notion、Datadog、PostHog、Supabase、Stripe、Atlassian、HubSpot**，以及 **ClickUp、Airtable、Todoist、Zapier、Granola、Intercom**（部分服务无需 Composio 账号即可直连）。
 
@@ -112,7 +115,7 @@ Bot 以**你的身份**、**你的文件**、**你的 Agent 额度**工作。把
 - **`Who can ask`**：默认只有你能唤醒 Bot。一旦加入 Slack 同事，对方就能在你本机的文件、Git 凭据和 Agent 额度上执行任务——只加你放心交出键盘的人。添加人之后，面板还会显示 **`What it can reach`**。
 - **权限模式**：Bot 的对话和普通 Orca Chat 一样，支持 `Ask for approval`、`Accept edits`、`Approve for me`、`Full access`（具体取决于 Agent）。新 Bot 默认继承你的 Chat 权限设置，而 Orca 的默认值是 `Full access`。
 - **对外可达或读取外部内容的 Bot**：请改为 **`Ask for approval`**。在 Codex 下这意味着在批准前只读；已经打开的对话会保留自己的权限模式。
-- **数据位置**：`SOUL.md`、`MEMORY.md`、abilities 和聊天记录都保存在 Bot 所在的那台电脑上；Slack / GitHub / Linear / Webhook 经 Orca Cloud 中继（本机休眠时请求最多暂存 1 天，Webhook 请求体保留最多 7 天）；Google 凭据留在本机钥匙串，直连 Google。
+- **数据位置**：`SOUL.md`、`MEMORY.md`、abilities 和聊天记录都保存在 Bot 所在的那台电脑上；Slack / GitHub / Linear / Webhook 经 Orca Cloud 中继（本机休眠时请求最多暂存 1 天，Webhook 请求体保留最多 7 天）；Google 凭据留在本机钥匙串，直连 Google；**飞书 / Lark 连接器**运行在你自己的电脑或配对宿主上，无需登录 Orca Cloud（`v1.4.309`）。
 - **关闭 Bot**：`Settings → Bots` 里关闭只会隐藏 Bot 并停止新消息与新自动化，文件夹、记忆和聊天都还在。
 - **删除 Bot（`v1.4.304`）**：删除会一并清理该 Bot 的 **chats 与 worktrees**，不可恢复；只想临时停用时请用上面的「关闭」，不要删除。
 
@@ -155,6 +158,7 @@ Bot 以**你的身份**、**你的文件**、**你的 Agent 额度**工作。把
     "创建一个本地测试 Bot，检查其文件夹中的 SOUL.md 与 MEMORY.md",
     "在 Who can ask 中确认只有你或信任的人，并把对外 Bot 权限改为 Ask for approval",
     "连接一个 Slack 频道或 Linear 项目并提一个只读问题，确认回复能回到原线程",
+    "了解可通过 Connectors 原生接入飞书 / Lark 群聊与话题线程（v1.4.309，无需登录 Orca Cloud，连接器运行在本机或配对宿主）",
     "在 Needs you 中完成一次审批（可尝试 v1.4.287 评论附图或 v1.4.291 转交/重新指派），并查看自动清理后的 Worktree",
     "触发一次 usage limit 或重启 Orca，确认 Bot 能恢复会话（配合 Resume work on restart）",
     "如果使用 OpenClaw / Hermes，导入一个旧 Bot 并确认导入的 automations 默认处于暂停状态"
