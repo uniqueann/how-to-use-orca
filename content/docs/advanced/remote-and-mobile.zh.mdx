@@ -15,7 +15,7 @@ level: advanced
 读完本节，你将能够：
 - 在 Windows 上用好 **`v1.4.292` 默认转正（GA）的 WSL 2.0 Hosts**，获得原汁原味的 Linux Git/文件系统与终端速度；
 - 清晰对比 Orca 的 **计算模式（Local / WSL 2.0 / SSH / Remote Orca Server / Cloud VM）**，用 **Tailscale + `orca serve`** 搭起 7×24 常驻算力宿主；
-- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.308` 全套更新）**：在手机上**后台队列上传附件（带进度环与 Retry）、搜改传文件、消息建议右滑采纳与 `Edit & resend`、Bot 群聊线程开关、远程 clone/建仓、行内 Diff 批注**与从 **`Edit computer`** 远程升级宿主。
+- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.309` 全套更新）**：在手机上**后台队列上传附件（带进度环与 Retry）、搜改传文件、消息建议右滑采纳与 `Edit & resend`、Bot 群聊线程开关、远程 clone/建仓、行内 Diff 批注**与从 **`Edit computer`** 远程升级宿主。
 
 ---
 
@@ -42,6 +42,7 @@ level: advanced
 - **一键迁入旧 `\\wsl.localhost` 项目（`v1.4.299`）**：侧栏项目菜单现提供 **`Move to <distro> host…`**，自动把旧 `\\wsl.localhost` 项目迁入原生 WSL Host，并自动修复之前会阻塞迁移或切回 Git for Windows 的 worktree 链接。
 - **为什么强烈推荐 Windows 开发者使用**：把仓库放进 WSL 2 的 Linux 原生文件系统（如 `~/repos/...`，而非 `/mnt/c/...`）后，Orca 直接把 WSL 2 发行版当作原生 Linux 主机来跑 `git worktree`、终端与 Agent——**Git 与大仓依赖安装速度接近纯 Linux，无需自己配 SSH Daemon**，Task Folders 在 WSL 上同样拥有完整 Source Control 视图（`v1.4.297`），且对远程桌面与 Orca Mobile 均可见！
 - **项目留在 C: 盘、运行时进 WSL（`v1.4.306`）**：如果暂时不想把仓库迁出 Windows 文件系统，项目可以继续放在 **C: 盘**，而它的 **agents、terminals 与 hooks** 在你选定的 **WSL 发行版**里运行——保留熟悉的 Windows 路径，同时用上 Linux 工具链（追求极致 Git 与装包速度时，仍建议把仓库放进 WSL 原生文件系统）。
+- **配对机器的浏览器标签在 WSL 工作区恢复（`v1.4.309`）**：此前在 WSL 工作区里无法打开的配对机器浏览器标签，本版已修复恢复。
 - **WSL 1 vs WSL 2 硬限制**：列表里**只允许 WSL 2 发行版作为 Host 运行**；旧版 **WSL 1 发行版只会被列出（listed only）而不可用**，需先在 Windows 终端执行 `wsl --set-version <distro> 2` 升级。
 
 在新建 Worktree 时的 **`Run on`** 下拉框中，你可以混用以下运行方式：
@@ -120,7 +121,7 @@ level: advanced
 
 ---
 
-### 3. 安装、配对与 Orca Mobile 全能移动端工作流（`v1.4.281` – `v1.4.308`）
+### 3. 安装、配对与 Orca Mobile 全能移动端工作流（`v1.4.281` – `v1.4.309`）
 
 <Steps>
   <Step>
@@ -145,9 +146,10 @@ level: advanced
 
   </Step>
   <Step>
-    #### 手机端高频救火、后台上传与交互升级（`v1.4.281 – v1.4.308`）
+    #### 手机端高频救火、后台上传与交互升级（`v1.4.281 – v1.4.309`）
 
     配对后，你可以在手机端完成从建仓改文件到审 Diff、升级宿主的整套闭环：
+    - **手机端 Chat 更易读、更好操作（`v1.4.309`）**：消息字号更大、排版更有条理；**长按自己发送的消息**会弹出操作菜单；**图片附件可全尺寸打开**查看。请**更新桌面端并重开手机 App** 使改动生效（Home 屏幕的措辞改动会随下一次应用商店更新发布）。
     - **更清爽的手机端 Chat 与 Home（`v1.4.308`）**：后台更新会**分组折叠**、`Needs you` 卡片更易读；**Home 会列出通过 relay 配对的服务器上运行的 Agent**；OTA 更新需要**重开 App** 才会生效。
     - **跨主机 Agents 动态与会话标签侧栏（Session Tab Sidebar）**：在 `Agents` 列表统一查看桌面、WSL 2.0、Remote Orca Server 与 SSH 主机健康徽标；进入工作区后可用 **会话标签侧栏** 在 Chat UI、Terminal 与文件视图间快速切换。
     - **后台附件上传（`v1.4.297`）与文件搜改传**：向配对主机发图片/文件时可**立即发送并继续打字**——缩略图带实时**进度环**、多附件按序入队、网络异常可一键 **Retry**；同时支持目录树搜索、直接编辑文本与分享导出。
@@ -201,7 +203,8 @@ level: advanced
     "已验证无头 orca serve 使用 Tailscale/内网可达的 --pairing-address 而非 127.0.0.1",
     "已配对最新版 Orca Mobile（iOS 或 Android dev.orca.app），试用过文件搜索/编辑/上传、远程建仓或行内 Diff 批注",
     "体验过 v1.4.308 更清爽的手机端 Chat（后台更新分组、Needs you 卡片）与 Home 中的 relay Agent 列表，并知道 OTA 更新需重开 App",
-    "知道切网络时用 Edit host 改地址免重绑，并可用 Edit computer 远程触发配对主机上的 Orca/CLI 更新"
+    "知道切网络时用 Edit host 改地址免重绑，并可用 Edit computer 远程触发配对主机上的 Orca/CLI 更新",
+    "试过 v1.4.309 手机端 Chat 更大的消息、长按本人消息的操作菜单与图片附件全尺寸查看，并知道需更新桌面端并重开 App"
   ]}
 />
 

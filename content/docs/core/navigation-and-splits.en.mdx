@@ -33,6 +33,7 @@ level: daily
     - **Collapsible Auto-Hide App Rail & Calmer Sidebar (`v1.4.292` / `295`–`298`)**: **Right-click the far-left App Rail to toggle auto-hide (like the macOS Dock)**; when the App Rail is hidden, the activity bell sits neatly beside the new-workspace button (`v1.4.297`), and sidebar section/project header controls stay tucked behind **hover-to-reveal** states.
     - **Linux Tray & Unread Counts (`v1.4.308`)**: Enable **`Settings → Appearance` → `Minimize to Tray on Close`** so Orca keeps running in the **Linux system tray** after you close the window (background runs and Bots stay alive); unread counts now also appear on the **Ubuntu Dock** and **KDE Plasma**.
     - **Per-Worktree Editor & Browser Tabs**: File buffers and embedded Chromium tabs remain strictly scoped per worktree (`feat/oauth` on `:3101` never overwrites `ui/pricing` on `:3102`).
+    - **Browser Link Open Behavior (`v1.4.309`)**: Choose whether clicked links open in a **split** or a **new tab**, matching your multi-pane review or single-tab reading style.
     - **Per-Site Width Fit in Narrow Splits (`v1.4.304`)**: In a narrow browser split, wide pages can now **adapt to the split width on a per-site basis**, so sprawling dashboards and docs stop overflowing horizontally without constant manual zooming.
   </Step>
 
@@ -46,6 +47,8 @@ level: daily
     | **New-tab Omnibox** (`+`) | **Tabs, files, URLs & agents** | Unified single-field search across open tabs, files, URLs, and agents. **Focuses an already-open tab instead of duplicating it.** | Opening anything new—or jumping back without tab clutter |
     | **Files Tab Search** (`Cmd+F` / `Ctrl+F`) | **Right panel Files tab** | Press `Cmd+F` / `Ctrl+F` anywhere inside the right panel's **Files** tab (or click the search icon / start typing—the search box stays tucked cleanly behind the icon, `v1.4.298`/`299`). | Filtering nested folders inside the file explorer |
     | **macOS Trackpad Swipe** (`2/3-finger swipe`) | **Orca views & built-in browser** | Two- or three-finger trackpad swipes navigate back and forward across Orca views and embedded browser history (`v1.4.296`). | Navigating docs and local previews smoothly |
+
+    - **Accented Names Match More Reliably (`v1.4.309`)**: Search and file links now match names with accented characters (such as `café` or `naïve`) more reliably, so multilingual filenames are easier to find.
 
     <Callout type="info" title="Session Restore Picks Up Where You Left Off">
       Orca's **Session Restore** saves your active worktrees, split pane geometries, open tabs, and terminal/agent session context across restarts so you never have to rebuild your layout every morning.
@@ -105,7 +108,8 @@ Verify you have moved past manual sidebar hunting:
     "Tested the + New-tab Omnibox to focus an existing tab without creating duplicates.",
     "Tried v1.4.292 rounded pill tabs active-split focus, right-click App Rail auto-hide, and Minimal vs PR-focused card styles.",
     "Filtered the Agents sidebar with Cmd/Ctrl+F, tested Cmd/Ctrl+Click multi-select, or explored Settings → Experimental → Activity Center.",
-    "Enabled Minimize to Tray on Close under Settings → Appearance on Linux (v1.4.308) and confirmed the tray plus Ubuntu Dock / KDE Plasma unread counts."
+    "Enabled Minimize to Tray on Close under Settings → Appearance on Linux (v1.4.308) and confirmed the tray plus Ubuntu Dock / KDE Plasma unread counts.",
+    "Tried the v1.4.309 browser link split vs new-tab preference and confirmed accented filenames match in search and file links."
   ]}
 />
 
