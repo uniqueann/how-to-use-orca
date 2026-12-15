@@ -16,7 +16,7 @@ By the end of this chapter you will be able to:
 
 - Explain the bot execution model: **runs on your computer, uses your credentials and quota, and produces a reviewable worktree**;
 - Create a bot from **24 built-in templates** or from scratch, and understand `SOUL.md`, `MEMORY.md`, and the Items Board (**`v1.4.291` item handoff/reassign** and **`v1.4.287` image attachments in item comments**);
-- Wire up Slack / GitHub / Linear / Google / Webhooks and Composio apps so your team can hand over work where they already are;
+- Wire up Slack / GitHub / Linear / Google / Webhooks, Feishu / Lark and Telegram connectors, plus Composio apps, so your team can hand over work where they already are;
 - Use cross-machine groups, bot-to-bot `@mention` handoffs, interruption recovery, and **`v1.4.288` auto-cleanup of finished dedicated Bot worktrees**;
 - Import an existing bot from OpenClaw / Hermes, and set `Who can ask`, permission modes, and secret boundaries correctly.
 
@@ -27,6 +27,7 @@ By the end of this chapter you will be able to:
 - Orca updated to `v1.4.299` and at least one bot-supported agent available: **Claude Code, Codex, Cursor, GitHub Copilot, Antigravity (`agy`), DeepSeek Harness, Hermes, Qwen Code, Kiro, Kimi Code, Auggie, Gemini CLI, Kilo Code, MiMo Code, Factory Droid, Goose**, and others depending on your build.
 - For **Slack / GitHub / Linear / Webhooks**: sign in to an Orca account first. These entries relay through Orca Cloud, so your computer does not need an open inbound port.
 - For **Google (Gmail / Calendar / Drive / Docs / Sheets)**: use a Google Cloud app you create yourself. Credentials stay in your local keychain and connect directly to Google, not through Orca Cloud.
+- For **Feishu / Lark or Telegram**: no Orca Cloud sign-in is required—the connector runs on your computer or a **paired host** (Feishu / Lark since `v1.4.309`, Telegram since `v1.4.310`).
 - A computer that can stay awake. A bot runs on the host you choose—**closing a MacBook lid still takes it offline**.
 
 ---
@@ -37,7 +38,7 @@ By the end of this chapter you will be able to:
 
 Open **Bots** in the sidebar and click `+` (enable `Settings → Bots → Enable bots` if hidden). Choose **`Browse templates`** to start from a template, or **`Start from scratch`**. Since **`v1.4.296`**, you can **link a project** right during bot creation—surfacing project context in the bot panel and enabling **bot-scoped MCP servers**.
 
-You can also open a bot's **Home Chat** straight from the sidebar (`v1.4.299`). Every bot lives in a dedicated folder on its host, built around **plain Markdown files** you can read and edit:
+You can also open a bot's **Home Chat** straight from the sidebar (`v1.4.299`). Since **`v1.4.310`**, send **`/clear`** in a Bot Home Chat to start a fresh one; the **New Home Chat** button has been removed. Every bot lives in a dedicated folder on its host, built around **plain Markdown files** you can read and edit:
 
 | File / Area | Purpose |
 | :--- | :--- |
@@ -76,6 +77,8 @@ Open the bot's **Connectors** tab and click **`Add a connector`**. Slack, GitHub
 
 Since **`v1.4.309`**, bots can also connect to **Feishu or Lark group chats and threads** directly from **Connectors**—**without an Orca Cloud sign-in**, because the connector runs on your computer or a **paired host**. This is a native Orca connector, distinct from community-maintained Feishu bridge plugins in the plugin marketplace—prefer the built-in Connectors path.
 
+Since **`v1.4.310`**, bots can also connect to **Telegram** from **Connectors**—whether or not you are signed in to **Orca Cloud**; the connector runs on your computer or a **paired host**.
+
 | Entry | How to ask | Who the bot acts as | Goes through |
 | :--- | :--- | :--- | :--- |
 | **Slack** | `@bot-name` in a channel, or a direct message (`v1.4.295+` posts rich **charts & tables** to reachable channels/DMs/threads) | The bot's own Slack app | Orca Cloud |
@@ -84,6 +87,7 @@ Since **`v1.4.309`**, bots can also connect to **Feishu or Lark group chats and 
 | **Google** | Not an ask entry; starts automations on new mail or upcoming events | **You**, in Gmail, Calendar, Drive, Docs, and Sheets | Directly from your computer |
 | **Webhooks** | Any script POSTs to the bot's URL | Starts an automation; no identity of its own | Orca Cloud |
 | **Feishu / Lark** | Use the bot in Feishu or Lark group chats and threads | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.309`) | Your computer / paired host |
+| **Telegram** | Chat with the bot in Telegram | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.310`) | Your computer / paired host |
 
 Beyond those entries, a bot can act in your other tools through MCP servers and Composio: **Sentry, Vercel, Notion, Datadog, PostHog, Supabase, Stripe, Atlassian, HubSpot**, plus **ClickUp, Airtable, Todoist, Zapier, Granola, and Intercom** (some services connect without a Composio account).
 
@@ -115,7 +119,7 @@ A bot works **as you**, with **your files** and **your agent quota**. Read this 
 - **`Who can ask`**: by default, only you can wake the bot. Once you add a Slack teammate, they can run work against your local files, Git credentials, and agent quota—only add people you would hand your keyboard to. After adding people, the panel also shows **`What it can reach`**.
 - **Permission modes**: bot conversations use the same modes as any Orca chat—`Ask for approval`, `Accept edits`, `Approve for me`, `Full access` (availability depends on the agent). New bots inherit your chat permission setting, and Orca's default chat permission is `Full access`.
 - **Bots reachable by others or reading outside content**: switch them to **`Ask for approval`**. With Codex this means read-only until a request is approved; already-open conversations keep their own mode.
-- **Where data lives**: `SOUL.md`, `MEMORY.md`, abilities, and chat history stay on the bot's host. Slack / GitHub / Linear / Webhooks relay through Orca Cloud (undelivered requests queue for up to a day; webhook bodies are kept for up to 7 days). Google credentials stay in your local keychain and connect directly; the **Feishu / Lark connector** runs on your computer or a paired host with no Orca Cloud sign-in (`v1.4.309`).
+- **Where data lives**: `SOUL.md`, `MEMORY.md`, abilities, and chat history stay on the bot's host. Slack / GitHub / Linear / Webhooks relay through Orca Cloud (undelivered requests queue for up to a day; webhook bodies are kept for up to 7 days). Google credentials stay in your local keychain and connect directly; the **Feishu / Lark connector** (`v1.4.309`) and **Telegram connector** (`v1.4.310`) run on your computer or a paired host with no Orca Cloud sign-in.
 - **Turning a bot off**: `Settings → Bots` hides it and stops new messages and automation runs; its folder, memory, and chats remain.
 - **Deleting a bot (`v1.4.304`)**: deleting also cleans up that bot's **chats and worktrees** and cannot be undone; use the "turn off" path above when you only want to pause it.
 
@@ -161,7 +165,8 @@ A bot works **as you**, with **your files** and **your agent quota**. Read this 
     "Completed an approval in Needs you (and tried v1.4.287 image comments or v1.4.291 reassign/handoff) and verified auto-cleanup of finished worktrees",
     "Tested Resume work on restart or recovery after a rate limit / app restart",
     "If migrating from OpenClaw / Hermes, verified imported automations start paused",
-    "Know that native Connectors can link Feishu / Lark group chats and threads (v1.4.309, no Orca Cloud sign-in, connector runs on your computer or a paired host)"
+    "Know that native Connectors can link Feishu / Lark group chats and threads (v1.4.309, no Orca Cloud sign-in, connector runs on your computer or a paired host)",
+    "Know that Connectors can connect Telegram (v1.4.310, no Orca Cloud sign-in, connector runs on your computer or a paired host), and how to start a fresh Bot Home Chat with /clear (New Home Chat button removed)"
   ]}
 />
 
