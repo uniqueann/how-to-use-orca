@@ -79,6 +79,7 @@ level: beginner
 
     - **Orca 桌面端更新模式**：提供 **`Off`（关闭检查）/ `Check`（仅提示有新版）/ `Install`（自动下载安装）** 三档开关，告别强打断更新。
     - **Agent CLI 更新控制**：可独立控制是否在 Orca 内自动更新底层 Agent CLI，避免刚调顺的插件或参数因 CLI 意外升级而改变行为。
+    - **状态栏查看 Agent CLI 更新（`v1.4.310`）**：状态栏现在会显示 **agent CLI 更新**，并允许你选择把更新安装在**本地电脑**还是**已连接的机器**上。
     - **原生 Rust 终端宿主默认启用 & 冷启动加速（`v1.4.295`–`v1.4.296`）**：Orca 现默认启用原生 **Rust 终端宿主**（若遇到极端兼容环境无法启动会自动回退，保障终端不断链），并在 Windows 与 Linux 应用更新后显著缩短冷启动耗时；自 **`v1.4.308`** 起，应用更新后已打开的**终端会保持连接**，不再随重启断开。
   </Step>
 
@@ -95,6 +96,7 @@ level: beginner
     3. **核对 Agent 权限模式（`Settings → Agents → Agent Permissions`）**：
        - **`Yolo`（默认推荐，面向隔离 Worktree）**：Orca 默认以跳过交互式确认参数的方式启动 Agent，因为每个 Agent 都运行在**独立的、可随时重建的 Git Worktree** 里，避免多路并发时每隔 10 秒弹出 `Allow edit?` 彻底卡死。
        - **`Manual`（严格审批）**：如果你直接打开了**未隔离的主仓库目录**、挂载了生产环境凭证，或执行不可逆的云端资源操作，请务必切回 `Manual`。
+    4. **Codex 参数恢复（`v1.4.310`）**：**Codex 对话**现在会恢复此前保存的 **`--full-auto`** 参数，重启或恢复会话后无需重新设置。
   </Step>
 
   <Step>
@@ -150,6 +152,14 @@ level: beginner
         ```
 
         装完后重启终端（及 Orca）确认 `agy --version` 在 `PATH` 中可见即可直接选用。
+
+        **登录与切换 Google 账号（`v1.4.310`）**：Antigravity 现在通过新的 **`agy login`** 流程登录，可在 **macOS、Windows、Linux 与 WSL** 上保存或切换 **Google 账号**：
+
+        ```bash
+        agy login
+        ```
+
+        按提示完成 Google 账号授权；需要切换账号时再次运行 `agy login`，即可在已保存的 Google 账号之间切换。
 
         **`v1.4.309` 更新**：如果 Antigravity 对话实际使用 **Gemini API key 或 gcloud** 凭据，而不是你的 **Google 套餐**，Orca 会显示**警告**，避免把 API 计费误当成套餐额度；`agy` **1.5** 的终端登录现在在 **macOS** 上也可用。
 
@@ -225,7 +235,8 @@ level: beginner
     "已通过正确的安装包或 Homebrew Cask 装好 Orca（Windows 用户确认 ARM64/WSL 2.0 就绪），并设置好期望的 Orca Updates Control 模式。",
     "已确认 ~/.claude、~/.codex 或 Ghostty 配置成功导入，并检查了 Agent Permissions（Yolo vs Manual）。",
     "如需代理，已在 Orca 终端跑通 env | grep -i proxy 并确认包含 NO_PROXY=localhost,127.0.0.1，并了解 v1.4.309 代理设置也作用于更新检查、Telegram 与 Lark Bots、手机推送与下载。",
-    "至少完成一个目标 Agent（Claude / Codex / agy / Copilot ≥1.0.119 / DeepSeek / GLM-5.2 等）的登录或 /status 验证。"
+    "至少完成一个目标 Agent（Claude / Codex / agy / Copilot ≥1.0.119 / DeepSeek / GLM-5.2 等）的登录或 /status 验证。",
+    "已用 agy login 登录或切换过 Google 账号（v1.4.310），并知道可在状态栏查看 Agent CLI 更新、选择装在本地电脑还是已连接的机器。"
   ]}
 />
 

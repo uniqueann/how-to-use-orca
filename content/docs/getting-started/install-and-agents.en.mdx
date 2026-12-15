@@ -83,6 +83,7 @@ Before walking through every detail, pick your OS, network stack, and project sh
 
     - **App update mode**: Switch cleanly between **`Off`**, **`Check`** (notify only), and **`Install`** (automatic background updates).
     - **Agent CLI update control**: Independently choose whether Orca auto-updates managed agent CLIs so pinned workflows don't drift unexpectedly.
+    - **Agent CLI updates in the status bar (`v1.4.310`)**: The status bar now shows **agent CLI updates**, and you can choose whether an update runs on **this computer** or on **connected machines**.
     - **Native Rust terminal host & faster cold starts (`v1.4.295`–`v1.4.296`)**: Orca enables its native **Rust terminal host** by default (automatically falling back if unable to start) and significantly speeds up cold starts on Windows and Linux after app updates; since **`v1.4.308`**, open **terminals stay connected across app updates** instead of dropping on restart.
   </Step>
 
@@ -99,6 +100,7 @@ Before walking through every detail, pick your OS, network stack, and project sh
     3. **Verify permissions under `Settings → Agents → Agent Permissions`**:
        - **`Yolo` (Default for isolated worktrees)**: Launches agents with permission-bypass flags so 3 parallel worktrees don't stall every 15 seconds asking `Allow file write?`.
        - **`Manual`**: Switch to `Manual` whenever you open an unisolated root checkout, attach live cloud/production credentials, or run sensitive database scripts.
+    4. **Codex argument recovery (`v1.4.310`)**: **Codex chats** now open with their previously saved **`--full-auto`** arguments, so you do not need to re-apply them after a restart or resume.
   </Step>
 
   <Step>
@@ -154,6 +156,14 @@ Before walking through every detail, pick your OS, network stack, and project sh
         ```
 
         Restart your terminal and relaunch Orca so `PATH` picks up `agy --version`.
+
+        **Sign in and switch Google accounts (`v1.4.310`)**: Antigravity now signs in through the new **`agy login`** flow, which saves or switches **Google accounts** across **macOS, Windows, Linux, and WSL**:
+
+        ```bash
+        agy login
+        ```
+
+        Follow the prompt to authorize your Google account; run `agy login` again whenever you want to switch between saved Google accounts.
 
         **`v1.4.309` update**: If an Antigravity chat runs on a **Gemini API key or gcloud** instead of your **Google plan**, Orca now shows a **warning** so API billing isn't mistaken for plan usage; **`agy` 1.5** terminal sign-ins also work on **macOS**.
 
@@ -229,7 +239,8 @@ Check off these four setup milestones before running parallel agents:
     "Orca is installed cleanly (including Windows ARM64 / WSL 2.0 if applicable) and Updates Control is set to Off, Check, or Install.",
     "Home-folder access is granted, ~/.claude / ~/.codex / Ghostty settings imported, and Yolo vs Manual permissions verified.",
     "If behind a proxy, NO_PROXY=localhost,127.0.0.1 is active and confirmed via env | grep -i proxy inside Orca, and you know v1.4.309 proxy settings also cover update checks, Telegram and Lark Bots, phone push, and downloads.",
-    "At least one agent (Claude, Codex, agy, Copilot >= 1.0.119, DeepSeek Harness, GLM-5.2, etc.) is authenticated and verified."
+    "At least one agent (Claude, Codex, agy, Copilot >= 1.0.119, DeepSeek Harness, GLM-5.2, etc.) is authenticated and verified.",
+    "Signed in or switched Google accounts with agy login (v1.4.310), and know agent CLI updates appear in the status bar where you can choose this computer or connected machines."
   ]}
 />
 
