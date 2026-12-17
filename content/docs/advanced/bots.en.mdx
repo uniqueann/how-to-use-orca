@@ -47,7 +47,7 @@ You can also open a bot's **Home Chat** straight from the sidebar (`v1.4.299`). 
 | **Abilities** | Skills the bot can use; skills from an imported app map to abilities |
 | **Automations** | Schedules and event triggers; **template schedules start paused** until you pick a repo or channel |
 
-You can also describe the job in the bot's chat and let it create the needed abilities and automations. Anything that will run automatically is confirmed with you first. Since **`v1.4.304`**, **Bot Settings** can assign a dedicated **model** and **effort** per bot—keep always-on watch bots on a lighter model and raise reasoning only for heavy jobs—and switching between bots **restores the last side chat/thread you had open**.
+You can also describe the job in the bot's chat and let it create the needed abilities and automations. Anything that will run automatically is confirmed with you first. Since **`v1.4.304`**, **Bot Settings** can assign a dedicated **model** and **effort** per bot—keep always-on watch bots on a lighter model and raise reasoning only for heavy jobs—and switching between bots **restores the last side chat/thread you had open**. Since **`v1.4.311`**, you can **switch a bot's underlying agent without losing its Home Chat history**, and the newly selected agent becomes the bot's **default**.
 
 ---
 
@@ -68,6 +68,7 @@ Key execution details and recent upgrades:
 - **Top-rendered image/file previews (`v1.4.287` / `299`)**: attach screenshots or files inside item comments, with image and file previews now rendered at the top of the card (`v1.4.299`).
 - **Groups can span computers**: a single group may include bots from different hosts (since `v1.4.271`).
 - **Interruptions resume**: after a usage limit, account switch, crash, or Orca restart, a bot can continue its conversation. With **`Resume work on restart`** enabled, terminal workers can also return to their saved conversations.
+- **Busy bots take follow-ups immediately (`v1.4.311`)**: even while a bot is busy working, you can send follow-up messages and have it pick them up right away without waiting for the current turn to finish.
 
 ---
 
@@ -79,6 +80,8 @@ Since **`v1.4.309`**, bots can also connect to **Feishu or Lark group chats and 
 
 Since **`v1.4.310`**, bots can also connect to **Telegram** from **Connectors**—whether or not you are signed in to **Orca Cloud**; the connector runs on your computer or a **paired host**.
 
+Since **`v1.4.311`**, **Telegram, Feishu, and Lark direct messages (DMs)** each get their own **separate chat under the bot**, with **prompt approvals**.
+
 | Entry | How to ask | Who the bot acts as | Goes through |
 | :--- | :--- | :--- | :--- |
 | **Slack** | `@bot-name` in a channel, or a direct message (`v1.4.295+` posts rich **charts & tables** to reachable channels/DMs/threads) | The bot's own Slack app | Orca Cloud |
@@ -86,8 +89,8 @@ Since **`v1.4.310`**, bots can also connect to **Telegram** from **Connectors**�
 | **Linear** | `@Orca <handle>`, or the `bot:<handle>` label | Replies where asked use the Orca app; other updates, assignments, and closes use **your** account | Orca Cloud |
 | **Google** | Not an ask entry; starts automations on new mail or upcoming events | **You**, in Gmail, Calendar, Drive, Docs, and Sheets | Directly from your computer |
 | **Webhooks** | Any script POSTs to the bot's URL | Starts an automation; no identity of its own | Orca Cloud |
-| **Feishu / Lark** | Use the bot in Feishu or Lark group chats and threads | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.309`) | Your computer / paired host |
-| **Telegram** | Chat with the bot in Telegram | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.310`) | Your computer / paired host |
+| **Feishu / Lark** | Use the bot in Feishu or Lark group chats and threads, or in a direct message (DM; since `v1.4.311` each DM gets its own chat with prompt approvals) | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.309`) | Your computer / paired host |
+| **Telegram** | Chat with the bot in Telegram, or in a direct message (DM; since `v1.4.311` each DM gets its own chat with prompt approvals) | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.310`) | Your computer / paired host |
 
 Beyond those entries, a bot can act in your other tools through MCP servers and Composio: **Sentry, Vercel, Notion, Datadog, PostHog, Supabase, Stripe, Atlassian, HubSpot**, plus **ClickUp, Airtable, Todoist, Zapier, Granola, and Intercom** (some services connect without a Composio account).
 
@@ -166,7 +169,8 @@ A bot works **as you**, with **your files** and **your agent quota**. Read this 
     "Tested Resume work on restart or recovery after a rate limit / app restart",
     "If migrating from OpenClaw / Hermes, verified imported automations start paused",
     "Know that native Connectors can link Feishu / Lark group chats and threads (v1.4.309, no Orca Cloud sign-in, connector runs on your computer or a paired host)",
-    "Know that Connectors can connect Telegram (v1.4.310, no Orca Cloud sign-in, connector runs on your computer or a paired host), and how to start a fresh Bot Home Chat with /clear (New Home Chat button removed)"
+    "Know that Connectors can connect Telegram (v1.4.310, no Orca Cloud sign-in, connector runs on your computer or a paired host), and how to start a fresh Bot Home Chat with /clear (New Home Chat button removed)",
+    "Know v1.4.311 bot upgrades: switching a bot's agent keeps Home Chat history (the new agent becomes default), busy bots take follow-ups right away, and Telegram / Feishu / Lark DMs each get their own chat under the bot with prompt approvals"
   ]}
 />
 

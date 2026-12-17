@@ -15,13 +15,13 @@ When your laptop goes to sleep, Windows `/mnt/c/` disk I/O bottlenecks Git, or a
 By the end of this guide, you will:
 - Enable **Windows WSL 2.0 Hosts** (GA and ON by default in `v1.4.292`) for native Linux Git, file, and terminal speed plus remote/mobile visibility;
 - Choose accurately between **Local**, **WSL 2.0**, **SSH target**, **Remote Orca Server (`orca serve`)**, and **Cloud VM (`orca.yaml`)** modes;
-- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.310`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, and **remote CLI/Orca updates from `Edit computer`**.
+- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.311`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, and **remote CLI/Orca updates from `Edit computer`**.
 
 ---
 
 ## 📋 Prerequisites
 
-- Orca desktop updated to `v1.4.310` (and on your remote host if running `Remote Orca Server`).
+- Orca desktop updated to `v1.4.311` (and on your remote host if running `Remote Orca Server`).
 - On Windows with WSL: verify your distro is **WSL 2** (`wsl -l -v` in PowerShell).
 - Your own hardware or cloud account for remote compute (**Orca does not sell or host managed VPS infrastructure**—all compute is BYO).
 - **Tailscale** (or WireGuard / trusted LAN) connecting your devices—never expose Orca's port directly to the public internet.
@@ -113,6 +113,10 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
   </Tab>
 </Tabs>
 
+<Callout type="info" title="Corporate Proxies for Remote Hosts & Headless Linux Updates (`v1.4.311`)">
+  Remote hosts can now connect **through a corporate proxy**, and supervised **headless Linux servers** can be updated right from your **desktop or phone**.
+</Callout>
+
 <Callout type="info" title="Remote Predictive Local Echo (`v1.4.306`)">
   Turn on **Remote predictive local echo** under **`Settings → Terminal`** to **see keystrokes immediately** on slow SSH connections and remote hosts instead of waiting a full network round trip. Pick **Auto** or **Always**, apply it to all hosts or only selected hosts, and adjust the prediction appearance; Auto enables itself based on link conditions while Always keeps it on.
 </Callout>
@@ -123,7 +127,7 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
 ---
 
-### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.310`)
+### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.311`)
 
 <Steps>
   <Step>
@@ -148,9 +152,10 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
   </Step>
   <Step>
-    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.310`)
+    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.311`)
 
     Once paired, Orca Mobile acts as a complete multi-host remote cockpit:
+    - **Separate phone Permissions & Context pages + notes fixes (`v1.4.311`)**: After updating **Orca on your computer**, phone Chat gets separate **Permissions** and **Context** pages (**no app store update needed**). Saving phone notes keeps **tables, code blocks, links, and front matter** intact, and **file links plus larger HTML previews** open more reliably (update desktop and **reopen the phone app**).
     - **Streaming media previews, HTML attachments & Automations search on your phone (`v1.4.310`)**: Play **MP4 and MOV previews** without waiting for the whole download, open **HTML attachments as pages**, and **search Automations**. Update Orca on your computer and **reopen the phone app** to get these changes.
     - **Larger, tidier phone Chat with message actions (`v1.4.309`)**: Messages are larger and better organized; **long-press your own messages** for actions, and **open image attachments at full size**. Update Orca on desktop and **reopen the phone app**; Home screen wording changes arrive with the next app-store update.
     - **Cleaner phone Chat & Home (`v1.4.308`)**: Background updates are **grouped and collapsed**, **`Needs you`** cards are easier to understand, **Home lists agents running on relayed paired servers**, and over-the-air updates apply after **reopening the app**.
@@ -208,7 +213,8 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
     "Tried the cleaner v1.4.308 phone Chat (grouped background updates, Needs you cards) and Home relay-agent list, and know OTA updates need an app reopen",
     "Know how to swap endpoints via Edit host without re-pairing and trigger remote host updates via Edit computer",
     "Tried v1.4.309 phone Chat with larger messages, long-press actions on your own messages, and full-size image attachments, and know to update desktop and reopen the app",
-    "Tried v1.4.310 phone streaming previews for MP4/MOV, HTML attachments opened as pages, and Automations search (update desktop and reopen the phone app), and know WSL hosts via a paired Windows server now support ports, file transfers, and chat attachments."
+    "Tried v1.4.310 phone streaming previews for MP4/MOV, HTML attachments opened as pages, and Automations search (update desktop and reopen the phone app), and know WSL hosts via a paired Windows server now support ports, file transfers, and chat attachments.",
+    "Know v1.4.311 remote and phone updates: supervised headless Linux servers can be updated from desktop or phone and remote hosts can connect through corporate proxies; after updating desktop, phone Chat adds separate Permissions and Context pages (no app store update needed), keeps tables / code blocks / links / front matter in saved notes, and opens file links and larger HTML previews more reliably."
   ]}
 />
 

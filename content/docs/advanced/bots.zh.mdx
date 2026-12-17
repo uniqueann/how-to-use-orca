@@ -47,7 +47,7 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 | **Abilities** | Bot 可用的技能；从旧应用导入时，旧应用的 skills 会映射为 abilities |
 | **Automations** | 定时调度与事件触发器；**模板自带的定时规则默认处于暂停状态**，选好仓库/频道后再手动启用 |
 
-你也可以直接在 Bot 的 Chat 里描述工作方式，它会自己创建对应的 abilities 与 automations；任何会自动执行的东西都会先向你确认。自 **`v1.4.304`** 起，**Bot Settings** 可为每个 Bot 单独指定 **model** 与 **effort**——常驻值守型 Bot 可以固定用轻量模型，重活型 Bot 再拉高推理档位；在 Bot 之间切换时，Orca 还会**恢复你上次打开的那个侧边对话 / 线程**。
+你也可以直接在 Bot 的 Chat 里描述工作方式，它会自己创建对应的 abilities 与 automations；任何会自动执行的东西都会先向你确认。自 **`v1.4.304`** 起，**Bot Settings** 可为每个 Bot 单独指定 **model** 与 **effort**——常驻值守型 Bot 可以固定用轻量模型，重活型 Bot 再拉高推理档位；在 Bot 之间切换时，Orca 还会**恢复你上次打开的那个侧边对话 / 线程**。自 **`v1.4.311`** 起，你可以为 Bot **更换底层 Agent 而不丢失 Home Chat 历史**，新选择的 Agent 会成为该 Bot 的**默认 Agent**。
 
 ---
 
@@ -68,6 +68,7 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 - **工单评论附图与预览置顶（`v1.4.287+` / `299`）**：在 Bot 任务项评论或 `Needs you` 回复中可以直接附加截图/图片，Bot 卡片中的图片与文件预览现**置顶展示**（`v1.4.299`）。
 - **Group 可以跨电脑**：同一组里可以包含来自不同主机的 Bot（`v1.4.271` 起）。
 - **中断可恢复**：usage limit、账号切换、崩溃或 Orca 重启后，Bot 可以继续之前的对话；开启 **`Resume work on restart`** 后，终端 worker 也能回到保存的会话。
+- **忙碌 Bot 立即接收后续消息（`v1.4.311`）**：即使 Bot 正在执行任务，也可以**立刻发送后续消息**并被它接收，不必等当前回合结束。
 
 ---
 
@@ -79,6 +80,8 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 
 自 **`v1.4.310`** 起，Bots 还可以通过 **Connectors** 连接 **Telegram**——无论你是否登录 **Orca Cloud** 都可以使用，连接器同样运行在你的电脑或**配对宿主**上。
 
+自 **`v1.4.311`** 起，**Telegram、飞书与 Lark 的私信（DM）**各自拥有挂在 Bot 下的**独立对话**，并支持**提示审批（prompt approvals）**。
+
 | 入口 | 怎么问 | Bot 以谁的身份行动 | 经由 |
 | :--- | :--- | :--- | :--- |
 | **Slack** | 频道里 `@bot-name`，或直接私信（`v1.4.295` 起支持在可达频道/DM/线程发**图表与表格富卡片**） | Bot 自己的 Slack App | Orca Cloud |
@@ -86,8 +89,8 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 | **Linear** | `@Orca <handle>`，或加上 `bot:<handle>` 标签 | 被问到的回复用 Orca App；其他操作（改状态、指派、关闭）用**你的**账号 | Orca Cloud |
 | **Google** | 不是提问入口；在新邮件 / 会议开始时触发自动化 | 以**你**的身份使用 Gmail、Calendar、Drive、Docs、Sheets | 本机直连 Google |
 | **Webhooks** | 任意脚本向 Bot 的 URL 发一个请求 | 只启动自动化，没有独立身份 | Orca Cloud |
-| **飞书 / Lark** | 在飞书或 Lark 的群聊与话题线程中使用 Bot | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.309`） | 本机 / 配对宿主 |
-| **Telegram** | 在 Telegram 中与 Bot 对话 | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.310`） | 本机 / 配对宿主 |
+| **飞书 / Lark** | 在飞书或 Lark 的群聊与话题线程中使用 Bot，或直接私信（DM，`v1.4.311` 起每条 DM 拥有独立对话并支持提示审批） | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.309`） | 本机 / 配对宿主 |
+| **Telegram** | 在 Telegram 中与 Bot 对话，或直接私信（DM，`v1.4.311` 起每条 DM 拥有独立对话并支持提示审批） | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.310`） | 本机 / 配对宿主 |
 
 除了上面这些「入口」，Bot 还可以通过 MCP servers 与 Composio 在你的其他工具里行动：**Sentry、Vercel、Notion、Datadog、PostHog、Supabase、Stripe、Atlassian、HubSpot**，以及 **ClickUp、Airtable、Todoist、Zapier、Granola、Intercom**（部分服务无需 Composio 账号即可直连）。
 
@@ -166,7 +169,8 @@ Bot 以**你的身份**、**你的文件**、**你的 Agent 额度**工作。把
     "触发一次 usage limit 或重启 Orca，确认 Bot 能恢复会话（配合 Resume work on restart）",
     "如果使用 OpenClaw / Hermes，导入一个旧 Bot 并确认导入的 automations 默认处于暂停状态",
     "了解可通过 Connectors 原生接入飞书 / Lark 群聊与话题线程（v1.4.309，无需登录 Orca Cloud，连接器运行在本机或配对宿主）",
-    "了解可通过 Connectors 连接 Telegram（v1.4.310，无需登录 Orca Cloud，连接器运行在本机或配对宿主），并会用 /clear 开启新的 Bot Home Chat（New Home Chat 按钮已移除）"
+    "了解可通过 Connectors 连接 Telegram（v1.4.310，无需登录 Orca Cloud，连接器运行在本机或配对宿主），并会用 /clear 开启新的 Bot Home Chat（New Home Chat 按钮已移除）",
+    "了解 v1.4.311 的 Bot 升级：更换底层 Agent 不丢失 Home Chat 历史（新 Agent 成为默认）、忙碌 Bot 可立即接收后续消息，以及 Telegram / 飞书 / Lark 私信（DM）各自拥有独立对话并支持提示审批"
   ]}
 />
 
