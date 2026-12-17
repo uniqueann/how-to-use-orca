@@ -50,7 +50,8 @@ level: daily
     - **复核状态跨重启保留**：扫描结果与勾选状态在关闭再打开设置后仍然保留，不必每次重新扫描；
     - **Project 级变更需 `Pin and keep` 确认**：在 Project 级修改清理规则时，新增 **`Pin and keep`** 确认，避免把需要长期保留的工作区误交给自动清理；
     - **识别 squash / rebase 合并（`v1.4.304`）**：Workspace Cleanup 现在也会删除**通过 squash 或 rebase 合入 base 的本地分支**，不再把它们误判为未合并；**真正未合并的分支保持不动**；
-    - **先复核、pin 后清理（`v1.4.308`）**：真正释放磁盘空间前，可以先**复核命中的工作区**、把要保留的工作区 **pin 住**，确认之后才删除并回收空间，避免误伤还在用的分支。
+    - **先复核、pin 后清理（`v1.4.308`）**：真正释放磁盘空间前，可以先**复核命中的工作区**、把要保留的工作区 **pin 住**，确认之后才删除并回收空间，避免误伤还在用的分支；
+    - **安全 Sync：diff 不齐时在 force-push 前停止（`v1.4.311`）**：执行分支同步（Sync）时，如果 diff **无法精确对齐**，Orca 会在 **force-push 之前停止**，不会强行覆盖远端历史；仍带有**未完成工作**的分支也会被保留下来，不会在同步或清理时丢失。
   </Step>
 
   <Step>
@@ -224,7 +225,8 @@ level: daily
     "已选择 Project Settings → Secrets & environment 零落盘注入密钥，或通过 .worktreeinclude / cp 安全同步被忽略文件（未提交到 Git）。",
     "同时在 2 个以上 Worktree 启动 Dev Server，各自占用错开端口且互不冲突。",
     "验证了在一个 Worktree 跑数据库迁移/清理，不会影响另一个 Worktree 的数据状态，并理解 Preserved branches 恢复方式。",
-    "在 Workspace Cleanup 中复核命中项并 pin 住要保留的工作区，确认后才释放磁盘空间（v1.4.308）。"
+    "在 Workspace Cleanup 中复核命中项并 pin 住要保留的工作区，确认后才释放磁盘空间（v1.4.308）。",
+    "了解 v1.4.311 的安全 Sync 行为：diff 无法精确对齐时会在 force-push 前停止，并保留仍有未完成工作的分支。"
   ]}
 />
 

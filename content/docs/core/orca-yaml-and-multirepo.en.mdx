@@ -168,6 +168,7 @@ When your product spans sibling repositories (`api/`, `web/`, `infra/`), switchi
 
     - **Unified Source Control (full WSL support in `v1.4.297`)**: Filter diffs by **`All repos`** or inspect one member repo at a time, then batch stage, commit, and push across members from one panel (including full Source Control support for Task Folders running on Windows WSL since `v1.4.297`);
     - **PR rollup badge (`2/3 PRs`)**: Task Folder sidebar cards aggregate member PR state into a single rollup badge (for example `2/3 PRs`) so unpushed or failing repos never slip through;
+    - **Multi-repo action impact preview (`v1.4.311`)**: Before a multi-repo action such as a **delete or commit**, Orca shows exactly **which repositories and files will be affected** so you can review the scope before proceeding;
     - **Project-level MCP overrides**: For each hosted MCP server, set a per-project policy right in Project Settings:
       - **`Inherited`**: Follow your global/host MCP defaults;
       - **`Off here`**: Explicitly disable that MCP server inside this project;
@@ -213,7 +214,8 @@ When your product spans sibling repositories (`api/`, `web/`, `infra/`), switchi
     "Generated a valid orca.yaml (no duplicate keys, ≤256 KiB, first defaultTabs entry omits command) via OrcaYamlGenerator",
     "Verified setupRunPolicy and commandSourcePolicy belong in Orca Settings rather than orca.yaml",
     "Tested inline env vars or per-host Keychain / 1Password / AWS injection in Project Settings → Secrets & environment using Check (under 3.5s)",
-    "Know how to structure a Multi-Repo Task Folder with All repos Source Control filtering and the 2/3 PRs rollup badge"
+    "Know how to structure a Multi-Repo Task Folder with All repos Source Control filtering and the 2/3 PRs rollup badge",
+    "Tried the v1.4.311 multi-repo action impact preview to see which member repositories and files a commit or delete will affect"
   ]}
 />
 

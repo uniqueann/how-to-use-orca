@@ -79,8 +79,8 @@ const GUIDE_LIBRARY: Record<string, GuideCard> = {
   },
   whatsNew: {
     slug: '/docs/reference/whats-new',
-    zhTitle: '人话版更新雷达 (v1.4.286–310)',
-    enTitle: "What's New Radar (v1.4.286–310)",
+    zhTitle: '人话版更新雷达 (v1.4.286–311)',
+    enTitle: "What's New Radar (v1.4.286–311)",
     zhDesc: '速览账号表盘/Use reset、浏览器一键搬家、WSL 迁移与 Antigravity 隔离。',
     enDesc: 'Plain-language guide to usage gauges/Use reset, browser import, WSL move & ACP.',
   },

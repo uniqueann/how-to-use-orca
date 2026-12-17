@@ -50,7 +50,8 @@ Before editing your config, explore the upgraded **interactive Workspace Simulat
     - **Review state survives restarts**: Scan results and checked selections are still there after closing and reopening settings—no need to rescan every time;
     - **Project-level changes ask for `Pin and keep`**: Editing cleanup at the Project level now adds a **`Pin and keep`** confirmation so workspaces you need to keep are not swept away by mistake;
     - **Squash / rebase merges are recognized (`v1.4.304`)**: Workspace Cleanup now also deletes local branches **merged into base via squash or rebase**, instead of mistaking them for unmerged work; **genuinely unmerged branches stay untouched**;
-    - **Review first, pin what to keep (`v1.4.308`)**: Before actually freeing disk space you can **review the matched workspaces**, **pin the ones you want to keep**, and confirm deletion only afterwards—so branches still in use are not swept away.
+    - **Review first, pin what to keep (`v1.4.308`)**: Before actually freeing disk space you can **review the matched workspaces**, **pin the ones you want to keep**, and confirm deletion only afterwards—so branches still in use are not swept away;
+    - **Safer Sync stops before force-push on diff mismatch (`v1.4.311`)**: When syncing a branch, if the diffs **do not match exactly**, Orca **stops before force-pushing** instead of overwriting remote history; branches with **remaining work** are kept rather than discarded.
   </Step>
 
   <Step>
@@ -222,7 +223,8 @@ Confirm your primary repository has all four isolation layers in place:
     "Secrets are injected via Project Settings → Secrets & environment (zero plaintext .env) or non-secret files copied via .worktreeinclude / cp.",
     "Running 2+ dev servers simultaneously binds distinct ports with zero EADDRINUSE conflicts.",
     "Database migrations or container seeds in one worktree stay isolated, and Preserved branches recovery is clear.",
-    "Reviewed cleanup matches, pinned workspaces to keep, and only then freed disk space in Workspace Cleanup (v1.4.308)."
+    "Reviewed cleanup matches, pinned workspaces to keep, and only then freed disk space in Workspace Cleanup (v1.4.308).",
+    "Know v1.4.311 safer Sync: it stops before force-pushing when diffs do not match exactly, and keeps branches with remaining work."
   ]}
 />
 

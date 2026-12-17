@@ -54,6 +54,7 @@ Sending feedback one line at a time forces an agent into noisy back-and-forth ed
     - **Specialized viewers, direct rich open & layout toggles**:
       - **HTML & Markdown direct open from chat & diff (`v1.4.287`)**: Beyond the side-preview eye icon (**Open Preview to the Side**) inside Combined Diff, since **`v1.4.287`** you can **open HTML and Markdown files directly from Chat links and Diff headers** in rendered views—handy when inspecting agent-written docs, changelogs, or static HTML mocks.
       - **Image diffs**: Inspect binary image updates using **Side-by-side**, **Swipe**, or **Onion-skin** modes.
+      - **PR diffs against the merge base & large text files (`v1.4.311`)**: Pull request diffs now compare against the **merge base**, so unrelated branch commits no longer distort the view, and **large text files** can be viewed in the diff viewer.
       - **3-way merge conflict UI**: Resolve git conflicts inline with clear incoming/current/result views.
       - **Whitespace, folding & word wrap**: Open the `⋯` actions menu in the diff header to toggle **Show Whitespace**, **Collapse unchanged regions**, or **Diff Word Wrap** (synced globally with `Settings → General → Diff Word Wrap`).
       - **Resizable file tree**: Combined diffs include a collapsible file tree whose resize handle supports both drag and arrow keys (`Shift` multiplies step size) and persists across sessions.
@@ -156,7 +157,8 @@ Before merging your next branch or multi-repo task, check off these four milesto
     "Navigated the combined diff with j / k / n / p against start-from ref and tested opening rendered HTML or Markdown directly from chat/diff.",
     "Batched multiple line/range notes via Annotate AI Diff + Send to agent and clicked Resolve after verification (and know Mobile inline diff comments are available).",
     "Used Fix with AI for pre-commit hook errors instead of bypassing checks, and understand Force push with lease safety.",
-    "Know how to filter Multi-Repo Unified Source Control and verify PR Rollup (e.g., 2/3 PRs) across all member repos."
+    "Know how to filter Multi-Repo Unified Source Control and verify PR Rollup (e.g., 2/3 PRs) across all member repos.",
+    "Know v1.4.311 reviews PR diffs against the merge base and can view large text files in the diff viewer."
   ]}
 />
 
