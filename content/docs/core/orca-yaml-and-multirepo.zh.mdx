@@ -177,6 +177,10 @@ level: daily
   </Step>
 </Steps>
 
+#### 跨机器文件夹项目（`v1.4.312`）
+
+自 **`v1.4.312`** 起，一个 **folder 项目**可以关联到**其他主机（host）上已存在的文件夹**，让同一个项目在**多台机器**上运行：例如你在笔记本和另一台主机上各有一个已存在的目录，把它们关联到同一个 folder 项目即可，无需重复拷贝目录或重新创建项目。
+
 ---
 
 ## ⚠️ 常见错误与避坑
@@ -215,7 +219,8 @@ level: daily
     "分清了 setupRunPolicy / commandSourcePolicy 属于 Orca Settings 而非 orca.yaml 字段",
     "在 Project Settings → Secrets & environment 测试过纯环境变量或 OS Keychain / 1Password / AWS 注入，并用 Check（3.5 秒超时内）验证通过",
     "了解如何用非 Git 父目录建立 Multi-Repo Task Folder，并用 All repos 过滤与 2/3 PRs 徽标追踪多仓交付",
-    "试过 v1.4.311 多仓操作影响预览：在提交或删除前确认本次操作会触及哪些成员仓库与文件"
+    "试过 v1.4.311 多仓操作影响预览：在提交或删除前确认本次操作会触及哪些成员仓库与文件",
+    "了解 v1.4.312 的跨机器文件夹项目：可以把一个 folder 项目关联到其他主机上已存在的文件夹，让同一个项目在多台机器上使用"
   ]}
 />
 

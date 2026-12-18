@@ -82,11 +82,13 @@ Since **`v1.4.310`**, bots can also connect to **Telegram** from **Connectors**â
 
 Since **`v1.4.311`**, **Telegram, Feishu, and Lark direct messages (DMs)** each get their own **separate chat under the bot**, with **prompt approvals**.
 
+Since **`v1.4.312`**, **Telegram, Feishu, and iMessage** chats receive connector replies and **approval prompts** even **without a cloud connection**.
+
 | Entry | How to ask | Who the bot acts as | Goes through |
 | :--- | :--- | :--- | :--- |
 | **Slack** | `@bot-name` in a channel, or a direct message (`v1.4.295+` posts rich **charts & tables** to reachable channels/DMs/threads) | The bot's own Slack app | Orca Cloud |
 | **GitHub** | `@bot` on an issue or pull request (Enterprise allowlist: `35.255.205.119`, `136.115.103.177`) | Replies where asked use the Orca app; other comments, reviews, and pushes use **your** GitHub account | Orca Cloud |
-| **Linear** | `@Orca <handle>`, or the `bot:<handle>` label | Replies where asked use the Orca app; other updates, assignments, and closes use **your** account | Orca Cloud |
+| **Linear** | `@Orca <handle>`, or the `bot:<handle>` label (since `v1.4.312`, Linear also shows **due dates and overdue tasks**) | Replies where asked use the Orca app; other updates, assignments, and closes use **your** account | Orca Cloud |
 | **Google** | Not an ask entry; starts automations on new mail or upcoming events | **You**, in Gmail, Calendar, Drive, Docs, and Sheets | Directly from your computer |
 | **Webhooks** | Any script POSTs to the bot's URL | Starts an automation; no identity of its own | Orca Cloud |
 | **Feishu / Lark** | Use the bot in Feishu or Lark group chats and threads, or in a direct message (DM; since `v1.4.311` each DM gets its own chat with prompt approvals) | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.309`) | Your computer / paired host |
@@ -170,7 +172,8 @@ A bot works **as you**, with **your files** and **your agent quota**. Read this 
     "If migrating from OpenClaw / Hermes, verified imported automations start paused",
     "Know that native Connectors can link Feishu / Lark group chats and threads (v1.4.309, no Orca Cloud sign-in, connector runs on your computer or a paired host)",
     "Know that Connectors can connect Telegram (v1.4.310, no Orca Cloud sign-in, connector runs on your computer or a paired host), and how to start a fresh Bot Home Chat with /clear (New Home Chat button removed)",
-    "Know v1.4.311 bot upgrades: switching a bot's agent keeps Home Chat history (the new agent becomes default), busy bots take follow-ups right away, and Telegram / Feishu / Lark DMs each get their own chat under the bot with prompt approvals"
+    "Know v1.4.311 bot upgrades: switching a bot's agent keeps Home Chat history (the new agent becomes default), busy bots take follow-ups right away, and Telegram / Feishu / Lark DMs each get their own chat under the bot with prompt approvals",
+    "Know the v1.4.312 Linear and connector improvements: due dates and overdue tasks show in Linear, and Telegram / Feishu / iMessage chats receive connector replies and approval prompts even without a cloud connection"
   ]}
 />
 

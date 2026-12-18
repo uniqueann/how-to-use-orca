@@ -177,6 +177,10 @@ When your product spans sibling repositories (`api/`, `web/`, `infra/`), switchi
   </Step>
 </Steps>
 
+#### Cross-Machine Folder Projects (`v1.4.312`)
+
+Since **`v1.4.312`**, a **folder project** can link to **existing folders on other hosts**, letting the same project work across **multiple machines**: if matching directories already exist on your laptop and another host, link them to one folder project instead of copying folders or recreating the project.
+
 ---
 
 ## ⚠️ Common Pitfalls
@@ -215,7 +219,8 @@ When your product spans sibling repositories (`api/`, `web/`, `infra/`), switchi
     "Verified setupRunPolicy and commandSourcePolicy belong in Orca Settings rather than orca.yaml",
     "Tested inline env vars or per-host Keychain / 1Password / AWS injection in Project Settings → Secrets & environment using Check (under 3.5s)",
     "Know how to structure a Multi-Repo Task Folder with All repos Source Control filtering and the 2/3 PRs rollup badge",
-    "Tried the v1.4.311 multi-repo action impact preview to see which member repositories and files a commit or delete will affect"
+    "Tried the v1.4.311 multi-repo action impact preview to see which member repositories and files a commit or delete will affect",
+    "Know the v1.4.312 cross-machine folder project flow: link a folder project to existing folders on other hosts so the same project works across machines"
   ]}
 />
 

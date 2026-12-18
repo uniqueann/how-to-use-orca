@@ -105,8 +105,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0 text-emerald-600 dark:text-[#34D399]" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v1.4.311 重磅更新：拖拽成独立窗口 · 账号故障切换与 Bot 换 Agent · 私信与远程 · 手机 Permissions / Context →'
-                      : 'New in v1.4.311: Drag Out Into Windows · Account Failover & Bot Agent Switch · DMs & Remote · Phone Permissions / Context →'}
+                      ? 'v1.4.312 重磅更新：App rail 与 Activity Center 导览 · 跨机器文件夹项目 · 插件市场浏览 · /usage 配额与 Antigravity 登录 →'
+                      : 'New in v1.4.312: App Rail & Activity Center Tour · Cross-Machine Folder Projects · Plugin Marketplace · /usage & Antigravity Sign-In →'}
                   </span>
                 </Link>
               </div>
@@ -372,7 +372,7 @@ export default async function LangLandingPage({
                           : '1000+ Plugins & Browser Import'}
                       </h3>
                       <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-700 dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/10 dark:text-[#7DD3FC]">
-                        PluginFinder · v1.4.311
+                        PluginFinder · v1.4.312
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">
