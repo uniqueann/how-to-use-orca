@@ -82,11 +82,13 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 
 自 **`v1.4.311`** 起，**Telegram、飞书与 Lark 的私信（DM）**各自拥有挂在 Bot 下的**独立对话**，并支持**提示审批（prompt approvals）**。
 
+自 **`v1.4.312`** 起，即使**没有云端连接**，**Telegram、飞书与 iMessage** 聊天也能收到连接器回复与**审批提示**。
+
 | 入口 | 怎么问 | Bot 以谁的身份行动 | 经由 |
 | :--- | :--- | :--- | :--- |
 | **Slack** | 频道里 `@bot-name`，或直接私信（`v1.4.295` 起支持在可达频道/DM/线程发**图表与表格富卡片**） | Bot 自己的 Slack App | Orca Cloud |
 | **GitHub** | 在 Issue / PR 中 `@bot`（企业防火墙可放行 `35.255.205.119`、`136.115.103.177`） | 被问到的回复用 Orca App；其他评论、评审、推送用**你的** GitHub 账号 | Orca Cloud |
-| **Linear** | `@Orca <handle>`，或加上 `bot:<handle>` 标签 | 被问到的回复用 Orca App；其他操作（改状态、指派、关闭）用**你的**账号 | Orca Cloud |
+| **Linear** | `@Orca <handle>`，或加上 `bot:<handle>` 标签（`v1.4.312` 起 Linear 还会显示**到期日与逾期任务**） | 被问到的回复用 Orca App；其他操作（改状态、指派、关闭）用**你的**账号 | Orca Cloud |
 | **Google** | 不是提问入口；在新邮件 / 会议开始时触发自动化 | 以**你**的身份使用 Gmail、Calendar、Drive、Docs、Sheets | 本机直连 Google |
 | **Webhooks** | 任意脚本向 Bot 的 URL 发一个请求 | 只启动自动化，没有独立身份 | Orca Cloud |
 | **飞书 / Lark** | 在飞书或 Lark 的群聊与话题线程中使用 Bot，或直接私信（DM，`v1.4.311` 起每条 DM 拥有独立对话并支持提示审批） | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.309`） | 本机 / 配对宿主 |
@@ -170,7 +172,8 @@ Bot 以**你的身份**、**你的文件**、**你的 Agent 额度**工作。把
     "如果使用 OpenClaw / Hermes，导入一个旧 Bot 并确认导入的 automations 默认处于暂停状态",
     "了解可通过 Connectors 原生接入飞书 / Lark 群聊与话题线程（v1.4.309，无需登录 Orca Cloud，连接器运行在本机或配对宿主）",
     "了解可通过 Connectors 连接 Telegram（v1.4.310，无需登录 Orca Cloud，连接器运行在本机或配对宿主），并会用 /clear 开启新的 Bot Home Chat（New Home Chat 按钮已移除）",
-    "了解 v1.4.311 的 Bot 升级：更换底层 Agent 不丢失 Home Chat 历史（新 Agent 成为默认）、忙碌 Bot 可立即接收后续消息，以及 Telegram / 飞书 / Lark 私信（DM）各自拥有独立对话并支持提示审批"
+    "了解 v1.4.311 的 Bot 升级：更换底层 Agent 不丢失 Home Chat 历史（新 Agent 成为默认）、忙碌 Bot 可立即接收后续消息，以及 Telegram / 飞书 / Lark 私信（DM）各自拥有独立对话并支持提示审批",
+    "了解 v1.4.312 的 Linear 与连接器改进：在 Linear 中可查看到期日与逾期任务，且即使没有云端连接，Telegram / 飞书 / iMessage 聊天也能收到连接器回复与审批提示"
   ]}
 />
 

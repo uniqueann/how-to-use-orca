@@ -71,12 +71,14 @@ level: advanced
 | :--- | :--- | :--- |
 | **Image Pin & Box Annotation（`v1.4.292`）** | 在聊天框上传/粘贴截图后直接插针标号或画框批注 | 对着设计稿或错误截图精准指定修改位置 |
 | **Video Frame Annotation（`v1.4.306`）** | 暂停 Chat 回复中链接的视频，在具体帧上打 pin / box / 文字说明 | 对着录屏或演示视频精确指出卡顿、错位与交互问题 |
+| **图片路径悬浮预览（`v1.4.312`）** | 在 chat 中把鼠标**悬停在图片路径**上即可打开**预览** | 快速核对 Agent 提到的截图或本地图片，不用先打开文件 |
 | **Fork / Rewind（`v1.4.292`）** | 对历史回合点 `Fork` 分叉，或点 `Rewind` 同时回退聊天与工作区文件 | A/B 探索两条路，或一键撤销跑偏的多轮改错 |
 | **模型 / Effort 滑块 / Fast** | 在输入框上方选择模型、Effort 推理强度或 Fast 选项 | 同一会话里快速在「快」与「深」之间切换 |
 | **权限选择** | `Ask for approval` / `Accept edits` / `Approve for me` / `Full access` | 对外部输入或高风险仓库收紧审批 |
 | **`/mcp`** | 发送第一条消息前查看当前会话激活的 MCP servers | 确认项目级覆盖已就绪，避免跑到一半缺工具 |
 | **Inline MCP Apps（`v1.4.308`）** | Claude / Codex Chat 中的交互式 MCP app（如**图表、diagrams**）直接渲染在工具调用下方，可把更新回传给 Agent、保存文件，并**全屏展开** | 边聊边看可视化结果，不用切到外部应用 |
 | **`/` 命令与 HTTP MCP Skills** | 输入 `/` 浏览内置命令、本地技能及 **HTTP MCP Server 暴露的 Skills**（Claude Code **`2.1.248+`**，`v1.4.296`） | 快速调用远程或本地能力，不用记完整名称 |
+| **`/usage`（`v1.4.312`）** | 在 **Claude 或 Antigravity** 的 chat 中输入 **`/usage`**，查看当前账号与**剩余配额** | 聊天途中快速确认正在用哪个账号、还剩多少额度 |
 | **`/btw` 与 Reply** | `/btw` 在主线继续跑时问侧问题；Reply 定点引用某条历史输出追问 | 不打断当前实现，精准追问细节 |
 | **`/plan`（Build vs Plan）** | 先在 `Plan` 模式对齐方案，确认后再切回 `Build` 落盘改动；输入 **`/plan` 加 prompt** 可一步切换模式并直接发送（`v1.4.308`） | 避免大重构一上来改歪十几个文件 |
 | **Live `Steer` 与排队消息** | 生成中实时插话 `Steer` 纠偏；连续输入多条Queued messages批量发出 | 不用等报错跑完才重新开始 |
@@ -162,7 +164,8 @@ Activity Center 目前是实验性功能。打开 **`Settings → Experimental �
     "在 Claude / Codex Chat 里让 Agent 调用一个带交互界面的 MCP app（v1.4.308），试过回传更新、保存文件与全屏展开",
     "开启 Settings → Experimental → Activity Center，完成一次「等待你」事项的处理",
     "在 Agents Feed 中用 Cmd/Ctrl+F 过滤，并多选两条记录批量标记已读",
-    "在 Settings → Notifications 中关闭一个不需要的通知类别，同时保留 Agent 完成提示"
+    "在 Settings → Notifications 中关闭一个不需要的通知类别，同时保留 Agent 完成提示",
+    "在 Claude 或 Antigravity chat 中输入过 /usage 查看当前账号与剩余配额，并在 chat 中悬停图片路径试过预览（v1.4.312）"
   ]}
 />
 

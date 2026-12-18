@@ -71,12 +71,14 @@ Beyond Markdown/Mermaid rendering (and `v1.4.287+` direct HTML/Markdown open fro
 | :--- | :--- | :--- |
 | **Image Pin & Box Annotation (`v1.4.292`)** | Drop numbered pins or draw highlight boxes on pasted screenshots | Point at exact UI glitches on static mockups or bug shots |
 | **Video Frame Annotation (`v1.4.306`)** | Pause a video linked in a chat reply and drop pins, boxes, or notes on exact frames | Point at stalls, misalignment, or interaction bugs in screen recordings |
+| **Image Path Hover Preview (`v1.4.312`)** | Hover over an **image path** in chat to open a **preview** | Verify screenshots or local images an agent references without opening files first |
 | **Fork / Rewind (`v1.4.292`)** | `Fork` a parallel thread from an earlier turn, or `Rewind` both chat and workspace files | Test two approaches cleanly or roll back a wrong path |
 | **Model / Effort slider / Fast** | Pick model, effort level, or Fast option above the composer | Dial reasoning depth up or down inside one conversation |
 | **Permission picker** | `Ask for approval` / `Accept edits` / `Approve for me` / `Full access` | Tighten approvals for external input or risky repos |
 | **`/mcp`** | Inspect active MCP servers before sending Turn 1 | Verify project overrides (`Inherited` / `Off here` / `Project override`) upfront |
 | **Inline MCP apps (`v1.4.308`)** | Interactive MCP apps (charts, diagrams) render directly beneath tool calls in Claude / Codex chat, can send updates back to the agent, save files, and expand to full screen | See visualization results while you chat without switching apps |
 | **`/` commands & HTTP MCP skills** | Type `/` to browse commands and skills—including **HTTP MCP server skills** in Claude chat (`2.1.248+`, `v1.4.296`) | Invoke local or remote MCP capabilities without memorizing names |
+| **`/usage` (`v1.4.312`)** | Type **`/usage`** in a **Claude or Antigravity** chat to see its account and **remaining quota** | Quickly confirm which account is active and how much quota is left mid-chat |
 | **`/btw` & Reply** | `/btw` asks a side question mid-run; Reply targets a specific earlier output | Clarify details without interrupting implementation |
 | **`/plan` (Build vs Plan)** | Draft an implementation plan before switching to `Build`; type **`/plan` with a prompt** to switch modes and submit in one step (`v1.4.308`) | Align on architecture before touching ten files |
 | **Live `Steer` & Queued messages** | Inject guidance mid-turn with `Steer`, or batch-queue follow-up messages | Redirect an agent immediately or queue steps before stepping away |
@@ -162,7 +164,8 @@ Notification settings worth knowing:
     "Opened an interactive MCP app inside Claude / Codex chat (v1.4.308) and tried sending an update back, saving a file, and full-screen expansion",
     "Enabled Settings → Experimental → Activity Center and resolved one waiting-on-you item",
     "Filtered the Agents feed with Cmd/Ctrl+F and batch-marked two rows as read",
-    "Disabled one unneeded notification category under Settings → Notifications while keeping agent-finished pings"
+    "Disabled one unneeded notification category under Settings → Notifications while keeping agent-finished pings",
+    "Typed /usage in a Claude or Antigravity chat to see the active account and remaining quota, and hovered an image path in chat for a preview (v1.4.312)"
   ]}
 />
 
