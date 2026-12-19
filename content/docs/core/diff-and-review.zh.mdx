@@ -55,6 +55,7 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
       - **HTML 与 Markdown 从 Chat & Diff 直接打开（`v1.4.287`）**：除了 Combined Diff 中点击眼睛图标（**Open Preview to the Side**）在分屏预览 HTML 之外，自 **`v1.4.287`** 起，你可以**直接从 Chat 消息链接或 Diff 视图一键打开渲染后的 HTML 与 Markdown 文档**——审阅自动生成的 README、变更说明或静态原型页再也不用盯着源码行干瞪眼。
       - **图片 Diff**：对于新增或替换的图片资产，支持 **并排（Side-by-side）**、**滑动对比（Swipe）** 和 **洋葱皮叠加（Onion-skin）** 三种视觉核对模式；
       - **PR diff 按 merge base 审阅与大文本文件（`v1.4.311`）**：审阅 Pull Request 时，diff 现在**以 merge base 为基准**计算对比，不再受分支上的非相关提交干扰；同时**较大的文本文件**也可以在 Diff 中正常查看；
+      - **Git LFS 图片预览与 GitLab MR diff（`v1.4.313`）**：Changes 中现在可以正确**预览由 Git LFS 跟踪的图片**；**GitLab MR diff** 也可在**所有宿主**上正常加载；
       - **三路合并冲突（3-way Merge Conflict）**：遇到冲突时可直接在界面内对照当前分支、传入分支与结果区完成行内解决；
       - **空白字符与自动折行**：在单文件 Diff 右上角 `⋯` 菜单中切换 **Show Whitespace**（排查缩进/空格噪音）或 **Collapse unchanged regions**（折叠大段未改代码），还可在 `⋯` 或 `Settings → General → Diff Word Wrap` 中开启长行自动折行；
       - **左侧变更文件树**：Combined Diff 旁可展开文件树，拖拽分割线（或聚焦分割线按方向键，`Shift + 方向键` 加速）调整宽度，Orca 会跨会话记住你的布局宽度。
@@ -158,7 +159,8 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
     "已用 c 或拖拽选区添加至少两条行内批注，通过 Send to agent 一次性返修，并在验收后点击 Resolve（也了解手机端行内批注能力）。",
     "遇到 pre-commit Hook 报错时使用 Fix with AI 修复而非跳过校验，并理解 Force push with lease 的安全前提。",
     "清楚多仓任务如何通过统一 Source Control 过滤器与 PR Rollup（如 2/3 PRs）补齐所有成员仓的 PR。",
-    "了解 v1.4.311 的 PR diff 按 merge base 审阅，并能在 Diff 中查看较大的文本文件。"
+    "了解 v1.4.311 的 PR diff 按 merge base 审阅，并能在 Diff 中查看较大的文本文件。",
+    "了解 v1.4.313 的修复：Git LFS 图片可在 Changes 中正确预览，GitLab MR diff 在所有宿主都能加载。"
   ]}
 />
 

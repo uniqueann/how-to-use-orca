@@ -81,11 +81,13 @@ level: advanced
 | **`/usage`（`v1.4.312`）** | 在 **Claude 或 Antigravity** 的 chat 中输入 **`/usage`**，查看当前账号与**剩余配额** | 聊天途中快速确认正在用哪个账号、还剩多少额度 |
 | **`/btw` 与 Reply** | `/btw` 在主线继续跑时问侧问题；Reply 定点引用某条历史输出追问 | 不打断当前实现，精准追问细节 |
 | **`/plan`（Build vs Plan）** | 先在 `Plan` 模式对齐方案，确认后再切回 `Build` 落盘改动；输入 **`/plan` 加 prompt** 可一步切换模式并直接发送（`v1.4.308`） | 避免大重构一上来改歪十几个文件 |
-| **Live `Steer` 与排队消息** | 生成中实时插话 `Steer` 纠偏；连续输入多条Queued messages批量发出 | 不用等报错跑完才重新开始 |
+| **Live `Steer` 与排队消息** | 生成中实时插话 `Steer` 纠偏；连续输入多条 Queued messages 批量发出，自 **`v1.4.313`** 起**对话仍在生成回复时**也能把所有排队消息一并发送，文件可**粘贴在光标位置** | 不用等报错跑完或等当前回合结束才重新开始 |
 
 **视频帧批注（`v1.4.306`）**：Chat 回复里链接的视频现在可以**暂停到具体一帧**再打 **pin / box / note** 批注——每个被标注的时刻都会以**带时间戳的图片**交给 Agent。讨论「第 12 秒按钮没反应」这类问题时，不用再用文字猜时间点，直接圈在那一帧上即可。
 
 **Chat 内联 MCP Apps（`v1.4.308`）**：当 Agent 在 **Claude 或 Codex** 的 chat 里调用带界面的 MCP app（例如**图表、diagrams**）时，app 现在**直接渲染在工具调用下方**，不必离开对话；app 可以把**更新回传给 Agent**、**保存文件**，并支持**全屏展开**。想确认当前会话是否已挂载带 app 的 MCP server，先在首轮消息前敲 `/mcp` 看一眼。
+
+**Chat 可组合性（`v1.4.313`）**：对话**还在生成回复时**，现在也可以把**所有排队消息**一并发送，不必等当前回合结束；在输入框中粘贴文件时，文件会**粘贴在光标所在位置**，方便在文字中间插入截图或一次粘贴多个文件。
 
 <Callout type="warn" title="Copilot 的 Build / Plan 与 Approve for me">
 GitHub Copilot Chat 提供 **Build** 与 **Plan** 两种模式；`Approve for me` 需要 Copilot CLI **`1.0.119+`**。模型列表会在 CLI 启动后出现；如果你的套餐不支持选择模型，会使用 `Auto`。
@@ -165,7 +167,8 @@ Activity Center 目前是实验性功能。打开 **`Settings → Experimental �
     "开启 Settings → Experimental → Activity Center，完成一次「等待你」事项的处理",
     "在 Agents Feed 中用 Cmd/Ctrl+F 过滤，并多选两条记录批量标记已读",
     "在 Settings → Notifications 中关闭一个不需要的通知类别，同时保留 Agent 完成提示",
-    "在 Claude 或 Antigravity chat 中输入过 /usage 查看当前账号与剩余配额，并在 chat 中悬停图片路径试过预览（v1.4.312）"
+    "在 Claude 或 Antigravity chat 中输入过 /usage 查看当前账号与剩余配额，并在 chat 中悬停图片路径试过预览（v1.4.312）",
+    "了解 v1.4.313 的 Chat 可组合性：对话仍在生成回复时也可把所有排队消息一并发送，文件可以粘贴在光标位置"
   ]}
 />
 
