@@ -84,6 +84,8 @@ Since **`v1.4.311`**, **Telegram, Feishu, and Lark direct messages (DMs)** each 
 
 Since **`v1.4.312`**, **Telegram, Feishu, and iMessage** chats receive connector replies and **approval prompts** even **without a cloud connection**.
 
+Since **`v1.4.313`**, bots can deliver **workspace images, files, and scheduled bot updates** into **Telegram, Feishu / Lark, and iMessage** chats. **New Telegram connections** automatically get **private-chat topics**, and **Feishu / Lark group members** can summon a bot with an **@mention**.
+
 | Entry | How to ask | Who the bot acts as | Goes through |
 | :--- | :--- | :--- | :--- |
 | **Slack** | `@bot-name` in a channel, or a direct message (`v1.4.295+` posts rich **charts & tables** to reachable channels/DMs/threads) | The bot's own Slack app | Orca Cloud |
@@ -91,8 +93,8 @@ Since **`v1.4.312`**, **Telegram, Feishu, and iMessage** chats receive connector
 | **Linear** | `@Orca <handle>`, or the `bot:<handle>` label (since `v1.4.312`, Linear also shows **due dates and overdue tasks**) | Replies where asked use the Orca app; other updates, assignments, and closes use **your** account | Orca Cloud |
 | **Google** | Not an ask entry; starts automations on new mail or upcoming events | **You**, in Gmail, Calendar, Drive, Docs, and Sheets | Directly from your computer |
 | **Webhooks** | Any script POSTs to the bot's URL | Starts an automation; no identity of its own | Orca Cloud |
-| **Feishu / Lark** | Use the bot in Feishu or Lark group chats and threads, or in a direct message (DM; since `v1.4.311` each DM gets its own chat with prompt approvals) | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.309`) | Your computer / paired host |
-| **Telegram** | Chat with the bot in Telegram, or in a direct message (DM; since `v1.4.311` each DM gets its own chat with prompt approvals) | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.310`) | Your computer / paired host |
+| **Feishu / Lark** | Use the bot in Feishu or Lark group chats and threads (since `v1.4.313`, group members can summon it with an **@mention**), or in a direct message (DM; since `v1.4.311` each DM gets its own chat with prompt approvals); since `v1.4.313`, receives workspace images, files, and scheduled bot updates | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.309`) | Your computer / paired host |
+| **Telegram** | Chat with the bot in Telegram, or in a direct message (DM; since `v1.4.311` each DM gets its own chat with prompt approvals, and since `v1.4.313` new connections get **private-chat topics**); since `v1.4.313`, receives workspace images, files, and scheduled bot updates | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.310`) | Your computer / paired host |
 
 Beyond those entries, a bot can act in your other tools through MCP servers and Composio: **Sentry, Vercel, Notion, Datadog, PostHog, Supabase, Stripe, Atlassian, HubSpot**, plus **ClickUp, Airtable, Todoist, Zapier, Granola, and Intercom** (some services connect without a Composio account).
 
@@ -173,7 +175,8 @@ A bot works **as you**, with **your files** and **your agent quota**. Read this 
     "Know that native Connectors can link Feishu / Lark group chats and threads (v1.4.309, no Orca Cloud sign-in, connector runs on your computer or a paired host)",
     "Know that Connectors can connect Telegram (v1.4.310, no Orca Cloud sign-in, connector runs on your computer or a paired host), and how to start a fresh Bot Home Chat with /clear (New Home Chat button removed)",
     "Know v1.4.311 bot upgrades: switching a bot's agent keeps Home Chat history (the new agent becomes default), busy bots take follow-ups right away, and Telegram / Feishu / Lark DMs each get their own chat under the bot with prompt approvals",
-    "Know the v1.4.312 Linear and connector improvements: due dates and overdue tasks show in Linear, and Telegram / Feishu / iMessage chats receive connector replies and approval prompts even without a cloud connection"
+    "Know the v1.4.312 Linear and connector improvements: due dates and overdue tasks show in Linear, and Telegram / Feishu / iMessage chats receive connector replies and approval prompts even without a cloud connection",
+    "Know v1.4.313 chat-app file delivery: bots can deliver workspace images, files, and scheduled bot updates to Telegram / Feishu / Lark / iMessage, new Telegram connections get private-chat topics, and Feishu / Lark group members can summon a bot with an @mention"
   ]}
 />
 

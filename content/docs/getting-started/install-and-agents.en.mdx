@@ -84,6 +84,7 @@ Before walking through every detail, pick your OS, network stack, and project sh
     - **App update mode**: Switch cleanly between **`Off`**, **`Check`** (notify only), and **`Install`** (automatic background updates).
     - **Agent CLI update control**: Independently choose whether Orca auto-updates managed agent CLIs so pinned workflows don't drift unexpectedly.
     - **Agent CLI updates in the status bar (`v1.4.310`)**: The status bar now shows **agent CLI updates**, and you can choose whether an update runs on **this computer** or on **connected machines**.
+    - **CLI updates for more install methods & Settings grouped into four sections (`v1.4.313`)**: Agent CLIs can now be updated from Orca across **more installation methods**; **Settings** is now grouped into four sections—**`Agents`**, **`Connections`**, **`Workspace`**, and **`App`**. Other chapters in this guide still use the older `Settings → X` path style; if you cannot spot a panel in the new layout, check these four sections first (confirm exact new locations against the live app).
     - **Native Rust terminal host & faster cold starts (`v1.4.295`–`v1.4.296`)**: Orca enables its native **Rust terminal host** by default (automatically falling back if unable to start) and significantly speeds up cold starts on Windows and Linux after app updates; since **`v1.4.308`**, open **terminals stay connected across app updates** instead of dropping on restart.
   </Step>
 
@@ -243,7 +244,8 @@ Check off these four setup milestones before running parallel agents:
     "If behind a proxy, NO_PROXY=localhost,127.0.0.1 is active and confirmed via env | grep -i proxy inside Orca, and you know v1.4.309 proxy settings also cover update checks, Telegram and Lark Bots, phone push, and downloads.",
     "At least one agent (Claude, Codex, agy, Copilot >= 1.0.119, DeepSeek Harness, GLM-5.2, etc.) is authenticated and verified.",
     "Signed in or switched Google accounts with agy login (v1.4.310), and know agent CLI updates appear in the status bar where you can choose this computer or connected machines.",
-    "Know that since v1.4.312, Antigravity sign-in options are available in the chat + menu."
+    "Know that since v1.4.312, Antigravity sign-in options are available in the chat + menu.",
+    "Know the v1.4.313 update and settings changes: agent CLIs can be updated from Orca across more installation methods, and Settings is now grouped into Agents / Connections / Workspace / App."
   ]}
 />
 

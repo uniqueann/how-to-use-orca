@@ -77,14 +77,14 @@ level: beginner
 
     <QuotaMixCalculator />
 
-    Alongside pairing heavier primary coders with cost-efficient reviewers, Orca `v1.4.290`–`v1.4.312` provides four built-in safety nets:
+    Alongside pairing heavier primary coders with cost-efficient reviewers, Orca `v1.4.290`–`v1.4.313` provides four built-in safety nets:
 
     1. **Settings Usage Gauges, `Use reset` & Status-Bar Meters (`v1.4.295` / `299`)**  
        Under **`Settings → Accounts`**, saved **Claude and Codex account cards** show a live **usage gauge**, a per-row **Refresh** button, and inline rename (`⋯`). Whenever a limit-hit account has a reset ready to refill, a unified **`Use reset`** action appears across both the status bar and account cards. The status bar also tracks **5-hour, daily, and weekly** limits, **80% warning chips**, **DeepSeek prepaid balance**, **GitHub Copilot AI credits**, and **Antigravity (`agy`) default usage**. Since **`v1.4.304`**, usage tracking adds **Grok Build 2.0**, **Z.ai**, **BigModel Team Coding Plans**, and **Cursor 2.x CLI**, and each account row shows its **reset time** so you no longer have to open a detail view to estimate it. Since **`v1.4.306`**, usage is also available for **saved Antigravity accounts** and for **Cursor and Copilot on remote machines**; since **`v1.4.308`**, accounts with usage tracking also show **today's API-key spend** directly; since **`v1.4.309`**, **remote workspaces** let you pick **which machine's usage** to view, and Antigravity chats warn when they run on a **Gemini API key or gcloud** instead of your Google plan; since **`v1.4.310`**, **`Settings → AI Provider Accounts`** brings provider accounts and usage into one **searchable list** so accounts across providers can be found and managed in one place; since **`v1.4.312`**, typing **`/usage`** in a **Claude or Antigravity** chat shows the active account and **remaining quota**.
     2. **Smarter Auto Account Switching (`v1.4.292` / `297` / `299`) + Custom Priority Order (`v1.4.290`)**  
        If you maintain multiple accounts for the same provider:
        - Rename accounts inline (`⋯`, e.g., `Team-Primary`, `Personal-Pro`, `Overflow`) and drag them into priority order;
-       - Enable **Auto Account Switching**: when hitting a limit, Orca lets you choose **Switch vs Wait**, checks saved login health before switching, automatically skips and remembers signed-out Claude/Codex accounts, and auto-continues paused chats once a reset arrives. Since **`v1.4.304`**, auto-switching also covers **Claude, Codex, and Antigravity terminals and terminal workers**—limit hits there now switch accounts and keep running instead of forcing a manual restart. Since **`v1.4.310`**, selecting a signed-out Claude account offers **Sign in**. Since **`v1.4.311`**, when a **Codex chat** hits its usage limit, it automatically switches to **another saved account**; since **`v1.4.312`**, when automatic switching is on, both **chats and terminals** continue through saved accounts.
+       - Enable **Auto Account Switching**: when hitting a limit, Orca lets you choose **Switch vs Wait**, checks saved login health before switching, automatically skips and remembers signed-out Claude/Codex accounts, and auto-continues paused chats once a reset arrives. Since **`v1.4.304`**, auto-switching also covers **Claude, Codex, and Antigravity terminals and terminal workers**—limit hits there now switch accounts and keep running instead of forcing a manual restart. Since **`v1.4.310`**, selecting a signed-out Claude account offers **Sign in**. Since **`v1.4.311`**, when a **Codex chat** hits its usage limit, it automatically switches to **another saved account**; since **`v1.4.312`**, when automatic switching is on, both **chats and terminals** continue through saved accounts; since **`v1.4.313`**, each **terminal** that reaches its own usage limit can switch to **another saved account** while **other terminals stay on their current accounts**.
     3. **Manual Hot-Swap**  
        When the 80% warning chip lights up, you can still hot-swap accounts mid-session without restarting Orca or closing open worktrees.
     4. **Agent Hibernation**  
@@ -124,7 +124,8 @@ Verify you have practiced these four V2 workflow habits:
     "Compared diffs across 2–3 parallel worktrees, shipped 1 winning PR, and deleted the losing branches.",
     "Opened Settings → AI Provider Accounts and checked provider accounts and usage in the searchable list (v1.4.310), and confirmed selecting a signed-out Claude account offers Sign in.",
     "Know v1.4.311 Codex auto-switching: when a Codex chat hits its usage limit, it automatically switches to another saved account.",
-    "Know v1.4.312 auto-switching and quota checks: chats and terminals both continue through saved accounts when automatic switching is on, and /usage in a Claude or Antigravity chat shows the account and remaining quota."
+    "Know v1.4.312 auto-switching and quota checks: chats and terminals both continue through saved accounts when automatic switching is on, and /usage in a Claude or Antigravity chat shows the account and remaining quota.",
+    "Know v1.4.313 per-terminal account switching: each terminal that reaches its own usage limit can switch to another saved account without affecting the account other terminals are using."
   ]}
 />
 

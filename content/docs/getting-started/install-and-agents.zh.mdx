@@ -80,6 +80,7 @@ level: beginner
     - **Orca 桌面端更新模式**：提供 **`Off`（关闭检查）/ `Check`（仅提示有新版）/ `Install`（自动下载安装）** 三档开关，告别强打断更新。
     - **Agent CLI 更新控制**：可独立控制是否在 Orca 内自动更新底层 Agent CLI，避免刚调顺的插件或参数因 CLI 意外升级而改变行为。
     - **状态栏查看 Agent CLI 更新（`v1.4.310`）**：状态栏现在会显示 **agent CLI 更新**，并允许你选择把更新安装在**本地电脑**还是**已连接的机器**上。
+    - **更多安装方式的 CLI 更新 & Settings 四组重组（`v1.4.313`）**：Agent CLI 现在可以从 Orca 内更新**更多种安装方式**（不再局限于原先的受管安装方式）；同时 **Settings 已重组为四个分组：`Agents`、`Connections`、`Workspace`、`App`**。本站其他章节中的 `Settings → X` 路径仍沿用旧版布局写法，若在新版 App 中一时找不到对应面板，请先按这四组逐一核对（原有路径对应的准确新位置以实际 App 为准）。
     - **原生 Rust 终端宿主默认启用 & 冷启动加速（`v1.4.295`–`v1.4.296`）**：Orca 现默认启用原生 **Rust 终端宿主**（若遇到极端兼容环境无法启动会自动回退，保障终端不断链），并在 Windows 与 Linux 应用更新后显著缩短冷启动耗时；自 **`v1.4.308`** 起，应用更新后已打开的**终端会保持连接**，不再随重启断开。
   </Step>
 
@@ -239,7 +240,8 @@ level: beginner
     "如需代理，已在 Orca 终端跑通 env | grep -i proxy 并确认包含 NO_PROXY=localhost,127.0.0.1，并了解 v1.4.309 代理设置也作用于更新检查、Telegram 与 Lark Bots、手机推送与下载。",
     "至少完成一个目标 Agent（Claude / Codex / agy / Copilot ≥1.0.119 / DeepSeek / GLM-5.2 等）的登录或 /status 验证。",
     "已用 agy login 登录或切换过 Google 账号（v1.4.310），并知道可在状态栏查看 Agent CLI 更新、选择装在本地电脑还是已连接的机器。",
-    "知道 v1.4.312 起可在 chat 的 + 菜单中找到 Antigravity 登录选项。"
+    "知道 v1.4.312 起可在 chat 的 + 菜单中找到 Antigravity 登录选项。",
+    "了解 v1.4.313 的更新与设置变化：Agent CLI 可从 Orca 内更新更多种安装方式，Settings 已重组为 Agents / Connections / Workspace / App 四组。"
   ]}
 />
 

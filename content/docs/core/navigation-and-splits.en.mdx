@@ -27,7 +27,7 @@ level: daily
 
     Once you run three or more branches concurrently, mixing every terminal and browser tab into a single global bar creates instant confusion. Orca scopes every UI pane to the **active worktree**:
 
-    - **Terminal Splits (Ghostty-Styled, With Icons & Status Badges)**: Split panes horizontally or vertically with crisp Ghostty-inspired rendering and imported settings. Since **`v1.4.295`**, every split pane displays its shell or app icon, and inactive panes surface compact **`Needs input`** and **`Failed`** badges.
+    - **Terminal Splits (Ghostty-Styled, With Icons & Status Badges)**: Split panes horizontally or vertically with crisp Ghostty-inspired rendering and imported settings. Since **`v1.4.295`**, every split pane displays its shell or app icon, and inactive panes surface compact **`Needs input`** and **`Failed`** badges. Since **`v1.4.313`**, **exited terminal panes can be restarted** without closing the whole split or reopening the workspace.
     - **Floating Workspaces Gain Full Tab Rows & Split Panes (`v1.4.299`)**: Popped-out floating workspaces now support full tab strips and multi-pane terminal/editor splits just like the main window.
     - **Multi-Window & Drag Out Into Separate Windows (`v1.4.310` / `v1.4.311`)**: Since **`v1.4.310`**, you can open **Bots, projects, and workspaces in their own windows**, and Orca restores each window to **where you left it** when you reopen. Since **`v1.4.311`**, **drag a tab, workspace, project, or Bot past the window edge** to open it in a **separate window**, and **drag it back** above the original window to **re-dock** it.
     - **Rounded Pill Tabs & Clearer Active-Split Focus (`v1.4.292`)**: Tabs render as clean **rounded pill tabs** paired with stronger active-split focus styling—so when 3–4 panes share one screen, you know immediately which pane owns keyboard focus before hitting `Cmd/Ctrl-W`.
@@ -52,9 +52,10 @@ level: daily
 
     - **Accented Names Match More Reliably (`v1.4.309`)**: Search and file links now match names with accented characters (such as `café` or `naïve`) more reliably, so multilingual filenames are easier to find.
     - **Keep Your Reading Position (`v1.4.310`)**: Switching between **chats** or between **workspaces** now preserves your **reading position**, so you do not have to scroll back to where you were.
+    - **Agent Alerts While Minimized or Hidden (`v1.4.313`)**: Even when Orca is **minimized or hidden**, agent alerts still arrive so you do not miss a notification while the window is in the background.
 
     <Callout type="info" title="Session Restore Picks Up Where You Left Off">
-      Orca's **Session Restore** saves your active worktrees, split pane geometries, open tabs, and terminal/agent session context across restarts—and since **`v1.4.310`** restores each window's position and state too—so you never have to rebuild your layout every morning.
+      Orca's **Session Restore** saves your active worktrees, split pane geometries, open tabs, and terminal/agent session context across restarts—and since **`v1.4.310`** restores each window's position and state too—so you never have to rebuild your layout every morning. Since **`v1.4.313`**, **paired-server projects** persist across page reloads, and **WSL hosts** reconnect automatically after a distro restart.
     </Callout>
   </Step>
 
@@ -116,7 +117,8 @@ Verify you have moved past manual sidebar hunting:
     "Tried the v1.4.309 browser link split vs new-tab preference and confirmed accented filenames match in search and file links.",
     "Tried v1.4.310 multi-window (open a Bot, project, or workspace in its own window, or drag a tab out and back), and confirmed reading position is kept when switching chats/workspaces and windows reopen where you left them.",
     "Tried v1.4.311 drag-to-window: dragged a tab, workspace, project, or Bot past the window edge into its own window and back onto the original window to re-dock.",
-    "Tried the v1.4.312 guided tour for the App rail and Activity Center, and chose whether to keep them (both on by default for new users)."
+    "Tried the v1.4.312 guided tour for the App rail and Activity Center, and chose whether to keep them (both on by default for new users).",
+    "Know the v1.4.313 window and connection fixes: exited terminal panes can be restarted, paired-server projects persist across page reloads, WSL hosts reconnect after a distro restart, and agent alerts still arrive while Orca is minimized or hidden."
   ]}
 />
 

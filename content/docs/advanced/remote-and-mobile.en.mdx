@@ -15,13 +15,13 @@ When your laptop goes to sleep, Windows `/mnt/c/` disk I/O bottlenecks Git, or a
 By the end of this guide, you will:
 - Enable **Windows WSL 2.0 Hosts** (GA and ON by default in `v1.4.292`) for native Linux Git, file, and terminal speed plus remote/mobile visibility;
 - Choose accurately between **Local**, **WSL 2.0**, **SSH target**, **Remote Orca Server (`orca serve`)**, and **Cloud VM (`orca.yaml`)** modes;
-- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.312`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, and **remote CLI/Orca updates from `Edit computer`**.
+- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.313`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, and **remote CLI/Orca updates from `Edit computer`**.
 
 ---
 
 ## 📋 Prerequisites
 
-- Orca desktop updated to `v1.4.312` (and on your remote host if running `Remote Orca Server`).
+- Orca desktop updated to `v1.4.313` (and on your remote host if running `Remote Orca Server`).
 - On Windows with WSL: verify your distro is **WSL 2** (`wsl -l -v` in PowerShell).
 - Your own hardware or cloud account for remote compute (**Orca does not sell or host managed VPS infrastructure**—all compute is BYO).
 - **Tailscale** (or WireGuard / trusted LAN) connecting your devices—never expose Orca's port directly to the public internet.
@@ -66,7 +66,8 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
     1. Configure hosts under **`Settings → SSH`** (or import `~/.ssh/config`; `git` must be installed on the remote).
     2. Test the connection: Orca automatically provisions a **Managed Orca Server** on the host, preventing old Node versions or missing build tools from breaking remote terminals.
     3. Pick the host under **`Run on`** when creating a worktree—starting in **`v1.4.299`**, capable SSH targets and Remote Orca Servers support the **full agent picker** (model, effort, custom args, and Chat/Terminal choice).
-    4. **Key limit**: Your laptop still owns the Orca runtime—if you want sessions to stay reachable across laptops, browsers, and phones, step up to `Remote Orca Server`.
+    4. **SSH server management (`v1.4.313`)**: **SSH-managed servers** can be updated directly from the **remote server update dialog**, connections support **hardware SSH keys**, and you can create **folder projects** right on a server.
+    5. **Key limit**: Your laptop still owns the Orca runtime—if you want sessions to stay reachable across laptops, browsers, and phones, step up to `Remote Orca Server`.
   </Tab>
   <Tab value="Remote Orca Server (orca serve)">
     Ideal for an always-on Mac mini or headless Linux box paired with mobile and Bots:
@@ -121,6 +122,10 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
   A **folder project** can now link to **existing folders on other hosts** so the same project works across **multiple machines** (see [orca.yaml, Secrets & Multi-Repo](/en/docs/core/orca-yaml-and-multirepo)); **terminals** stay connected through app updates and backend restarts, and a **server browser tab** returns to the same page after a network drop.
 </Callout>
 
+<Callout type="info" title="SSH Server Management & Connection Resilience (`v1.4.313`)">
+  **SSH-managed servers** can be updated directly from the **remote server update dialog**, connections support **hardware SSH keys**, and you can create **folder projects** on a server. Fixes: **paired-server projects** persist across page reloads, and **WSL hosts** reconnect automatically after a distro restart.
+</Callout>
+
 <Callout type="info" title="Remote Predictive Local Echo (`v1.4.306`)">
   Turn on **Remote predictive local echo** under **`Settings → Terminal`** to **see keystrokes immediately** on slow SSH connections and remote hosts instead of waiting a full network round trip. Pick **Auto** or **Always**, apply it to all hosts or only selected hosts, and adjust the prediction appearance; Auto enables itself based on link conditions while Always keeps it on.
 </Callout>
@@ -131,7 +136,7 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
 ---
 
-### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.312`)
+### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.313`)
 
 <Steps>
   <Step>
@@ -156,7 +161,7 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
   </Step>
   <Step>
-    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.312`)
+    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.313`)
 
     Once paired, Orca Mobile acts as a complete multi-host remote cockpit:
     - **Clearer phone Chat steps & folded finished work (`v1.4.312`)**: After updating Orca on your computer and **reopening the phone app**, chat steps read more clearly and **finished work folds up**, keeping long conversations easier to scan.
@@ -220,7 +225,8 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
     "Tried v1.4.309 phone Chat with larger messages, long-press actions on your own messages, and full-size image attachments, and know to update desktop and reopen the app",
     "Tried v1.4.310 phone streaming previews for MP4/MOV, HTML attachments opened as pages, and Automations search (update desktop and reopen the phone app), and know WSL hosts via a paired Windows server now support ports, file transfers, and chat attachments.",
     "Know v1.4.311 remote and phone updates: supervised headless Linux servers can be updated from desktop or phone and remote hosts can connect through corporate proxies; after updating desktop, phone Chat adds separate Permissions and Context pages (no app store update needed), keeps tables / code blocks / links / front matter in saved notes, and opens file links and larger HTML previews more reliably.",
-    "Know v1.4.312 remote and phone updates: folder projects link to existing folders on other hosts, terminals stay connected through app updates and backend restarts, and server browser tabs return to the previous page after a network drop; after updating desktop and reopening the phone app, chat steps are clearer and finished work folds."
+    "Know v1.4.312 remote and phone updates: folder projects link to existing folders on other hosts, terminals stay connected through app updates and backend restarts, and server browser tabs return to the previous page after a network drop; after updating desktop and reopening the phone app, chat steps are clearer and finished work folds.",
+    "Know v1.4.313 SSH and remote updates: SSH-managed servers can be updated from the remote server update dialog, connections support hardware SSH keys, and folder projects can be created on a server; paired-server projects persist across reloads and WSL hosts reconnect after a distro restart."
   ]}
 />
 
