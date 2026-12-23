@@ -37,6 +37,10 @@ level: daily
     - **Per-Worktree Editor & Browser Tabs**: File buffers and embedded Chromium tabs remain strictly scoped per worktree (`feat/oauth` on `:3101` never overwrites `ui/pricing` on `:3102`).
     - **Browser Link Open Behavior (`v1.4.309`)**: Choose whether clicked links open in a **split** or a **new tab**, matching your multi-pane review or single-tab reading style.
     - **Per-Site Width Fit in Narrow Splits (`v1.4.304`)**: In a narrow browser split, wide pages can now **adapt to the split width on a per-site basis**, so sprawling dashboards and docs stop overflowing horizontally without constant manual zooming.
+    - **Workspace links and ports open in their owning window (`v1.4.314` fix)**: Clicking a workspace link or port now opens it in the window that owns that workspace instead of the wrong window.
+    - **Bots sidebar folders & default workspace (`v1.4.315`)**: Organize **Bots and group chats** into **sidebar folders** (custom icons, search, and a count of items needing your attention when folded—see [Orca Bots](/en/docs/advanced/bots)); **new profiles** start with a **`My Workspace Home`** workspace.
+    - **Compact Explorer folders & default-profile tabs (`v1.4.315`)**: **Single-child folders** in Explorer render compactly, and new browser tabs open in your **default profile**.
+    - **Terminal link hover previews (`v1.4.316`)**: Hover over a **link** in the terminal to preview **web pages, GitHub issues, and pull requests**, including their status and **checks**.
   </Step>
 
   <Step>
@@ -75,6 +79,8 @@ level: daily
       - Since **`v1.4.312`**, a **guided tour** previews **Activity Center** and the **App rail**, then lets you decide whether to keep them (**both are on by default for new users**); see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox) for full inbox workflows.
     - **See Saved Chat History Size (`v1.4.304`)**:
       - **`Settings → Agents`** now shows **how much space saved chat history takes**, so after months of parallel runs you can prune sessions you no longer need and reclaim space.
+    - **Experimental Threads View (`v1.4.316`)**:
+      - Turn on the experimental **Threads** view in **Settings** to see **quick conversations and agent chats from all workspaces** in one list instead of hopping between workspaces (see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox)).
   </Step>
 
   <Step>
@@ -118,7 +124,10 @@ Verify you have moved past manual sidebar hunting:
     "Tried v1.4.310 multi-window (open a Bot, project, or workspace in its own window, or drag a tab out and back), and confirmed reading position is kept when switching chats/workspaces and windows reopen where you left them.",
     "Tried v1.4.311 drag-to-window: dragged a tab, workspace, project, or Bot past the window edge into its own window and back onto the original window to re-dock.",
     "Tried the v1.4.312 guided tour for the App rail and Activity Center, and chose whether to keep them (both on by default for new users).",
-    "Know the v1.4.313 window and connection fixes: exited terminal panes can be restarted, paired-server projects persist across page reloads, WSL hosts reconnect after a distro restart, and agent alerts still arrive while Orca is minimized or hidden."
+    "Know the v1.4.313 window and connection fixes: exited terminal panes can be restarted, paired-server projects persist across page reloads, WSL hosts reconnect after a distro restart, and agent alerts still arrive while Orca is minimized or hidden.",
+    "Know the v1.4.314 workspace link and port fix: clicking a workspace link or port opens it in its owning window",
+    "Know the v1.4.315 navigation upgrades: organize Bots and group chats into sidebar folders (custom icons, search, and folded attention counts), start new profiles with My Workspace Home, see compact single-child folders in Explorer, and open new browser tabs in the default profile",
+    "Know the v1.4.316 experimental Threads view (one list for quick conversations and agent chats across all workspaces) and terminal link hover previews for web pages, GitHub issues, and PRs with status and checks"
   ]}
 />
 

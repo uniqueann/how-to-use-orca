@@ -69,6 +69,8 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 - **Group 可以跨电脑**：同一组里可以包含来自不同主机的 Bot（`v1.4.271` 起）。
 - **中断可恢复**：usage limit、账号切换、崩溃或 Orca 重启后，Bot 可以继续之前的对话；开启 **`Resume work on restart`** 后，终端 worker 也能回到保存的会话。
 - **忙碌 Bot 立即接收后续消息（`v1.4.311`）**：即使 Bot 正在执行任务，也可以**立刻发送后续消息**并被它接收，不必等当前回合结束。
+- **Bots 与群聊文件夹（`v1.4.315` / `v1.4.316`）**：Bots 与群聊可归入**侧栏文件夹**——可自定义文件夹图标、通过搜索查找条目，折叠时显示**需要你处理的数量**（`v1.4.315`）；自 **`v1.4.316`** 起，可把 Bots **拖入文件夹**，并手动调整 Bots 与文件夹的排序。
+- **直接回复 `Needs you` 项、搜索 Items 与配额重置续发（`v1.4.318`）**：现在可以直接在 **`Needs you`** 项上**回复 Bot**；在 **Items** 中按 **`Cmd/Ctrl+F`** 搜索；当用量配额耗尽时排队的消息，会在**配额重置后由 Bot 继续派发**。
 
 ---
 
@@ -86,6 +88,12 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 
 自 **`v1.4.313`** 起，Bots 可以把**工作区里的图片、文件与定时的 Bot 更新**投递到 **Telegram、飞书 / Lark 与 iMessage** 聊天里；**新建的 Telegram 连接**会自动获得**私聊 topics（private-chat topics）**，**飞书 / Lark 群成员**也可以通过 **@ 提及**直接召唤 Bot。
 
+自 **`v1.4.314`** 起，**最终答案到达**时还可以发送 **Feishu / Lark 通知**；修复侧，**Telegram 引用回复**会留在 **General**，且文件会先于你的下一条消息送达。
+
+自 **`v1.4.315`** 起，**转发消息**与**引用回复**里的**文字和图片** Bots 也能收到；**@ 提及**会显示名字，并且**只唤醒被 @ 的 Bot**。
+
+自 **`v1.4.316`** 起，可以在 **Bot 对话内直接完成 Claude 登录**。
+
 | 入口 | 怎么问 | Bot 以谁的身份行动 | 经由 |
 | :--- | :--- | :--- | :--- |
 | **Slack** | 频道里 `@bot-name`，或直接私信（`v1.4.295` 起支持在可达频道/DM/线程发**图表与表格富卡片**） | Bot 自己的 Slack App | Orca Cloud |
@@ -93,8 +101,8 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 | **Linear** | `@Orca <handle>`，或加上 `bot:<handle>` 标签（`v1.4.312` 起 Linear 还会显示**到期日与逾期任务**） | 被问到的回复用 Orca App；其他操作（改状态、指派、关闭）用**你的**账号 | Orca Cloud |
 | **Google** | 不是提问入口；在新邮件 / 会议开始时触发自动化 | 以**你**的身份使用 Gmail、Calendar、Drive、Docs、Sheets | 本机直连 Google |
 | **Webhooks** | 任意脚本向 Bot 的 URL 发一个请求 | 只启动自动化，没有独立身份 | Orca Cloud |
-| **飞书 / Lark** | 在飞书或 Lark 的群聊与话题线程中使用 Bot（`v1.4.313` 起群成员可直接 **@ 提及**召唤 Bot），或直接私信（DM，`v1.4.311` 起每条 DM 拥有独立对话并支持提示审批）；`v1.4.313` 起可接收工作区图片、文件与定时 Bot 更新 | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.309`） | 本机 / 配对宿主 |
-| **Telegram** | 在 Telegram 中与 Bot 对话，或直接私信（DM，`v1.4.311` 起每条 DM 拥有独立对话并支持提示审批；`v1.4.313` 起新建连接获得**私聊 topics**）；`v1.4.313` 起可接收工作区图片、文件与定时 Bot 更新 | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.310`） | 本机 / 配对宿主 |
+| **飞书 / Lark** | 在飞书或 Lark 的群聊与话题线程中使用 Bot（`v1.4.313` 起群成员可直接 **@ 提及**召唤 Bot，`v1.4.315` 起 @ 提及显示名字且只唤醒被 @ 的 Bot），或直接私信（DM，`v1.4.311` 起每条 DM 拥有独立对话并支持提示审批）；`v1.4.313` 起可接收工作区图片、文件与定时 Bot 更新，`v1.4.315` 起转发与引用回复的文字和图片也能收到 | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.309`） | 本机 / 配对宿主 |
+| **Telegram** | 在 Telegram 中与 Bot 对话，或直接私信（DM，`v1.4.311` 起每条 DM 拥有独立对话并支持提示审批；`v1.4.313` 起新建连接获得**私聊 topics**，引用回复会留在 **General**）；`v1.4.313` 起可接收工作区图片、文件与定时 Bot 更新 | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.310`） | 本机 / 配对宿主 |
 
 除了上面这些「入口」，Bot 还可以通过 MCP servers 与 Composio 在你的其他工具里行动：**Sentry、Vercel、Notion、Datadog、PostHog、Supabase、Stripe、Atlassian、HubSpot**，以及 **ClickUp、Airtable、Todoist、Zapier、Granola、Intercom**（部分服务无需 Composio 账号即可直连）。
 
@@ -176,7 +184,11 @@ Bot 以**你的身份**、**你的文件**、**你的 Agent 额度**工作。把
     "了解可通过 Connectors 连接 Telegram（v1.4.310，无需登录 Orca Cloud，连接器运行在本机或配对宿主），并会用 /clear 开启新的 Bot Home Chat（New Home Chat 按钮已移除）",
     "了解 v1.4.311 的 Bot 升级：更换底层 Agent 不丢失 Home Chat 历史（新 Agent 成为默认）、忙碌 Bot 可立即接收后续消息，以及 Telegram / 飞书 / Lark 私信（DM）各自拥有独立对话并支持提示审批",
     "了解 v1.4.312 的 Linear 与连接器改进：在 Linear 中可查看到期日与逾期任务，且即使没有云端连接，Telegram / 飞书 / iMessage 聊天也能收到连接器回复与审批提示",
-    "了解 v1.4.313 的聊天 App 文件投递：Bots 可把工作区图片、文件与定时 Bot 更新投递到 Telegram / 飞书 / Lark / iMessage，新建 Telegram 连接获得私聊 topics，飞书 / Lark 群成员可通过 @ 提及召唤 Bot"
+    "了解 v1.4.313 的聊天 App 文件投递：Bots 可把工作区图片、文件与定时 Bot 更新投递到 Telegram / 飞书 / Lark / iMessage，新建 Telegram 连接获得私聊 topics，飞书 / Lark 群成员可通过 @ 提及召唤 Bot",
+    "了解 v1.4.314 的 Bot 通知与修复：最终答案到达时可发送 Feishu / Lark 通知，Telegram 引用回复留在 General，文件会先于下一条消息送达",
+    "了解 v1.4.315 的 Bots 文件夹与飞书 / Lark 改进：Bots 与群聊可归入侧栏文件夹（自定义图标、搜索、折叠显示需处理数量），转发消息与引用回复的文字和图片 Bots 也能收到，@ 提及显示名字且只唤醒被 @ 的 Bot",
+    "了解 v1.4.316 的 Bots 改进：可把 Bots 拖入文件夹并手动调整排序，且可在 Bot 对话内直接完成 Claude 登录",
+    "了解 v1.4.318 的 Bot 交互：可直接在 Needs you 项上回复 Bot、用 Cmd/Ctrl+F 搜索 Items，配额耗尽期间排队的消息会在配额重置后由 Bot 继续派发"
   ]}
 />
 
