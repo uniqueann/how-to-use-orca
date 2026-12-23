@@ -69,6 +69,8 @@ Key execution details and recent upgrades:
 - **Groups can span computers**: a single group may include bots from different hosts (since `v1.4.271`).
 - **Interruptions resume**: after a usage limit, account switch, crash, or Orca restart, a bot can continue its conversation. With **`Resume work on restart`** enabled, terminal workers can also return to their saved conversations.
 - **Busy bots take follow-ups immediately (`v1.4.311`)**: even while a bot is busy working, you can send follow-up messages and have it pick them up right away without waiting for the current turn to finish.
+- **Bot and group chat folders (`v1.4.315` / `v1.4.316`)**: organize Bots and group chats into **sidebar folders**—customize folder icons, find items through search, and see how many need your attention when a folder is folded (`v1.4.315`); since **`v1.4.316`**, drag Bots between folders and arrange Bots and folders together in manual order.
+- **Reply to `Needs you` items, search Items & dispatch after quota reset (`v1.4.318`)**: reply to a Bot directly on a **`Needs you`** item; press **`Cmd/Ctrl+F`** to search Items; messages queued while a usage quota is exhausted are dispatched by the Bot once the quota resets.
 
 ---
 
@@ -86,6 +88,12 @@ Since **`v1.4.312`**, **Telegram, Feishu, and iMessage** chats receive connector
 
 Since **`v1.4.313`**, bots can deliver **workspace images, files, and scheduled bot updates** into **Telegram, Feishu / Lark, and iMessage** chats. **New Telegram connections** automatically get **private-chat topics**, and **Feishu / Lark group members** can summon a bot with an **@mention**.
 
+Since **`v1.4.314`**, you can also receive **Feishu / Lark notifications for final answers**; fixes keep **Telegram quote replies** in **General** and deliver files before your next message.
+
+Since **`v1.4.315`**, bots also receive the **text and images from forwarded messages and quoted replies**; **@mentions** show names and wake **only the Bot mentioned**.
+
+Since **`v1.4.316`**, you can **sign in to Claude directly from a Bot chat**.
+
 | Entry | How to ask | Who the bot acts as | Goes through |
 | :--- | :--- | :--- | :--- |
 | **Slack** | `@bot-name` in a channel, or a direct message (`v1.4.295+` posts rich **charts & tables** to reachable channels/DMs/threads) | The bot's own Slack app | Orca Cloud |
@@ -93,8 +101,8 @@ Since **`v1.4.313`**, bots can deliver **workspace images, files, and scheduled 
 | **Linear** | `@Orca <handle>`, or the `bot:<handle>` label (since `v1.4.312`, Linear also shows **due dates and overdue tasks**) | Replies where asked use the Orca app; other updates, assignments, and closes use **your** account | Orca Cloud |
 | **Google** | Not an ask entry; starts automations on new mail or upcoming events | **You**, in Gmail, Calendar, Drive, Docs, and Sheets | Directly from your computer |
 | **Webhooks** | Any script POSTs to the bot's URL | Starts an automation; no identity of its own | Orca Cloud |
-| **Feishu / Lark** | Use the bot in Feishu or Lark group chats and threads (since `v1.4.313`, group members can summon it with an **@mention**), or in a direct message (DM; since `v1.4.311` each DM gets its own chat with prompt approvals); since `v1.4.313`, receives workspace images, files, and scheduled bot updates | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.309`) | Your computer / paired host |
-| **Telegram** | Chat with the bot in Telegram, or in a direct message (DM; since `v1.4.311` each DM gets its own chat with prompt approvals, and since `v1.4.313` new connections get **private-chat topics**); since `v1.4.313`, receives workspace images, files, and scheduled bot updates | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.310`) | Your computer / paired host |
+| **Feishu / Lark** | Use the bot in Feishu or Lark group chats and threads (since `v1.4.313`, group members can summon it with an **@mention**; since `v1.4.315`, @mentions show names and wake only the mentioned Bot), or in a direct message (DM; since `v1.4.311` each DM gets its own chat with prompt approvals); since `v1.4.313`, receives workspace images, files, and scheduled bot updates, and since `v1.4.315` also text and images from forwarded messages and quoted replies | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.309`) | Your computer / paired host |
+| **Telegram** | Chat with the bot in Telegram, or in a direct message (DM; since `v1.4.311` each DM gets its own chat with prompt approvals, since `v1.4.313` new connections get **private-chat topics**, and quote replies stay in **General**); since `v1.4.313`, receives workspace images, files, and scheduled bot updates | Through a connector running on your computer or a paired host (**no Orca Cloud sign-in**, `v1.4.310`) | Your computer / paired host |
 
 Beyond those entries, a bot can act in your other tools through MCP servers and Composio: **Sentry, Vercel, Notion, Datadog, PostHog, Supabase, Stripe, Atlassian, HubSpot**, plus **ClickUp, Airtable, Todoist, Zapier, Granola, and Intercom** (some services connect without a Composio account).
 
@@ -176,7 +184,11 @@ A bot works **as you**, with **your files** and **your agent quota**. Read this 
     "Know that Connectors can connect Telegram (v1.4.310, no Orca Cloud sign-in, connector runs on your computer or a paired host), and how to start a fresh Bot Home Chat with /clear (New Home Chat button removed)",
     "Know v1.4.311 bot upgrades: switching a bot's agent keeps Home Chat history (the new agent becomes default), busy bots take follow-ups right away, and Telegram / Feishu / Lark DMs each get their own chat under the bot with prompt approvals",
     "Know the v1.4.312 Linear and connector improvements: due dates and overdue tasks show in Linear, and Telegram / Feishu / iMessage chats receive connector replies and approval prompts even without a cloud connection",
-    "Know v1.4.313 chat-app file delivery: bots can deliver workspace images, files, and scheduled bot updates to Telegram / Feishu / Lark / iMessage, new Telegram connections get private-chat topics, and Feishu / Lark group members can summon a bot with an @mention"
+    "Know v1.4.313 chat-app file delivery: bots can deliver workspace images, files, and scheduled bot updates to Telegram / Feishu / Lark / iMessage, new Telegram connections get private-chat topics, and Feishu / Lark group members can summon a bot with an @mention",
+    "Know the v1.4.314 bot notifications and fixes: Feishu / Lark notifications for final answers, Telegram quote replies staying in General, and files delivered before your next message",
+    "Know the v1.4.315 Bots folders and Feishu / Lark upgrades: organize Bots and group chats into sidebar folders (custom icons, search, attention counts when folded), receive text and images from forwarded messages and quoted replies, and @mentions show names while waking only the mentioned Bot",
+    "Know the v1.4.316 Bots upgrades: drag Bots between folders and arrange Bots and folders in manual order, and sign in to Claude directly from a Bot chat",
+    "Know the v1.4.318 Bot interactions: reply to a Bot directly on a Needs you item, search Items with Cmd/Ctrl+F, and let Bots dispatch messages queued during quota exhaustion after the quota resets"
   ]}
 />
 

@@ -15,13 +15,13 @@ When your laptop goes to sleep, Windows `/mnt/c/` disk I/O bottlenecks Git, or a
 By the end of this guide, you will:
 - Enable **Windows WSL 2.0 Hosts** (GA and ON by default in `v1.4.292`) for native Linux Git, file, and terminal speed plus remote/mobile visibility;
 - Choose accurately between **Local**, **WSL 2.0**, **SSH target**, **Remote Orca Server (`orca serve`)**, and **Cloud VM (`orca.yaml`)** modes;
-- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.313`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, and **remote CLI/Orca updates from `Edit computer`**.
+- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.318`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, and **remote CLI/Orca updates from `Edit computer`**.
 
 ---
 
 ## 📋 Prerequisites
 
-- Orca desktop updated to `v1.4.313` (and on your remote host if running `Remote Orca Server`).
+- Orca desktop updated to `v1.4.318` (and on your remote host if running `Remote Orca Server`).
 - On Windows with WSL: verify your distro is **WSL 2** (`wsl -l -v` in PowerShell).
 - Your own hardware or cloud account for remote compute (**Orca does not sell or host managed VPS infrastructure**—all compute is BYO).
 - **Tailscale** (or WireGuard / trusted LAN) connecting your devices—never expose Orca's port directly to the public internet.
@@ -45,6 +45,7 @@ In **`v1.4.292`**, **WSL 2.0 Hosts** graduated to GA and are **enabled by defaul
 - **Keep projects on the C: drive, run inside WSL (`v1.4.306`)**: If you do not want to move a repository out of the Windows filesystem, the project can stay on **C:** while its **agents, terminals, and hooks** run inside a chosen **WSL distro**—familiar Windows paths, Linux toolchains (for maximum Git and install speed, keeping the repo on the WSL Linux filesystem is still recommended).
 - **Paired-machine browser tabs open in WSL workspaces again (`v1.4.309`)**: Browser tabs from paired machines that failed to open in WSL workspaces are fixed in this release.
 - **Ports, file transfers, and chat attachments on WSL hosts via a paired Windows server (`v1.4.310`)**: WSL hosts connected through a paired Windows server now support **ports, file transfers, and chat attachments**.
+- **WSL and remote fixes (`v1.4.315` / `v1.4.316` / `v1.4.318`)**: pasting text or images on Windows wakes WSL hosts (`v1.4.315`); a recovered WSL host on Windows reconnects (`v1.4.316`); stopped WSL distros stay asleep until you open a project or choose **Refresh** (`v1.4.318`). Also, AppImage and deb servers can be updated from paired computers (`v1.4.315`), and remote browser streams look sharper on **Retina** screens (`v1.4.318`).
 - **WSL 2 requirement**: Only **WSL 2** distributions can run as Orca hosts. **WSL 1 distros appear in the list only as unsupported**; upgrade them first via `wsl --set-version <distro> 2`.
 
 When creating a worktree, the **`Run on`** picker lets you combine all five execution models in one window:
@@ -136,7 +137,7 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
 ---
 
-### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.313`)
+### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.318`)
 
 <Steps>
   <Step>
@@ -161,9 +162,12 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
   </Step>
   <Step>
-    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.313`)
+    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.318`)
 
     Once paired, Orca Mobile acts as a complete multi-host remote cockpit:
+    - **Redesigned phone Home & limit account switching (`v1.4.314`)**: the redesigned phone **Home** lets you browse **sessions and workspaces across paired computers**, filter unread **Activity**, and switch **Claude or Codex accounts** at usage limits. These changes require a mobile app update: the **Android APK** is available now, while **App Store and Google Play** updates are awaiting review.
+    - **Phone review, sharing & Bot folders (`v1.4.316`)**: on your phone, see **agent and model switch details**, keep review **Viewed marks and drafts**, and **share files that cannot be previewed** (delivered over the air). The desktop update also supports **phone Bot folders and search** (requires the matching mobile app update).
+    - **Phone Chat changed-files card & simpler lists (`v1.4.318`)**: every chat turn now ends with a **changed-files card**, and tapping **`Worked for`** expands each step and opens the **diff** (delivered over the air); the **Sessions** and **Workspaces** lists are also simplified (requires a mobile app update: the **Android APK** is available now, while App Store and Google Play updates await review).
     - **Clearer phone Chat steps & folded finished work (`v1.4.312`)**: After updating Orca on your computer and **reopening the phone app**, chat steps read more clearly and **finished work folds up**, keeping long conversations easier to scan.
     - **Separate phone Permissions & Context pages + notes fixes (`v1.4.311`)**: After updating **Orca on your computer**, phone Chat gets separate **Permissions** and **Context** pages (**no app store update needed**). Saving phone notes keeps **tables, code blocks, links, and front matter** intact, and **file links plus larger HTML previews** open more reliably (update desktop and **reopen the phone app**).
     - **Streaming media previews, HTML attachments & Automations search on your phone (`v1.4.310`)**: Play **MP4 and MOV previews** without waiting for the whole download, open **HTML attachments as pages**, and **search Automations**. Update Orca on your computer and **reopen the phone app** to get these changes.
@@ -226,7 +230,9 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
     "Tried v1.4.310 phone streaming previews for MP4/MOV, HTML attachments opened as pages, and Automations search (update desktop and reopen the phone app), and know WSL hosts via a paired Windows server now support ports, file transfers, and chat attachments.",
     "Know v1.4.311 remote and phone updates: supervised headless Linux servers can be updated from desktop or phone and remote hosts can connect through corporate proxies; after updating desktop, phone Chat adds separate Permissions and Context pages (no app store update needed), keeps tables / code blocks / links / front matter in saved notes, and opens file links and larger HTML previews more reliably.",
     "Know v1.4.312 remote and phone updates: folder projects link to existing folders on other hosts, terminals stay connected through app updates and backend restarts, and server browser tabs return to the previous page after a network drop; after updating desktop and reopening the phone app, chat steps are clearer and finished work folds.",
-    "Know v1.4.313 SSH and remote updates: SSH-managed servers can be updated from the remote server update dialog, connections support hardware SSH keys, and folder projects can be created on a server; paired-server projects persist across reloads and WSL hosts reconnect after a distro restart."
+    "Know v1.4.313 SSH and remote updates: SSH-managed servers can be updated from the remote server update dialog, connections support hardware SSH keys, and folder projects can be created on a server; paired-server projects persist across reloads and WSL hosts reconnect after a distro restart.",
+    "Know the v1.4.314 phone Home redesign: browse sessions and workspaces across paired computers, filter unread Activity, and switch Claude or Codex accounts at usage limits (requires a mobile app update: Android APK available, App Store / Google Play in review)",
+    "Know the v1.4.316–v1.4.318 mobile and WSL updates: see agent and model switch details, keep review Viewed marks and drafts, share files that cannot be previewed (OTA), read the changed-files card after each turn and tap Worked for to open diffs; stopped WSL distros stay asleep until opening a project or choosing Refresh, remote browser streams are sharper on Retina, and recovered WSL hosts reconnect on Windows"
   ]}
 />
 

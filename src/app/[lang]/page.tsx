@@ -105,8 +105,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0 text-emerald-600 dark:text-[#34D399]" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v1.4.313 重磅更新：聊天 App 文件投递 · 按终端切号 · Settings 四组重组 · SSH 服务器管理 →'
-                      : 'New in v1.4.313: Files from Bots in Chat Apps · Per-Terminal Account Switching · Four-Group Settings · SSH Server Management →'}
+                      ? 'v1.4.318 重磅更新：手机端 Chat 变更文件卡片 · Bots 文件夹 · Threads · 多平台 Checks →'
+                      : 'New in v1.4.318: Phone Chat Changed-Files Card · Bots Folders · Threads · Multi-Platform Checks →'}
                   </span>
                 </Link>
               </div>
@@ -372,7 +372,7 @@ export default async function LangLandingPage({
                           : '1000+ Plugins & Browser Import'}
                       </h3>
                       <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-700 dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/10 dark:text-[#7DD3FC]">
-                        PluginFinder · v1.4.313
+                        PluginFinder · v1.4.318
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">

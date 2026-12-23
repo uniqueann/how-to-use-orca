@@ -38,7 +38,8 @@ Click a file in the explorer to open the built-in **Monaco editor**:
 - Syntax highlighting, multi-cursor, find/replace, bracket matching, and basic completion;
 - **Code navigation (`v1.4.309`)**: **Go to Definition**, **Find References**, **file outline**, and **hover details** work out of the box—including on **remote hosts**;
 - **Vim mode (`v1.4.309`)**: Turn it on from the **File menu** or **editor settings** for both **files and diffs**;
-- **Autosave** writes your changes after you stop typing—no repeated `Cmd/Ctrl+S`;
+- **Autosave** writes your changes after you stop typing—no repeated `Cmd/Ctrl+S`; after canceling a restart, editor autosave resumes normally (`v1.4.316`);
+- **Find in Files regex upgrade (`v1.4.318`)**: Find in Files supports regex **look-around and backreferences**;
 - Great for typos, config tweaks, one-line style fixes, jumping to definitions, and checking references. For heavy refactors, switch back to Cursor / VS Code—they edit the same files on disk, and Orca refreshes automatically.
 
 <Callout type="info" title="Autosave vs. an agent editing the same file">
@@ -59,6 +60,7 @@ Orca renders and edits common artifacts right inside workspace tabs:
 | **CSV / TSV** | **Editable tabular grid** for reviewing and editing delimited datasets without raw text fumbling |
 | **Jupyter Notebooks (`.ipynb`)** | **Interactive notebook viewer** for inspecting code cells, Markdown blocks, and cell outputs in place |
 | **PDF / Images / Media** | Built-in PDF and image viewers; play audio and video from the explorer or on mobile |
+| **Video frame annotation (`v1.4.315`, editor tab)** | Pause a video in an editor tab, draw or type notes on a frame, and send the annotated frame to your agent; complements Chat video frame annotation (`v1.4.306`), see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox) |
 
 <Callout type="info" title="Open artifacts directly from Chat and diffs">
 Since `v1.4.287`, you can open changed HTML and Markdown files directly from Chat or a diff; mobile also previews audio, video, and Markdown while supporting full file search and editing. Since **`v1.4.308`**, **Markdown files opened from chat open in the editor** (HTML still opens in preview), so doc edits take one click less. Confirm an agent-generated report, page, or diagram without leaving Orca.
@@ -107,6 +109,7 @@ Git review and shipping controls sit right where you inspect diffs (and multi-re
 - **`Create PR`** sits beside the branch name instead of a hidden corner;
 - **Changes** provides file-level controls to stage, discard, or open files faster;
 - **Discarding all staged changes keeps unstaged edits (`v1.4.309`)**: Discarding all **staged** changes now leaves **unstaged** edits untouched, so partial cleanup is safe;
+- **Changes tabs keep unsaved edits & case-only rename fix (`v1.4.314` / `v1.4.316`)**: Changes tabs keep **unsaved edits** (`v1.4.314`); discarding a staged **case-only rename** preserves **unstaged edits** (`v1.4.316`);
 - Open **Graph** and **commit diffs** directly from **Changes**;
 - Combined with [Code Review, Diff Annotate & PRs](/en/docs/core/diff-and-review), this completes the loop: review diff → annotate lines → send back to the agent → open a PR.
 
@@ -147,7 +150,9 @@ Git review and shipping controls sit right where you inspect diffs (and multi-re
     "Inspected branch history in Git Graph and practiced a safe cherry-pick or revert inside a temporary worktree",
     "Enabled inline git blame under Settings → Editor to view a line's author and commit date",
     "Used the Create PR entry beside the branch name or Changes file controls to stage/open diffs quickly",
-    "Tried v1.4.309 Go to Definition, Find References, file outline, and hover details, and enabled Vim mode for files and diffs if needed"
+    "Tried v1.4.309 Go to Definition, Find References, file outline, and hover details, and enabled Vim mode for files and diffs if needed",
+    "Know the v1.4.315 editor video annotation flow: pause a video in an editor tab, draw or type notes on a frame, and send the annotated frame to your agent (pairs with Chat video frame annotation from v1.4.306)",
+    "Know the v1.4.314–v1.4.318 editor and Changes updates: Find in Files supports regex look-around and backreferences, Changes tabs keep unsaved edits, discarding a staged case-only rename keeps unstaged edits, and autosave resumes after canceling a restart"
   ]}
 />
 

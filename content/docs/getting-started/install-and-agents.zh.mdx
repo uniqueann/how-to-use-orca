@@ -46,6 +46,8 @@ level: beginner
         如果你不用 Homebrew，也可以前往 [orca.dev](https://orca.dev) 或 `stablyai/orca` GitHub Releases 下载对应架构的安装包：**Apple Silicon（arm64）** 或 **Intel（x64）** 的 `.dmg`。
 
         安装后如需在任意终端调用 `orca` 命令，可在应用内打开 `Settings → General → Orca CLI` 一键启用。
+
+        **macOS 更新修复（`v1.4.315`）**：Orca 提示的 macOS 更新现在可以正常安装。
       </Tab>
 
       <Tab value="Windows (x64 / ARM64 & WSL 2.0)">
@@ -60,6 +62,7 @@ level: beginner
         - 把团队仓库放在 WSL 2 的 Linux 文件系统（如 `~/code/...`）而非跨盘挂载的 `/mnt/c/...`，即可直接获得接近原生 Linux 的 Git 状态扫描、文件监听与终端速度。
         - 注意：**仅支持 WSL 2**；旧版 WSL 1 发行版会在列表中仅作展示，需先通过 `wsl --set-version <distro> 2` 升级后才能作为宿主机使用（完整远程与 WSL 细节见 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile)）。
         - **Windows 终端按键修复（`v1.4.309`）**：Windows 终端恢复 `Ctrl+Backspace` 与 `AltGr` 括号键（如 `AltGr+7/8/9/0` 输入括号）。
+        - **Windows 终端与工作区修复（`v1.4.315` / `v1.4.318`）**：Windows 上打开工作区更稳定（`v1.4.315`）；Windows PowerShell 中 `Shift+Enter` 现可正常使用（`v1.4.318`）。
       </Tab>
 
       <Tab value="Linux">
@@ -69,7 +72,7 @@ level: beginner
         - **`.deb`**（Ubuntu / Debian：`sudo apt install ./orca_*.deb`）
         - **`.rpm`**（Fedora / RHEL：`sudo dnf install ./orca-*.rpm`）
 
-        Linux 桌面用户自 **`v1.4.308`** 起可在 **`Settings → Appearance`** 勾选 **`Minimize to Tray on Close`**，让 Orca 关闭窗口后继续在系统托盘运行；未读计数会显示在 **Ubuntu Dock** 与 **KDE Plasma** 上（详见 [分屏布局与多工作区导航](/zh/docs/core/navigation-and-splits)）。
+        Linux 桌面用户自 **`v1.4.308`** 起可在 **`Settings → Appearance`** 勾选 **`Minimize to Tray on Close`**，让 Orca 关闭窗口后继续在系统托盘运行；未读计数会显示在 **Ubuntu Dock** 与 **KDE Plasma** 上（详见 [分屏布局与多工作区导航](/zh/docs/core/navigation-and-splits)）。由 **AppImage / deb** 安装的服务器自 **`v1.4.315`** 起也可从配对电脑更新。
       </Tab>
     </Tabs>
 
@@ -82,6 +85,7 @@ level: beginner
     - **状态栏查看 Agent CLI 更新（`v1.4.310`）**：状态栏现在会显示 **agent CLI 更新**，并允许你选择把更新安装在**本地电脑**还是**已连接的机器**上。
     - **更多安装方式的 CLI 更新 & Settings 四组重组（`v1.4.313`）**：Agent CLI 现在可以从 Orca 内更新**更多种安装方式**（不再局限于原先的受管安装方式）；同时 **Settings 已重组为四个分组：`Agents`、`Connections`、`Workspace`、`App`**。本站其他章节中的 `Settings → X` 路径仍沿用旧版布局写法，若在新版 App 中一时找不到对应面板，请先按这四组逐一核对（原有路径对应的准确新位置以实际 App 为准）。
     - **原生 Rust 终端宿主默认启用 & 冷启动加速（`v1.4.295`–`v1.4.296`）**：Orca 现默认启用原生 **Rust 终端宿主**（若遇到极端兼容环境无法启动会自动回退，保障终端不断链），并在 Windows 与 Linux 应用更新后显著缩短冷启动耗时；自 **`v1.4.308`** 起，应用更新后已打开的**终端会保持连接**，不再随重启断开。
+    - **保持屏幕常亮与登录链接（`v1.4.314`）**：Agent 干活时可以**保持屏幕常亮**（Keep screen awake while agents work）；在 **`Settings → AI Provider Accounts`** 可复制 **Codex、Claude 或 Google 登录链接**并在另一个浏览器 Profile 中打开；**Antigravity 的 Google 验证**也可直接在 Orca 内完成。
   </Step>
 
   <Step>
@@ -164,6 +168,8 @@ level: beginner
 
         **`v1.4.312` 更新**：**Antigravity 登录选项**现在也会出现在 chat 的 **`+` 菜单**中，无需离开对话即可找到并选择登录方式。
 
+        **`v1.4.314` 更新**：可以在 **`Settings → AI Provider Accounts`** 复制 **Codex、Claude 或 Google 登录链接**并在另一个浏览器 Profile 中打开；**Antigravity 的 Google 验证**现在也可在 **Orca 内**完成。
+
         **`v1.4.309` 更新**：如果 Antigravity 对话实际使用 **Gemini API key 或 gcloud** 凭据，而不是你的 **Google 套餐**，Orca 会显示**警告**，避免把 API 计费误当成套餐额度；`agy` **1.5** 的终端登录现在在 **macOS** 上也可用。
 
         **2. 企业级 Gemini CLI（Enterprise Gemini CLI）**  
@@ -241,7 +247,9 @@ level: beginner
     "至少完成一个目标 Agent（Claude / Codex / agy / Copilot ≥1.0.119 / DeepSeek / GLM-5.2 等）的登录或 /status 验证。",
     "已用 agy login 登录或切换过 Google 账号（v1.4.310），并知道可在状态栏查看 Agent CLI 更新、选择装在本地电脑还是已连接的机器。",
     "知道 v1.4.312 起可在 chat 的 + 菜单中找到 Antigravity 登录选项。",
-    "了解 v1.4.313 的更新与设置变化：Agent CLI 可从 Orca 内更新更多种安装方式，Settings 已重组为 Agents / Connections / Workspace / App 四组。"
+    "了解 v1.4.313 的更新与设置变化：Agent CLI 可从 Orca 内更新更多种安装方式，Settings 已重组为 Agents / Connections / Workspace / App 四组。",
+    "了解 v1.4.314 的便利更新：Agent 工作时保持屏幕常亮，在 Settings → AI Provider Accounts 复制 Codex / Claude / Google 登录链接到另一浏览器 Profile，在 Orca 内完成 Antigravity Google 验证",
+    "了解 v1.4.315 的桌面端更新修复（macOS 更新可安装、Windows 工作区打开更稳、AppImage / deb 服务器可从配对电脑更新）与 v1.4.318 的 Windows PowerShell Shift+Enter 修复"
   ]}
 />
 

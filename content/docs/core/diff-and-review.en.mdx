@@ -97,6 +97,7 @@ Sending feedback one line at a time forces an agent into noisy back-and-forth ed
         - **Stage & draft commits**: Stage individual hunks or files, type your commit message, or click **`Generate with AI`** to summarize staged diffs.
         - **Keyboard commit**: Press `Cmd+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux) while focused in Source Control.
         - **Inline hook repair**: Repo pre-commit hooks run normally. If a hook fails, Orca displays the failure inline alongside a **`Fix with AI`** action that sends the hook output, attempted message, and staged file list as a repair-only prompt—never bypassing hooks or auto-pushing.
+        - **Clearer merge / rebase conflicts (`v1.4.316`)**: Source Control now shows merge and rebase conflicts more clearly so you can spot and resolve them before committing.
       </Tab>
       <Tab value="Push & Hosted PRs">
         - **Safe force-push protection**: Plain **Push** sets upstream on first push and refuses silent overwrites if remote history diverged. After a rebase, amend, or squash, Source Control surfaces **`Force push with lease`** (`--force-with-lease`) as an explicit action showing the exact commit count and upstream branch.
@@ -111,7 +112,8 @@ Sending feedback one line at a time forces an agent into noisy back-and-forth ed
         - Full setup and symlinked root file rules are covered in [orca.yaml, Secrets & Multi-Repo](/en/docs/core/orca-yaml-and-multirepo).
       </Tab>
       <Tab value="GitHub / Linear / Jira">
-        - **Hosted status & checks**: Connect providers in `Settings → Integrations`. Linked PR/MR status (open/merged/closed), CI Checks, and one-click **Open review page in browser** or **Open in Orca browser** actions keep you out of browser tab sprawl. Azure DevOps and Gitea PRs also surface in the sidebar and Checks panel.
+        - **Hosted status & checks**: Connect providers in `Settings → Integrations`. Linked PR/MR status (open/merged/closed), CI Checks, and one-click **Open review page in browser** or **Open in Orca browser** actions keep you out of browser tab sprawl. Azure DevOps and Gitea PRs also surface in the sidebar and Checks panel; since **`v1.4.318`**, **Checks** also shows **Bitbucket, Azure DevOps, and Gitea** pull requests, and failing or pending **GitHub checks** remain visible beside a cancelled check.
+        - **GitHub label colors in Tasks (`v1.4.316`)**: **GitHub labels** in the Tasks drawer render in their **label colors** so types and priorities stand out at a glance; **blocked GitHub issues** also surface now (`v1.4.315`).
         - **Linear drawer**: Add a personal API token under `Settings → Integrations → Linear` and choose your teams. Use `Has Workspace` to filter linked worktrees; creating a worktree from a Linear issue auto-applies Linear's suggested branch name and passes inline images, comments, and sub-issues to your agent.
         - **Jira drawer (Cloud & Server/DC)**: Select **Jira** in **Tasks → Connect Jira** using Atlassian Cloud (site URL + email + API token) or Self-hosted Server/Data Center (Bearer PAT preferred, or Basic auth). Search plain words, exact keys like `ABC-1`, or JQL, and update transitions, assignees, or comments inline.
       </Tab>
@@ -160,7 +162,9 @@ Before merging your next branch or multi-repo task, check off these four milesto
     "Used Fix with AI for pre-commit hook errors instead of bypassing checks, and understand Force push with lease safety.",
     "Know how to filter Multi-Repo Unified Source Control and verify PR Rollup (e.g., 2/3 PRs) across all member repos.",
     "Know v1.4.311 reviews PR diffs against the merge base and can view large text files in the diff viewer.",
-    "Know the v1.4.313 fixes: Git LFS images preview correctly in Changes, and GitLab MR diffs load on every host."
+    "Know the v1.4.313 fixes: Git LFS images preview correctly in Changes, and GitLab MR diffs load on every host.",
+    "Know the v1.4.316 review updates: Tasks show GitHub label colors, and Source Control displays merge / rebase conflicts more clearly",
+    "Know the v1.4.318 multi-platform Checks: Checks also shows Bitbucket, Azure DevOps, and Gitea pull requests, and failing or pending GitHub checks stay visible beside a cancelled check"
   ]}
 />
 

@@ -97,6 +97,7 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
         - **暂存与生成提交信息**：按文件或按 Hunk 暂存后，可手写 Commit Message，或点击 **`Generate with AI`** 基于已暂存 Diff 自动起草规范的提交信息。
         - **快捷提交**：焦点在 Source Control 面板且主按钮为 Commit 时，按 `Cmd+Enter`（macOS）或 `Ctrl+Enter`（Windows / Linux）提交。
         - **Pre-commit Hook 报错自愈**：Orca 会照常执行仓库的 `pre-commit` Hook。如果 Lint / 类型检查失败，面板会内联展示完整报错日志，并提供 **`Fix with AI`** 按钮——它会把 Hook 输出、你尝试提交的 Message 和暂存文件列表发给默认 Agent **仅做修复**，绝不会擅自 `--no-verify` 跳过检查或替你强行提交推送。
+        - **更清晰的 merge / rebase 冲突（`v1.4.316`）**：Source Control 现在会更清楚地展示 **merge 与 rebase 冲突**，方便在提交前定位并解决。
       </Tab>
       <Tab value="Push & Hosted PRs">
         - **常规推送与历史改写保护**：首次推送会自动设置上游分支。如果本地落后远程，Orca 不会静默强推。当你做过 `rebase` / `amend` / `squash` 后，面板会显式出现 **`Force push with lease`**（明确标出将被替换的提交数与目标分支名），底层使用 `--force-with-lease`，一旦远程有他人新提交就会安全中止。
@@ -111,7 +112,8 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
         - 完整多仓目录组织与根文件软链接配置，见 [orca.yaml、密钥注入与多仓联动](/zh/docs/core/orca-yaml-and-multirepo)。
       </Tab>
       <Tab value="GitHub / Linear / Jira 联动">
-        - **GitHub / GitLab / Azure DevOps / Gitea 状态内联**：在 `Settings → Integrations` 绑定托管平台后，侧边栏 Worktree 卡片会实时显示关联 PR/MR 的状态（Open / Merged / Closed）、CI Checks 面板以及一键跳转浏览器或 **Open in Orca browser**（直接在当前 Worktree 内置浏览器打开 PR 页面）。
+        - **GitHub / GitLab / Azure DevOps / Gitea 状态内联**：在 `Settings → Integrations` 绑定托管平台后，侧边栏 Worktree 卡片会实时显示关联 PR/MR 的状态（Open / Merged / Closed）、CI Checks 面板以及一键跳转浏览器或 **Open in Orca browser**（直接在当前 Worktree 内置浏览器打开 PR 页面）。自 **`v1.4.318`** 起，**Checks** 也会显示 **Bitbucket、Azure DevOps、Gitea** 的 PR；修复侧，失败或待定的 **GitHub checks** 在 cancelled 旁仍然可见。
+        - **Tasks 显示 GitHub 标签颜色（`v1.4.316`）**：Tasks 抽屉中的 **GitHub 标签**会以对应的**颜色**显示，方便一眼区分标签类型与优先级；**被阻塞（blocked）的 GitHub issues** 现在也会显示出来（`v1.4.315`）。
         - **Linear 任务抽屉**：在 `Settings → Integrations → Linear` 粘贴 Personal API Token 并勾选团队后，Tasks 抽屉会聚合展示 Linear 与 GitHub 任务。支持 `Has Workspace` 筛选已绑定本地工作区的任务；从 Linear Issue 创建 Worktree 时会自动沿用 Linear 建议的分支名，并在启动 Agent 时自动把描述、评论和子任务里的图片上下文一并传给 Agent。
         - **Jira 任务抽屉（Cloud & 自托管）**：在 Tasks 侧边栏切换到 Jira 并点击 `Connect Jira`，支持 **Atlassian Cloud**（站点 URL + 邮箱 + API Token）和 **Self-hosted Server / Data Center**（Bearer PAT 或用户名密码）。搜索框既支持普通关键词，也支持直接输入 `ABC-1` 精确跳转或 JQL 查询；支持在侧栏直接流转工单状态、指派经办人与发表评论。
       </Tab>
@@ -160,7 +162,9 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
     "遇到 pre-commit Hook 报错时使用 Fix with AI 修复而非跳过校验，并理解 Force push with lease 的安全前提。",
     "清楚多仓任务如何通过统一 Source Control 过滤器与 PR Rollup（如 2/3 PRs）补齐所有成员仓的 PR。",
     "了解 v1.4.311 的 PR diff 按 merge base 审阅，并能在 Diff 中查看较大的文本文件。",
-    "了解 v1.4.313 的修复：Git LFS 图片可在 Changes 中正确预览，GitLab MR diff 在所有宿主都能加载。"
+    "了解 v1.4.313 的修复：Git LFS 图片可在 Changes 中正确预览，GitLab MR diff 在所有宿主都能加载。",
+    "了解 v1.4.316 的审阅更新：Tasks 中显示 GitHub 标签颜色，Source Control 更清晰地展示 merge / rebase 冲突",
+    "了解 v1.4.318 的多平台 Checks：Checks 也显示 Bitbucket、Azure DevOps、Gitea 的 PR，失败或待定的 GitHub checks 在 cancelled 旁仍然可见"
   ]}
 />
 

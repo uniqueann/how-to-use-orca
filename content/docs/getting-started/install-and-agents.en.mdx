@@ -46,6 +46,8 @@ Before walking through every detail, pick your OS, network stack, and project sh
         Alternatively, download the **Apple Silicon (arm64)** or **Intel (x64)** `.dmg` directly from [orca.dev](https://orca.dev) or `stablyai/orca` GitHub Releases.
 
         To make the `orca` CLI available in any external terminal later, toggle **`Settings → General → Orca CLI`** inside the app.
+
+        **macOS update fix (`v1.4.315`)**: the macOS update shown by Orca now installs normally.
       </Tab>
 
       <Tab value="Windows (x64 / ARM64 & WSL 2.0)">
@@ -60,6 +62,7 @@ Before walking through every detail, pick your OS, network stack, and project sh
         - Keep repositories inside your WSL 2 Linux filesystem (e.g., `~/code/...`) rather than `/mnt/c/...` to get native Linux Git speed, file watching, and shell hook reliability.
         - Note: **WSL 2 is required**—legacy WSL 1 distros appear in the list as unsupported until upgraded (`wsl --set-version <distro> 2`). See [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile) for full host tuning.
         - **Windows terminal key fixes (`v1.4.309`)**: Windows terminals restore `Ctrl+Backspace` and `AltGr` bracket keys (such as `AltGr+7/8/9/0`).
+        - **Windows terminal & workspace fixes (`v1.4.315` / `v1.4.318`)**: opening workspaces on Windows is more reliable (`v1.4.315`); `Shift+Enter` now works in Windows PowerShell (`v1.4.318`).
       </Tab>
 
       <Tab value="Linux">
@@ -73,7 +76,7 @@ Before walking through every detail, pick your OS, network stack, and project sh
         chmod +x Orca-*.AppImage && ./Orca-*.AppImage
         ```
 
-        Since **`v1.4.308`**, Linux desktop users can enable **`Settings → Appearance` → `Minimize to Tray on Close`** so Orca keeps running in the system tray after closing the window; unread counts appear on the **Ubuntu Dock** and **KDE Plasma** (see [Splits & Multi-Worktree Navigation](/en/docs/core/navigation-and-splits)).
+        Since **`v1.4.308`**, Linux desktop users can enable **`Settings → Appearance` → `Minimize to Tray on Close`** so Orca keeps running in the system tray after closing the window; unread counts appear on the **Ubuntu Dock** and **KDE Plasma** (see [Splits & Multi-Worktree Navigation](/en/docs/core/navigation-and-splits)). Since **`v1.4.315`**, AppImage and deb servers can also be updated from paired computers.
       </Tab>
     </Tabs>
 
@@ -86,6 +89,7 @@ Before walking through every detail, pick your OS, network stack, and project sh
     - **Agent CLI updates in the status bar (`v1.4.310`)**: The status bar now shows **agent CLI updates**, and you can choose whether an update runs on **this computer** or on **connected machines**.
     - **CLI updates for more install methods & Settings grouped into four sections (`v1.4.313`)**: Agent CLIs can now be updated from Orca across **more installation methods**; **Settings** is now grouped into four sections—**`Agents`**, **`Connections`**, **`Workspace`**, and **`App`**. Other chapters in this guide still use the older `Settings → X` path style; if you cannot spot a panel in the new layout, check these four sections first (confirm exact new locations against the live app).
     - **Native Rust terminal host & faster cold starts (`v1.4.295`–`v1.4.296`)**: Orca enables its native **Rust terminal host** by default (automatically falling back if unable to start) and significantly speeds up cold starts on Windows and Linux after app updates; since **`v1.4.308`**, open **terminals stay connected across app updates** instead of dropping on restart.
+    - **Keep screen on & sign-in links (`v1.4.314`)**: keep your screen awake while agents work; under **`Settings → AI Provider Accounts`**, copy **Codex, Claude, or Google sign-in links** to open in another browser profile; **Antigravity Google verification** can also be completed inside Orca.
   </Step>
 
   <Step>
@@ -168,6 +172,8 @@ Before walking through every detail, pick your OS, network stack, and project sh
 
         **`v1.4.312` update**: **Antigravity sign-in options** now also appear in the chat **`+` menu**, so you can find and pick a sign-in method without leaving the conversation.
 
+        **`v1.4.314` update**: under **`Settings → AI Provider Accounts`**, copy a **Codex, Claude, or Google sign-in link** to open in another browser profile; **Antigravity Google verification** can now also be completed inside **Orca**.
+
         **`v1.4.309` update**: If an Antigravity chat runs on a **Gemini API key or gcloud** instead of your **Google plan**, Orca now shows a **warning** so API billing isn't mistaken for plan usage; **`agy` 1.5** terminal sign-ins also work on **macOS**.
 
         **2. Enterprise Gemini CLI**  
@@ -245,7 +251,9 @@ Check off these four setup milestones before running parallel agents:
     "At least one agent (Claude, Codex, agy, Copilot >= 1.0.119, DeepSeek Harness, GLM-5.2, etc.) is authenticated and verified.",
     "Signed in or switched Google accounts with agy login (v1.4.310), and know agent CLI updates appear in the status bar where you can choose this computer or connected machines.",
     "Know that since v1.4.312, Antigravity sign-in options are available in the chat + menu.",
-    "Know the v1.4.313 update and settings changes: agent CLIs can be updated from Orca across more installation methods, and Settings is now grouped into Agents / Connections / Workspace / App."
+    "Know the v1.4.313 update and settings changes: agent CLIs can be updated from Orca across more installation methods, and Settings is now grouped into Agents / Connections / Workspace / App.",
+    "Know the v1.4.314 conveniences: keep the screen on while agents work, copy Codex / Claude / Google sign-in links from Settings → AI Provider Accounts to another browser profile, and complete Antigravity Google verification in Orca",
+    "Know the v1.4.315 desktop fixes (macOS update installs, Windows workspaces open more reliably, AppImage / deb servers update from paired computers) and the v1.4.318 Windows PowerShell Shift+Enter fix"
   ]}
 />
 
