@@ -27,7 +27,7 @@ level: daily
 
     Once you run three or more branches concurrently, mixing every terminal and browser tab into a single global bar creates instant confusion. Orca scopes every UI pane to the **active worktree**:
 
-    - **Terminal Splits (Ghostty-Styled, With Icons & Status Badges)**: Split panes horizontally or vertically with crisp Ghostty-inspired rendering and imported settings. Since **`v1.4.295`**, every split pane displays its shell or app icon, and inactive panes surface compact **`Needs input`** and **`Failed`** badges. Since **`v1.4.313`**, **exited terminal panes can be restarted** without closing the whole split or reopening the workspace.
+    - **Terminal Splits (Ghostty-Styled, With Icons & Status Badges)**: Split panes horizontally or vertically with crisp Ghostty-inspired rendering and imported settings. Since **`v1.4.295`**, every split pane displays its shell or app icon, and inactive panes surface compact **`Needs input`** and **`Failed`** badges. Since **`v1.4.313`**, **exited terminal panes can be restarted** without closing the whole split or reopening the workspace. Since **`v1.4.320`**, drag any **terminal pane between other tabs** in the same workspace (including a tab's only pane) while its **session, chat, and draft carry over**.
     - **Floating Workspaces Gain Full Tab Rows & Split Panes (`v1.4.299`)**: Popped-out floating workspaces now support full tab strips and multi-pane terminal/editor splits just like the main window.
     - **Multi-Window & Drag Out Into Separate Windows (`v1.4.310` / `v1.4.311`)**: Since **`v1.4.310`**, you can open **Bots, projects, and workspaces in their own windows**, and Orca restores each window to **where you left it** when you reopen. Since **`v1.4.311`**, **drag a tab, workspace, project, or Bot past the window edge** to open it in a **separate window**, and **drag it back** above the original window to **re-dock** it.
     - **Rounded Pill Tabs & Clearer Active-Split Focus (`v1.4.292`)**: Tabs render as clean **rounded pill tabs** paired with stronger active-split focus styling—so when 3–4 panes share one screen, you know immediately which pane owns keyboard focus before hitting `Cmd/Ctrl-W`.
@@ -41,6 +41,7 @@ level: daily
     - **Bots sidebar folders & default workspace (`v1.4.315`)**: Organize **Bots and group chats** into **sidebar folders** (custom icons, search, and a count of items needing your attention when folded—see [Orca Bots](/en/docs/advanced/bots)); **new profiles** start with a **`My Workspace Home`** workspace.
     - **Compact Explorer folders & default-profile tabs (`v1.4.315`)**: **Single-child folders** in Explorer render compactly, and new browser tabs open in your **default profile**.
     - **Terminal link hover previews (`v1.4.316`)**: Hover over a **link** in the terminal to preview **web pages, GitHub issues, and pull requests**, including their status and **checks**.
+    - **Customizable sidebar sections (`v1.4.320`)**: Choose which sidebar sections to show in **`Settings → Appearance`** (**Projects**, **Bots**, **Threads**, keeping at least one visible), and drag **Threads** or a long **Bots** list to resize it.
   </Step>
 
   <Step>
@@ -79,8 +80,11 @@ level: daily
       - Since **`v1.4.312`**, a **guided tour** previews **Activity Center** and the **App rail**, then lets you decide whether to keep them (**both are on by default for new users**); see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox) for full inbox workflows.
     - **See Saved Chat History Size (`v1.4.304`)**:
       - **`Settings → Agents`** now shows **how much space saved chat history takes**, so after months of parallel runs you can prune sessions you no longer need and reclaim space.
-    - **Experimental Threads View (`v1.4.316`)**:
-      - Turn on the experimental **Threads** view in **Settings** to see **quick conversations and agent chats from all workspaces** in one list instead of hopping between workspaces (see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox)).
+    - **Experimental Threads view (`v1.4.316` / `v1.4.319`)**:
+      - Search for **`Threads`** in **Settings** to turn on experimental **Threads** (the Experimental settings page shows an **Experimental** badge) and see **quick conversations and agent chats from all workspaces** in one list instead of hopping between workspaces; since **`v1.4.319`**, start a **quick conversation** directly from the **left sidebar** (no project or Bot needed) and view agent conversations from all workspaces in the same list (see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox)).
+    - **Agent logos on worker rows & folded assistant row status (`v1.4.321`)**:
+      - Workers under an assistant in the sidebar show the logo of the agent they run (such as Claude, Codex, or Antigravity) right before their name;
+      - Folded assistant rows show **`Needs you`**, **`Working`**, or the matching time, failed workers are marked on their own rows, and the fold arrow sits in the same place on every row.
   </Step>
 
   <Step>
@@ -127,7 +131,8 @@ Verify you have moved past manual sidebar hunting:
     "Know the v1.4.313 window and connection fixes: exited terminal panes can be restarted, paired-server projects persist across page reloads, WSL hosts reconnect after a distro restart, and agent alerts still arrive while Orca is minimized or hidden.",
     "Know the v1.4.314 workspace link and port fix: clicking a workspace link or port opens it in its owning window",
     "Know the v1.4.315 navigation upgrades: organize Bots and group chats into sidebar folders (custom icons, search, and folded attention counts), start new profiles with My Workspace Home, see compact single-child folders in Explorer, and open new browser tabs in the default profile",
-    "Know the v1.4.316 experimental Threads view (one list for quick conversations and agent chats across all workspaces) and terminal link hover previews for web pages, GitHub issues, and PRs with status and checks"
+    "Know the v1.4.316 experimental Threads view (one list for quick conversations and agent chats across all workspaces) and terminal link hover previews for web pages, GitHub issues, and PRs with status and checks",
+    "Know v1.4.320 sidebar sections and terminal pane dragging: choose which sidebar sections show under Settings → Appearance (Projects / Bots / Threads, resizable), and drag a terminal pane between other tabs in the same workspace while keeping its session and draft; since v1.4.321, worker rows show the agent logo and folded assistant rows show Needs you / Working / time with failed workers marked on their own rows and a consistent fold arrow"
   ]}
 />
 

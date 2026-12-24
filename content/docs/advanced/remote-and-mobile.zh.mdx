@@ -15,13 +15,13 @@ level: advanced
 读完本节，你将能够：
 - 在 Windows 上用好 **`v1.4.292` 默认转正（GA）的 WSL 2.0 Hosts**，获得原汁原味的 Linux Git/文件系统与终端速度；
 - 清晰对比 Orca 的 **计算模式（Local / WSL 2.0 / SSH / Remote Orca Server / Cloud VM）**，用 **Tailscale + `orca serve`** 搭起 7×24 常驻算力宿主；
-- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.318` 全套更新）**：在手机上**后台队列上传附件（带进度环与 Retry）、搜改传文件、消息建议右滑采纳与 `Edit & resend`、Bot 群聊线程开关、远程 clone/建仓、行内 Diff 批注**与从 **`Edit computer`** 远程升级宿主。
+- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.321` 全套更新）**：在手机上**后台队列上传附件（带进度环与 Retry）、搜改传文件、消息建议右滑采纳与 `Edit & resend`、Bot 群聊线程开关、远程 clone/建仓、行内 Diff 批注**与从 **`Edit computer`** 远程升级宿主。
 
 ---
 
 ## 📋 前置条件
 
-- 一台运行最新版 Orca 桌面端（`v1.4.318`）的电脑；若搭建远程模式，还需一台你自己的 Linux VPS、Mac mini、GPU 服务器或云厂商账号（**Orca 不出售或托管商业 VPS**，所有远程算力均遵循 BYO 自备原则）。
+- 一台运行最新版 Orca 桌面端（`v1.4.321`）的电脑；若搭建远程模式，还需一台你自己的 Linux VPS、Mac mini、GPU 服务器或云厂商账号（**Orca 不出售或托管商业 VPS**，所有远程算力均遵循 BYO 自备原则）。
 - Windows 用户若启用 **WSL 2.0 Hosts**，请确认目标发行版为 **WSL 2**（PowerShell 运行 `wsl -l -v` 核对）。
 - 强烈建议在主机与客户端之间安装 **Tailscale**（或 WireGuard / 受信任内网），切勿直接把 Orca 服务端口暴露到公网。
 - 手机端安装最新版 **Orca Mobile**（iOS App Store；Android Google Play 或官方直装 APK `dev.orca.app`）。
@@ -136,7 +136,7 @@ level: advanced
 
 ---
 
-### 3. 安装、配对与 Orca Mobile 全能移动端工作流（`v1.4.281` – `v1.4.318`）
+### 3. 安装、配对与 Orca Mobile 全能移动端工作流（`v1.4.281` – `v1.4.321`）
 
 <Steps>
   <Step>
@@ -161,9 +161,12 @@ level: advanced
 
   </Step>
   <Step>
-    #### 手机端高频救火、后台上传与交互升级（`v1.4.281 – v1.4.318`）
+    #### 手机端高频救火、后台上传与交互升级（`v1.4.281 – v1.4.321`）
 
     配对后，你可以在手机端完成从建仓改文件到审 Diff、升级宿主的整套闭环：
+    - **手机端工作区选项与列表刷新（`v1.4.319`）**：工作区选项只显示**适用于手机行的设置**；**Simple** 列表只在显示的时间 / 分组发生变化时刷新。此更新需要**更新手机 App**（**不走 OTA**；**Android APK** 可下载，**App Store / Google Play** 审核中）。
+    - **手机端 Chat / Tasks 与 Home 改版（`v1.4.320`）**：手机端 Chat 与 Tasks 内容更新——更清爽的 **worker** 与 **automation** 卡片、分配给用户的 **task**（随 **OTA** 下发）；**Feed、Bots 与 Sessions** 重新设计（需**更新手机 App**：**Android APK** 已有，App Store / Google Play 审核中）。另外，群聊中某成员触达用量上限后群聊会继续，并显示重置时间。
+    - **聊天列表排序（`v1.4.321`）**：桌面端与手机端聊天列表都改为**打开的在前、关闭的在后**（手机端随 **OTA** 生效）。
     - **手机端 Home 改版与触限切号（`v1.4.314`）**：重新设计的手机端 **Home** 可以跨**配对电脑**浏览**会话与工作区**、筛选未读 **Activity**，并在触达用量上限时切换 **Claude 或 Codex 账号**。这些改动需要更新手机 App：**Android APK** 已可下载，**App Store 与 Google Play** 更新正在审核中。
     - **手机端审阅、分享与 Bot 文件夹（`v1.4.316`）**：在手机端可查看 **Agent 与模型切换详情**，审阅时保留 **Viewed 标记与草稿**，并可**分享无法预览的文件**（这些随 **OTA** 下发）；桌面端更新同时支持**手机端 Bot 文件夹与搜索**（需要配套的手机 App 更新）。
     - **手机端 Chat 变更文件卡片与列表精简（`v1.4.318`）**：每个对话回合末尾会出现**变更文件卡片**，点 **`Worked for`** 可展开每一步并打开 **diff**（随 **OTA** 下发）；**Sessions** 与 **Workspaces** 列表也做了精简（需更新手机 App：**Android APK** 已可下载，App Store 与 Google Play 更新仍在审核中）。
@@ -231,7 +234,8 @@ level: advanced
     "了解 v1.4.312 的远程与手机更新：folder 项目可关联其他主机上已存在的文件夹、终端在 App 更新与后端重启后保持连接、server 浏览器标签断网后回到先前页面；更新桌面端并重开手机 App 后聊天步骤更清晰且已完成工作折叠。",
     "了解 v1.4.313 的 SSH 与远程更新：SSH 托管服务器可直接从远端服务器更新对话框更新、连接支持硬件 SSH 密钥、可在服务器上创建 folder 项目；配对服务器的项目在页面刷新后保留，WSL 宿主在发行版重启后自动重连。",
     "了解 v1.4.314 手机端 Home 改版：可跨配对电脑浏览会话与工作区、筛选未读 Activity，并在触限时切换 Claude 或 Codex 账号（需更新手机 App：Android APK 已出，App Store / Google Play 审核中）",
-    "了解 v1.4.316–v1.4.318 的移动端与 WSL 更新：手机端可查看 Agent 与模型切换详情、保留审阅 Viewed 标记与草稿、分享无法预览的文件（OTA），回合末尾出现变更文件卡片且可点 Worked for 展开 diff；已停止的 WSL 发行版保持休眠直到打开项目或点 Refresh，远端浏览器流在 Retina 上更清晰，Windows 上恢复的 WSL 宿主可重连"
+    "了解 v1.4.316–v1.4.318 的移动端与 WSL 更新：手机端可查看 Agent 与模型切换详情、保留审阅 Viewed 标记与草稿、分享无法预览的文件（OTA），回合末尾出现变更文件卡片且可点 Worked for 展开 diff；已停止的 WSL 发行版保持休眠直到打开项目或点 Refresh，远端浏览器流在 Retina 上更清晰，Windows 上恢复的 WSL 宿主可重连",
+    "了解 v1.4.319–v1.4.321 的手机端更新：v1.4.319 需更新手机 App（不走 OTA；工作区选项只显示适用于手机行的设置，Simple 列表只在显示时间 / 分组变化时刷新）；v1.4.320 的 Chat / Tasks 卡片随 OTA 下发，重新设计的 Feed / Bots / Sessions 需更新手机 App（Android APK 已有，商店审核中）；v1.4.321 起桌面与手机聊天列表打开的在前、关闭的在后（手机端 OTA），且群聊成员触限后群聊继续并显示重置时间"
   ]}
 />
 
