@@ -90,6 +90,8 @@ Before walking through every detail, pick your OS, network stack, and project sh
     - **CLI updates for more install methods & Settings grouped into four sections (`v1.4.313`)**: Agent CLIs can now be updated from Orca across **more installation methods**; **Settings** is now grouped into four sections—**`Agents`**, **`Connections`**, **`Workspace`**, and **`App`**. Other chapters in this guide still use the older `Settings → X` path style; if you cannot spot a panel in the new layout, check these four sections first (confirm exact new locations against the live app).
     - **Native Rust terminal host & faster cold starts (`v1.4.295`–`v1.4.296`)**: Orca enables its native **Rust terminal host** by default (automatically falling back if unable to start) and significantly speeds up cold starts on Windows and Linux after app updates; since **`v1.4.308`**, open **terminals stay connected across app updates** instead of dropping on restart.
     - **Keep screen on & sign-in links (`v1.4.314`)**: keep your screen awake while agents work; under **`Settings → AI Provider Accounts`**, copy **Codex, Claude, or Google sign-in links** to open in another browser profile; **Antigravity Google verification** can also be completed inside Orca.
+    - **Agent CLI auto-updates on by default (`v1.4.319`)**: Orca now installs **Claude Code** updates while Claude is idle for **native installs on macOS and Linux**, and reminds you about updates for other agents and install methods. Your saved preference and team policy still apply, and a small card lets you switch back to reminders only.
+    - **Claude account & WSL fixes (`v1.4.319`)**: saved Claude accounts no longer use a custom API address that has no key or token of its own—add it again in that account's settings to keep using it; Claude account setup and settings refresh work in **WSL** again.
   </Step>
 
   <Step>
@@ -253,7 +255,8 @@ Check off these four setup milestones before running parallel agents:
     "Know that since v1.4.312, Antigravity sign-in options are available in the chat + menu.",
     "Know the v1.4.313 update and settings changes: agent CLIs can be updated from Orca across more installation methods, and Settings is now grouped into Agents / Connections / Workspace / App.",
     "Know the v1.4.314 conveniences: keep the screen on while agents work, copy Codex / Claude / Google sign-in links from Settings → AI Provider Accounts to another browser profile, and complete Antigravity Google verification in Orca",
-    "Know the v1.4.315 desktop fixes (macOS update installs, Windows workspaces open more reliably, AppImage / deb servers update from paired computers) and the v1.4.318 Windows PowerShell Shift+Enter fix"
+    "Know the v1.4.315 desktop fixes (macOS update installs, Windows workspaces open more reliably, AppImage / deb servers update from paired computers) and the v1.4.318 Windows PowerShell Shift+Enter fix",
+    "Know v1.4.319 Agent CLI auto-updates: Claude Code installs updates while idle on native macOS / Linux installs, other agents and install methods get reminders, and a small card switches back to reminders only; also know saved Claude accounts stop using a custom API address with no key/token and WSL Claude account setup / refresh is fixed"
   ]}
 />
 

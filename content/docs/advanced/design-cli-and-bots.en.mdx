@@ -131,6 +131,10 @@ orca linear view show <id|url> --json
 orca linear view issues <view-id|url> --limit 50 --json
 orca linear view projects <view-id|url> --json
 orca mcp list --json --environment <name>
+
+# 6. Close / reopen Bot side chats (v1.4.321; up to 100 at once, chats in use stay open)
+orca bot chats close <chat-id>...
+orca bot chats open <chat-id>
 ```
   </Tab>
   <Tab value="Orchestration & Automations">
@@ -173,6 +177,8 @@ orca computer get-app-state --app "Simulator"
 ```
   </Tab>
 </Tabs>
+
+**Close Bot side chats from the command line (`v1.4.321`)**: run **`orca bot chats close <chat-id>...`** (or ask a bot to clean up) to close up to **100** side chats at once—chats **still in use stay open** and history is kept; use **`orca bot chats open <chat-id>`** to bring one back. Desktop and phone chat lists put **open chats first and closed ones last** (the phone change arrives **over the air**).
 
 ---
 
@@ -265,7 +271,8 @@ cd my-panel && orca plugin dev watch
     "Verified orca status --json, orca skills install --skill orca-cli, and Settings → Experimental → Activity Center",
     "Inspected a bot's SOUL.md & MEMORY.md, verified Ask for approval + Who can ask bounds, and confirmed bot auto-cleanup",
     "Tried v1.4.312 copying text from the Android emulator to your computer",
-    "Know the v1.4.316 redesigned Launcher: start an agent directly with a prompt"
+    "Know the v1.4.316 redesigned Launcher: start an agent directly with a prompt",
+    "Know v1.4.321 command-line Bot chat management: orca bot chats close <chat-id>... closes up to 100 side chats at once (chats in use stay open, history kept), orca bot chats open <chat-id> reopens one, and desktop and phone chat lists put open chats first and closed ones last"
   ]}
 />
 

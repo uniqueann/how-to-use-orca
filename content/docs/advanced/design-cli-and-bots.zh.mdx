@@ -133,6 +133,10 @@ orca linear view show <id|url> --json
 orca linear view issues <view-id|url> --limit 50 --json
 orca linear view projects <view-id|url> --json
 orca mcp list --json --environment <name>
+
+# 6. 关闭 / 重新打开 Bot 侧边对话（v1.4.321；单次最多 100 个，仍在使用的对话保持打开）
+orca bot chats close <chat-id>...
+orca bot chats open <chat-id>
 ```
   </Tab>
   <Tab value="Orchestration 与 Automations">
@@ -175,6 +179,8 @@ orca computer get-app-state --app "Simulator"
 ```
   </Tab>
 </Tabs>
+
+**命令行关闭 Bot 侧边对话（`v1.4.321`）**：运行 **`orca bot chats close <chat-id>...`**（也可以让 Bot 自己清理）可一次关闭最多 **100 个**侧边对话——**仍在使用的对话保持打开**，历史保留；需要恢复时用 **`orca bot chats open <chat-id>`** 重新打开。桌面端与手机端的聊天列表都会把**打开的排在前面、关闭的排在后面**（手机端随 **OTA** 生效）。
 
 ---
 
@@ -267,7 +273,8 @@ cd my-panel && orca plugin dev watch
     "运行 orca status --json 与 orca skills install --skill orca-cli，并开启 Settings → Experimental → Activity Center 试用了统一收件箱",
     "建一个本地测试 Bot 查看 SOUL.md / MEMORY.md，确认 Ask for approval 与 Who can ask 边界，并了解 Bot Worktree 自动清理",
     "试过 v1.4.312 把 Android 模拟器里的文本直接复制到电脑",
-    "了解 v1.4.316 的改版 Launcher：可直接带上 prompt 启动 Agent"
+    "了解 v1.4.316 的改版 Launcher：可直接带上 prompt 启动 Agent",
+    "了解 v1.4.321 的命令行 Bot 对话管理：orca bot chats close <chat-id>... 可一次关闭最多 100 个侧边对话（仍在使用的保持打开、历史保留），orca bot chats open <chat-id> 可重新打开，桌面与手机聊天列表打开的在前、关闭的在后"
   ]}
 />
 

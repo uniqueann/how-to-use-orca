@@ -55,7 +55,7 @@ Orca renders and edits common artifacts right inside workspace tabs:
 | File type | Capability |
 | :--- | :--- |
 | **Markdown (`.md` / `.mdx`)** | Rich editing and preview toggle for READMEs, specs, and bot `SOUL.md` / `MEMORY.md` |
-| **HTML** | Sandboxed preview inside Orca; changed HTML files also open directly from Chat or a diff (`v1.4.287+`) |
+| **HTML** | Sandboxed preview inside Orca; changed HTML files also open directly from Chat or a diff (`v1.4.287+`); since **`v1.4.320`**, trackpad **pinch-to-zoom** and two-finger panning work in HTML previews without changing page layout or saved zoom |
 | **Mermaid** | Render flowcharts, sequence diagrams, and state diagrams in Markdown / Chat |
 | **CSV / TSV** | **Editable tabular grid** for reviewing and editing delimited datasets without raw text fumbling |
 | **Jupyter Notebooks (`.ipynb`)** | **Interactive notebook viewer** for inspecting code cells, Markdown blocks, and cell outputs in place |
@@ -110,6 +110,7 @@ Git review and shipping controls sit right where you inspect diffs (and multi-re
 - **Changes** provides file-level controls to stage, discard, or open files faster;
 - **Discarding all staged changes keeps unstaged edits (`v1.4.309`)**: Discarding all **staged** changes now leaves **unstaged** edits untouched, so partial cleanup is safe;
 - **Changes tabs keep unsaved edits & case-only rename fix (`v1.4.314` / `v1.4.316`)**: Changes tabs keep **unsaved edits** (`v1.4.314`); discarding a staged **case-only rename** preserves **unstaged edits** (`v1.4.316`);
+- **Source Control detached HEAD tooltip (`v1.4.321`)**: the detached HEAD hint is now a **single short line**;
 - Open **Graph** and **commit diffs** directly from **Changes**;
 - Combined with [Code Review, Diff Annotate & PRs](/en/docs/core/diff-and-review), this completes the loop: review diff → annotate lines → send back to the agent → open a PR.
 
@@ -152,7 +153,8 @@ Git review and shipping controls sit right where you inspect diffs (and multi-re
     "Used the Create PR entry beside the branch name or Changes file controls to stage/open diffs quickly",
     "Tried v1.4.309 Go to Definition, Find References, file outline, and hover details, and enabled Vim mode for files and diffs if needed",
     "Know the v1.4.315 editor video annotation flow: pause a video in an editor tab, draw or type notes on a frame, and send the annotated frame to your agent (pairs with Chat video frame annotation from v1.4.306)",
-    "Know the v1.4.314–v1.4.318 editor and Changes updates: Find in Files supports regex look-around and backreferences, Changes tabs keep unsaved edits, discarding a staged case-only rename keeps unstaged edits, and autosave resumes after canceling a restart"
+    "Know the v1.4.314–v1.4.318 editor and Changes updates: Find in Files supports regex look-around and backreferences, Changes tabs keep unsaved edits, discarding a staged case-only rename keeps unstaged edits, and autosave resumes after canceling a restart",
+    "Know that since v1.4.320 HTML previews support trackpad pinch-to-zoom and two-finger panning (without changing page layout or saved zoom), and v1.4.321 shortens the Source Control detached HEAD tooltip to one line"
   ]}
 />
 

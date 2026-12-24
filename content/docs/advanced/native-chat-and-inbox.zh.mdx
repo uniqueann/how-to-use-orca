@@ -13,7 +13,7 @@ level: advanced
 从 `v1.4.x` 到 `v1.4.299`，Orca 不再只是「给终端套一层壳」：它为 **20+ 支持的 Agent** 提供了**结构化原生聊天（Chat UI）**，并把所有 Agent 的完成、阻塞与待办汇总成 **Activity 收件箱**与 **Agents Feed**。本节帮你把这两条主线接进日常工作流：
 
 - 按 Agent 选择 **Chat** 或 **CLI**，覆盖 Claude、Codex、Antigravity (`agy`)、DeepSeek Harness、MiniMax M4、Qoder CLI CN、GitHub Copilot CLI 等 20+ Agent；
-- 体验并掌握 **`v1.4.292` Image Pin & Box 图片批注** 与 **`v1.4.306` 视频帧批注**、**Fork & Rewind（同步回退对话与工作区文件）**、模型/Effort/权限选择、`/mcp`、`/btw`、`/plan`、Live `Steer` 与排队消息，以及 **`v1.4.308` Chat 内联 MCP apps**（图表 / diagrams 直接渲染在工具调用下方，可回传更新、保存文件与全屏展开）；并了解 **`v1.4.314` 后台上下文压缩（Background compaction）**、**`v1.4.315` 一次性发送全部排队消息**、**`v1.4.316` 实验性 Threads 视图** 与 **`v1.4.318` 聊天历史搜索**；
+- 体验并掌握 **`v1.4.292` Image Pin & Box 图片批注** 与 **`v1.4.306` 视频帧批注**、**Fork & Rewind（同步回退对话与工作区文件）**、模型/Effort/权限选择、`/mcp`、`/btw`、`/plan`、Live `Steer` 与排队消息，以及 **`v1.4.308` Chat 内联 MCP apps**（图表 / diagrams 直接渲染在工具调用下方，可回传更新、保存文件与全屏展开）；并了解 **`v1.4.314` 后台上下文压缩（Background compaction）**、**`v1.4.315` 一次性发送全部排队消息**、**`v1.4.316` 实验性 Threads 视图** 与 **`v1.4.318` 聊天历史搜索**、**`v1.4.319` Threads 快速对话与全部工作区对话汇总**；
 - 开启 **Activity Center**，在一个收件箱里处理「完成回合、等待你、Bot Needs you、访问请求」；
 - 用 **Agents Feed**（`Cmd/Ctrl+F` 过滤、多选批处理）与通知设置，离开工位也能第一时间补课接管。
 
@@ -94,11 +94,13 @@ level: advanced
 
 **全部排队消息一次发出（`v1.4.315`）**：Agent 还在工作时，现在可以在**桌面端与手机端**一次性发送**全部排队消息**，不必等当前回合结束再逐条确认；同版本还支持在 Windows 下粘贴文本或图片唤醒 WSL 宿主（详见 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile)）。
 
-**Threads 实验视图（`v1.4.316`）**：在 **Settings** 开启实验性 **Threads** 视图后，可用一个统一列表查看**跨全部工作区的快速对话（quick conversations）与 Agent 对话**，不用逐个工作区切换。
+**Threads 实验视图（`v1.4.316` / `v1.4.319`）**：在 **Settings** 搜索 **`Threads`** 即可开启（实验性设置页会带 **Experimental** 标记）。开启后，可从**左侧栏**直接发起**快速对话（quick conversations）**——不需要先创建项目或 Bot——并在**一个列表**里查看来自**全部工作区的 Agent 对话**，不用逐个工作区切换。
 
 **聊天历史搜索与直达（`v1.4.318`）**：聊天历史栏现在可以**滚动并搜索之前的 prompt**，点选结果即可**直达对应的聊天消息**；同期 **Find in Files** 也支持正则 look-around 与反向引用（详见 [内置编辑器、文件查看器与 Git Graph](/zh/docs/core/editing-and-git)）。
 
 **近期修复（`v1.4.314`）**：**Claude fork** 可从父会话重新打开；新建 **Codex** 对话会沿用你上次使用的**模型与 effort**。
+
+**近期修复（`v1.4.319`）**：保存为 **Full access** 的 **DeepSeek Harness** 旧对话可以重新打开并继续工作（包括在 Ask 与 Full access 之间切换过的对话）；Chat 中的自闭合 HTML 标签（如 `<div />`）会按文本显示，不再丢失。
 
 <Callout type="warn" title="Copilot 的 Build / Plan 与 Approve for me">
 GitHub Copilot Chat 提供 **Build** 与 **Plan** 两种模式；`Approve for me` 需要 Copilot CLI **`1.0.119+`**。模型列表会在 CLI 启动后出现；如果你的套餐不支持选择模型，会使用 `Auto`。
@@ -180,7 +182,8 @@ Activity Center 目前是实验性功能。打开 **`Settings → Experimental �
     "在 Settings → Notifications 中关闭一个不需要的通知类别，同时保留 Agent 完成提示",
     "在 Claude 或 Antigravity chat 中输入过 /usage 查看当前账号与剩余配额，并在 chat 中悬停图片路径试过预览（v1.4.312）",
     "了解 v1.4.313 的 Chat 可组合性：对话仍在生成回复时也可把所有排队消息一并发送，文件可以粘贴在光标位置",
-    "了解 v1.4.314–v1.4.318 的 Chat 新能力：在 Settings → Chat 开启 Background compaction（Codex / Claude / Pi / OpenCode 2.3.1+）、在空输入框按 Cmd/Ctrl+Enter 发送第一条排队消息、Agent 工作时一次性发送全部排队消息（桌面与手机）、在 Settings 开启实验性 Threads 视图，并在聊天历史栏搜索并直达之前的 prompt"
+    "了解 v1.4.314–v1.4.318 的 Chat 新能力：在 Settings → Chat 开启 Background compaction（Codex / Claude / Pi / OpenCode 2.3.1+）、在空输入框按 Cmd/Ctrl+Enter 发送第一条排队消息、Agent 工作时一次性发送全部排队消息（桌面与手机）、在 Settings 开启实验性 Threads 视图，并在聊天历史栏搜索并直达之前的 prompt",
+    "了解 v1.4.319 的 Threads 更新：在 Settings 搜索 Threads 开启（实验性设置页带 Experimental 标记），可从左侧栏发起无需项目或 Bot 的快速对话，并在一个列表查看全部工作区的 Agent 对话；并了解 Full access 的 DeepSeek Harness 旧对话可重新打开、Chat 自闭合 HTML 标签按文本显示"
   ]}
 />
 

@@ -86,6 +86,8 @@ level: beginner
     - **更多安装方式的 CLI 更新 & Settings 四组重组（`v1.4.313`）**：Agent CLI 现在可以从 Orca 内更新**更多种安装方式**（不再局限于原先的受管安装方式）；同时 **Settings 已重组为四个分组：`Agents`、`Connections`、`Workspace`、`App`**。本站其他章节中的 `Settings → X` 路径仍沿用旧版布局写法，若在新版 App 中一时找不到对应面板，请先按这四组逐一核对（原有路径对应的准确新位置以实际 App 为准）。
     - **原生 Rust 终端宿主默认启用 & 冷启动加速（`v1.4.295`–`v1.4.296`）**：Orca 现默认启用原生 **Rust 终端宿主**（若遇到极端兼容环境无法启动会自动回退，保障终端不断链），并在 Windows 与 Linux 应用更新后显著缩短冷启动耗时；自 **`v1.4.308`** 起，应用更新后已打开的**终端会保持连接**，不再随重启断开。
     - **保持屏幕常亮与登录链接（`v1.4.314`）**：Agent 干活时可以**保持屏幕常亮**（Keep screen awake while agents work）；在 **`Settings → AI Provider Accounts`** 可复制 **Codex、Claude 或 Google 登录链接**并在另一个浏览器 Profile 中打开；**Antigravity 的 Google 验证**也可直接在 Orca 内完成。
+    - **Agent CLI 自动更新默认开启（`v1.4.319`）**：Orca 现在会在 Claude 空闲时自动安装 **Claude Code** 更新（适用于 **macOS / Linux 原生安装**），并对其他 Agent 与安装方式给出更新提醒；你已保存的偏好与团队策略仍然生效，也可以在一张小卡片里切回「仅提醒」。
+    - **Claude 账号与 WSL 修复（`v1.4.319`）**：保存的 Claude 账号若自定义 API 地址没有对应的 key / token，Orca 不再使用该地址（如需继续使用，请在该账号设置里重新添加）；**WSL** 下的 Claude 账号设置与刷新恢复正常。
   </Step>
 
   <Step>
@@ -249,7 +251,8 @@ level: beginner
     "知道 v1.4.312 起可在 chat 的 + 菜单中找到 Antigravity 登录选项。",
     "了解 v1.4.313 的更新与设置变化：Agent CLI 可从 Orca 内更新更多种安装方式，Settings 已重组为 Agents / Connections / Workspace / App 四组。",
     "了解 v1.4.314 的便利更新：Agent 工作时保持屏幕常亮，在 Settings → AI Provider Accounts 复制 Codex / Claude / Google 登录链接到另一浏览器 Profile，在 Orca 内完成 Antigravity Google 验证",
-    "了解 v1.4.315 的桌面端更新修复（macOS 更新可安装、Windows 工作区打开更稳、AppImage / deb 服务器可从配对电脑更新）与 v1.4.318 的 Windows PowerShell Shift+Enter 修复"
+    "了解 v1.4.315 的桌面端更新修复（macOS 更新可安装、Windows 工作区打开更稳、AppImage / deb 服务器可从配对电脑更新）与 v1.4.318 的 Windows PowerShell Shift+Enter 修复",
+    "了解 v1.4.319 的 Agent CLI 自动更新：Claude Code 在 macOS / Linux 原生安装下空闲时自动安装更新，其他 Agent 与安装方式给出提醒，可在小卡片切回仅提醒；并了解保存的 Claude 账号自定义 API 地址无对应 key/token 时不再使用，以及 WSL 下 Claude 账号设置与刷新修复"
   ]}
 />
 
