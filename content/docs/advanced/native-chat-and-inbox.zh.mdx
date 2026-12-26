@@ -13,7 +13,7 @@ level: advanced
 从 `v1.4.x` 到 `v1.4.299`，Orca 不再只是「给终端套一层壳」：它为 **20+ 支持的 Agent** 提供了**结构化原生聊天（Chat UI）**，并把所有 Agent 的完成、阻塞与待办汇总成 **Activity 收件箱**与 **Agents Feed**。本节帮你把这两条主线接进日常工作流：
 
 - 按 Agent 选择 **Chat** 或 **CLI**，覆盖 Claude、Codex、Antigravity (`agy`)、DeepSeek Harness、MiniMax M4、Qoder CLI CN、GitHub Copilot CLI 等 20+ Agent；
-- 体验并掌握 **`v1.4.292` Image Pin & Box 图片批注** 与 **`v1.4.306` 视频帧批注**、**Fork & Rewind（同步回退对话与工作区文件）**、模型/Effort/权限选择、`/mcp`、`/btw`、`/plan`、Live `Steer` 与排队消息，以及 **`v1.4.308` Chat 内联 MCP apps**（图表 / diagrams 直接渲染在工具调用下方，可回传更新、保存文件与全屏展开）；并了解 **`v1.4.314` 后台上下文压缩（Background compaction）**、**`v1.4.315` 一次性发送全部排队消息**、**`v1.4.316` 实验性 Threads 视图** 与 **`v1.4.318` 聊天历史搜索**、**`v1.4.319` Threads 快速对话与全部工作区对话汇总**；
+- 体验并掌握 **`v1.4.292` Image Pin & Box 图片批注** 与 **`v1.4.306` 视频帧批注**、**Fork & Rewind（同步回退对话与工作区文件）**、模型/Effort/权限选择、`/mcp`、`/btw`、`/plan`、Live `Steer` 与排队消息，以及 **`v1.4.308` Chat 内联 MCP apps**（图表 / diagrams 直接渲染在工具调用下方，可回传更新、保存文件与全屏展开）；并了解 **`v1.4.314` 后台上下文压缩（Background compaction）**、**`v1.4.315` 一次性发送全部排队消息**、**`v1.4.316` 实验性 Threads 视图** 与 **`v1.4.318` 聊天历史搜索**、**`v1.4.319` Threads 快速对话与全部工作区对话汇总**，以及 **`v1.4.322` Muse Code / prompt 建议 / 发送快捷键** 与 **`v1.4.323` Claude Chat 子代理下钻、长回答回看原问题、Find 展开折叠消息和 Codex 大截图后台加载**；
 - 开启 **Activity Center**，在一个收件箱里处理「完成回合、等待你、Bot Needs you、访问请求」；
 - 用 **Agents Feed**（`Cmd/Ctrl+F` 过滤、多选批处理）与通知设置，离开工位也能第一时间补课接管。
 
@@ -83,6 +83,9 @@ level: advanced
 | **`/btw` 与 Reply** | `/btw` 在主线继续跑时问侧问题；Reply 定点引用某条历史输出追问 | 不打断当前实现，精准追问细节 |
 | **`/plan`（Build vs Plan）** | 先在 `Plan` 模式对齐方案，确认后再切回 `Build` 落盘改动；输入 **`/plan` 加 prompt** 可一步切换模式并直接发送（`v1.4.308`） | 避免大重构一上来改歪十几个文件 |
 | **Live `Steer` 与排队消息** | 生成中实时插话 `Steer` 纠偏；连续输入多条 Queued messages 批量发出，自 **`v1.4.313`** 起**对话仍在生成回复时**也能把所有排队消息一并发送，文件可**粘贴在光标位置**；自 **`v1.4.314`** 起在**空输入框**按 **`Cmd/Ctrl+Enter`** 可直接发送第一条排队消息；自 **`v1.4.315`** 起 Agent 仍在工作时可**一次性发送全部排队消息**（桌面端与手机端） | 不用等报错跑完或等当前回合结束才重新开始 |
+| **Muse Code、Prompt 建议与发送快捷键（`v1.4.322`）** | 可为 chat 选择 **Muse Code**；在 **Settings** 开启 **prompt 建议**，聊天时看到建议的下一条消息；自选发送 chat 的快捷键（**`Enter` / `Shift+Enter` / `Cmd/Ctrl+Enter`**，**`Alt+Enter`** 换行） | 换模型试回复、减少重复输入并匹配自己的发送习惯 |
+| **Claude Chat 子代理下钻与 ultramode（`v1.4.323`）** | 打开一个**子代理**查看其**指令、步骤与回答**；**ultramode** 下可跟踪每个子代理的进度 | 核对子代理执行是否符合预期，长任务不再黑盒 |
+| **长回答回看原问题与 Find 展开折叠消息（`v1.4.323`）** | 写长回答时可**展开原问题**回看而不丢失当前位置；**Find** 会自动展开包含下一处匹配的**折叠消息** | 长回答保持上下文，查找早期内容不用手动展开 |
 
 **视频帧批注（`v1.4.306`）**：Chat 回复里链接的视频现在可以**暂停到具体一帧**再打 **pin / box / note** 批注——每个被标注的时刻都会以**带时间戳的图片**交给 Agent。讨论「第 12 秒按钮没反应」这类问题时，不用再用文字猜时间点，直接圈在那一帧上即可。
 
@@ -101,6 +104,12 @@ level: advanced
 **近期修复（`v1.4.314`）**：**Claude fork** 可从父会话重新打开；新建 **Codex** 对话会沿用你上次使用的**模型与 effort**。
 
 **近期修复（`v1.4.319`）**：保存为 **Full access** 的 **DeepSeek Harness** 旧对话可以重新打开并继续工作（包括在 Ask 与 Full access 之间切换过的对话）；Chat 中的自闭合 HTML 标签（如 `<div />`）会按文本显示，不再丢失。
+
+**Muse Code、Prompt 建议与发送快捷键（`v1.4.322`）**：在 chat 的模型选择中可以为当前对话选择 **Muse Code**，对话里的回复、工具调用与用量都会显示在 Orca 中（Bot 也可在模型选择里选它）；在 **Settings** 开启 **prompt 建议** 后，聊天时会显示一条建议的下一条消息；发送 chat 的快捷键可以按习惯选择 **`Enter` / `Shift+Enter` / `Cmd/Ctrl+Enter`**，需要换行时用 **`Alt+Enter`**。
+
+**Claude Chat 子代理与长对话阅读（`v1.4.323`）**：在 Claude Chat 里可以点开一个**子代理**，查看它的**指令、步骤与回答**；在 **ultramode** 下还能跟踪每个子代理的进度。写长回答时，可**展开原问题**回看而不丢失当前位置；用 **Find** 查找早期内容时，包含**下一处匹配**的**折叠消息会自动展开**。
+
+**近期修复（`v1.4.322` / `v1.4.323`）**：Codex 恢复或分叉对话时会**保持 Ask 模式**；重开 Orca 后，Claude 已完成的工作会**重新可见**；此外可继续向上滚动旧消息，Codex 对话里的**大截图改为后台加载**，滚动更顺滑。
 
 <Callout type="warn" title="Copilot 的 Build / Plan 与 Approve for me">
 GitHub Copilot Chat 提供 **Build** 与 **Plan** 两种模式；`Approve for me` 需要 Copilot CLI **`1.0.119+`**。模型列表会在 CLI 启动后出现；如果你的套餐不支持选择模型，会使用 `Auto`。
@@ -183,7 +192,9 @@ Activity Center 目前是实验性功能。打开 **`Settings → Experimental �
     "在 Claude 或 Antigravity chat 中输入过 /usage 查看当前账号与剩余配额，并在 chat 中悬停图片路径试过预览（v1.4.312）",
     "了解 v1.4.313 的 Chat 可组合性：对话仍在生成回复时也可把所有排队消息一并发送，文件可以粘贴在光标位置",
     "了解 v1.4.314–v1.4.318 的 Chat 新能力：在 Settings → Chat 开启 Background compaction（Codex / Claude / Pi / OpenCode 2.3.1+）、在空输入框按 Cmd/Ctrl+Enter 发送第一条排队消息、Agent 工作时一次性发送全部排队消息（桌面与手机）、在 Settings 开启实验性 Threads 视图，并在聊天历史栏搜索并直达之前的 prompt",
-    "了解 v1.4.319 的 Threads 更新：在 Settings 搜索 Threads 开启（实验性设置页带 Experimental 标记），可从左侧栏发起无需项目或 Bot 的快速对话，并在一个列表查看全部工作区的 Agent 对话；并了解 Full access 的 DeepSeek Harness 旧对话可重新打开、Chat 自闭合 HTML 标签按文本显示"
+    "了解 v1.4.319 的 Threads 更新：在 Settings 搜索 Threads 开启（实验性设置页带 Experimental 标记），可从左侧栏发起无需项目或 Bot 的快速对话，并在一个列表查看全部工作区的 Agent 对话；并了解 Full access 的 DeepSeek Harness 旧对话可重新打开、Chat 自闭合 HTML 标签按文本显示",
+    "体验 v1.4.322 的 Chat 升级：为 chat 选择 Muse Code，在 Settings 开启 prompt 建议并设置发送快捷键（Enter / Shift+Enter / Cmd/Ctrl+Enter，Alt+Enter 换行）；并了解 Codex 恢复或分叉对话保持 Ask 模式、重开 Orca 后重新看到 Claude 已完成的工作",
+    "体验 v1.4.323 的 Claude Chat 与长对话改进：打开子代理查看指令、步骤与回答（ultramode 下跟踪进度），写长回答时展开原问题回看，Find 自动展开包含下一处匹配的折叠消息；并了解 Codex 大截图后台加载让滚动更顺滑"
   ]}
 />
 

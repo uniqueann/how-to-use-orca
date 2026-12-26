@@ -73,11 +73,13 @@ Orca isolates browser tabs per worktree and, starting in **`v1.4.300`**, brings 
 
 **Pinch-to-zoom in browser tabs & HTML previews (`v1.4.320`)**: in built-in browser tabs and **HTML previews**, pinch on a trackpad to zoom and pan with two fingers without changing page layout or saved zoom.
 
+**Find text in remote browser tabs (`v1.4.323` fix)**: browser tabs streamed from a supported headless server now support **Find** to locate text on the page.
+
 ---
 
 ### 2. Orca Plugin Ecosystem (`orca.dev/plugins`, 1000+ Plugins)
 
-Beyond core features, **[orca.dev/plugins](https://orca.dev/plugins)** lists **1000+ plugins**—**48 official plus 1000+ community plugins and growing**—split cleanly into two tiers:
+Beyond core features, **[orca.dev/plugins](https://orca.dev/plugins)** lists **1000+ plugins**—**50 official plus 1000+ community plugins and growing**—split cleanly into two tiers:
 
 - **Official plugins (`stablyai/orca-plugins`)**: Maintained and reviewed by the Orca team—covering built-in viewers (Excalidraw, SQLite Browser, Word `.docx`, Image Markup), official themes/icon packs, and lightweight utilities;
 - **Community plugins**: GitHub-hosted packages built by practitioners—covering Chinese UI translations, Feishu / WeChat / WeCom / Telegram bot bridges, quota dashboards, Docker/Kubernetes panels, DB Studio, Git Graph, and Obsidian vault browsing. Review permissions on install. For Feishu / Lark group chats and threads or Telegram, prefer the Bots **Connectors** native connector (`v1.4.309` / `v1.4.310`, no Orca Cloud sign-in; see [Orca Bots](/en/docs/advanced/bots)).
@@ -143,7 +145,8 @@ cd my-panel && orca plugin dev watch
     "Filtered the PluginFinder above by category or Official/Community source and bookmarked at least 2 plugins for your stack",
     "Understood that core Orca now replaces older plugins such as hanyscz/orca-deepseek-credit natively in Settings → Accounts",
     "Browsed the orca.dev/plugins marketplace by popular tools, top themes, or new arrivals, or sorted the full catalog by installs, newest, or name (v1.4.312)",
-    "Know that since v1.4.320, built-in browser tabs and HTML previews support trackpad pinch-to-zoom and two-finger panning without changing page layout or saved zoom"
+    "Know that since v1.4.320, built-in browser tabs and HTML previews support trackpad pinch-to-zoom and two-finger panning without changing page layout or saved zoom",
+    "Know the v1.4.323 remote-browser fix: browser tabs streamed from a supported headless server support Find to locate text on the page"
   ]}
 />
 

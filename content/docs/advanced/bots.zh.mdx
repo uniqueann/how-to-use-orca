@@ -47,7 +47,7 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 | **Abilities** | Bot 可用的技能；从旧应用导入时，旧应用的 skills 会映射为 abilities |
 | **Automations** | 定时调度与事件触发器；**模板自带的定时规则默认处于暂停状态**，选好仓库/频道后再手动启用 |
 
-你也可以直接在 Bot 的 Chat 里描述工作方式，它会自己创建对应的 abilities 与 automations；任何会自动执行的东西都会先向你确认。自 **`v1.4.304`** 起，**Bot Settings** 可为每个 Bot 单独指定 **model** 与 **effort**——常驻值守型 Bot 可以固定用轻量模型，重活型 Bot 再拉高推理档位；在 Bot 之间切换时，Orca 还会**恢复你上次打开的那个侧边对话 / 线程**。自 **`v1.4.311`** 起，你可以为 Bot **更换底层 Agent 而不丢失 Home Chat 历史**，新选择的 Agent 会成为该 Bot 的**默认 Agent**。
+你也可以直接在 Bot 的 Chat 里描述工作方式，它会自己创建对应的 abilities 与 automations；任何会自动执行的东西都会先向你确认。自 **`v1.4.304`** 起，**Bot Settings** 可为每个 Bot 单独指定 **model** 与 **effort**——常驻值守型 Bot 可以固定用轻量模型，重活型 Bot 再拉高推理档位；在 Bot 之间切换时，Orca 还会**恢复你上次打开的那个侧边对话 / 线程**。自 **`v1.4.311`** 起，你可以为 Bot **更换底层 Agent 而不丢失 Home Chat 历史**，新选择的 Agent 会成为该 Bot 的**默认 Agent**。自 **`v1.4.322`** 起，模型选择中还可以为 Bot 选择 **Muse Code**。
 
 ---
 
@@ -74,6 +74,8 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 - **Bot 图片预览、Items 搜索键盘导航与 Telegram 群组媒体（`v1.4.319`）**：生成 Bot 图片时会先进入选择器等待确认，提供 **`Use` / `Discard` / `Try again`**——生成中可先关闭选择器，完成后通过通知回来查看；在 **Items** 面板搜索框按**上下方向键**可跨状态分组移动匹配项，按 **`Enter`** 打开高亮项；Telegram Bot 会保留群聊与论坛话题里更早的照片 / 文件占位符，之后可用 **`orca telegram read --download`** 下载。
 - **更聪明的 Bot、群聊与连接器（`v1.4.320`）**：Items 会显示 Bot 实时活动；群聊为具名 Bot 增加 **`/compact`** 并显示所选 Bot 的上下文环；Bot 也可以在 Telegram、Discord 与飞书 / Lark 中退出话题线程；群聊中某成员触达用量上限后群聊会继续，并显示重置时间。
 - **命令行关闭 Bot 侧边对话（`v1.4.321`）**：运行 **`orca bot chats close <chat-id>...`**（或让 Bot 自己清理）可一次关闭最多 **100 个**侧边对话；**仍在使用的对话保持打开**，历史保留，**`orca bot chats open <chat-id>`** 可重新打开。桌面端与手机端的聊天列表也会把**打开的排在前面、关闭的排在后面**（手机端随 **OTA** 生效）。
+- **手机端回答 Bot 提问与 Muse Code（`v1.4.322`）**：更新桌面端 Orca 后，可以直接在**手机 chat 里回答 Bot 的提问**，并看到已回答数量（手机侧卡片随 **OTA** 下发）；Bot 的模型选择也支持 **Muse Code**。
+- **置顶 Bot、Needs You 徽标与 Unreads 收件箱（`v1.4.323`）**：在**主窗口**的 Bot、群聊或文件夹菜单里选择 **`Pin`** 即可置顶，并可**拖动调整置顶项的顺序**；Bots 上的**橙色徽标**会统计待处理请求数，点**文件夹上的数字**可**不展开直接审阅**请求；也可以**直接在文件夹里新建 Bot**。**Unreads 收件箱**把最新通知排在最前、**正在读的那条保持可见**，并在不再需要你处理时**降低计数**。
 
 ---
 
@@ -196,7 +198,9 @@ Bot 以**你的身份**、**你的文件**、**你的 Agent 额度**工作。把
     "了解 v1.4.315 的 Bots 文件夹与飞书 / Lark 改进：Bots 与群聊可归入侧栏文件夹（自定义图标、搜索、折叠显示需处理数量），转发消息与引用回复的文字和图片 Bots 也能收到，@ 提及显示名字且只唤醒被 @ 的 Bot",
     "了解 v1.4.316 的 Bots 改进：可把 Bots 拖入文件夹并手动调整排序，且可在 Bot 对话内直接完成 Claude 登录",
     "了解 v1.4.318 的 Bot 交互：可直接在 Needs you 项上回复 Bot、用 Cmd/Ctrl+F 搜索 Items，配额耗尽期间排队的消息会在配额重置后由 Bot 继续派发",
-    "了解 v1.4.319–v1.4.321 的 Bot 升级：Bot 生成图片可先预览再 Use / Discard / Try again，Items 搜索支持上下方向键与 Enter 打开；Telegram 群组与论坛话题保留更早的照片 / 文件并可用 orca telegram read --download 下载；可用 orca bot chats close <chat-id>... 一次关闭最多 100 个侧边对话（orca bot chats open <chat-id> 可重新打开），桌面与手机聊天列表打开的在前、关闭的在后；群聊成员触限后群聊继续并显示重置时间"
+    "了解 v1.4.319–v1.4.321 的 Bot 升级：Bot 生成图片可先预览再 Use / Discard / Try again，Items 搜索支持上下方向键与 Enter 打开；Telegram 群组与论坛话题保留更早的照片 / 文件并可用 orca telegram read --download 下载；可用 orca bot chats close <chat-id>... 一次关闭最多 100 个侧边对话（orca bot chats open <chat-id> 可重新打开），桌面与手机聊天列表打开的在前、关闭的在后；群聊成员触限后群聊继续并显示重置时间",
+    "了解 v1.4.322 的 Bot 升级：更新桌面端后可在手机 chat 直接回答 Bot 提问并看到已回答数量（手机卡片随 OTA 下发），Bot 模型选择支持 Muse Code",
+    "体验 v1.4.323 的 Bot 管理：在主窗口 Bot / 群聊 / 文件夹菜单选 Pin 并拖动排序，用橙色徽标查看待处理请求数、点文件夹数字不展开直接审阅、在文件夹内直接新建 Bot；了解 Unreads 最新在前、正在读的保持可见且无需处理时计数下降"
   ]}
 />
 

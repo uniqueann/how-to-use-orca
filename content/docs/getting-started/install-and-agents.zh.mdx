@@ -88,6 +88,7 @@ level: beginner
     - **保持屏幕常亮与登录链接（`v1.4.314`）**：Agent 干活时可以**保持屏幕常亮**（Keep screen awake while agents work）；在 **`Settings → AI Provider Accounts`** 可复制 **Codex、Claude 或 Google 登录链接**并在另一个浏览器 Profile 中打开；**Antigravity 的 Google 验证**也可直接在 Orca 内完成。
     - **Agent CLI 自动更新默认开启（`v1.4.319`）**：Orca 现在会在 Claude 空闲时自动安装 **Claude Code** 更新（适用于 **macOS / Linux 原生安装**），并对其他 Agent 与安装方式给出更新提醒；你已保存的偏好与团队策略仍然生效，也可以在一张小卡片里切回「仅提醒」。
     - **Claude 账号与 WSL 修复（`v1.4.319`）**：保存的 Claude 账号若自定义 API 地址没有对应的 key / token，Orca 不再使用该地址（如需继续使用，请在该账号设置里重新添加）；**WSL** 下的 Claude 账号设置与刷新恢复正常。
+    - **Agent hooks 修复（`v1.4.323`）**：用户 hooks 在 **Codex 已保存账号**与 **Antigravity API / business chats** 中重新生效；**Claude hooks** 不再阻塞 Windows 上的 **Cursor 工具**。
   </Step>
 
   <Step>
@@ -252,7 +253,8 @@ level: beginner
     "了解 v1.4.313 的更新与设置变化：Agent CLI 可从 Orca 内更新更多种安装方式，Settings 已重组为 Agents / Connections / Workspace / App 四组。",
     "了解 v1.4.314 的便利更新：Agent 工作时保持屏幕常亮，在 Settings → AI Provider Accounts 复制 Codex / Claude / Google 登录链接到另一浏览器 Profile，在 Orca 内完成 Antigravity Google 验证",
     "了解 v1.4.315 的桌面端更新修复（macOS 更新可安装、Windows 工作区打开更稳、AppImage / deb 服务器可从配对电脑更新）与 v1.4.318 的 Windows PowerShell Shift+Enter 修复",
-    "了解 v1.4.319 的 Agent CLI 自动更新：Claude Code 在 macOS / Linux 原生安装下空闲时自动安装更新，其他 Agent 与安装方式给出提醒，可在小卡片切回仅提醒；并了解保存的 Claude 账号自定义 API 地址无对应 key/token 时不再使用，以及 WSL 下 Claude 账号设置与刷新修复"
+    "了解 v1.4.319 的 Agent CLI 自动更新：Claude Code 在 macOS / Linux 原生安装下空闲时自动安装更新，其他 Agent 与安装方式给出提醒，可在小卡片切回仅提醒；并了解保存的 Claude 账号自定义 API 地址无对应 key/token 时不再使用，以及 WSL 下 Claude 账号设置与刷新修复",
+    "了解 v1.4.323 的 Agent hooks 修复：用户 hooks 在 Codex 已保存账号与 Antigravity API / business chats 中重新生效，Claude hooks 不再阻塞 Windows 上的 Cursor 工具"
   ]}
 />
 
