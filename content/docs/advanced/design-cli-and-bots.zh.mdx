@@ -101,7 +101,7 @@ Orca 的原生 **Structured Chat** 已接入 **20+ Agent**（含 Claude Code、C
 
 写移动端页面或数据/架构文档时，不必反复切出 Orca：
 
-- **内置 Mobile Emulator**：支持在工作区内联调 **iOS Simulator**（macOS）与 **Android Emulator**，搭配 `orca-emulator` / `orca-emulator-android` 技能以及 `orca computer` 无障碍操控指令，让 Agent 直接看模拟器状态修移动界面；自 **`v1.4.312`** 起，还可以把 **Android 模拟器**里的文本直接**复制到电脑**；
+- **内置 Mobile Emulator**：支持在工作区内联调 **iOS Simulator**（macOS）与 **Android Emulator**，搭配 `orca-emulator` / `orca-emulator-android` 技能以及 `orca computer` 无障碍操控指令，让 Agent 直接看模拟器状态修移动界面；自 **`v1.4.312`** 起，还可以把 **Android 模拟器**里的文本直接**复制到电脑**；自 **`v1.4.323`** 起，还可以把**文件直接拖到模拟器窗格**，在 **iOS Simulator** 中可用 **`Keyboard`** 开关软键盘。
 - **Rich Viewers（富文档直开与编辑）**：直接在 Orca 标签页内打开和预览 **HTML（安全沙箱预览，且 `v1.4.287+` 支持从 Chat 与 Diff 一键直开 HTML / Markdown）**、**Mermaid 架构流程图**、**PDF 文档**、**可在线编辑的 CSV/TSV 表格** 以及 **Jupyter Notebooks（`.ipynb`）**。
 
 ---
@@ -274,7 +274,8 @@ cd my-panel && orca plugin dev watch
     "建一个本地测试 Bot 查看 SOUL.md / MEMORY.md，确认 Ask for approval 与 Who can ask 边界，并了解 Bot Worktree 自动清理",
     "试过 v1.4.312 把 Android 模拟器里的文本直接复制到电脑",
     "了解 v1.4.316 的改版 Launcher：可直接带上 prompt 启动 Agent",
-    "了解 v1.4.321 的命令行 Bot 对话管理：orca bot chats close <chat-id>... 可一次关闭最多 100 个侧边对话（仍在使用的保持打开、历史保留），orca bot chats open <chat-id> 可重新打开，桌面与手机聊天列表打开的在前、关闭的在后"
+    "了解 v1.4.321 的命令行 Bot 对话管理：orca bot chats close <chat-id>... 可一次关闭最多 100 个侧边对话（仍在使用的保持打开、历史保留），orca bot chats open <chat-id> 可重新打开，桌面与手机聊天列表打开的在前、关闭的在后",
+    "了解 v1.4.323 的模拟器升级：可把文件拖到模拟器窗格，并在 iOS Simulator 中用 Keyboard 开关软键盘"
   ]}
 />
 

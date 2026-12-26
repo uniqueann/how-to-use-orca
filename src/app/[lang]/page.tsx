@@ -105,8 +105,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0 text-emerald-600 dark:text-[#34D399]" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v1.4.321 重磅更新：可自定义侧栏分区 · 终端窗格跨标签拖拽 · Agent CLI 自动更新 · Threads 实验视图 →'
-                      : 'New in v1.4.321: Customizable Sidebar Sections · Drag Terminal Panes Across Tabs · Agent CLI Auto-Updates · Threads →'}
+                      ? 'v1.4.323 重磅更新：置顶 Bot 与 Needs You 徽标 · Claude 子代理下钻 · 跨窗口拖放与重开对话 · 大 PR 审阅 →'
+                      : 'New in v1.4.323: Pinned Bots & Needs You Badges · Claude Subagent Drill-Down · Cross-Window Drag & Reopen Chats · Large PR Review →'}
                   </span>
                 </Link>
               </div>
@@ -372,7 +372,7 @@ export default async function LangLandingPage({
                           : '1000+ Plugins & Browser Import'}
                       </h3>
                       <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-700 dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/10 dark:text-[#7DD3FC]">
-                        PluginFinder · v1.4.321
+                        PluginFinder · v1.4.323
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">

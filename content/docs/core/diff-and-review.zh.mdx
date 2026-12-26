@@ -56,6 +56,8 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
       - **图片 Diff**：对于新增或替换的图片资产，支持 **并排（Side-by-side）**、**滑动对比（Swipe）** 和 **洋葱皮叠加（Onion-skin）** 三种视觉核对模式；
       - **PR diff 按 merge base 审阅与大文本文件（`v1.4.311`）**：审阅 Pull Request 时，diff 现在**以 merge base 为基准**计算对比，不再受分支上的非相关提交干扰；同时**较大的文本文件**也可以在 Diff 中正常查看；
       - **Git LFS 图片预览与 GitLab MR diff（`v1.4.313`）**：Changes 中现在可以正确**预览由 Git LFS 跟踪的图片**；**GitLab MR diff** 也可在**所有宿主**上正常加载；
+      - **GitHub PR 直接 Approve 与 Review（`v1.4.322`）**：在 GitHub PR 旁可以直接点 **`Approve`** 批准，或点 **`Review`** 留下评论 / request changes，不必跳回浏览器；
+      - **大型 PR 查看行数并对列表任意文件评论（`v1.4.323`）**：大型 PR 会显示**行数**，并且可以对**文件列表里的任意文件**直接发表评论；
       - **三路合并冲突（3-way Merge Conflict）**：遇到冲突时可直接在界面内对照当前分支、传入分支与结果区完成行内解决；
       - **空白字符与自动折行**：在单文件 Diff 右上角 `⋯` 菜单中切换 **Show Whitespace**（排查缩进/空格噪音）或 **Collapse unchanged regions**（折叠大段未改代码），还可在 `⋯` 或 `Settings → General → Diff Word Wrap` 中开启长行自动折行；
       - **左侧变更文件树**：Combined Diff 旁可展开文件树，拖拽分割线（或聚焦分割线按方向键，`Shift + 方向键` 加速）调整宽度，Orca 会跨会话记住你的布局宽度。
@@ -164,7 +166,9 @@ AI Agent 写代码很快，但**审代码和返修**往往才是瓶颈：在聊�
     "了解 v1.4.311 的 PR diff 按 merge base 审阅，并能在 Diff 中查看较大的文本文件。",
     "了解 v1.4.313 的修复：Git LFS 图片可在 Changes 中正确预览，GitLab MR diff 在所有宿主都能加载。",
     "了解 v1.4.316 的审阅更新：Tasks 中显示 GitHub 标签颜色，Source Control 更清晰地展示 merge / rebase 冲突",
-    "了解 v1.4.318 的多平台 Checks：Checks 也显示 Bitbucket、Azure DevOps、Gitea 的 PR，失败或待定的 GitHub checks 在 cancelled 旁仍然可见"
+    "了解 v1.4.318 的多平台 Checks：Checks 也显示 Bitbucket、Azure DevOps、Gitea 的 PR，失败或待定的 GitHub checks 在 cancelled 旁仍然可见",
+    "了解 v1.4.322 的 GitHub 审阅升级：可直接在 PR 旁点 Approve 批准，或打开 Review 留下评论 / request changes",
+    "了解 v1.4.323 的大型 PR 审阅：可查看行数，并对文件列表里的任意文件直接评论"
   ]}
 />
 
