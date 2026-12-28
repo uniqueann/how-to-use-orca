@@ -1,8 +1,8 @@
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const REPO_URL = 'https://github.com/uniqueann/how-to-use-orca';
 export const OFFICIAL_URL = 'https://orca.dev';
-export const ORCA_VERSION = '1.4.323';
-export const LAST_UPDATED = '2026-12-26';
+export const ORCA_VERSION = '1.4.324';
+export const LAST_UPDATED = '2026-12-28';
 
 /**
  * Prepend the configured deployment basePath to an app-relative path.

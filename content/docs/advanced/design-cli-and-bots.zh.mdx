@@ -222,6 +222,7 @@ orca skills update --all
    - **Bot Home 五段式任务看板 + 任务转交（`v1.4.291`）**：在 **`Needs you`** / **`In progress`** / **`Planned`** / **`Closed`** / **`Automations`** 中处理事项，并支持将 Bot 任务条目 **Handoff / Reassign（转交或重新指派）** 给其他执行者或升级回人工。
    - **Bot Worktree 自动清理（`v1.4.288`）**：后台任务结束后，Orca 会**自动清理已完成的 Bot 临时 Worktree**，不再长期堆积僵尸分支目录。
    - **连接器与「Who can ask」安全边界**：Slack / GitHub / Linear / Webhooks 通过 **Orca Cloud** 中继拉取请求（断网休眠最多暂存 1 天，Webhook 请求体保留 7 天）；Google（Gmail / Calendar / Drive / Docs / Sheets）凭据存本地钥匙串**直连 Google**。对多人可见或接入外部邮件/Issue 的 Bot，务必将权限设为 **`Ask for approval`**。
+   - **Tasks 里把 GitHub 任务直接发给 Bot（`v1.4.324`）**：在 **Tasks** 页任意 GitHub issue、PR 或 project 行，点 **Start** 旁的菜单选 **`Send to bot…`**，挑选 Bot、加一条备注，就会带着该链接开一个新对话（详见 [Orca Bots](/zh/docs/advanced/bots)）。
 
 <Callout type="info" title="扩展 Orca：1000+ 插件生态与 PluginFinder 检索器（orca.dev/plugins）">
 想要中文语言包、飞书/微信/企微桥接、Excalidraw、SQLite、Docker/K8s 或主题图标？请直接前往全新专题 **[插件生态（1000+）与内置浏览器迁移](/zh/docs/advanced/plugins-and-browser)** 使用交互式 **`PluginFinder`** 检索 23 款精选插件，或前往 [orca.dev/plugins](https://orca.dev/plugins) 浏览全部 1000+ 插件，也可以用两条命令创建自己的插件：
@@ -275,7 +276,8 @@ cd my-panel && orca plugin dev watch
     "试过 v1.4.312 把 Android 模拟器里的文本直接复制到电脑",
     "了解 v1.4.316 的改版 Launcher：可直接带上 prompt 启动 Agent",
     "了解 v1.4.321 的命令行 Bot 对话管理：orca bot chats close <chat-id>... 可一次关闭最多 100 个侧边对话（仍在使用的保持打开、历史保留），orca bot chats open <chat-id> 可重新打开，桌面与手机聊天列表打开的在前、关闭的在后",
-    "了解 v1.4.323 的模拟器升级：可把文件拖到模拟器窗格，并在 iOS Simulator 中用 Keyboard 开关软键盘"
+    "了解 v1.4.323 的模拟器升级：可把文件拖到模拟器窗格，并在 iOS Simulator 中用 Keyboard 开关软键盘",
+    "了解 v1.4.324 的 Tasks → Bot 联动：在 Tasks 页任意 GitHub issue / PR / project 行点 Start 旁菜单选 Send to bot…，挑选 Bot、加备注即可带着链接开一个新对话"
   ]}
 />
 

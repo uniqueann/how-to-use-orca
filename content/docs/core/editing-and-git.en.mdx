@@ -38,6 +38,7 @@ Click a file in the explorer to open the built-in **Monaco editor**:
 - Syntax highlighting, multi-cursor, find/replace, bracket matching, and basic completion;
 - **Code navigation (`v1.4.309`)**: **Go to Definition**, **Find References**, **file outline**, and **hover details** work out of the box—including on **remote hosts**;
 - **Vim mode (`v1.4.309`)**: Turn it on from the **File menu** or **editor settings** for both **files and diffs**;
+- **Long Markdown & pasted tables (`v1.4.324`)**: long Markdown files open and scroll smoothly, and **pasting spreadsheet cells** into Orca's **Markdown editor** turns them into an **editable table**;
 - **Autosave** writes your changes after you stop typing—no repeated `Cmd/Ctrl+S`; after canceling a restart, editor autosave resumes normally (`v1.4.316`);
 - **Find in Files regex upgrade (`v1.4.318`)**: Find in Files supports regex **look-around and backreferences**;
 - Great for typos, config tweaks, one-line style fixes, jumping to definitions, and checking references. For heavy refactors, switch back to Cursor / VS Code—they edit the same files on disk, and Orca refreshes automatically.
@@ -54,7 +55,7 @@ Orca renders and edits common artifacts right inside workspace tabs:
 
 | File type | Capability |
 | :--- | :--- |
-| **Markdown (`.md` / `.mdx`)** | Rich editing and preview toggle for READMEs, specs, and bot `SOUL.md` / `MEMORY.md` |
+| **Markdown (`.md` / `.mdx`)** | Rich editing and preview toggle for READMEs, specs, and bot `SOUL.md` / `MEMORY.md`; since **`v1.4.324`**, pasted **spreadsheet cells** become an **editable table** and long Markdown files open and scroll smoothly |
 | **HTML** | Sandboxed preview inside Orca; changed HTML files also open directly from Chat or a diff (`v1.4.287+`); since **`v1.4.320`**, trackpad **pinch-to-zoom** and two-finger panning work in HTML previews without changing page layout or saved zoom |
 | **Mermaid** | Render flowcharts, sequence diagrams, and state diagrams in Markdown / Chat |
 | **CSV / TSV** | **Editable tabular grid** for reviewing and editing delimited datasets without raw text fumbling |
@@ -154,7 +155,8 @@ Git review and shipping controls sit right where you inspect diffs (and multi-re
     "Tried v1.4.309 Go to Definition, Find References, file outline, and hover details, and enabled Vim mode for files and diffs if needed",
     "Know the v1.4.315 editor video annotation flow: pause a video in an editor tab, draw or type notes on a frame, and send the annotated frame to your agent (pairs with Chat video frame annotation from v1.4.306)",
     "Know the v1.4.314–v1.4.318 editor and Changes updates: Find in Files supports regex look-around and backreferences, Changes tabs keep unsaved edits, discarding a staged case-only rename keeps unstaged edits, and autosave resumes after canceling a restart",
-    "Know that since v1.4.320 HTML previews support trackpad pinch-to-zoom and two-finger panning (without changing page layout or saved zoom), and v1.4.321 shortens the Source Control detached HEAD tooltip to one line"
+    "Know that since v1.4.320 HTML previews support trackpad pinch-to-zoom and two-finger panning (without changing page layout or saved zoom), and v1.4.321 shortens the Source Control detached HEAD tooltip to one line",
+    "Know the v1.4.324 Markdown editor upgrades: pasting spreadsheet cells into the Markdown editor creates an editable table, and long Markdown files open and scroll smoothly"
   ]}
 />
 

@@ -76,6 +76,8 @@ Key execution details and recent upgrades:
 - **Close bot side chats from the command line (`v1.4.321`)**: run **`orca bot chats close <chat-id>...`** (or ask a bot to clean up) to close up to **100** side chats at once; chats **still in use stay open**, history is kept, and **`orca bot chats open <chat-id>`** brings one back. Desktop and phone chat lists also put **open chats first and closed ones last** (the phone change arrives **over the air**).
 - **Answer Bot questions on your phone & Muse Code (`v1.4.322`)**: after updating Orca on your computer, answer **Bot questions directly in phone chat** and see how many you have answered (phone cards arrive **over the air**); Bot model selection also supports **Muse Code**.
 - **Pinned Bots, Needs You badges & the Unreads inbox (`v1.4.323`)**: choose **`Pin`** from a bot, group chat, or folder menu in the **main window**, then **drag to reorder** pinned items; **orange badges** count pending requests on Bots, click a **folder's number** to **review without expanding**, and **create a Bot directly inside a folder**. The **Unreads inbox** puts newest notifications first, **keeps the one you are reading visible**, and lowers its count once nothing else needs action.
+- **Send GitHub tasks to bots (`v1.4.324`)**: from any GitHub issue, pull request, or project row in **Tasks**, open the menu beside **Start** and choose **`Send to bot…`** to pick a bot, add a note, and start a new chat with the link.
+- **Bot files in Orca chat, last-viewed items & Activity Unreads default (`v1.4.324`)**: files and images a bot sends to **Slack / Telegram / Feishu / Lark / iMessage** while working appear directly in its Orca chat on desktop and phone (phone file cards arrive **over the air** when you update Orca on your computer); after restarting or updating Orca, each bot and group panel **reopens the item you were viewing**, and **`Back to Home`** returns to Home; **Activity** defaults to **Unreads** once and then remembers your **Unreads** vs **All** preference.
 
 ---
 
@@ -102,6 +104,8 @@ Since **`v1.4.316`**, you can **sign in to Claude directly from a Bot chat**.
 Since **`v1.4.319`**, Telegram bots retain placeholders for earlier photos and files shared in group chats and forum topics, and can download them on demand with **`orca telegram read --download`**.
 
 Since **`v1.4.320`**, group chats keep going when a member reaches a rate limit and show when it resets.
+
+Since **`v1.4.324`**, files and images a bot sends to **Slack / Telegram / Feishu / Lark / iMessage** while working appear directly in its Orca chat on desktop and phone (phone cards arrive **over the air** when you update Orca on your computer).
 
 | Entry | How to ask | Who the bot acts as | Goes through |
 | :--- | :--- | :--- | :--- |
@@ -200,7 +204,8 @@ A bot works **as you**, with **your files** and **your agent quota**. Read this 
     "Know the v1.4.318 Bot interactions: reply to a Bot directly on a Needs you item, search Items with Cmd/Ctrl+F, and let Bots dispatch messages queued during quota exhaustion after the quota resets",
     "Know the v1.4.319–v1.4.321 Bot upgrades: preview generated pictures before saving with Use / Discard / Try again, move through Items search matches with Up / Down arrows and Enter, keep earlier Telegram group and forum-topic photo/file placeholders and download with orca telegram read --download, close up to 100 side chats with orca bot chats close <chat-id>... (open with orca bot chats open <chat-id>) while desktop and phone chat lists put open chats first and closed ones last, and keep group chats going with a reset time when a member hits a limit",
     "Know the v1.4.322 Bot upgrades: after updating desktop, answer Bot questions directly in phone chat and see how many you have answered (phone cards arrive over the air), and pick Muse Code for a Bot",
-    "Try v1.4.323 Bot management: Pin a Bot / group chat / folder from its main-window menu and drag to reorder pins, check pending request counts on orange badges, click a folder number to review without expanding, and create a Bot directly in a folder; know Unreads puts newest first, keeps the one you are reading visible, and lowers its count once nothing else needs action"
+    "Try v1.4.323 Bot management: Pin a Bot / group chat / folder from its main-window menu and drag to reorder pins, check pending request counts on orange badges, click a folder number to review without expanding, and create a Bot directly in a folder; know Unreads puts newest first, keeps the one you are reading visible, and lowers its count once nothing else needs action",
+    "Know the v1.4.324 Bot upgrades: send any GitHub issue / PR / project row from Tasks to a bot via Send to bot… beside Start with a note and a new chat carrying the link; bot files and images sent to Slack / Telegram / Feishu / Lark / iMessage appear directly in its Orca chat (desktop and phone, phone cards over the air after a desktop update); each bot and group panel reopens the last-viewed item after restart with Back to Home; Activity defaults to Unreads once and remembers Unreads vs All"
   ]}
 />
 

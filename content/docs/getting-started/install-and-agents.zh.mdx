@@ -63,6 +63,7 @@ level: beginner
         - 注意：**仅支持 WSL 2**；旧版 WSL 1 发行版会在列表中仅作展示，需先通过 `wsl --set-version <distro> 2` 升级后才能作为宿主机使用（完整远程与 WSL 细节见 [WSL 2.0、远程开发与手机协同](/zh/docs/advanced/remote-and-mobile)）。
         - **Windows 终端按键修复（`v1.4.309`）**：Windows 终端恢复 `Ctrl+Backspace` 与 `AltGr` 括号键（如 `AltGr+7/8/9/0` 输入括号）。
         - **Windows 终端与工作区修复（`v1.4.315` / `v1.4.318`）**：Windows 上打开工作区更稳定（`v1.4.315`）；Windows PowerShell 中 `Shift+Enter` 现可正常使用（`v1.4.318`）。
+        - **Windows 首次设置添加 WSL 发行版（`v1.4.324`）**：首次设置向导的 **Windows** 步骤中可直接点 **`Add WSL distro`**，把可用的 WSL 发行版添加为宿主。
       </Tab>
 
       <Tab value="Linux">
@@ -89,6 +90,8 @@ level: beginner
     - **Agent CLI 自动更新默认开启（`v1.4.319`）**：Orca 现在会在 Claude 空闲时自动安装 **Claude Code** 更新（适用于 **macOS / Linux 原生安装**），并对其他 Agent 与安装方式给出更新提醒；你已保存的偏好与团队策略仍然生效，也可以在一张小卡片里切回「仅提醒」。
     - **Claude 账号与 WSL 修复（`v1.4.319`）**：保存的 Claude 账号若自定义 API 地址没有对应的 key / token，Orca 不再使用该地址（如需继续使用，请在该账号设置里重新添加）；**WSL** 下的 Claude 账号设置与刷新恢复正常。
     - **Agent hooks 修复（`v1.4.323`）**：用户 hooks 在 **Codex 已保存账号**与 **Antigravity API / business chats** 中重新生效；**Claude hooks** 不再阻塞 Windows 上的 **Cursor 工具**。
+    - **更多本地 CLI 自动更新（`v1.4.324`）**：当 Agent 更新设为 **Auto** 时，Orca 还可更新经过校验的本地 **Codex** npm 安装（**Apple silicon**）、**OpenCode 2** 原生安装（**macOS / Linux**）以及 macOS 上的原生 **Claude Code** app bundle（**空闲时**）。
+    - **独立 Orca Account 页与 Stats & Usage 条目（`v1.4.324`）**：个人资料固定在 **Settings** 底部，点击即可打开独立的 **`Orca Account`** 页面；**`Stats & Usage`** 独立成为 **Agents** 下的条目。
   </Step>
 
   <Step>
@@ -254,7 +257,8 @@ level: beginner
     "了解 v1.4.314 的便利更新：Agent 工作时保持屏幕常亮，在 Settings → AI Provider Accounts 复制 Codex / Claude / Google 登录链接到另一浏览器 Profile，在 Orca 内完成 Antigravity Google 验证",
     "了解 v1.4.315 的桌面端更新修复（macOS 更新可安装、Windows 工作区打开更稳、AppImage / deb 服务器可从配对电脑更新）与 v1.4.318 的 Windows PowerShell Shift+Enter 修复",
     "了解 v1.4.319 的 Agent CLI 自动更新：Claude Code 在 macOS / Linux 原生安装下空闲时自动安装更新，其他 Agent 与安装方式给出提醒，可在小卡片切回仅提醒；并了解保存的 Claude 账号自定义 API 地址无对应 key/token 时不再使用，以及 WSL 下 Claude 账号设置与刷新修复",
-    "了解 v1.4.323 的 Agent hooks 修复：用户 hooks 在 Codex 已保存账号与 Antigravity API / business chats 中重新生效，Claude hooks 不再阻塞 Windows 上的 Cursor 工具"
+    "了解 v1.4.323 的 Agent hooks 修复：用户 hooks 在 Codex 已保存账号与 Antigravity API / business chats 中重新生效，Claude hooks 不再阻塞 Windows 上的 Cursor 工具",
+    "了解 v1.4.324 的安装与更新变化：Agent 更新设为 Auto 时还可自动更新 Apple silicon 上经校验的本地 Codex npm 安装、macOS / Linux 的 OpenCode 2 原生安装与 macOS 原生 Claude Code app bundle（空闲时）；Settings 底部个人资料打开独立 Orca Account 页，Stats & Usage 独立为 Agents 下条目；Windows 首次设置可 Add WSL distro"
   ]}
 />
 

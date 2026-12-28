@@ -13,7 +13,7 @@ level: advanced
 Since the `v1.4.x` line through `v1.4.299`, Orca is far more than a terminal wrapper. It gives **20+ supported agents** a **structured native chat (Chat UI)** and funnels completions, blockers, and approvals into **Activity Center** and the **Agents feed**. This chapter wires both surfaces into your daily workflow:
 
 - Choose **Chat** or **CLI** per agent across Claude, Codex, Antigravity (`agy`), DeepSeek Harness, MiniMax M4, Qoder CLI CN, GitHub Copilot CLI, and 20+ supported tools;
-- Master **`v1.4.292` Image Pin & Box Annotation** and **`v1.4.306` video frame annotation**, **Fork & Rewind (rolling back both chat transcript and workspace files)**, Effort slider, `/mcp`, `/btw`, `/plan` (Build vs Plan), live `Steer`, and queued messages—plus **`v1.4.308` inline MCP apps** (charts and diagrams rendered right beneath tool calls, with updates back to the agent, file saves, and full-screen expansion), **`v1.4.314` background compaction**, **`v1.4.315` send-all queued messages**, **`v1.4.316` experimental Threads view**, **`v1.4.318` chat history search**, **`v1.4.319` Threads quick conversations across all workspaces**, plus **`v1.4.322` Muse Code / prompt suggestions / send shortcut** and **`v1.4.323` Claude Chat subagent drill-down, long-answer question recall, Find expanding collapsed messages, and background loading for large Codex screenshots**;
+- Master **`v1.4.292` Image Pin & Box Annotation** and **`v1.4.306` video frame annotation**, **Fork & Rewind (rolling back both chat transcript and workspace files)**, Effort slider, `/mcp`, `/btw`, `/plan` (Build vs Plan), live `Steer`, and queued messages—plus **`v1.4.308` inline MCP apps** (charts and diagrams rendered right beneath tool calls, with updates back to the agent, file saves, and full-screen expansion), **`v1.4.314` background compaction**, **`v1.4.315` send-all queued messages**, **`v1.4.316` experimental Threads view**, **`v1.4.318` chat history search**, **`v1.4.319` Threads quick conversations across all workspaces**, plus **`v1.4.322` Muse Code / prompt suggestions / send shortcut**, **`v1.4.323` Claude Chat subagent drill-down, long-answer question recall, Find expanding collapsed messages, and background loading for large Codex screenshots**, and **`v1.4.324` clearer Claude subagent / workflow helper rows with a spinner, cleaner names, trimmed paths, Read-only subagent chats, and Activity starting on Unreads with a remembered choice**;
 - Enable **Activity Center** to handle finished turns, waiting agents, Bot `Needs you` items, and access requests in one inbox;
 - Use the **Agents feed** (`Cmd/Ctrl+F` filter + multi-select) and notification controls so you never miss what needs your input when away from your desk.
 
@@ -86,6 +86,7 @@ Beyond Markdown/Mermaid rendering (and `v1.4.287+` direct HTML/Markdown open fro
 | **Muse Code, prompt suggestions & send shortcut (`v1.4.322`)** | Pick **Muse Code** for a chat; turn on **prompt suggestions** in **Settings** to see a suggested next message while chatting; choose your chat send shortcut (**`Enter` / `Shift+Enter` / `Cmd/Ctrl+Enter`**, with **`Alt+Enter`** for a newline) | Try another model, cut down typing, and match your send habits |
 | **Claude Chat subagent drill-down & ultramode (`v1.4.323`)** | Open a **subagent** to see its **instructions, steps, and answer**; in **ultramode**, track each subagent's progress | Verify what a subagent is doing instead of treating it as a black box |
 | **Long-answer question recall & Find on collapsed messages (`v1.4.323`)** | While writing a long answer, **expand the original question** without losing your place; **Find** automatically expands **collapsed messages** that contain the next match | Keep context on long replies and jump to earlier content without expanding messages manually |
+| **Clearer Claude subagents & workflow runs (`v1.4.324`)** | Running helper agents show a **spinner**, cleaner names, and **trimmed paths** in the list above the message box; opened subagent chats are clearly labeled **`Read-only`** | Spot which helpers are still running and know a subagent is read-only before opening |
 
 **Video frame annotation (`v1.4.306`)**: videos linked in a chat reply can now be **paused on an exact frame** and annotated with **pins, boxes, and notes**—each annotated moment reaches the agent as a **timestamped image**. Instead of describing "the button dies around second 12", draw on that exact frame.
 
@@ -111,6 +112,8 @@ Beyond Markdown/Mermaid rendering (and `v1.4.287+` direct HTML/Markdown open fro
 
 **Recent fixes (`v1.4.322` / `v1.4.323`)**: resuming or forking a Codex chat **stays in Ask mode**; Claude's completed work **reappears after reopening Orca**; you can keep scrolling through older messages, and **large screenshots in Codex chats now load in the background** for smoother scrolling.
 
+**Clearer Claude subagents & workflow runs (`v1.4.324`)**: running Claude subagents and workflow helpers show a **spinner**, cleaner names, and **trimmed paths** in the list above the message box, and opened subagent chats are clearly labeled **`Read-only`**.
+
 <Callout type="warn" title="Copilot Build / Plan and Approve for me">
 GitHub Copilot Chat offers **Build** and **Plan** modes; `Approve for me` requires Copilot CLI **`1.0.119+`**. Models appear after the CLI starts; plans without a model choice use `Auto`.
 </Callout>
@@ -130,6 +133,7 @@ Activity Center is experimental. Enable **`Settings → Experimental → Activit
 - Read rows stay until you clear them; use **Unreads** to filter or **Select** to mark several rows read/unread or clear them together;
 - Items that still need input cannot be cleared;
 - Read, unread, and clear state syncs across paired devices;
+- **Activity starts on Unreads (`v1.4.324`)**: the first time you open Activity it defaults to **Unreads**, then remembers whether you prefer **Unreads** or **All**; Activity also displays right away (alongside performance work that defers background refreshes for hidden windows and sleeps idle file watchers);
 - Select a Bot item to read and answer it in a popover **without leaving your workspace** (and since `v1.4.291`, reassign/hand off Bot items cleanly); choose **Open in bot** or `Cmd/Ctrl`-click to open the full bot panel.
 
 ---
@@ -194,7 +198,8 @@ Notification settings worth knowing:
     "Know the v1.4.314–v1.4.318 Chat capabilities: enable Background compaction under Settings → Chat (Codex / Claude / Pi / OpenCode 2.3.1+), press Cmd/Ctrl+Enter in an empty composer to send the first queued message, send all queued messages at once while an agent is working (desktop and phone), turn on the experimental Threads view in Settings, and search the chat history rail to jump to an earlier prompt",
     "Know the v1.4.319 Threads update: search for Threads in Settings to enable it (with an Experimental badge on the Experimental settings page), start quick conversations from the left sidebar with no project or Bot, and see agent conversations from all workspaces in one list; also know saved DeepSeek Harness Full access chats reopen and self-closing HTML tags display as text in chat",
     "Try the v1.4.322 Chat upgrades: pick Muse Code for a chat, turn on prompt suggestions in Settings, and choose your send shortcut (Enter / Shift+Enter / Cmd/Ctrl+Enter, with Alt+Enter for a newline); know Codex stays in Ask mode on resume or fork, and Claude's completed work reappears after reopening Orca",
-    "Try v1.4.323 Claude Chat and long-answer upgrades: open a subagent to see its instructions, steps, and answer (track progress in ultramode), expand the original question while writing a long answer, and let Find auto-expand collapsed messages with the next match; know large Codex screenshots load in the background for smoother scrolling"
+    "Try v1.4.323 Claude Chat and long-answer upgrades: open a subagent to see its instructions, steps, and answer (track progress in ultramode), expand the original question while writing a long answer, and let Find auto-expand collapsed messages with the next match; know large Codex screenshots load in the background for smoother scrolling",
+    "Try the v1.4.324 Chat and Activity upgrades: running Claude subagents and workflow helpers show a spinner, cleaner names, and trimmed paths above the composer, opened subagent chats are labeled Read-only, and Activity defaults to Unreads once, remembers Unreads vs All, and shows immediately"
   ]}
 />
 

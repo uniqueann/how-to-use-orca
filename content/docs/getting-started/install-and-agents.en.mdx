@@ -63,6 +63,7 @@ Before walking through every detail, pick your OS, network stack, and project sh
         - Note: **WSL 2 is required**—legacy WSL 1 distros appear in the list as unsupported until upgraded (`wsl --set-version <distro> 2`). See [WSL 2.0, Remote & Mobile](/en/docs/advanced/remote-and-mobile) for full host tuning.
         - **Windows terminal key fixes (`v1.4.309`)**: Windows terminals restore `Ctrl+Backspace` and `AltGr` bracket keys (such as `AltGr+7/8/9/0`).
         - **Windows terminal & workspace fixes (`v1.4.315` / `v1.4.318`)**: opening workspaces on Windows is more reliable (`v1.4.315`); `Shift+Enter` now works in Windows PowerShell (`v1.4.318`).
+        - **Add a WSL distro during Windows first-run setup (`v1.4.324`)**: the **Windows** step of first-run setup now offers **`Add WSL distro`** to add an available WSL distro as a host.
       </Tab>
 
       <Tab value="Linux">
@@ -93,6 +94,8 @@ Before walking through every detail, pick your OS, network stack, and project sh
     - **Agent CLI auto-updates on by default (`v1.4.319`)**: Orca now installs **Claude Code** updates while Claude is idle for **native installs on macOS and Linux**, and reminds you about updates for other agents and install methods. Your saved preference and team policy still apply, and a small card lets you switch back to reminders only.
     - **Claude account & WSL fixes (`v1.4.319`)**: saved Claude accounts no longer use a custom API address that has no key or token of its own—add it again in that account's settings to keep using it; Claude account setup and settings refresh work in **WSL** again.
     - **Agent hooks fixes (`v1.4.323`)**: user hooks run again in **Codex saved accounts** and **Antigravity API / business chats**, and **Claude hooks** no longer block **Cursor tools** on Windows.
+    - **Automatic updates for more local CLIs (`v1.4.324`)**: with agent updates set to **Auto**, Orca can also update verified local **Codex** npm installs (**Apple silicon**), **OpenCode 2** native installs (**macOS / Linux**), and native **Claude Code** app bundles on macOS while **idle**.
+    - **Dedicated Orca Account page & Stats & Usage entry (`v1.4.324`)**: your profile stays pinned at the bottom of **Settings** to open a dedicated **`Orca Account`** page, while **`Stats & Usage`** becomes its own entry under **Agents**.
   </Step>
 
   <Step>
@@ -258,7 +261,8 @@ Check off these four setup milestones before running parallel agents:
     "Know the v1.4.314 conveniences: keep the screen on while agents work, copy Codex / Claude / Google sign-in links from Settings → AI Provider Accounts to another browser profile, and complete Antigravity Google verification in Orca",
     "Know the v1.4.315 desktop fixes (macOS update installs, Windows workspaces open more reliably, AppImage / deb servers update from paired computers) and the v1.4.318 Windows PowerShell Shift+Enter fix",
     "Know v1.4.319 Agent CLI auto-updates: Claude Code installs updates while idle on native macOS / Linux installs, other agents and install methods get reminders, and a small card switches back to reminders only; also know saved Claude accounts stop using a custom API address with no key/token and WSL Claude account setup / refresh is fixed",
-    "Know the v1.4.323 agent hooks fixes: user hooks run again in Codex saved accounts and Antigravity API / business chats, and Claude hooks no longer block Cursor tools on Windows"
+    "Know the v1.4.323 agent hooks fixes: user hooks run again in Codex saved accounts and Antigravity API / business chats, and Claude hooks no longer block Cursor tools on Windows",
+    "Know the v1.4.324 install and update changes: with agent updates set to Auto, Orca can also update verified local Codex npm installs on Apple silicon, OpenCode 2 native installs on macOS / Linux, and native Claude Code app bundles on macOS while idle; the Orca profile at the bottom of Settings opens a dedicated Orca Account page, Stats & Usage is its own entry under Agents, and Windows first-run setup offers Add WSL distro"
   ]}
 />
 
