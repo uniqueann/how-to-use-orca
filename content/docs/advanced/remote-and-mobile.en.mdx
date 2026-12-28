@@ -15,13 +15,13 @@ When your laptop goes to sleep, Windows `/mnt/c/` disk I/O bottlenecks Git, or a
 By the end of this guide, you will:
 - Enable **Windows WSL 2.0 Hosts** (GA and ON by default in `v1.4.292`) for native Linux Git, file, and terminal speed plus remote/mobile visibility;
 - Choose accurately between **Local**, **WSL 2.0**, **SSH target**, **Remote Orca Server (`orca serve`)**, and **Cloud VM (`orca.yaml`)** modes;
-- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.323`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, **remote CLI/Orca updates from `Edit computer`**, plus **answering Bot questions in phone chat**, **Enter in the terminal toolbar by default**, and **long-press pinning on Home**.
+- Operate **Orca Mobile** (iOS & Android `dev.orca.app` through `v1.4.324`): **background queued uploads (`v1.4.297` progress ring + Retry)**, **swipe-right composer suggestions & `Edit & resend` (`v1.4.296`)**, **bot group thread close/reopen**, **search/edit/share files**, **remote clone/create projects**, **inline diff comments (`v1.4.281`)**, **remote CLI/Orca updates from `Edit computer`**, plus **answering Bot questions in phone chat**, **Enter in the terminal toolbar by default**, **long-press pinning on Home**, **saving workspace videos to the Android gallery**, and **smarter Back navigation**.
 
 ---
 
 ## 📋 Prerequisites
 
-- Orca desktop updated to `v1.4.323` (and on your remote host if running `Remote Orca Server`).
+- Orca desktop updated to `v1.4.324` (and on your remote host if running `Remote Orca Server`).
 - On Windows with WSL: verify your distro is **WSL 2** (`wsl -l -v` in PowerShell).
 - Your own hardware or cloud account for remote compute (**Orca does not sell or host managed VPS infrastructure**—all compute is BYO).
 - **Tailscale** (or WireGuard / trusted LAN) connecting your devices—never expose Orca's port directly to the public internet.
@@ -47,6 +47,7 @@ In **`v1.4.292`**, **WSL 2.0 Hosts** graduated to GA and are **enabled by defaul
 - **Ports, file transfers, and chat attachments on WSL hosts via a paired Windows server (`v1.4.310`)**: WSL hosts connected through a paired Windows server now support **ports, file transfers, and chat attachments**.
 - **WSL and remote fixes (`v1.4.315` / `v1.4.316` / `v1.4.318`)**: pasting text or images on Windows wakes WSL hosts (`v1.4.315`); a recovered WSL host on Windows reconnects (`v1.4.316`); stopped WSL distros stay asleep until you open a project or choose **Refresh** (`v1.4.318`). Also, AppImage and deb servers can be updated from paired computers (`v1.4.315`), and remote browser streams look sharper on **Retina** screens (`v1.4.318`).
 - **WSL, remote terminal & host-import fixes (`v1.4.322` / `v1.4.323`)**: importing hosts **keeps SSH identity files** (`v1.4.322`); switching workspaces lets **remote terminals open without waiting for slow Git operations** (`v1.4.323`); and after a **move** on WSL, **worktrees outside the project folder stay visible** (`v1.4.323`).
+- **Remote connection & editor recovery fixes (`v1.4.324`)**: when reconnect on launch is off, disconnected SSH servers in **Remote Hosts** show a **`Connect`** button; **WSL terminals** offer **`Retry`** while login checks finish; and unsaved editor text waiting for an offline server or WSL distro shows an **`Open here`** notice so you can open it right away.
 - **WSL 2 requirement**: Only **WSL 2** distributions can run as Orca hosts. **WSL 1 distros appear in the list only as unsupported**; upgrade them first via `wsl --set-version <distro> 2`.
 
 When creating a worktree, the **`Run on`** picker lets you combine all five execution models in one window:
@@ -136,9 +137,13 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
   When an MCP server on a remote host needs OAuth, Orca now offers a **browser sign-in entry** so you can authorize from your client browser—no need to shuttle credentials by hand or spin up a GUI on a headless server.
 </Callout>
 
+<Callout type="info" title="Paste Files into the Launch Card on Paired Servers (`v1.4.324`)">
+  Before starting an agent on a **paired Orca server**, paste a copied **file or screenshot directly into the launch card** so the agent can read it right away. This release also fixes launching paired-server agents with **long pasted text** from Orca in the browser.
+</Callout>
+
 ---
 
-### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.323`)
+### 3. Pairing & Operating Orca Mobile (`v1.4.281 – v1.4.324`)
 
 <Steps>
   <Step>
@@ -163,9 +168,10 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
 
   </Step>
   <Step>
-    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.323`)
+    #### Mobile Files, Background Uploads, Composer Upgrades & Inline Diff Comments (`v1.4.281 – v1.4.324`)
 
     Once paired, Orca Mobile acts as a complete multi-host remote cockpit:
+    - **Smarter phone Back navigation & Android gallery video saving (`v1.4.324`)**: after updating desktop, pressing **Back** from a **bot item's chat** or a **chat opened from another chat** walks back **step by step through the item, list, and previous chat**, and prompts before discarding unsaved **bot profile** or **memory** edits (arrives **over the air**). Over the air, phones also render **HTML attachments over 512 KiB as pages**, open your **default home page** in new browser tabs, keep **docked panels open** after viewing a diff, keep command groups collapsible in opened chat turns, and show a clearer chat prompt suggestion arrow. On **Android 10+**, choose **`Save video`** in a **workspace video's preview menu** to save it to the gallery (**needs a mobile app update**, not over the air—updating Orca on your computer is not enough; the Android APK is available now while Google Play is in review); Android focus is also smoother when returning to **Feed** (also needs a mobile app update).
     - **Phone workspace options & list refresh (`v1.4.319`)**: workspace options on your phone show **only the settings that apply to mobile rows**, and **Simple** workspace lists refresh only when an item's displayed time or inactivity group changes. This update requires a **mobile app update** (not delivered over the air; the **Android APK** is available now, while **App Store and Google Play** updates await review).
     - **Phone Chat / Tasks & Home redesign (`v1.4.320`)**: phone Chat and Tasks get tidier **worker** and **automation** cards plus tasks **assigned to you** (delivered over the air); **Feed, Bots, and Sessions** are redesigned (requires a **mobile app update**: the **Android APK** is available now, while App Store and Google Play updates await review). Group chats also keep going when a member hits a rate limit and show when it resets.
     - **Chat list ordering (`v1.4.321`)**: desktop and phone chat lists put **open chats first and closed ones last** (the phone change arrives over the air).
@@ -241,7 +247,8 @@ When creating a worktree, the **`Run on`** picker lets you combine all five exec
     "Know the v1.4.316–v1.4.318 mobile and WSL updates: see agent and model switch details, keep review Viewed marks and drafts, share files that cannot be previewed (OTA), read the changed-files card after each turn and tap Worked for to open diffs; stopped WSL distros stay asleep until opening a project or choosing Refresh, remote browser streams are sharper on Retina, and recovered WSL hosts reconnect on Windows",
     "Know the v1.4.319–v1.4.321 phone updates: v1.4.319 requires a mobile app update (not OTA; workspace options show only settings that apply to mobile rows, and Simple lists refresh only when displayed time or grouping changes); v1.4.320 Chat and Tasks cards arrive over the air while the redesigned Feed / Bots / Sessions need a mobile app update (Android APK available, App Store / Google Play in review); since v1.4.321 desktop and phone chat lists put open chats first and closed ones last (phone over the air), and group chats keep going with a reset time when a member hits a limit",
     "Know the v1.4.322 phone updates: answer Bot questions directly in phone chat after updating desktop (cards over the air), know pinch-to-zoom for images in Markdown tables, and mobile app updates for reopening your last screen and dragging to dismiss the iOS keyboard; importing hosts keeps SSH identity files",
-    "Know the v1.4.323 phone, WSL, and remote updates: after updating desktop the phone terminal toolbar includes Enter by default (OTA), after updating the mobile app long-press a Bot / group chat / folder on Home to pin it and drop files onto emulator panes; remote terminals open without waiting for slow Git when switching workspaces, and WSL worktrees outside the project folder stay visible after a move"
+    "Know the v1.4.323 phone, WSL, and remote updates: after updating desktop the phone terminal toolbar includes Enter by default (OTA), after updating the mobile app long-press a Bot / group chat / folder on Home to pin it and drop files onto emulator panes; remote terminals open without waiting for slow Git when switching workspaces, and WSL worktrees outside the project folder stay visible after a move",
+    "Know the v1.4.324 phone and remote updates: after updating desktop (over the air) phone Back from a bot item chat or a chat opened from another chat steps back through the item, list, and previous chat, prompting before discarding unsaved bot profile or memory edits; over the air, HTML attachments over 512 KiB render as pages, new tabs open the default home page, and docked panels stay open after viewing a diff; on Android 10+ install the mobile app update (not over the air; Android APK available now, Google Play in review) to choose Save video from a workspace video preview menu and get smoother focus returning to Feed; Remote Hosts shows Connect on disconnected SSH servers when reconnect on launch is off, WSL terminals offer Retry during login checks, unsaved editor text waiting on an offline server or WSL distro shows an Open here notice, and paired-server launch cards accept pasted files or screenshots"
   ]}
 />
 

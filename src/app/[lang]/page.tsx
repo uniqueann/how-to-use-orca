@@ -105,8 +105,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0 text-emerald-600 dark:text-[#34D399]" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v1.4.323 重磅更新：置顶 Bot 与 Needs You 徽标 · Claude 子代理下钻 · 跨窗口拖放与重开对话 · 大 PR 审阅 →'
-                      : 'New in v1.4.323: Pinned Bots & Needs You Badges · Claude Subagent Drill-Down · Cross-Window Drag & Reopen Chats · Large PR Review →'}
+                      ? 'v1.4.324 重磅更新：把 GitHub 任务发给 Bot · Agent 浏览器标签紫色内发光 · Android 相册保存视频 · 表格粘贴进 Markdown →'
+                      : 'New in v1.4.324: Send GitHub Tasks to Bots · Agent-Controlled Browser Tabs · Save Videos on Android · Paste Spreadsheet Cells as Tables →'}
                   </span>
                 </Link>
               </div>
@@ -372,7 +372,7 @@ export default async function LangLandingPage({
                           : '1000+ Plugins & Browser Import'}
                       </h3>
                       <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-700 dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/10 dark:text-[#7DD3FC]">
-                        PluginFinder · v1.4.323
+                        PluginFinder · v1.4.324
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">
