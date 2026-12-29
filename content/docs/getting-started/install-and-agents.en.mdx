@@ -13,12 +13,12 @@ level: beginner
 - Use the interactive **Setup Wizard** to generate exact install, proxy, and model commands tailored to your OS and workflow.
 - Install Orca cleanly on macOS, Windows (**Windows on Arm** + default-on **WSL 2.0 Hosts**), or Linux, and configure **Orca Updates control** (`Off / Check / Install`) plus agent CLI update controls.
 - Complete first-launch imports (`~/.claude`, `~/.codex`, Ghostty), understand `Yolo` vs `Manual` permissions, and set proxies safely without breaking `localhost`.
-- Onboard `v1.4.288`–`v1.4.299` agents cleanly: **Antigravity CLI (`agy`)**, **GitHub Copilot CLI (`>= 1.0.119`)**, **DeepSeek Harness**, **Enterprise Gemini CLI**, **MiniMax M4**, **Qoder CLI CN**, **Qwen Code**, **Kimi Code**, and **GLM-5.2**.
+- Onboard `v1.4.288`–`v1.4.299` agents cleanly: **Antigravity CLI (`agy`)**, **GitHub Copilot CLI (`>= 1.0.119`)**, **DeepSeek Harness**, **Enterprise Gemini CLI**, **MiniMax M4**, **Qoder CLI CN**, **Qwen Code**, **Kimi Code**, **Muse Code**, **ZCode**, and **GLM-5.2**.
 
 ## 📋 Prerequisites
 
 - Git installed and configured (`git --version`, `user.name`, `user.email`).
-- At least one supported CLI agent or model plan (Claude Code, Codex, Antigravity `agy`, Gemini CLI, GitHub Copilot CLI, DeepSeek Harness, Cursor CLI, OpenCode, or GLM / MiniMax / Kimi / Qoder / Qwen).
+- At least one supported CLI agent or model plan (Claude Code, Codex, Antigravity `agy`, Gemini CLI, GitHub Copilot CLI, DeepSeek Harness, Cursor CLI, OpenCode, Muse Code, ZCode, or GLM / MiniMax / Kimi / Qoder / Qwen).
 - If you work behind a corporate firewall or regional proxy, confirm the **actual local port** your proxy client listens on (examples below use `<proxy-port>` or `7890` strictly as placeholders—verify yours locally).
 
 ## 🛠️ Step-by-Step
@@ -78,6 +78,8 @@ Before walking through every detail, pick your OS, network stack, and project sh
         ```
 
         Since **`v1.4.308`**, Linux desktop users can enable **`Settings → Appearance` → `Minimize to Tray on Close`** so Orca keeps running in the system tray after closing the window; unread counts appear on the **Ubuntu Dock** and **KDE Plasma** (see [Splits & Multi-Worktree Navigation](/en/docs/core/navigation-and-splits)). Since **`v1.4.315`**, AppImage and deb servers can also be updated from paired computers.
+
+        - **Signed APT & RPM repositories (`v1.4.326`)**: Linux releases now publish **signed APT and RPM repositories** for smoother system updates; check the [orca.dev](https://orca.dev) download page for the exact repository setup.
       </Tab>
     </Tabs>
 
@@ -96,6 +98,9 @@ Before walking through every detail, pick your OS, network stack, and project sh
     - **Agent hooks fixes (`v1.4.323`)**: user hooks run again in **Codex saved accounts** and **Antigravity API / business chats**, and **Claude hooks** no longer block **Cursor tools** on Windows.
     - **Automatic updates for more local CLIs (`v1.4.324`)**: with agent updates set to **Auto**, Orca can also update verified local **Codex** npm installs (**Apple silicon**), **OpenCode 2** native installs (**macOS / Linux**), and native **Claude Code** app bundles on macOS while **idle**.
     - **Dedicated Orca Account page & Stats & Usage entry (`v1.4.324`)**: your profile stays pinned at the bottom of **Settings** to open a dedicated **`Orca Account`** page, while **`Stats & Usage`** becomes its own entry under **Agents**.
+    - **Dynamic Claude models & OpenCode 2 `--model` (`v1.4.326`)**: Orca now **reads available Claude models dynamically**, so new models show up without waiting for a desktop update; launching **OpenCode 2 chats** supports the **`--model`** flag.
+    - **Native ZCode & Muse Code (`v1.4.326`)**: **ZCode** adds native chat, bots, and history; **Muse Code** upgrades to native **MSP JSON-RPC** with **AI Provider Accounts**, **AI Vault adoption / forking**, and **host MCP server discovery**.
+    - **Account switching & Claude fixes (`v1.4.326`)**: fixes **Codex** staying on the old account after restarting to switch accounts and verifies conversation history before stopping on switch; **removes the deprecated Claude limit reset button**; fixes **Claude Code sandbox** failing with hundreds of pasted files or images; and prevents dismissed **Claude** turns from reappearing after **Stop hooks** finish.
   </Step>
 
   <Step>
@@ -150,6 +155,8 @@ Before walking through every detail, pick your OS, network stack, and project sh
     ### Onboard Modern & Regional Agents (`v1.4.288`–`v1.4.299`)
 
     Orca supports **20+ coding agents**. Alongside Claude Code, Codex, Cursor CLI, and OpenCode, `v1.4.288`–`v1.4.299` added and hardened major integrations:
+
+    > **`v1.4.326` update**: **ZCode** gains native chat, bots, and history; **Muse Code** upgrades to native **MSP JSON-RPC** (AI Provider Accounts, AI Vault adoption / forking, and host MCP server discovery); launching **OpenCode 2 chats** supports **`--model`**; and **Claude** models are **read dynamically** so new models appear without an app update.
 
     <Tabs items={['Antigravity (agy) & Enterprise Gemini', 'GitHub Copilot CLI', 'DeepSeek Harness', 'GLM-5.2 / MiniMax M4 / Qoder / Kimi / Qwen']}>
       <Tab value="Antigravity (agy) & Enterprise Gemini">
@@ -262,7 +269,8 @@ Check off these four setup milestones before running parallel agents:
     "Know the v1.4.315 desktop fixes (macOS update installs, Windows workspaces open more reliably, AppImage / deb servers update from paired computers) and the v1.4.318 Windows PowerShell Shift+Enter fix",
     "Know v1.4.319 Agent CLI auto-updates: Claude Code installs updates while idle on native macOS / Linux installs, other agents and install methods get reminders, and a small card switches back to reminders only; also know saved Claude accounts stop using a custom API address with no key/token and WSL Claude account setup / refresh is fixed",
     "Know the v1.4.323 agent hooks fixes: user hooks run again in Codex saved accounts and Antigravity API / business chats, and Claude hooks no longer block Cursor tools on Windows",
-    "Know the v1.4.324 install and update changes: with agent updates set to Auto, Orca can also update verified local Codex npm installs on Apple silicon, OpenCode 2 native installs on macOS / Linux, and native Claude Code app bundles on macOS while idle; the Orca profile at the bottom of Settings opens a dedicated Orca Account page, Stats & Usage is its own entry under Agents, and Windows first-run setup offers Add WSL distro"
+    "Know the v1.4.324 install and update changes: with agent updates set to Auto, Orca can also update verified local Codex npm installs on Apple silicon, OpenCode 2 native installs on macOS / Linux, and native Claude Code app bundles on macOS while idle; the Orca profile at the bottom of Settings opens a dedicated Orca Account page, Stats & Usage is its own entry under Agents, and Windows first-run setup offers Add WSL distro",
+    "Know the v1.4.326 install, model, and fix updates: Linux releases publish signed APT and RPM repositories; Orca reads available Claude models dynamically so new models show up without an app update; OpenCode 2 chats support --model; ZCode adds native chat / bots / history and Muse Code upgrades to native MSP JSON-RPC (AI Provider Accounts, AI Vault adoption/forking, host MCP discovery); the deprecated Claude limit reset button is removed; fixes cover Codex staying on the old account after a switch restart, verifying conversation history before switching, Claude Code sandbox failing with hundreds of attachments, and dismissed Claude turns reappearing after Stop hooks"
   ]}
 />
 

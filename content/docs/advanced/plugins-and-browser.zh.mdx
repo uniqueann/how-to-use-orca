@@ -77,11 +77,13 @@ Orca 的内置 Chromium 按 Worktree 隔离页签，并自 **`v1.4.300`** 起用
 
 **Agent 控制的浏览器标签更醒目（`v1.4.324`）**：被 Agent 操控的浏览器标签会带**柔和的紫色内发光（soft violet inner glow）**，标签栏站点图标上还会显示**更大的光标**，一眼就能分辨哪些标签正由 Agent 驱动。
 
+**浏览器与 Bots 修复及性能（`v1.4.326`）**：宿主重新连接后会**重新加载项目浏览器 Profile**；查看者可以**重试失败的流式浏览器对话框**；并修复 Bots 中的 **Shift-click** 条目选择。性能上，**Find 高亮**与**剪贴板拖选**也更快。
+
 ---
 
 ### 2. Orca 插件生态（`orca.dev/plugins`，1000+ 插件）
 
-除了核心内置能力，Orca 拥有活跃的开源插件市场 **[orca.dev/plugins](https://orca.dev/plugins)**（现已收录 **1000+ 插件**：官方插件 **50 个**，社区插件 **1000+** 并持续增长），按维护来源分为两类：
+除了核心内置能力，Orca 拥有活跃的开源插件市场 **[orca.dev/plugins](https://orca.dev/plugins)**（现已收录 **1000+ 插件**：官方插件 **51 个**，社区插件 **1000+** 并持续增长），按维护来源分为两类：
 
 - **官方插件（Official，`stablyai/orca-plugins`）**：由 Orca 团队维护并随官方仓库审核，覆盖文件查看器（Excalidraw、SQLite、Word `.docx`、Image Markup）、主流主题图标与官方小组件；
 - **社区插件（Community）**：收录自开发者 GitHub 仓库的独立插件，涵盖中文语言包、飞书/微信/企业微信/Telegram 桥接、多模型额度表盘、Docker/Kubernetes 管理面板与 Obsidian 知识库联动等。按需安装并留意其申请的读写与网络权限。需要飞书 / Lark 群聊与话题线程或 Telegram 接入时，也可优先使用 Bots 的 **Connectors** 原生连接器（`v1.4.309` / `v1.4.310`，无需登录 Orca Cloud，见 [Orca Bots](/zh/docs/advanced/bots)）。
@@ -149,7 +151,8 @@ cd my-panel && orca plugin dev watch
     "在 orca.dev/plugins 按 popular tools / top themes / new arrivals 逛过市场，或按安装量、最新、名称排序过完整目录（v1.4.312）",
     "了解 v1.4.320 起内置浏览器标签与 HTML 预览支持触控板双指缩放（pinch-to-zoom）与双指平移，且不改变页面布局或已保存的缩放",
     "了解 v1.4.323 的远程浏览器修复：从受支持的无头服务器串流过来的浏览器标签也可以查找文本",
-    "了解 v1.4.324 的 Agent 浏览器标签提示：被 Agent 控制的标签显示柔和紫色内发光，标签栏站点图标上还有更大的光标"
+    "了解 v1.4.324 的 Agent 浏览器标签提示：被 Agent 控制的标签显示柔和紫色内发光，标签栏站点图标上还有更大的光标",
+    "了解 v1.4.326 的插件与浏览器更新：官方插件目录为 51 个（orca.dev/plugins 仍记作 1000+ 插件生态）；宿主重连后重新加载项目浏览器 Profile、查看者可重试失败的流式浏览器对话框、Bots Shift-click 条目选择修复，Find 高亮与剪贴板拖选更快"
   ]}
 />
 

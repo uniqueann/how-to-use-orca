@@ -99,7 +99,7 @@ In the Orca desktop app, **every worktree includes its own scoped Chromium brows
 
 Keep mobile simulators and data/document inspection inside the same workspace window:
 
-- **Mobile Emulator**: Pair worktrees with **iOS Simulator** (macOS) or **Android Emulator** using Orca's built-in emulator integration alongside the `orca-emulator` / `orca-emulator-android` skills and `orca computer` commands; since **`v1.4.312`**, you can also **copy text from the Android emulator to your computer**; since **`v1.4.323`**, you can **drop files onto emulator panes**, and in **iOS Simulator** use the **`Keyboard`** toggle to show or hide the software keyboard.
+- **Mobile Emulator**: Pair worktrees with **iOS Simulator** (macOS) or **Android Emulator** using Orca's built-in emulator integration alongside the `orca-emulator` / `orca-emulator-android` skills and `orca computer` commands; since **`v1.4.312`**, you can also **copy text from the Android emulator to your computer**; since **`v1.4.323`**, you can **drop files onto emulator panes**, and in **iOS Simulator** use the **`Keyboard`** toggle to show or hide the software keyboard; since **`v1.4.326`**, the emulator pane header is simpler for **one-step Android emulator connect**.
 - **Rich Viewers**: Inspect **HTML** (sandboxed preview—also direct-openable from chat and diff since `v1.4.287`), **Mermaid** diagrams, **PDFs**, **editable CSV/TSV tables**, and **Jupyter notebooks (`.ipynb`)** right inside Orca tabs.
 
 ---
@@ -221,6 +221,7 @@ Stay on top of 10+ concurrent sessions and background automations with two unifi
    - **Auto-Cleanup of Finished Bot Worktrees (`v1.4.288`)**: Completed bot runs automatically clean up their temporary worker worktrees so unattended schedules do not litter disk.
    - **Connectors & "Who can ask" Guardrails**: **Slack / GitHub / Linear / Webhooks** relay via **Orca Cloud** (queuing up to 1 day while asleep; webhook payloads kept 7 days), while **Google** credentials stay in your OS keychain and connect directly. For shared bots, enforce **`Ask for approval`** and strict **`Who can ask`** allowlists.
    - **Send GitHub tasks to bots from Tasks (`v1.4.324`)**: from any GitHub issue, pull request, or project row in **Tasks**, open the menu beside **Start** and choose **`Send to bot…`** to pick a bot, add a note, and start a new chat with the link (see [Orca Bots](/en/docs/advanced/bots)).
+   - **Send GitLab, Linear, and Jira tasks to bots (`v1.4.326`)**: from any **GitLab, Linear, or Jira** task (and on your phone), choose **`Send to bot…`** to kick off a bot in a new chat.
 
 <Callout type="info" title="Extending Orca: 1000+ Plugins & Interactive PluginFinder (orca.dev/plugins)">
 Looking for language packs, Feishu/WeChat/WeCom bridges, Excalidraw, SQLite Browser, Docker/Kubernetes, or themes? Jump to the dedicated **[Plugin Ecosystem (1000+) & Browser Import](/en/docs/advanced/plugins-and-browser)** guide with our interactive **`PluginFinder`** (23 curated picks across 1000+ plugins at [orca.dev/plugins](https://orca.dev/plugins)), or scaffold your own plugin locally:
@@ -275,7 +276,8 @@ cd my-panel && orca plugin dev watch
     "Know the v1.4.316 redesigned Launcher: start an agent directly with a prompt",
     "Know v1.4.321 command-line Bot chat management: orca bot chats close <chat-id>... closes up to 100 side chats at once (chats in use stay open, history kept), orca bot chats open <chat-id> reopens one, and desktop and phone chat lists put open chats first and closed ones last",
     "Know the v1.4.323 emulator upgrades: drop files onto emulator panes, and toggle the software keyboard with Keyboard in iOS Simulator",
-    "Know the v1.4.324 Tasks-to-Bot flow: from any GitHub issue / PR / project row in Tasks, open the menu beside Start and choose Send to bot… to pick a bot, add a note, and start a new chat with the link"
+    "Know the v1.4.324 Tasks-to-Bot flow: from any GitHub issue / PR / project row in Tasks, open the menu beside Start and choose Send to bot… to pick a bot, add a note, and start a new chat with the link",
+    "Know the v1.4.326 emulator and task upgrades: the emulator pane header is simpler for one-step Android emulator connect, and choosing Send to bot… from any GitLab / Linear / Jira task (and on your phone) kicks off a bot in a new chat"
   ]}
 />
 

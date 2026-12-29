@@ -13,7 +13,7 @@ level: advanced
 从 `v1.4.x` 到 `v1.4.299`，Orca 不再只是「给终端套一层壳」：它为 **20+ 支持的 Agent** 提供了**结构化原生聊天（Chat UI）**，并把所有 Agent 的完成、阻塞与待办汇总成 **Activity 收件箱**与 **Agents Feed**。本节帮你把这两条主线接进日常工作流：
 
 - 按 Agent 选择 **Chat** 或 **CLI**，覆盖 Claude、Codex、Antigravity (`agy`)、DeepSeek Harness、MiniMax M4、Qoder CLI CN、GitHub Copilot CLI 等 20+ Agent；
-- 体验并掌握 **`v1.4.292` Image Pin & Box 图片批注** 与 **`v1.4.306` 视频帧批注**、**Fork & Rewind（同步回退对话与工作区文件）**、模型/Effort/权限选择、`/mcp`、`/btw`、`/plan`、Live `Steer` 与排队消息，以及 **`v1.4.308` Chat 内联 MCP apps**（图表 / diagrams 直接渲染在工具调用下方，可回传更新、保存文件与全屏展开）；并了解 **`v1.4.314` 后台上下文压缩（Background compaction）**、**`v1.4.315` 一次性发送全部排队消息**、**`v1.4.316` 实验性 Threads 视图** 与 **`v1.4.318` 聊天历史搜索**、**`v1.4.319` Threads 快速对话与全部工作区对话汇总**，以及 **`v1.4.322` Muse Code / prompt 建议 / 发送快捷键**、**`v1.4.323` Claude Chat 子代理下钻、长回答回看原问题、Find 展开折叠消息和 Codex 大截图后台加载**，以及 **`v1.4.324` 更清晰的 Claude 子代理 / workflow helper 列表与 Read-only 标注、Activity 默认从 Unreads 开始并记住偏好**；
+- 体验并掌握 **`v1.4.292` Image Pin & Box 图片批注** 与 **`v1.4.306` 视频帧批注**、**Fork & Rewind（同步回退对话与工作区文件）**、模型/Effort/权限选择、`/mcp`、`/btw`、`/plan`、Live `Steer` 与排队消息，以及 **`v1.4.308` Chat 内联 MCP apps**（图表 / diagrams 直接渲染在工具调用下方，可回传更新、保存文件与全屏展开）；并了解 **`v1.4.314` 后台上下文压缩（Background compaction）**、**`v1.4.315` 一次性发送全部排队消息**、**`v1.4.316` 实验性 Threads 视图** 与 **`v1.4.318` 聊天历史搜索**、**`v1.4.319` Threads 快速对话与全部工作区对话汇总**，以及 **`v1.4.322` Muse Code / prompt 建议 / 发送快捷键**、**`v1.4.323` Claude Chat 子代理下钻、长回答回看原问题、Find 展开折叠消息和 Codex 大截图后台加载**、**`v1.4.324` 更清晰的 Claude 子代理 / workflow helper 列表与 Read-only 标注、Activity 默认从 Unreads 开始并记住偏好**，以及 **`v1.4.326` 实验性统一侧栏 / 无需选项目开聊、`Shift+↑` / `Shift+↓` 调推理强度、滚出视野的 Needs you 问题、动态 Claude 模型列表、原生 Muse Code（MSP JSON-RPC）与 ZCode 支持**；
 - 开启 **Activity Center**，在一个收件箱里处理「完成回合、等待你、Bot Needs you、访问请求」；
 - 用 **Agents Feed**（`Cmd/Ctrl+F` 过滤、多选批处理）与通知设置，离开工位也能第一时间补课接管。
 
@@ -55,7 +55,11 @@ level: advanced
 - **迁移已有会话**：在 Tab 右键菜单或 **Agent Session History** 中，可以把受支持的会话在 Chat 与 Terminal 之间移动；
 - **例外**：WSL 与 SSH 会话仍由终端承载 Chat UI；没有结构化实现的 Agent 也继续使用终端。
 
-当前支持结构化 Chat 的 **20+ Agent** 涵盖：**Claude、Codex、Antigravity (`agy`)、DeepSeek Harness（`v1.4.290` 起支持原生对话与预付余额追踪）、MiniMax M4（`MiniMax Code`）、Qoder CLI CN（`v1.4.292`）、GitHub Copilot CLI、Grok、OpenCode（含 2.x）、Pi、OMP、Kimi Code、Cursor、Hermes、Kiro、Goose、Auggie、Gemini CLI（含 Enterprise/Vertex AI）、Factory Droid、Kilo Code、MiMo Code、Qwen Code** 等。完整列表以官方 [Chat UI](https://orca.dev/docs/agents/native-chat) 文档为准。
+当前支持结构化 Chat 的 **20+ Agent** 涵盖：**Claude、Codex、Antigravity (`agy`)、DeepSeek Harness（`v1.4.290` 起支持原生对话与预付余额追踪）、MiniMax M4（`MiniMax Code`）、Qoder CLI CN（`v1.4.292`）、GitHub Copilot CLI、Grok、OpenCode（含 2.x）、Pi、OMP、Kimi Code、Cursor、Hermes、Kiro、Goose、Auggie、Gemini CLI（含 Enterprise/Vertex AI）、Factory Droid、Kilo Code、MiMo Code、Qwen Code、Muse Code、ZCode** 等。完整列表以官方 [Chat UI](https://orca.dev/docs/agents/native-chat) 文档为准。
+
+**原生 Muse Code 与 ZCode（`v1.4.326`）**：新增 **ZCode** 的原生 **chat、bots 与历史**支持；**Muse Code** 升级为原生 **MSP JSON-RPC**，支持 **AI Provider Accounts**、**AI Vault adoption / forking** 与**宿主机 MCP server 发现**。同版本修复还让旧版 Muse 对话可干净地继续运行在原生 MSP 上、恢复时应用 Orca 选择的审批模式、加固 approval / steer 序列化，并在 Claude AI Vault 回合里显示键入文本而不是机器文本。
+
+**无需更新 App 即可看到新 Claude 模型（`v1.4.326`）**：Orca 改为**动态读取可用 Claude 模型**，新模型发布后会直接出现在模型选择器里，不必等待桌面端发版。
 
 <Callout type="info" title="Chat 与 CLI 是「每个 Agent」的偏好，不是一次性全局开关">
 从桌面端、CLI、Orchestration，甚至手机端转发的启动，都会遵循该 Agent 的 Chat/CLI 选择。已有对话不会被强制迁移，你可以按项目逐步切换。
@@ -73,7 +77,7 @@ level: advanced
 | **Video Frame Annotation（`v1.4.306`）** | 暂停 Chat 回复中链接的视频，在具体帧上打 pin / box / 文字说明 | 对着录屏或演示视频精确指出卡顿、错位与交互问题 |
 | **图片路径悬浮预览（`v1.4.312`）** | 在 chat 中把鼠标**悬停在图片路径**上即可打开**预览** | 快速核对 Agent 提到的截图或本地图片，不用先打开文件 |
 | **Fork / Rewind（`v1.4.292`）** | 对历史回合点 `Fork` 分叉，或点 `Rewind` 同时回退聊天与工作区文件 | A/B 探索两条路，或一键撤销跑偏的多轮改错 |
-| **模型 / Effort 滑块 / Fast** | 在输入框上方选择模型、Effort 推理强度或 Fast 选项 | 同一会话里快速在「快」与「深」之间切换 |
+| **模型 / Effort 滑块 / Fast** | 在输入框上方选择模型、Effort 推理强度或 Fast 选项；自 **`v1.4.326`** 起，在 chat 中按 **`Shift+↑` / `Shift+↓`** 可直接升降 reasoning effort | 同一会话里快速在「快」与「深」之间切换 |
 | **权限选择** | `Ask for approval` / `Accept edits` / `Approve for me` / `Full access` | 对外部输入或高风险仓库收紧审批 |
 | **`/mcp`** | 发送第一条消息前查看当前会话激活的 MCP servers | 确认项目级覆盖已就绪，避免跑到一半缺工具 |
 | **Inline MCP Apps（`v1.4.308`）** | Claude / Codex Chat 中的交互式 MCP app（如**图表、diagrams**）直接渲染在工具调用下方，可把更新回传给 Agent、保存文件，并**全屏展开** | 边聊边看可视化结果，不用切到外部应用 |
@@ -87,6 +91,11 @@ level: advanced
 | **Claude Chat 子代理下钻与 ultramode（`v1.4.323`）** | 打开一个**子代理**查看其**指令、步骤与回答**；**ultramode** 下可跟踪每个子代理的进度 | 核对子代理执行是否符合预期，长任务不再黑盒 |
 | **长回答回看原问题与 Find 展开折叠消息（`v1.4.323`）** | 写长回答时可**展开原问题**回看而不丢失当前位置；**Find** 会自动展开包含下一处匹配的**折叠消息** | 长回答保持上下文，查找早期内容不用手动展开 |
 | **更清晰的 Claude 子代理与 workflow 运行（`v1.4.324`）** | 运行中的 helper agent 在输入框上方列表显示 **spinner**、更干净的名字与**裁剪过的路径**；打开的子代理对话明确标注 **`Read-only`** | 长任务里一眼看出仍在运行的 helper，打开子代理前就知道它只读 |
+| **统一侧栏与新起始页（`v1.4.326`，实验性）** | 在 **`Settings → Experimental → Unified sidebar`** 开启后，**Threads 与工作区合并为一个列表**；新起始页可**无需先选择项目即可开聊** | 快速开聊，少一层项目选择 |
+| **滚出视野的 Needs you 问题（`v1.4.326`）** | 待回答的问题滚出可视区后会出现在 **Jump to latest** 旁；所有等待卡片采用统一样式 | 长回复写到最后也不会漏掉待确认问题 |
+| **更清晰的思考与运行中命令（`v1.4.326`）** | **保留思考耗时可见**、运行中的命令**按描述命名**，**Hermes** 的 `delegate_task` 子代理内联显示 | 长任务中一眼看清还在思考什么、正在跑哪条命令 |
+| **动态 Claude 模型（`v1.4.326`）** | **动态读取可用 Claude 模型**，新模型无需更新 App 即出现 | 新模型发布即可在模型选择器中使用 |
+| **原生 Muse Code 与 ZCode（`v1.4.326`）** | **ZCode** 新增原生 chat、bots 与历史；**Muse Code** 升级为原生 **MSP JSON-RPC**，支持 AI Provider Accounts、AI Vault adoption / forking 与宿主机 MCP server 发现 | 在 Orca 内直接使用原生对话与账号 / Vault 能力 |
 
 **视频帧批注（`v1.4.306`）**：Chat 回复里链接的视频现在可以**暂停到具体一帧**再打 **pin / box / note** 批注——每个被标注的时刻都会以**带时间戳的图片**交给 Agent。讨论「第 12 秒按钮没反应」这类问题时，不用再用文字猜时间点，直接圈在那一帧上即可。
 
@@ -114,6 +123,10 @@ level: advanced
 
 **更清晰的 Claude 子代理与 workflow 运行（`v1.4.324`）**：运行中的 Claude 子代理 / workflow helper 在输入框上方列表里显示 **spinner**、更干净的名字与**裁剪过的路径**；打开的子代理对话会明确标注 **`Read-only`**。
 
+**更清晰的思考、运行中命令与 Hermes 子代理（`v1.4.326`）**：原生 chat 会**保留思考耗时可见**，运行中的命令**按描述命名**（而不是只显示原始命令），**Hermes** 的 `delegate_task` 子代理会直接**内联显示**在对话中。
+
+**近期修复（`v1.4.326`）**：修复 **Claude Code sandbox** 在聊天里粘贴数百个文件或图片时失败的问题；修复重启切号后 **Codex** 仍停在旧账号的问题，并在切号前先**校验会话历史**；**Stop hooks** 结束后，已关闭的 **Claude** 回合不再重新出现；**Muse & AI Vault** 修复见上方原生 Muse 段落；同时 Bot 工单读取与评论邮件查找移出主线程、跳过向已有内容的终端尾部重放历史，让启动、Chat 与终端更快。
+
 <Callout type="warn" title="Copilot 的 Build / Plan 与 Approve for me">
 GitHub Copilot Chat 提供 **Build** 与 **Plan** 两种模式；`Approve for me` 需要 Copilot CLI **`1.0.119+`**。模型列表会在 CLI 启动后出现；如果你的套餐不支持选择模型，会使用 `Auto`。
 </Callout>
@@ -134,6 +147,7 @@ Activity Center 目前是实验性功能。打开 **`Settings → Experimental �
 - 仍需你输入的条目不能被清除；
 - 已读、未读、清除状态会在已配对设备之间同步；
 - **Activity 默认从 Unreads 开始（`v1.4.324`）**：首次打开 Activity 会默认进入 **Unreads**，之后会记住你偏好的 **Unreads / All**；Activity 现在也会**立即显示**（同版本还优化了隐藏窗口延后后台刷新与空闲文件监视休眠）；
+- **Activity 搜索排除安静回复（`v1.4.326`）**：Activity 搜索会**排除安静回复（quiet replies）**，只留下真正需要你关注的条目；空 Bots 区也去掉了重复的 `+` 按钮（详见 [Orca Bots](/zh/docs/advanced/bots)）；
 - 点开一个 Bot item，可以在**不离开当前工作区**的情况下于 popover 中阅读并回复（`v1.4.291+` 还支持在 Bot 面板把任务项转交/重新指派）；选择 **Open in bot** 或 `Cmd/Ctrl`-点击可打开完整 Bot 面板。
 
 ---
@@ -199,7 +213,8 @@ Activity Center 目前是实验性功能。打开 **`Settings → Experimental �
     "了解 v1.4.319 的 Threads 更新：在 Settings 搜索 Threads 开启（实验性设置页带 Experimental 标记），可从左侧栏发起无需项目或 Bot 的快速对话，并在一个列表查看全部工作区的 Agent 对话；并了解 Full access 的 DeepSeek Harness 旧对话可重新打开、Chat 自闭合 HTML 标签按文本显示",
     "体验 v1.4.322 的 Chat 升级：为 chat 选择 Muse Code，在 Settings 开启 prompt 建议并设置发送快捷键（Enter / Shift+Enter / Cmd/Ctrl+Enter，Alt+Enter 换行）；并了解 Codex 恢复或分叉对话保持 Ask 模式、重开 Orca 后重新看到 Claude 已完成的工作",
     "体验 v1.4.323 的 Claude Chat 与长对话改进：打开子代理查看指令、步骤与回答（ultramode 下跟踪进度），写长回答时展开原问题回看，Find 自动展开包含下一处匹配的折叠消息；并了解 Codex 大截图后台加载让滚动更顺滑",
-    "体验 v1.4.324 的 Chat 与 Activity 改进：运行中的 Claude 子代理 / workflow helper 在上方列表显示 spinner、更干净名字与裁剪路径，打开的子代理对话标注 Read-only；Activity 首次默认 Unreads 并记住 Unreads / All 偏好且立即显示"
+    "体验 v1.4.324 的 Chat 与 Activity 改进：运行中的 Claude 子代理 / workflow helper 在上方列表显示 spinner、更干净名字与裁剪路径，打开的子代理对话标注 Read-only；Activity 首次默认 Unreads 并记住 Unreads / All 偏好且立即显示",
+    "体验 v1.4.326 的 Chat 升级：在 Settings → Experimental → Unified sidebar 开启实验性统一侧栏，并从新起始页无需先选项目直接开聊；在 chat 中按 Shift+↑ / Shift+↓ 升降 reasoning effort；确认滚出视野的 Needs you 问题出现在 Jump to latest 旁且等待卡片样式统一；了解动态读取 Claude 模型、保留思考耗时、运行中命令按描述命名、Hermes delegate_task 子代理内联、ZCode 原生 chat/bots/历史与 Muse Code 原生 MSP JSON-RPC（AI Provider Accounts、AI Vault adoption/forking、宿主机 MCP 发现）；并了解 Claude Code 数百附件 sandbox 修复、Codex / Claude 切号历史校验与 Stop hooks 修复、Activity 搜索排除安静回复"
   ]}
 />
 

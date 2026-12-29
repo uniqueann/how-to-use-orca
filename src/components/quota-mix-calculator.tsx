@@ -53,7 +53,7 @@ const PRIMARY_CODERS: CoderProfile[] = [
     id: 'Claude Code',
     pool: 'anthropic',
     baseWeight: 1.0,
-    meterLabel: { zh: '表盘 + Use reset (v1.4.299)', en: 'Gauge + Use reset (v1.4.299)' },
+    meterLabel: { zh: '表盘 + 自动切号 (v1.4.299)', en: 'Gauge + Auto-Switch (v1.4.299)' },
   },
   {
     id: 'Codex',
@@ -200,8 +200,8 @@ export function QuotaMixCalculator({ lang }: QuotaMixCalculatorProps) {
     } else {
       list.push(
         isZh
-          ? `主力 Claude Code ${worktrees} 路并发约 ${worktrees}.0× 消耗：Settings 账号卡可直接看用量表盘、单行 Refresh 与 Use reset（v1.4.299），配合 Effort 滑块与 Queued Messages 减少碎片轮次。`
-          : `Claude Code across ${worktrees} worktrees (~${worktrees}.0× burn): track live usage gauges, per-row Refresh & Use reset in Settings (v1.4.299), and batch turns with Effort + Queued Messages.`,
+          ? `主力 Claude Code ${worktrees} 路并发约 ${worktrees}.0× 消耗：Settings 账号卡可直接看用量表盘、单行 Refresh 与自动切号（v1.4.299；Claude 的限额重置按钮已在 v1.4.326 移除），配合 Effort 滑块与 Queued Messages 减少碎片轮次。`
+          : `Claude Code across ${worktrees} worktrees (~${worktrees}.0× burn): track live usage gauges, per-row Refresh & auto-switch in Settings (v1.4.299; the Claude limit reset button was removed in v1.4.326), and batch turns with Effort + Queued Messages.`,
       );
     }
 
@@ -239,8 +239,8 @@ export function QuotaMixCalculator({ lang }: QuotaMixCalculatorProps) {
     } else if (!autoSwitch) {
       list.push(
         isZh
-          ? '可勾选 Auto Account Switching（v1.4.297/299）：限流时支持 Switch vs Wait、自动校验并跳过已登出账号、配合 Use reset 与 Settings 表盘续跑。'
-          : 'Enable Auto Account Switching (v1.4.297/299) to choose Switch vs Wait on limits, skip signed-out accounts, and pair Use reset + Settings usage gauges to keep chats running.',
+          ? '可勾选 Auto Account Switching（v1.4.297/299）：限流时支持 Switch vs Wait、自动校验并跳过已登出账号，并配合 Settings 表盘续跑（Claude 的限额重置按钮已在 v1.4.326 移除）。'
+          : 'Enable Auto Account Switching (v1.4.297/299) to choose Switch vs Wait on limits, skip signed-out accounts, and keep chats running with Settings usage gauges (the Claude limit reset button was removed in v1.4.326).',
       );
     } else {
       list.push(
