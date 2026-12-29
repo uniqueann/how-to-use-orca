@@ -15,13 +15,13 @@ level: advanced
 读完本节，你将能够：
 - 在 Windows 上用好 **`v1.4.292` 默认转正（GA）的 WSL 2.0 Hosts**，获得原汁原味的 Linux Git/文件系统与终端速度；
 - 清晰对比 Orca 的 **计算模式（Local / WSL 2.0 / SSH / Remote Orca Server / Cloud VM）**，用 **Tailscale + `orca serve`** 搭起 7×24 常驻算力宿主；
-- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.324` 全套更新）**：在手机上**后台队列上传附件（带进度环与 Retry）、搜改传文件、消息建议右滑采纳与 `Edit & resend`、Bot 群聊线程开关、远程 clone/建仓、行内 Diff 批注**与从 **`Edit computer`** 远程升级宿主，以及**手机 chat 回答 Bot 提问**、**终端工具栏默认 Enter**、**Home 长按置顶**、**Android 相册保存工作区视频** 与 **更聪明的返回导航**。
+- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.326` 全套更新）**：在手机上**后台队列上传附件（带进度环与 Retry）、搜改传文件、消息建议右滑采纳与 `Edit & resend`、Bot 群聊线程开关、远程 clone/建仓、行内 Diff 批注**与从 **`Edit computer`** 远程升级宿主，以及**手机 chat 回答 Bot 提问**、**终端工具栏默认 Enter**、**Home 长按置顶**、**Android 相册保存工作区视频** 与 **更聪明的返回导航**；`v1.4.326` 还带来 **OTA 的引用整条回复 / 选中段落、一键切换 Claude Code 与 OpenCode 视图、把任务发给 Bot 开新对话、Sessions 长按 / 滑动删除工作区**，以及**需更新手机 App 的 iPhone / iPad 保存工作区视频到照片、推送唤醒预取宿主机状态、iOS 终端与流在临时覆盖层期间保持存活、更快的启动与 Relay 连接**。
 
 ---
 
 ## 📋 前置条件
 
-- 一台运行最新版 Orca 桌面端（`v1.4.324`）的电脑；若搭建远程模式，还需一台你自己的 Linux VPS、Mac mini、GPU 服务器或云厂商账号（**Orca 不出售或托管商业 VPS**，所有远程算力均遵循 BYO 自备原则）。
+- 一台运行最新版 Orca 桌面端（`v1.4.326`）的电脑；若搭建远程模式，还需一台你自己的 Linux VPS、Mac mini、GPU 服务器或云厂商账号（**Orca 不出售或托管商业 VPS**，所有远程算力均遵循 BYO 自备原则）。
 - Windows 用户若启用 **WSL 2.0 Hosts**，请确认目标发行版为 **WSL 2**（PowerShell 运行 `wsl -l -v` 核对）。
 - 强烈建议在主机与客户端之间安装 **Tailscale**（或 WireGuard / 受信任内网），切勿直接把 Orca 服务端口暴露到公网。
 - 手机端安装最新版 **Orca Mobile**（iOS App Store；Android Google Play 或官方直装 APK `dev.orca.app`）。
@@ -47,6 +47,7 @@ level: advanced
 - **WSL 与远端更新修复（`v1.4.315` / `v1.4.316` / `v1.4.318`）**：在 Windows 上**粘贴文本或图片**即可唤醒 WSL 宿主（`v1.4.315`）；**已恢复的 WSL 宿主**可以重新连接（`v1.4.316`）；**已停止的 WSL 发行版**会保持休眠，直到你打开项目或点 **Refresh**（`v1.4.318`）。另外 **AppImage 与 deb 服务器**可从配对电脑更新（`v1.4.315`），远端浏览器流在 **Retina** 屏幕上更清晰（`v1.4.318`）。
 - **WSL、远程终端与主机导入修复（`v1.4.322` / `v1.4.323`）**：导入主机时会**保留 SSH identity 文件**（`v1.4.322`）；切换工作区时，**远程终端不必等待缓慢的 Git 操作**即可打开（`v1.4.323`）；在 WSL 上**移动**项目后，**项目文件夹外的 worktree 仍保持可见**（`v1.4.323`）。
 - **远程连接与编辑器恢复修复（`v1.4.324`）**：关闭「启动时重连」时，**Remote Hosts** 中断开的 SSH 服务器会显示 **`Connect`** 按钮；**WSL 终端**在登录检查期间提供 **`Retry`**；离线服务器或 WSL 发行版中有未保存的编辑器文本时会显示 **`Open here`** 通知，可立即打开。
+- **WSL 改进与远程终端修复（`v1.4.326`）**：可以通过 **WSL 发行版自己的宿主**安装 **skills**；可在**发行版宿主上添加离线工作区**；可以把 **Windows 盘项目干净地移出发行版**。修复侧：快照重放前清理陈旧的鼠标跟踪状态，在配对服务器上显示所请求的对话，唤醒时探测共享控制，并修复 WSL 与 SSH 上静默的 Bun daemon 检查。
 - **WSL 1 vs WSL 2 硬限制**：列表里**只允许 WSL 2 发行版作为 Host 运行**；旧版 **WSL 1 发行版只会被列出（listed only）而不可用**，需先在 Windows 终端执行 `wsl --set-version <distro> 2` 升级。
 
 在新建 Worktree 时的 **`Run on`** 下拉框中，你可以混用以下运行方式：
@@ -142,7 +143,7 @@ level: advanced
 
 ---
 
-### 3. 安装、配对与 Orca Mobile 全能移动端工作流（`v1.4.281` – `v1.4.324`）
+### 3. 安装、配对与 Orca Mobile 全能移动端工作流（`v1.4.281` – `v1.4.326`）
 
 <Steps>
   <Step>
@@ -167,9 +168,10 @@ level: advanced
 
   </Step>
   <Step>
-    #### 手机端高频救火、后台上传与交互升级（`v1.4.281 – v1.4.324`）
+    #### 手机端高频救火、后台上传与交互升级（`v1.4.281 – v1.4.326`）
 
     配对后，你可以在手机端完成从建仓改文件到审 Diff、升级宿主的整套闭环：
+    - **手机端 OTA 与 App 更新（`v1.4.326`）**：**OTA（更新电脑端 Orca 即到达）**：在对话里**引用整条回复或选中段落**；**一键切换 Claude Code 与 OpenCode 视图**；**把任务发给 Bot 开新对话**；在 **Sessions** 里**长按或滑动删除工作区**。**需更新手机 App（不走 OTA；仅更新电脑端不够）**：iPhone / iPad 可把工作区视频保存到**照片（Photos）**；推送唤醒时**预取宿主机状态**；iOS 终端与流在**临时覆盖层**期间保持存活；启动与 Relay 连接更快（Android APK 可从官网下载）。修复侧（OTA）：网络恢复后找回 LAN 配对码；更新期间保持 OpenCode 历史完整；切换工作区时保留所选 Agent；电脑置顶状态只在本地生效；修复 Markdown 链接与 Files 搜索。
     - **手机端更聪明的返回导航与 Android 保存视频（`v1.4.324`）**：更新桌面端后，从 **Bot 工单对话**或从**别的对话打开的对话**按 **Back** 会**逐步返回工单 / 列表 / 上一个对话**，丢弃未保存的 **Bot profile** 或 **memory** 编辑前会**先提示**（随桌面更新 **OTA** 到达）；手机 OTA 还可把 **>512 KiB 的 HTML 附件按页面渲染**、新浏览器标签打开**默认主页**、查看 **diff** 后**停靠面板保持打开**、已打开回合里的**命令组保持可折叠**、聊天 prompt 建议箭头更醒目。**Android 10+** 可在**工作区视频预览菜单**选 **`Save video`** 把视频保存到相册（**需更新手机 App**，不走 OTA，只更新电脑端不够；Android APK 可下载，Google Play 审核中）；Android 返回 **Feed** 时焦点更平滑（同样需更新手机 App）。
     - **手机端工作区选项与列表刷新（`v1.4.319`）**：工作区选项只显示**适用于手机行的设置**；**Simple** 列表只在显示的时间 / 分组发生变化时刷新。此更新需要**更新手机 App**（**不走 OTA**；**Android APK** 可下载，**App Store / Google Play** 审核中）。
     - **手机端 Chat / Tasks 与 Home 改版（`v1.4.320`）**：手机端 Chat 与 Tasks 内容更新——更清爽的 **worker** 与 **automation** 卡片、分配给用户的 **task**（随 **OTA** 下发）；**Feed、Bots 与 Sessions** 重新设计（需**更新手机 App**：**Android APK** 已有，App Store / Google Play 审核中）。另外，群聊中某成员触达用量上限后群聊会继续，并显示重置时间。
@@ -247,7 +249,8 @@ level: advanced
     "了解 v1.4.319–v1.4.321 的手机端更新：v1.4.319 需更新手机 App（不走 OTA；工作区选项只显示适用于手机行的设置，Simple 列表只在显示时间 / 分组变化时刷新）；v1.4.320 的 Chat / Tasks 卡片随 OTA 下发，重新设计的 Feed / Bots / Sessions 需更新手机 App（Android APK 已有，商店审核中）；v1.4.321 起桌面与手机聊天列表打开的在前、关闭的在后（手机端 OTA），且群聊成员触限后群聊继续并显示重置时间",
     "了解 v1.4.322 的手机端更新：更新桌面端后可在手机 chat 直接回答 Bot 提问（卡片随 OTA 下发），并了解 Markdown 表格图片双指缩放与手机 App 更新后的恢复上次屏幕 / 拖动收起 iOS 键盘；导入主机时保留 SSH identity 文件",
     "了解 v1.4.323 的手机端、WSL 与远程更新：更新桌面端后手机终端工具栏默认带 Enter（OTA），更新手机 App 后可在 Home 长按 Bot / 群聊 / 文件夹置顶、把文件拖到模拟器窗格；切换工作区时远程终端不等慢 Git 即可打开，WSL 上移动后项目文件夹外的 worktree 仍可见",
-    "了解 v1.4.324 的手机端与远程更新：更新桌面端后（OTA）从 Bot 工单对话或从别的对话打开的对话按 Back 逐步返回工单 / 列表 / 上一个对话，丢弃未保存的 Bot profile 或 memory 编辑前会提示；手机 OTA 支持 >512 KiB HTML 附件按页面渲染、新标签默认主页、查看 diff 后停靠面板保持打开；Android 10+ 需更新手机 App（不走 OTA；Android APK 可下、Google Play 审核中）才能在工作区视频预览菜单选 Save video 保存到相册，Android 返回 Feed 焦点更平滑；Remote Hosts 断开的 SSH 服务器显示 Connect，WSL 终端登录检查期间提供 Retry，离线服务器 / WSL 发行版未保存编辑器文本显示 Open here，配对服务器启动卡片可粘贴文件或截图"
+    "了解 v1.4.324 的手机端与远程更新：更新桌面端后（OTA）从 Bot 工单对话或从别的对话打开的对话按 Back 逐步返回工单 / 列表 / 上一个对话，丢弃未保存的 Bot profile 或 memory 编辑前会提示；手机 OTA 支持 >512 KiB HTML 附件按页面渲染、新标签默认主页、查看 diff 后停靠面板保持打开；Android 10+ 需更新手机 App（不走 OTA；Android APK 可下、Google Play 审核中）才能在工作区视频预览菜单选 Save video 保存到相册，Android 返回 Feed 焦点更平滑；Remote Hosts 断开的 SSH 服务器显示 Connect，WSL 终端登录检查期间提供 Retry，离线服务器 / WSL 发行版未保存编辑器文本显示 Open here，配对服务器启动卡片可粘贴文件或截图",
+    "体验 v1.4.326 的手机端与远程升级：OTA 支持在对话里引用整条回复或选中段落、一键切换 Claude Code 与 OpenCode 视图、把任务发给 Bot 开新对话、在 Sessions 里长按或滑动删除工作区；需更新手机 App（不走 OTA）的 iPhone / iPad 工作区视频存到照片、推送唤醒预取宿主机状态、iOS 终端与流在临时覆盖层期间保持存活、更快的启动与 Relay 连接；了解网络恢复后找回 LAN 配对码、更新时保留 OpenCode 历史、切换工作区保留所选 Agent、电脑置顶仅本地生效、Markdown 链接与 Files 搜索修复；并了解 WSL 通过发行版宿主安装 skills、在发行版宿主添加离线工作区、把 Windows 盘项目干净移出发行版，以及终端 / 远端宿主修复"
   ]}
 />
 

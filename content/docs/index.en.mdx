@@ -2,13 +2,13 @@
 title: Understanding Orca & Learning Paths
 description: What an Agent Development Environment (ADE) is, the BYO subscription rule, Orca vs Cursor vs Conductor vs tmux (with Multi-Repo Task Folders & WSL 2.0), and the 16-guide bilingual roadmap.
 icon: Compass
-orcaVersion: "1.4.324"
-updatedAt: "2026-12-28"
+orcaVersion: "1.4.326"
+updatedAt: "2026-12-29"
 readingTime: 7 min
 level: beginner
 ---
 
-<Callout type="info" title="Unofficial Community Field Guide · Synced to Orca v1.4.324">
+<Callout type="info" title="Unofficial Community Field Guide · Synced to Orca v1.4.326">
 This site is an **unofficial community tutorial** (**16 bilingual guides / 32 MDX pages**) created by hands-on Orca practitioners. It focuses on real-world engineering pitfalls, network proxy setups, quota control, config builders, and multi-agent SOPs that official reference docs often gloss over. It is not affiliated with Stably AI / [orca.dev](https://orca.dev). For official binaries and release notes, visit [orca.dev](https://orca.dev).
 </Callout>
 
@@ -54,12 +54,12 @@ This site is an **unofficial community tutorial** (**16 bilingual guides / 32 MD
   <Step>
     ### Comparison: Orca vs Cursor vs Conductor vs `tmux + git worktree`
 
-    | Dimension | Orca (`v1.4.324`) | Cursor | Conductor | `tmux + git worktree` |
+    | Dimension | Orca (`v1.4.326`) | Cursor | Conductor | `tmux + git worktree` |
     | --- | --- | --- | --- | --- |
     | **Primary Role** | Open-source ADE for parallel CLI agents | AI-first code editor (IDE) | Legacy workspace runner (sunsetting) | DIY terminal setup |
     | **Licensing & Tokens** | MIT open source; **BYO subscriptions (0 markup)** | Proprietary subscription + token tiers | Closed source; limited lifecycle ahead | Free open source; BYO |
     | **Worktrees & Multi-Repo** | 1-click worktrees (marine naming) + **Multi-Repo Task Folders** coordinating `api`/`web`/`infra` & symlinked root files | Single-folder by default; manual multi-window workarounds | Basic single-repo worktrees; slower ecosystem cadence | Manual `git worktree` scripting |
-    | **Multi-Agent Support** | Native Claude, Codex, `agy`, Gemini, Copilot CLI, DeepSeek Harness, MiniMax M4, GLM-5.2, Qoder, Kimi & 20+ agents | Primarily Cursor's built-in composer/models | Narrower agent integrations | Completely manual shell launches |
+    | **Multi-Agent Support** | Native Claude, Codex, `agy`, Gemini, Copilot CLI, DeepSeek Harness, MiniMax M4, GLM-5.2, Qoder, Kimi, Muse Code, ZCode & 20+ agents | Primarily Cursor's built-in composer/models | Narrower agent integrations | Completely manual shell launches |
     | **Windows & Remote Hosting** | **Windows WSL 2.0 native hosting (GA, default on)**, SSH targets, `orca serve`, cloud recipes, iOS/Android app | IDE SSH extensions; no mobile agent feed | **Cloud shuts down Nov 20, 2026** | SSH + `tmux attach` |
     | **Review & UI Loop** | Unified Diff, `Annotate AI Diff`, multi-repo `2/3 PRs` rollup, Chat Image Annotate & Fork/Rewind, `Design Mode` | Strong inline editor diff; no worktree-scoped Design Mode | Basic diff view; no Design Mode | `git diff` + external browser |
 
@@ -81,7 +81,7 @@ This site is an **unofficial community tutorial** (**16 bilingual guides / 32 MD
   <Step>
     ### Explore All 16 Bilingual Guides (32 MDX Pages: Config Builder, Plugins & What's New)
 
-    This site now covers **16 bilingual field guides (32 MDX pages)** synced to Orca `v1.4.324`, organized into four progressive tracks—each ending with a browser-persisted interactive mastery checklist:
+    This site now covers **16 bilingual field guides (32 MDX pages)** synced to Orca `v1.4.326`, organized into four progressive tracks—each ending with a browser-persisted interactive mastery checklist:
 
     <Cards>
       <Card
@@ -101,7 +101,7 @@ This site is an **unofficial community tutorial** (**16 bilingual guides / 32 MD
       />
       <Card
         title="4. Playbooks, What's New & Reference (Guides 14–16)"
-        description="Run battle-tested multi-agent SOPs, scan the v1.4.286–324 Radar, filter interactive Shortcuts & CLI commands, and verify privacy/telemetry controls."
+        description="Run battle-tested multi-agent SOPs, scan the v1.4.286–326 Radar, filter interactive Shortcuts & CLI commands, and verify privacy/telemetry controls."
         href="/en/docs/reference/whats-new"
       />
     </Cards>
@@ -111,7 +111,7 @@ This site is an **unofficial community tutorial** (**16 bilingual guides / 32 MD
     - [Editor, Viewers & Git Graph](/en/docs/core/editing-and-git): CodeMirror 6 editing, direct HTML/Markdown/CSV/Jupyter viewers, and commit graph inspection;
     - [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox): structured chat, isolated ACP, Pi recovery, Fork/Rewind, and unified inbox triage;
     - [Orca Bots: From Slack to Worktree Delivery](/en/docs/advanced/bots): bot templates, project links, Slack rich cards, 7-day waits, and automatic worktree cleanup;
-    - [Config Builder (`orca.yaml`, Secrets & Multi-Repo)](/en/docs/core/orca-yaml-and-multirepo) · [What's New Radar (`v1.4.286–324`)](/en/docs/reference/whats-new).
+    - [Config Builder (`orca.yaml`, Secrets & Multi-Repo)](/en/docs/core/orca-yaml-and-multirepo) · [What's New Radar (`v1.4.286–326`)](/en/docs/reference/whats-new).
   </Step>
 </Steps>
 

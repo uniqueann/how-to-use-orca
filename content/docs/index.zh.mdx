@@ -2,13 +2,13 @@
 title: 认识 Orca 与学习路线
 description: 理解什么是 ADE（Agent 开发环境）、BYO 订阅规则、与 Cursor/Conductor/tmux 的横向对比（含 Multi-Repo 多仓联动与 WSL 2.0 原生托管），以及 16 篇双语教程路线图。
 icon: Compass
-orcaVersion: "1.4.324"
-updatedAt: "2026-12-28"
+orcaVersion: "1.4.326"
+updatedAt: "2026-12-29"
 readingTime: 7 分钟
 level: beginner
 ---
 
-<Callout type="info" title="非官方社区实战指南（Unofficial Community Guide · 已同步至 Orca v1.4.324）">
+<Callout type="info" title="非官方社区实战指南（Unofficial Community Guide · 已同步至 Orca v1.4.326）">
 本站是由 Orca 一线实践者维护的**非官方社区教程**（共 **16 篇中英双语指南 / 32 篇 MDX**），专注补充官方未展开的工程深坑、国内网络代理、国产模型接入、成本控制、配置文件生成与多 Agent 协作剧本，与 Stably AI / [orca.dev](https://orca.dev) 无官方隶属关系。如需下载安装包或查看官方发布日志，请访问 [orca.dev](https://orca.dev)。
 </Callout>
 
@@ -56,12 +56,12 @@ level: beginner
 
     很多开发者在选型时会在以下四种工作流之间犹豫。下表总结了它们在实际工程中的核心差异：
 
-    | 对比维度 | Orca (`v1.4.324`) | Cursor | Conductor | `tmux + git worktree` |
+    | 对比维度 | Orca (`v1.4.326`) | Cursor | Conductor | `tmux + git worktree` |
     | --- | --- | --- | --- | --- |
     | **产品定位** | 开源 ADE（多 Agent 并行工作台） | AI 增强型代码编辑器（IDE） | 早期闭源多工作区编排器（即将退场） | 纯手工终端工作流 |
     | **开源与费用** | MIT 开源免费；**BYO 订阅（0 加价）** | 闭源订阅制；内置额度与加价机制 | 闭源，受官方停止支持时间线影响 | 免费开源，完全 DIY |
     | **并行与多仓联动** | 一键建 Worktree（海洋生物命名）、**Multi-Repo Task Folders** 协同多个独立仓库与 Loose 根目录文件 | 主工作区单分支为主，多仓并行需手动开多窗口 | 支持单仓基础 Worktree，缺少原生多仓聚合视图 | 需手写脚本创建与清理 Worktree |
-    | **多模型编排** | 原生接管 Claude / Codex / `agy` / Gemini / Copilot CLI / DeepSeek / MiniMax M4 / GLM-5.2 / Qoder / Kimi 等 20+ Agent | 以自研面板与内置模型路由为主 | 较封闭，扩展多 CLI 能力有限 | 完全靠命令行手动启动 |
+    | **多模型编排** | 原生接管 Claude / Codex / `agy` / Gemini / Copilot CLI / DeepSeek / MiniMax M4 / GLM-5.2 / Qoder / Kimi / Muse Code / ZCode 等 20+ Agent | 以自研面板与内置模型路由为主 | 较封闭，扩展多 CLI 能力有限 | 完全靠命令行手动启动 |
     | **Windows 与远程托管** | **Windows WSL 2.0 原生托管（GA 默认开启）**、SSH、远程 `orca serve`、自建云环境 + iOS/Android App | 依赖远程 SSH 插件，无移动端指挥台 | **Cloud 将于 2026-11-20 停服** | 仅靠 SSH + `tmux attach` |
     | **审阅与前端闭环** | 聚合 Diff、`Annotate AI Diff`、多仓 `2/3 PRs` 汇总、Chat 图片标注与分叉回滚、`Design Mode` | IDE 内置行内 diff，无按 Worktree 隔离的 Design Mode | 基础 Diff 视图，无 Design Mode | 仅 `git diff` + 外部浏览器 |
 
@@ -83,7 +83,7 @@ level: beginner
   <Step>
     ### 全站 16 篇双语教程路线图（含配置生成器、插件生态与更新雷达）
 
-    全站已升级至 **16 篇中英双语实战教程（共 32 篇 MDX）**（覆盖至 Orca `v1.4.324`），按学习阶段分成 4 个板块，每篇文末都有可持久化的通关检查清单：
+    全站已升级至 **16 篇中英双语实战教程（共 32 篇 MDX）**（覆盖至 Orca `v1.4.326`），按学习阶段分成 4 个板块，每篇文末都有可持久化的通关检查清单：
 
     <Cards>
       <Card
@@ -103,7 +103,7 @@ level: beginner
       />
       <Card
         title="4. 实战剧本、更新雷达与速查（第 14–16 篇）"
-        description="套用五大高胜率多 Agent SOP，并直达人话版更新雷达（v1.4.286–324）、快捷键/CLI 速查表及隐私遥测关闭指南。"
+        description="套用五大高胜率多 Agent SOP，并直达人话版更新雷达（v1.4.286–326）、快捷键/CLI 速查表及隐私遥测关闭指南。"
         href="/zh/docs/reference/whats-new"
       />
     </Cards>
@@ -113,7 +113,7 @@ level: beginner
     - [内置编辑器、富文档查看器与 Git Graph](/zh/docs/core/editing-and-git)：CodeMirror 6 轻量编辑、HTML/Markdown/CSV/Jupyter 直开预览与提交图谱；
     - [Native Chat、Activity 收件箱与 Agents Feed](/zh/docs/advanced/native-chat-and-inbox)：结构化对话、独立 ACP、Pi 续跑、Fork/Rewind 与统一收件箱；
     - [Orca Bots：从 Slack 工单到 Worktree 交付](/zh/docs/advanced/bots)：Bots 模板、绑定项目、Slack 富卡片、7 天 Wait 与自动清理；
-    - [orca.yaml 配置生成器与多仓联动](/zh/docs/core/orca-yaml-and-multirepo) · [人话版更新雷达（v1.4.286–324）](/zh/docs/reference/whats-new)。
+    - [orca.yaml 配置生成器与多仓联动](/zh/docs/core/orca-yaml-and-multirepo) · [人话版更新雷达（v1.4.286–326）](/zh/docs/reference/whats-new)。
   </Step>
 </Steps>
 

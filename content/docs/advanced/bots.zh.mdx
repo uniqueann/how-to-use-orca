@@ -77,7 +77,11 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 - **手机端回答 Bot 提问与 Muse Code（`v1.4.322`）**：更新桌面端 Orca 后，可以直接在**手机 chat 里回答 Bot 的提问**，并看到已回答数量（手机侧卡片随 **OTA** 下发）；Bot 的模型选择也支持 **Muse Code**。
 - **置顶 Bot、Needs You 徽标与 Unreads 收件箱（`v1.4.323`）**：在**主窗口**的 Bot、群聊或文件夹菜单里选择 **`Pin`** 即可置顶，并可**拖动调整置顶项的顺序**；Bots 上的**橙色徽标**会统计待处理请求数，点**文件夹上的数字**可**不展开直接审阅**请求；也可以**直接在文件夹里新建 Bot**。**Unreads 收件箱**把最新通知排在最前、**正在读的那条保持可见**，并在不再需要你处理时**降低计数**。
 - **把 GitHub 任务发给 Bot（`v1.4.324`）**：在 **Tasks** 页任意 GitHub issue、PR 或 project 行，点 **Start** 旁的菜单选 **`Send to bot…`**，挑选 Bot、加一条备注，就会带着该链接开一个新对话。
+- **把 GitLab / Linear / Jira 任务发给 Bot（`v1.4.326`）**：在任意 **GitLab、Linear 或 Jira** 任务（含手机端）选择 **`Send to bot…`**，即可在新对话里启动 Bot；`v1.4.324` 起已支持 GitHub Tasks。
 - **Bot 文件直达 Orca 对话、记住上次工单与 Activity 默认 Unreads（`v1.4.324`）**：Bot 工作时发到 **Slack / Telegram / 飞书 / Lark / iMessage** 的**文件或图片**会直接出现在它的 Orca 对话里（桌面与手机；手机端文件卡片随桌面更新 **OTA** 到达）；重启或更新 Orca 后，每个 Bot / 群组面板会**重新打开你上次查看的工单**，可选 **`Back to Home`** 回到 Home；**Activity** 首次默认进入 **Unreads**，之后会记住你偏好的 **Unreads / All**。
+- **更多 Bot 控制（`v1.4.326`）**：可在 **Settings** 全局或按 Bot（含手机端）关闭 **`Use worker agents`** 与 **`Track tasks and questions`**，让 Bot 自己处理工作并在对话里直接回复。
+- **在 Telegram 与飞书 / Lark 里回答 Bot（`v1.4.326`）**：直接在 **Telegram** 或**飞书 / Lark** 里回复 Bot 的等待问题；Bot 也可以向它所在的 **Telegram 群**发言。
+- **原生 ZCode 与 Muse Code、更干净的 Bots 侧栏（`v1.4.326`）**：**ZCode** 新增原生 chat、bots 与历史；**Muse Code** 升级为原生 **MSP JSON-RPC**（支持 AI Provider Accounts、AI Vault adoption / forking 与宿主机 MCP server 发现）。空 Bots 区去掉了重复的 `+` 按钮，**Activity 搜索**排除安静回复，并修复 Bots 列表的 **Shift-click** 条目选择。
 
 ---
 
@@ -106,6 +110,8 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 自 **`v1.4.320`** 起，群聊中某成员触达用量上限时，群聊会继续运行并显示重置时间。
 
 自 **`v1.4.324`** 起，Bot 发到 **Slack / Telegram / 飞书 / Lark / iMessage** 的**文件或图片**会直接出现在它的 Orca 对话里（桌面与手机；手机端文件卡片随桌面更新 **OTA** 到达）。
+
+自 **`v1.4.326`** 起，可以直接在 **Telegram** 或**飞书 / Lark** 里回复 Bot 的等待问题；Bot 也可以向它所在的 **Telegram 群**发言。
 
 | 入口 | 怎么问 | Bot 以谁的身份行动 | 经由 |
 | :--- | :--- | :--- | :--- |
@@ -205,7 +211,8 @@ Bot 以**你的身份**、**你的文件**、**你的 Agent 额度**工作。把
     "了解 v1.4.319–v1.4.321 的 Bot 升级：Bot 生成图片可先预览再 Use / Discard / Try again，Items 搜索支持上下方向键与 Enter 打开；Telegram 群组与论坛话题保留更早的照片 / 文件并可用 orca telegram read --download 下载；可用 orca bot chats close <chat-id>... 一次关闭最多 100 个侧边对话（orca bot chats open <chat-id> 可重新打开），桌面与手机聊天列表打开的在前、关闭的在后；群聊成员触限后群聊继续并显示重置时间",
     "了解 v1.4.322 的 Bot 升级：更新桌面端后可在手机 chat 直接回答 Bot 提问并看到已回答数量（手机卡片随 OTA 下发），Bot 模型选择支持 Muse Code",
     "体验 v1.4.323 的 Bot 管理：在主窗口 Bot / 群聊 / 文件夹菜单选 Pin 并拖动排序，用橙色徽标查看待处理请求数、点文件夹数字不展开直接审阅、在文件夹内直接新建 Bot；了解 Unreads 最新在前、正在读的保持可见且无需处理时计数下降",
-    "了解 v1.4.324 的 Bot 升级：在 Tasks 页任意 GitHub issue / PR / project 行经 Start 旁菜单 Send to bot… 选 Bot、加备注带链接开新对话；Bot 发到 Slack / Telegram / 飞书 / Lark / iMessage 的文件或图片直接出现在 Orca 对话（桌面与手机，手机端随桌面更新 OTA）；重启后每个 Bot / 群组面板重新打开上次查看的工单并可 Back to Home；Activity 首次默认 Unreads 并记住 Unreads / All 偏好"
+    "了解 v1.4.324 的 Bot 升级：在 Tasks 页任意 GitHub issue / PR / project 行经 Start 旁菜单 Send to bot… 选 Bot、加备注带链接开新对话；Bot 发到 Slack / Telegram / 飞书 / Lark / iMessage 的文件或图片直接出现在 Orca 对话（桌面与手机，手机端随桌面更新 OTA）；重启后每个 Bot / 群组面板重新打开上次查看的工单并可 Back to Home；Activity 首次默认 Unreads 并记住 Unreads / All 偏好",
+    "体验 v1.4.326 的 Bot 升级：在 Settings 全局或按 Bot（含手机端）关闭 Use worker agents 与 Track tasks and questions，让 Bot 自己干活并直接回复；在任意 GitLab / Linear / Jira 任务（含手机端）选 Send to bot… 开新对话；在 Telegram 或飞书 / Lark 里直接回复 Bot 的等待问题，并让 Bot 向其所在的 Telegram 群发言；了解空 Bots 区去掉重复 + 按钮、Activity 搜索排除安静回复、Bots 的 Shift-click 选择修复，以及 ZCode 原生 bots 与 Muse Code 原生 MSP JSON-RPC（AI Provider Accounts、AI Vault adoption/forking、宿主机 MCP 发现）"
   ]}
 />
 

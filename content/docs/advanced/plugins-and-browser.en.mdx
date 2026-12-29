@@ -77,11 +77,13 @@ Orca isolates browser tabs per worktree and, starting in **`v1.4.300`**, brings 
 
 **Agent-controlled browser tabs stand out (`v1.4.324`)**: browser tabs controlled by an agent show a **soft violet inner glow** and a **larger cursor** over the site icon in the tab strip, so you can tell at a glance which tabs an agent is driving.
 
+**Browser & Bots fixes and performance (`v1.4.326`)**: project browser profiles reload when a host reconnects, viewers can **retry failed streamed browser dialogs**, and **Shift-click** item selection in Bots is fixed. **Find highlighting** and **clipboard drag selection** are also faster.
+
 ---
 
 ### 2. Orca Plugin Ecosystem (`orca.dev/plugins`, 1000+ Plugins)
 
-Beyond core features, **[orca.dev/plugins](https://orca.dev/plugins)** lists **1000+ plugins**—**50 official plus 1000+ community plugins and growing**—split cleanly into two tiers:
+Beyond core features, **[orca.dev/plugins](https://orca.dev/plugins)** lists **1000+ plugins**—**51 official plus 1000+ community plugins and growing**—split cleanly into two tiers:
 
 - **Official plugins (`stablyai/orca-plugins`)**: Maintained and reviewed by the Orca team—covering built-in viewers (Excalidraw, SQLite Browser, Word `.docx`, Image Markup), official themes/icon packs, and lightweight utilities;
 - **Community plugins**: GitHub-hosted packages built by practitioners—covering Chinese UI translations, Feishu / WeChat / WeCom / Telegram bot bridges, quota dashboards, Docker/Kubernetes panels, DB Studio, Git Graph, and Obsidian vault browsing. Review permissions on install. For Feishu / Lark group chats and threads or Telegram, prefer the Bots **Connectors** native connector (`v1.4.309` / `v1.4.310`, no Orca Cloud sign-in; see [Orca Bots](/en/docs/advanced/bots)).
@@ -129,7 +131,7 @@ cd my-panel && orca plugin dev watch
 
 <Callout type="warn" title="4. Installing Deprecated Quota Plugins Like hanyscz/orca-deepseek-credit">
 **Cause**: Older blog posts still recommend third-party trackers that have since been superseded by core Orca status-bar gauges.  
-**Fix**: Check **`Settings → Accounts`** (Claude/Codex gauges + `Use reset`, DeepSeek API balance, Copilot AI credits) and stick to active entries verified in `PluginFinder`.
+**Fix**: Check **`Settings → Accounts`** (Claude/Codex gauges + auto-switch; Claude's `Use reset` button was removed in v1.4.326; DeepSeek API balance, Copilot AI credits) and stick to active entries verified in `PluginFinder`.
 </Callout>
 
 ---
@@ -149,7 +151,8 @@ cd my-panel && orca plugin dev watch
     "Browsed the orca.dev/plugins marketplace by popular tools, top themes, or new arrivals, or sorted the full catalog by installs, newest, or name (v1.4.312)",
     "Know that since v1.4.320, built-in browser tabs and HTML previews support trackpad pinch-to-zoom and two-finger panning without changing page layout or saved zoom",
     "Know the v1.4.323 remote-browser fix: browser tabs streamed from a supported headless server support Find to locate text on the page",
-    "Know the v1.4.324 agent-tab cues: tabs controlled by an agent show a soft violet inner glow and a larger cursor over the site icon in the tab strip"
+    "Know the v1.4.324 agent-tab cues: tabs controlled by an agent show a soft violet inner glow and a larger cursor over the site icon in the tab strip",
+    "Know the v1.4.326 plugins and browser updates: the official catalog has 51 plugins (orca.dev/plugins still counts as a 1000+ plugin ecosystem); project browser profiles reload when a host reconnects, viewers can retry failed streamed browser dialogs, Shift-click item selection in Bots is fixed, and Find highlighting plus clipboard drag selection are faster"
   ]}
 />
 
