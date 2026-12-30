@@ -54,7 +54,7 @@ Before walking through every detail, pick your OS, network stack, and project sh
         Download the matching installer from [orca.dev](https://orca.dev) or `stablyai/orca` GitHub Releases:
 
         - **Windows x64** installer (standard Intel/AMD laptops and desktops)
-        - **Windows on Arm (`ARM64`, added in `v1.4.283`)**: Native build for Snapdragon X and ARM64 Windows devices without emulation overhead.
+        - **Windows on Arm (`ARM64`, added in `v1.4.283`)**: Native build for Snapdragon X and ARM64 Windows devices without emulation overhead; `v1.4.327` restores the native ARM64 installer `orca-windows-setup-arm64.exe` (after `v1.4.324`–`v1.4.326` had stayed on `v1.4.323`).
 
         **Windows WSL 2.0 Hosts (GA, ON by default in `v1.4.292`)**:
         - Orca now enables WSL 2.0 host discovery by default (`Settings → Remote Orca servers → WSL distros as hosts`); first-time WSL host setup downloads a pinned ~**55 MB** Node archive quietly in the background.
@@ -98,6 +98,7 @@ Before walking through every detail, pick your OS, network stack, and project sh
     - **Agent hooks fixes (`v1.4.323`)**: user hooks run again in **Codex saved accounts** and **Antigravity API / business chats**, and **Claude hooks** no longer block **Cursor tools** on Windows.
     - **Automatic updates for more local CLIs (`v1.4.324`)**: with agent updates set to **Auto**, Orca can also update verified local **Codex** npm installs (**Apple silicon**), **OpenCode 2** native installs (**macOS / Linux**), and native **Claude Code** app bundles on macOS while **idle**.
     - **Dedicated Orca Account page & Stats & Usage entry (`v1.4.324`)**: your profile stays pinned at the bottom of **Settings** to open a dedicated **`Orca Account`** page, while **`Stats & Usage`** becomes its own entry under **Agents**.
+    - **Built-in Claude / Codex auto-updates (`v1.4.327`)**: when a new model requires a newer version, Orca **automatically updates its built-in Claude or Codex**. This is Orca's **bundled Agent CLI**, distinct from the **auto-updates for user-installed Agent CLIs** covered in `v1.4.319` / `v1.4.324` above.
     - **Dynamic Claude models & OpenCode 2 `--model` (`v1.4.326`)**: Orca now **reads available Claude models dynamically**, so new models show up without waiting for a desktop update; launching **OpenCode 2 chats** supports the **`--model`** flag.
     - **Native ZCode & Muse Code (`v1.4.326`)**: **ZCode** adds native chat, bots, and history; **Muse Code** upgrades to native **MSP JSON-RPC** with **AI Provider Accounts**, **AI Vault adoption / forking**, and **host MCP server discovery**.
     - **Account switching & Claude fixes (`v1.4.326`)**: fixes **Codex** staying on the old account after restarting to switch accounts and verifies conversation history before stopping on switch; **removes the deprecated Claude limit reset button**; fixes **Claude Code sandbox** failing with hundreds of pasted files or images; and prevents dismissed **Claude** turns from reappearing after **Stop hooks** finish.
