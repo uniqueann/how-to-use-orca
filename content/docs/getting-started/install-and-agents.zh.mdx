@@ -54,7 +54,7 @@ level: beginner
         前往 [orca.dev](https://orca.dev) 或 `stablyai/orca` GitHub Releases 下载对应架构的 Windows 安装包：
 
         - **Windows x64** 安装包（主流桌面/笔记本）
-        - **Windows on Arm（ARM64，自 `v1.4.283` 起原生提供）**：骁龙 X 等 ARM Windows 设备可直接安装原生 ARM64 构建，告别转译卡顿。
+        - **Windows on Arm（ARM64，自 `v1.4.283` 起原生提供）**：骁龙 X 等 ARM Windows 设备可直接安装原生 ARM64 构建，告别转译卡顿；`v1.4.327` 恢复原生 ARM64 安装包 `orca-windows-setup-arm64.exe`（此前 `v1.4.324`–`v1.4.326` 曾停留在 `v1.4.323`）。
 
         **Windows WSL 2.0 Hosts（自 `v1.4.292` 正式 GA 并默认开启）**：
         - Orca 现在默认将本地 **WSL 2.0 发行版视为原生 Host**（可在 `Settings → Remote Orca servers → WSL distros as hosts` 查看或开关）；首次初始化 WSL 宿主会在后台下载约 **55 MB** 的固定版本 Node 归档，无需手工折腾环境。
@@ -94,6 +94,7 @@ level: beginner
     - **Agent hooks 修复（`v1.4.323`）**：用户 hooks 在 **Codex 已保存账号**与 **Antigravity API / business chats** 中重新生效；**Claude hooks** 不再阻塞 Windows 上的 **Cursor 工具**。
     - **更多本地 CLI 自动更新（`v1.4.324`）**：当 Agent 更新设为 **Auto** 时，Orca 还可更新经过校验的本地 **Codex** npm 安装（**Apple silicon**）、**OpenCode 2** 原生安装（**macOS / Linux**）以及 macOS 上的原生 **Claude Code** app bundle（**空闲时**）。
     - **独立 Orca Account 页与 Stats & Usage 条目（`v1.4.324`）**：个人资料固定在 **Settings** 底部，点击即可打开独立的 **`Orca Account`** 页面；**`Stats & Usage`** 独立成为 **Agents** 下的条目。
+    - **内置 Claude / Codex 自动升级（`v1.4.327`）**：当新模型需要更新版本时，Orca 会**自动升级它内置的 Claude 或 Codex**。注意这是 **Orca 自带的 Agent CLI**，与上方 `v1.4.319` / `v1.4.324` 里**用户自己安装的 Agent CLI 自动更新**是两回事。
     - **动态 Claude 模型与 OpenCode 2 `--model`（`v1.4.326`）**：Orca 改为**动态读取可用 Claude 模型**，新模型无需等待桌面端更新即可出现；启动 **OpenCode 2 chat** 时支持 **`--model`** 参数。
     - **原生 ZCode 与 Muse Code（`v1.4.326`）**：**ZCode** 新增原生 chat、bots 与历史；**Muse Code** 升级为原生 **MSP JSON-RPC**，支持 **AI Provider Accounts**、**AI Vault adoption / forking** 与**宿主机 MCP server 发现**。
     - **账号切换与 Claude 修复（`v1.4.326`）**：修复重启切号后 **Codex** 仍停在旧账号的问题，切号前会先校验会话历史；**移除已废弃的 Claude 限额重置按钮**（deprecated Claude limit reset button）；修复 **Claude Code sandbox** 在粘贴数百个文件 / 图片时失败的问题；**Stop hooks** 结束后，已关闭的 **Claude** 回合不再重现。
