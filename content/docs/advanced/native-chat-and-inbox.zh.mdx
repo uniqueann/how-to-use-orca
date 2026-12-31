@@ -13,7 +13,7 @@ level: advanced
 从 `v1.4.x` 到 `v1.4.299`，Orca 不再只是「给终端套一层壳」：它为 **20+ 支持的 Agent** 提供了**结构化原生聊天（Chat UI）**，并把所有 Agent 的完成、阻塞与待办汇总成 **Activity 收件箱**与 **Agents Feed**。本节帮你把这两条主线接进日常工作流：
 
 - 按 Agent 选择 **Chat** 或 **CLI**，覆盖 Claude、Codex、Antigravity (`agy`)、DeepSeek Harness、MiniMax M4、Qoder CLI CN、GitHub Copilot CLI 等 20+ Agent；
-- 体验并掌握 **`v1.4.292` Image Pin & Box 图片批注** 与 **`v1.4.306` 视频帧批注**、**Fork & Rewind（同步回退对话与工作区文件）**、模型/Effort/权限选择、`/mcp`、`/btw`、`/plan`、Live `Steer` 与排队消息，以及 **`v1.4.308` Chat 内联 MCP apps**（图表 / diagrams 直接渲染在工具调用下方，可回传更新、保存文件与全屏展开）；并了解 **`v1.4.314` 后台上下文压缩（Background compaction）**、**`v1.4.315` 一次性发送全部排队消息**、**`v1.4.316` 实验性 Threads 视图** 与 **`v1.4.318` 聊天历史搜索**、**`v1.4.319` Threads 快速对话与全部工作区对话汇总**，以及 **`v1.4.322` Muse Code / prompt 建议 / 发送快捷键**、**`v1.4.323` Claude Chat 子代理下钻、长回答回看原问题、Find 展开折叠消息和 Codex 大截图后台加载**、**`v1.4.324` 更清晰的 Claude 子代理 / workflow helper 列表与 Read-only 标注、Activity 默认从 Unreads 开始并记住偏好**，以及 **`v1.4.326` 实验性统一侧栏 / 无需选项目开聊、`Shift+↑` / `Shift+↓` 调推理强度、滚出视野的 Needs you 问题、动态 Claude 模型列表、原生 Muse Code（MSP JSON-RPC）与 ZCode 支持**，以及 **`v1.4.327` 新 thread launcher 与 Threads V2、新 moving dots agent 状态 loader、内置 Claude / Codex 自动升级、从 chat 行打开后台命令与本地语音听写模型推荐**；
+- 体验并掌握 **`v1.4.292` Image Pin & Box 图片批注** 与 **`v1.4.306` 视频帧批注**、**Fork & Rewind（同步回退对话与工作区文件）**、模型/Effort/权限选择、`/mcp`、`/btw`、`/plan`、Live `Steer` 与排队消息，以及 **`v1.4.308` Chat 内联 MCP apps**（图表 / diagrams 直接渲染在工具调用下方，可回传更新、保存文件与全屏展开）；并了解 **`v1.4.314` 后台上下文压缩（Background compaction）**、**`v1.4.315` 一次性发送全部排队消息**、**`v1.4.316` 实验性 Threads 视图** 与 **`v1.4.318` 聊天历史搜索**、**`v1.4.319` Threads 快速对话与全部工作区对话汇总**，以及 **`v1.4.322` Muse Code / prompt 建议 / 发送快捷键**、**`v1.4.323` Claude Chat 子代理下钻、长回答回看原问题、Find 展开折叠消息和 Codex 大截图后台加载**、**`v1.4.324` 更清晰的 Claude 子代理 / workflow helper 列表与 Read-only 标注、Activity 默认从 Unreads 开始并记住偏好**，以及 **`v1.4.326` 实验性统一侧栏 / 无需选项目开聊、`Shift+↑` / `Shift+↓` 调推理强度、滚出视野的 Needs you 问题、动态 Claude 模型列表、原生 Muse Code（MSP JSON-RPC）与 ZCode 支持**，以及 **`v1.4.327` 新 thread launcher 与 Threads V2、新 moving dots agent 状态 loader、内置 Claude / Codex 自动升级、从 chat 行打开后台命令与本地语音听写模型推荐**，以及 **`v1.4.328` Chat 快捷键（连按两次 Esc 结束本轮、按 ↑ 编辑排队中的消息）、更聪明的 New Chat 与模型选择器（默认打开在上次聊天的 Bot、side jump rail / sticky headings / effort card）与自定义 ACP Agent 的 subagents 显示**；
 - 开启 **Activity Center**，在一个收件箱里处理「完成回合、等待你、Bot Needs you、访问请求」；
 - 用 **Agents Feed**（`Cmd/Ctrl+F` 过滤、多选批处理）与通知设置，离开工位也能第一时间补课接管。
 
@@ -63,6 +63,8 @@ level: advanced
 
 **内置 Claude / Codex 自动升级与 Chat 细节（`v1.4.327`）**：当新模型需要更新版本时，Orca 会**自动升级它内置的 Claude 或 Codex**——这里说的是 **Orca 内置的 Agent CLI**，区别于 `v1.4.319` / `v1.4.324` 里对**用户自己安装的 Agent CLI** 的自动更新。同版本还可以从 **chat 行直接打开正在运行的后台命令**，并会按你的偏好语言推荐匹配的**本地语音听写模型**。
 
+**Chat 快捷键、更聪明的 New Chat 与模型选择器（`v1.4.328`）**：在聊天中**连按两次 Esc** 结束本轮（**`Settings → Chat & voice → Behavior → Stop with Esc`**），按 **↑** 编辑排队中的消息；**New Chat** 默认打开在**上次聊天的 Bot** 上，起始页模型选择器新增 **side jump rail**、**sticky headings** 与带标题的 **effort card**。**自定义 ACP Agent** 会显示 **subagents**（在 **`Settings → Agents`** 安装与配置，见 [安装、代理与模型接入](/zh/docs/getting-started/install-and-agents)）。同版本修复：**Antigravity 1M 上下文模型**应用准确工作预算、**Codex** 切换模型后保留你所选 effort、聊天渲染 **`:shortcode:` emoji**、**snoozed / done threads** 重启后保留、起始页即时保留草稿，以及桌面 host 与手机同步 threads。
+
 <Callout type="info" title="Chat 与 CLI 是「每个 Agent」的偏好，不是一次性全局开关">
 从桌面端、CLI、Orchestration，甚至手机端转发的启动，都会遵循该 Agent 的 Chat/CLI 选择。已有对话不会被强制迁移，你可以按项目逐步切换。
 </Callout>
@@ -101,6 +103,8 @@ level: advanced
 | **更清晰的思考与运行中命令（`v1.4.326`）** | **保留思考耗时可见**、运行中的命令**按描述命名**，**Hermes** 的 `delegate_task` 子代理内联显示 | 长任务中一眼看清还在思考什么、正在跑哪条命令 |
 | **动态 Claude 模型（`v1.4.326`）** | **动态读取可用 Claude 模型**，新模型无需更新 App 即出现 | 新模型发布即可在模型选择器中使用 |
 | **原生 Muse Code 与 ZCode（`v1.4.326`）** | **ZCode** 新增原生 chat、bots 与历史；**Muse Code** 升级为原生 **MSP JSON-RPC**，支持 AI Provider Accounts、AI Vault adoption / forking 与宿主机 MCP server 发现 | 在 Orca 内直接使用原生对话与账号 / Vault 能力 |
+| **Chat 快捷键（`v1.4.328`）** | 在聊天中**连按两次 Esc** 结束本轮（**`Settings → Chat & voice → Behavior → Stop with Esc`**）；按 **↑** 编辑排队中的消息 | 少摸鼠标，快速停回合与修改排队内容 |
+| **更聪明的 New Chat 与模型选择器（`v1.4.328`）** | **New Chat** 默认打开在**上次聊天的 Bot** 上；起始页模型选择器新增 **side jump rail**、**sticky headings** 与带标题的 **effort card** | 开聊少一步，模型与 effort 一眼可见 |
 
 **视频帧批注（`v1.4.306`）**：Chat 回复里链接的视频现在可以**暂停到具体一帧**再打 **pin / box / note** 批注——每个被标注的时刻都会以**带时间戳的图片**交给 Agent。讨论「第 12 秒按钮没反应」这类问题时，不用再用文字猜时间点，直接圈在那一帧上即可。
 
@@ -135,6 +139,8 @@ level: advanced
 **近期修复（`v1.4.326`）**：修复 **Claude Code sandbox** 在聊天里粘贴数百个文件或图片时失败的问题；修复重启切号后 **Codex** 仍停在旧账号的问题，并在切号前先**校验会话历史**；**Stop hooks** 结束后，已关闭的 **Claude** 回合不再重新出现；**Muse & AI Vault** 修复见上方原生 Muse 段落；同时 Bot 工单读取与评论邮件查找移出主线程、跳过向已有内容的终端尾部重放历史，让启动、Chat 与终端更快。
 
 **从 chat 行打开后台命令与本地听写模型（`v1.4.327`）**：运行中的**后台命令**可直接从对应的 **chat 行**打开，不必翻找终端；**本地语音听写**会按你的偏好语言推荐匹配的模型（内置 Claude / Codex 在新模型需要时自动升级，见本节上方）。
+
+**Chat 快捷键、New Chat 与模型选择器（`v1.4.328`）**：在聊天中**连按两次 Esc** 可结束本轮（在 **`Settings → Chat & voice → Behavior → Stop with Esc`** 控制），按 **↑** 可编辑排队中的消息；**New Chat** 现在打开在**上次聊天的 Bot** 上，起始页模型选择器新增 **side jump rail**、**sticky headings** 与带标题的 **effort card**。同版本还渲染 **`:shortcode:` emoji**，**Antigravity 1M 上下文模型**应用准确工作预算，**Codex** 在切换模型后保留你所选的 effort；**snoozed 与 done 的 threads** 重启后保留，起始页即时保留草稿，桌面 host 会与手机同步 threads。
 
 <Callout type="warn" title="Copilot 的 Build / Plan 与 Approve for me">
 GitHub Copilot Chat 提供 **Build** 与 **Plan** 两种模式；`Approve for me` 需要 Copilot CLI **`1.0.119+`**。模型列表会在 CLI 启动后出现；如果你的套餐不支持选择模型，会使用 `Auto`。
@@ -225,6 +231,7 @@ Activity Center 目前是实验性功能。打开 **`Settings → Experimental �
     "体验 v1.4.324 的 Chat 与 Activity 改进：运行中的 Claude 子代理 / workflow helper 在上方列表显示 spinner、更干净名字与裁剪路径，打开的子代理对话标注 Read-only；Activity 首次默认 Unreads 并记住 Unreads / All 偏好且立即显示",
     "体验 v1.4.326 的 Chat 升级：在 Settings → Experimental → Unified sidebar 开启实验性统一侧栏，并从新起始页无需先选项目直接开聊；在 chat 中按 Shift+↑ / Shift+↓ 升降 reasoning effort；确认滚出视野的 Needs you 问题出现在 Jump to latest 旁且等待卡片样式统一；了解动态读取 Claude 模型、保留思考耗时、运行中命令按描述命名、Hermes delegate_task 子代理内联、ZCode 原生 chat/bots/历史与 Muse Code 原生 MSP JSON-RPC（AI Provider Accounts、AI Vault adoption/forking、宿主机 MCP 发现）；并了解 Claude Code 数百附件 sandbox 修复、Codex / Claude 切号历史校验与 Stop hooks 修复、Activity 搜索排除安静回复",
     "体验 v1.4.327 的 Chat 升级：用新 thread launcher 一键对任意 agent / bot 开聊（无需先选项目，Chat 与最近项目在 composer 上方并带 terminal / browser / new file 快捷入口，可先选 host）；在 Settings → Experimental → Unified sidebar（新用户默认开启）使用 Threads V2 的 snooze（15 分钟 / 1 小时 / 3 小时 / 到明天 / 下周 / 自定义）、Mark as done、Threads 与 Workspaces 视图切换、thread tabs 内联与删除无项目 thread；适应 moving dots agent 状态 loader（可在 Settings → Experimental → New agent loader 切回黄色环）；了解内置 Claude / Codex 在新模型需要时自动升级、从 chat 行直接打开运行中后台命令、按偏好语言推荐本地语音听写模型，以及手机端 quick thread chats 即将到来（Threads coming soon 预告）",
+    "体验 v1.4.328 的 Chat 升级：在聊天中连按两次 Esc 结束本轮（Settings → Chat & voice → Behavior → Stop with Esc）、按 ↑ 编辑排队中的消息；确认 New Chat 默认打开在上次聊天的 Bot 上，起始页模型选择器新增 side jump rail、sticky headings 与带标题的 effort card；了解自定义 ACP Agent 会显示 subagents；并了解 Antigravity 1M 上下文模型准确工作预算、Codex 跨模型切换保留所选 effort、:shortcode: emoji 渲染、snoozed / done threads 重启后保留、起始页即时保留草稿与桌面 host 手机同步 threads",
   ]}
 />
 

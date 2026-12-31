@@ -79,10 +79,10 @@ const GUIDE_LIBRARY: Record<string, GuideCard> = {
   },
   whatsNew: {
     slug: '/docs/reference/whats-new',
-    zhTitle: '人话版更新雷达 (v1.4.286–327)',
-    enTitle: "What's New Radar (v1.4.286–327)",
-    zhDesc: '速览账号表盘/自动切号（Claude 限额重置按钮已在 v1.4.326 移除）、浏览器一键搬家、WSL 迁移与统一侧栏。',
-    enDesc: 'Plain-language guide to usage gauges/auto-switch (Claude limit reset button removed in v1.4.326), browser import, WSL move & unified sidebar.',
+    zhTitle: '人话版更新雷达 (v1.4.286–328)',
+    enTitle: "What's New Radar (v1.4.286–328)",
+    zhDesc: '速览账号表盘/自动切号（Claude 限额重置按钮已在 v1.4.326 移除）、浏览器一键搬家、WSL 迁移、自定义 ACP / CLI Agent 与全机 Resource Manager。',
+    enDesc: 'Plain-language guide to usage gauges/auto-switch (Claude limit reset button removed in v1.4.326), browser import, WSL move, custom ACP / CLI agents & all-machine Resource Manager.',
   },
   pluginsBrowser: {
     slug: '/docs/advanced/plugins-and-browser',
