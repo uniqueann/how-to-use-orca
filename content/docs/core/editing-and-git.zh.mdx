@@ -55,13 +55,15 @@ Orca 为常见产物提供了内置查看与编辑能力，避免为看一眼结
 
 | 文件类型 | 能力 |
 | :--- | :--- |
-| **Markdown（`.md` / `.mdx`）** | 富文本编辑与预览切换，适合写 README、规格说明、Bot 的 `SOUL.md` / `MEMORY.md`；自 **`v1.4.324`** 起，粘贴**电子表格单元格**会变成**可编辑表格**，长 Markdown 文件打开与滚动也更顺 |
+| **Markdown（`.md` / `.mdx`）** | 富文本编辑与预览切换，适合写 README、规格说明、Bot 的 `SOUL.md` / `MEMORY.md`；自 **`v1.4.324`** 起，粘贴**电子表格单元格**会变成**可编辑表格**，长 Markdown 文件打开与滚动也更顺；自 **`v1.4.328`** 起，Markdown 表格新增**可点击复选框（clickable checkboxes）** |
 | **HTML** | 在内置安全沙箱中直接预览；从 Chat 或 Diff 中也可直接点开变更后的 HTML 文件（`v1.4.287+`）；自 **`v1.4.320`** 起支持触控板**双指缩放（pinch-to-zoom）**与双指平移，不改变页面布局或已保存缩放 |
 | **Mermaid** | 在 Markdown / Chat 中渲染流程图、时序图与状态图 |
 | **CSV / TSV** | **可在线直接编辑的表格视图**（改完直接回写磁盘，无需手改逗号分隔文本） |
 | **Jupyter Notebook（`.ipynb`）** | **交互式 Notebook 查看器**，直接浏览代码单元、Markdown 与输出结果 |
 | **PDF / 图片 / 音视频** | 内置 PDF 与图片预览；音频、视频在文件浏览器或手机端可播放 |
 | **视频帧批注（`v1.4.315`，编辑器标签）** | 在编辑器标签中**暂停视频**，在具体帧上**画图或输入文字**做批注，并把标注后的帧**发给 Agent**；可与 Chat 回复中的视频帧批注（`v1.4.306`）配合使用，详见 [Native Chat、Activity 收件箱与 Agents Feed](/zh/docs/advanced/native-chat-and-inbox) |
+
+**Markdown 表格复选框（`v1.4.328`）**：**Markdown 表格新增可点击复选框（clickable checkboxes）**。
 
 <Callout type="info" title="从 Chat 与 Diff 直接打开产物">
 自 `v1.4.287` 起，你可以直接从 Chat 回复或 Diff 面板点击打开变更后的 HTML / Markdown 文件；移动端也支持预览音视频、搜索并编辑文件与 Markdown。自 **`v1.4.308`** 起，**从 Chat 打开的 Markdown 文件会直接用编辑器打开**（HTML 仍以预览方式打开），改文档不用再多点一步切换。用它快速确认 Agent 生成的报告、页面或图表，不必先切到外部浏览器。
@@ -156,7 +158,8 @@ Git 审查与交付入口就在工作区手边（多仓项目还支持在 Unifie
     "了解 v1.4.315 的编辑器视频批注：在编辑器标签中暂停视频、在帧上画图或输入文字标注，并把标注后的帧发给 Agent（可与 Chat 的 v1.4.306 视频帧批注配合）",
     "了解 v1.4.314–v1.4.318 的编辑器与 Changes 更新：Find in Files 支持正则 look-around 与反向引用，Changes 标签页保留未保存的编辑，丢弃仅大小写重命名的已暂存更改时保留未暂存编辑，取消重启后自动保存会恢复",
     "了解 v1.4.320 起 HTML 预览支持触控板双指缩放与平移（不改变页面布局或已保存缩放），以及 v1.4.321 的 Source Control detached HEAD 单行提示",
-    "了解 v1.4.324 的 Markdown 编辑器升级：把电子表格单元格粘贴进 Markdown 编辑器会变成可编辑表格，长 Markdown 文件打开与滚动更顺"
+    "了解 v1.4.324 的 Markdown 编辑器升级：把电子表格单元格粘贴进 Markdown 编辑器会变成可编辑表格，长 Markdown 文件打开与滚动更顺",
+    "了解 v1.4.328 的 Markdown 表格复选框：Markdown 表格新增可点击复选框（clickable checkboxes）"
   ]}
 />
 

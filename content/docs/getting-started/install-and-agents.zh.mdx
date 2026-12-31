@@ -14,11 +14,12 @@ level: beginner
 - 在 macOS、Windows（含 **Windows on Arm** 与默认开启的 **WSL 2.0 Hosts**）或 Linux 上装好 Orca，并学会用 **Updates Control** 控制桌面端与 Agent CLI 更新节奏。
 - 完成首次启动导入（`~/.claude`、`~/.codex` 与 Ghostty 终端配置），理解 `Yolo` vs `Manual` 权限策略，配好不伤及 `localhost` 的代理环境。
 - 接入并区分 **Antigravity CLI (`agy`)** 与 **Gemini CLI**、**GitHub Copilot CLI**、**DeepSeek Harness**、**企业级 Gemini CLI**，以及 **MiniMax M4 / Qoder CLI CN / Qwen Code / Kimi Code / GLM-5.2 / Muse Code / ZCode** 等模型方案。
+- 在 **`Settings → Agents`** 从 **Official ACP Registry** 安装 Agent，或添加**自定义 ACP 与 CLI Agent**（`v1.4.328`），供 **chat、终端、Bots 与历史**使用；自定义 ACP Agent 会显示 **subagents**。
 
 ## 📋 前置条件
 
 - 已安装 Git（`git --version` 正常输出）并配置好基础提交身份（`user.name`、`user.email`）。
-- 准备至少一个 AI 编码 CLI 工具或账号（如 Claude Code、Codex、Antigravity `agy`、Gemini CLI、GitHub Copilot CLI、DeepSeek Harness、Cursor CLI、OpenCode、Muse Code、ZCode，或 Z.ai / MiniMax / Kimi / Qoder / Qwen 套餐）。
+- 准备至少一个 AI 编码 CLI 工具或账号（如 Claude Code、Codex、Antigravity `agy`、Gemini CLI、GitHub Copilot CLI、DeepSeek Harness、Cursor CLI、OpenCode、Muse Code、ZCode，或 Z.ai / MiniMax / Kimi / Qoder / Qwen 套餐）；`v1.4.328` 起也可在 **`Settings → Agents`** 从 **Official ACP Registry** 安装 Agent，或添加自定义 ACP / CLI Agent。
 - 如位于需要代理的网络环境，请先确认**你本机代理客户端实际监听的端口**（下文示例使用 `<proxy-port>` 与 `7890` 占位符，请务必对照自己 Clash / Surge / Mihomo / V2Ray 客户端核实，不要盲目照抄）。
 
 ## 🛠️ 分步实操
@@ -94,6 +95,7 @@ level: beginner
     - **Agent hooks 修复（`v1.4.323`）**：用户 hooks 在 **Codex 已保存账号**与 **Antigravity API / business chats** 中重新生效；**Claude hooks** 不再阻塞 Windows 上的 **Cursor 工具**。
     - **更多本地 CLI 自动更新（`v1.4.324`）**：当 Agent 更新设为 **Auto** 时，Orca 还可更新经过校验的本地 **Codex** npm 安装（**Apple silicon**）、**OpenCode 2** 原生安装（**macOS / Linux**）以及 macOS 上的原生 **Claude Code** app bundle（**空闲时**）。
     - **独立 Orca Account 页与 Stats & Usage 条目（`v1.4.324`）**：个人资料固定在 **Settings** 底部，点击即可打开独立的 **`Orca Account`** 页面；**`Stats & Usage`** 独立成为 **Agents** 下的条目。
+    - **静默下载桌面更新、签名 Linux 仓库与 Windows 更新修复（`v1.4.328`）**：桌面更新现在**静默下载**，可在 **`Settings → General → Updates → Update behavior`** 控制；**Linux 软件包会注册带签名的仓库（signed repos）**（衔接 `v1.4.326` 的签名 APT / RPM 源）；**Windows** 在 **`Restart to Update`** 时安装更新。
     - **内置 Claude / Codex 自动升级（`v1.4.327`）**：当新模型需要更新版本时，Orca 会**自动升级它内置的 Claude 或 Codex**。注意这是 **Orca 自带的 Agent CLI**，与上方 `v1.4.319` / `v1.4.324` 里**用户自己安装的 Agent CLI 自动更新**是两回事。
     - **动态 Claude 模型与 OpenCode 2 `--model`（`v1.4.326`）**：Orca 改为**动态读取可用 Claude 模型**，新模型无需等待桌面端更新即可出现；启动 **OpenCode 2 chat** 时支持 **`--model`** 参数。
     - **原生 ZCode 与 Muse Code（`v1.4.326`）**：**ZCode** 新增原生 chat、bots 与历史；**Muse Code** 升级为原生 **MSP JSON-RPC**，支持 **AI Provider Accounts**、**AI Vault adoption / forking** 与**宿主机 MCP server 发现**。
@@ -153,6 +155,7 @@ level: beginner
 
     Orca 原生支持 **20+ 种编码 Agent**。在原有的 Claude Code、Codex、Cursor CLI、OpenCode 之外，`v1.4.288–299` 新增和强化了以下高频接入路径：
 
+    > **`v1.4.328` 更新**：**自定义 ACP 与 CLI Agent**——在 **`Settings → Agents`** 可从 **Official ACP Registry** 安装 Agent，或添加**自定义 ACP 与 CLI Agent**，用于 **chat、终端、Bots 与历史**；**自定义 ACP Agent 会显示 subagents**。详见 [Native Chat、Activity 收件箱与 Agents Feed](/zh/docs/advanced/native-chat-and-inbox)。
     > **`v1.4.326` 更新**：**ZCode** 获得原生 chat、bots 与历史支持；**Muse Code** 升级为原生 **MSP JSON-RPC**（支持 AI Provider Accounts、AI Vault adoption / forking 与宿主机 MCP server 发现）；启动 **OpenCode 2 chat** 时支持 **`--model`** 参数；**Claude** 可用模型改为**动态读取**，新模型无需更新 App 即可出现。
 
     <Tabs items={['Antigravity (agy) & 企业 Gemini', 'GitHub Copilot CLI', 'DeepSeek Harness', '国产模型 (GLM / MiniMax M4 / Qoder / Kimi / Qwen)']}>
@@ -267,7 +270,8 @@ level: beginner
     "了解 v1.4.319 的 Agent CLI 自动更新：Claude Code 在 macOS / Linux 原生安装下空闲时自动安装更新，其他 Agent 与安装方式给出提醒，可在小卡片切回仅提醒；并了解保存的 Claude 账号自定义 API 地址无对应 key/token 时不再使用，以及 WSL 下 Claude 账号设置与刷新修复",
     "了解 v1.4.323 的 Agent hooks 修复：用户 hooks 在 Codex 已保存账号与 Antigravity API / business chats 中重新生效，Claude hooks 不再阻塞 Windows 上的 Cursor 工具",
     "了解 v1.4.324 的安装与更新变化：Agent 更新设为 Auto 时还可自动更新 Apple silicon 上经校验的本地 Codex npm 安装、macOS / Linux 的 OpenCode 2 原生安装与 macOS 原生 Claude Code app bundle（空闲时）；Settings 底部个人资料打开独立 Orca Account 页，Stats & Usage 独立为 Agents 下条目；Windows 首次设置可 Add WSL distro",
-    "了解 v1.4.326 的安装、模型与修复：Linux 版发布带签名的 APT 与 RPM 仓库；Orca 动态读取可用 Claude 模型（无需更新 App 即可看到新模型）；OpenCode 2 chat 支持 --model 参数；ZCode 加入原生 chat / bots / 历史，Muse Code 升级为原生 MSP JSON-RPC（AI Provider Accounts、AI Vault adoption/forking、宿主机 MCP 发现）；移除已废弃的 Claude 限额重置按钮；修复 Codex 切号后仍停在旧账号、切号前校验会话历史、Claude Code sandbox 数百附件失败与 Stop hooks 后已关闭回合重现的问题"
+    "了解 v1.4.326 的安装、模型与修复：Linux 版发布带签名的 APT 与 RPM 仓库；Orca 动态读取可用 Claude 模型（无需更新 App 即可看到新模型）；OpenCode 2 chat 支持 --model 参数；ZCode 加入原生 chat / bots / 历史，Muse Code 升级为原生 MSP JSON-RPC（AI Provider Accounts、AI Vault adoption/forking、宿主机 MCP 发现）；移除已废弃的 Claude 限额重置按钮；修复 Codex 切号后仍停在旧账号、切号前校验会话历史、Claude Code sandbox 数百附件失败与 Stop hooks 后已关闭回合重现的问题",
+    "了解 v1.4.328 的 Agent 与更新变更：在 Settings → Agents 可从 Official ACP Registry 安装 Agent 或添加自定义 ACP / CLI Agent（用于 chat、终端、Bots 与历史，自定义 ACP Agent 显示 subagents）；桌面更新静默下载可在 Settings → General → Updates → Update behavior 控制，Linux 软件包注册带签名的仓库，Windows 在 Restart to Update 时安装更新",
   ]}
 />
 

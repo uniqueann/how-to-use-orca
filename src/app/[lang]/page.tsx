@@ -60,8 +60,8 @@ export async function generateMetadata({
       ? 'Orca 实战指南 — 并行 AI Agent 隔离开发工作区'
       : 'Orca Field Guide — Parallel AI Agent Development Environment',
     description: isZh
-      ? '非官方社区实战教程（16 篇双语指南 / 32 篇 MDX）：覆盖 Multi-Repo 多仓联动、Windows WSL 2.0 一键迁移、orca.yaml 审批与零落盘密钥、Settings 额度表盘与自动切号（Claude 限额重置按钮已在 v1.4.326 移除）、统一侧栏与 Muse/ZCode 原生支持、Antigravity 独立 ACP、1000+ 插件与浏览器四类数据导入，已同步至 Orca v1.4.327。'
-      : 'Unofficial community guide (16 bilingual guides / 32 MDX) for Orca — covering Multi-Repo Task Folders, WSL 2.0 one-click move, orca.yaml & zero-disk Secrets, Settings usage gauges & auto-switch (Claude limit reset button removed in v1.4.326), Unified sidebar and native Muse/ZCode support, Antigravity isolated ACP, and 1000+ Plugins + four-category Browser Import — synced to Orca v1.4.327.',
+      ? '非官方社区实战教程（16 篇双语指南 / 32 篇 MDX）：覆盖 Multi-Repo 多仓联动、Windows WSL 2.0 一键迁移、orca.yaml 审批与零落盘密钥、Settings 额度表盘与自动切号（Claude 限额重置按钮已在 v1.4.326 移除）、自定义 ACP / CLI Agent、统一侧栏与 Muse/ZCode 原生支持、Antigravity 独立 ACP、1000+ 插件与浏览器四类数据导入，已同步至 Orca v1.4.328。'
+      : 'Unofficial community guide (16 bilingual guides / 32 MDX) for Orca — covering Multi-Repo Task Folders, WSL 2.0 one-click move, orca.yaml & zero-disk Secrets, Settings usage gauges & auto-switch (Claude limit reset button removed in v1.4.326), custom ACP / CLI agents, Unified sidebar and native Muse/ZCode support, Antigravity isolated ACP, and 1000+ Plugins + four-category Browser Import — synced to Orca v1.4.328.',
   };
 }
 
@@ -105,8 +105,8 @@ export default async function LangLandingPage({
                   <Zap className="size-3.5 shrink-0 text-emerald-600 dark:text-[#34D399]" />
                   <span className="truncate sm:whitespace-normal">
                     {isZh
-                      ? 'v1.4.327 重磅更新：Threads V2 与一键开聊 · 跨工作区拖 tab / 窗格 · Bot 控制默认开启 · 内置 Claude / Codex 自动升级 →'
-                      : 'New in v1.4.327: Threads V2 & One-Click Thread Launcher · Drag Tabs & Panes Across Workspaces · Bot Controls On by Default · Built-in Claude / Codex Auto-Updates →'}
+                      ? 'v1.4.328 重磅更新：自定义 ACP / CLI Agent · 手机端 Workspaces 标签 · Slack 提问卡 · 全机 Resource Manager · Markdown 表格复选框 →'
+                      : 'New in v1.4.328: Custom ACP / CLI Agents · Workspaces Tab on Mobile · Slack Question Cards · All-Machine Resource Manager · Markdown Table Checkboxes →'}
                   </span>
                 </Link>
               </div>
@@ -372,7 +372,7 @@ export default async function LangLandingPage({
                           : '1000+ Plugins & Browser Import'}
                       </h3>
                       <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-700 dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/10 dark:text-[#7DD3FC]">
-                        PluginFinder · v1.4.327
+                        PluginFinder · v1.4.328
                       </span>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-fd-muted-foreground sm:text-sm">
