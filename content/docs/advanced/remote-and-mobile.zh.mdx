@@ -15,13 +15,13 @@ level: advanced
 读完本节，你将能够：
 - 在 Windows 上用好 **`v1.4.292` 默认转正（GA）的 WSL 2.0 Hosts**，获得原汁原味的 Linux Git/文件系统与终端速度；
 - 清晰对比 Orca 的 **计算模式（Local / WSL 2.0 / SSH / Remote Orca Server / Cloud VM）**，用 **Tailscale + `orca serve`** 搭起 7×24 常驻算力宿主；
-- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.328` 全套更新）**：在手机上**后台队列上传附件（带进度环与 Retry）、搜改传文件、消息建议右滑采纳与 `Edit & resend`、Bot 群聊线程开关、远程 clone/建仓、行内 Diff 批注**与从 **`Edit computer`** 远程升级宿主，以及**手机 chat 回答 Bot 提问**、**终端工具栏默认 Enter**、**Home 长按置顶**、**Android 相册保存工作区视频** 与 **更聪明的返回导航**；`v1.4.326` 还带来 **OTA 的引用整条回复 / 选中段落、一键切换 Claude Code 与 OpenCode 视图、把任务发给 Bot 开新对话、Sessions 长按 / 滑动删除工作区**，以及**需更新手机 App 的 iPhone / iPad 保存工作区视频到照片、推送唤醒预取宿主机状态、iOS 终端与流在临时覆盖层期间保持存活、更快的启动与 Relay 连接**。`v1.4.327` 曾预告手机端 **Threads / quick thread chats** 即将随手机 App 更新到来；`v1.4.328` 上线手机端 **Workspaces 标签**：底部栏改为 **Feed、Bots、Threads、Workspaces、More**，**Activity** 与 **Usage** 收进 **More**，标签显示 **Needs you** 计数，**Threads** 与 working dots 与桌面端一致，**New workspace** 输入框跟随 Chat UI、支持无项目 threads、内联显示 Bot 照片、待处理工作区合并为一个 pill，**Back** 返回更干净；按电脑下发的界面与新电脑端下发的 Home（带标签页）在更新电脑端后于**兼容手机 App**（如 **Android 0.0.88**）上随 **OTA** 到达，旧版手机 App 的内置 Home **需更新手机 App**（**不走 OTA；只更新电脑端不够**；Android APK 可立即从 https://orca.dev/download/android 下载，App Store 与 Google Play 更新仍待审核，可能需 1–2 天）。
+- 配置并用透 **Orca Mobile（iOS / Android `dev.orca.app`，含 `v1.4.281`–`v1.4.329` 与移动端 `0.0.89 / 0.0.90` 全套更新）**：在手机上**后台队列上传附件（带进度环与 Retry）、搜改传文件、消息建议右滑采纳与 `Edit & resend`、Bot 群聊线程开关、远程 clone/建仓、行内 Diff 批注**与从 **`Edit computer`** 远程升级宿主，以及**手机 chat 回答 Bot 提问**、**终端工具栏默认 Enter**、**Home 长按置顶**、**Android 相册保存工作区视频** 与 **更聪明的返回导航**；`v1.4.326` 还带来 **OTA 的引用整条回复 / 选中段落、一键切换 Claude Code 与 OpenCode 视图、把任务发给 Bot 开新对话、Sessions 长按 / 滑动删除工作区**，以及**需更新手机 App 的 iPhone / iPad 保存工作区视频到照片、推送唤醒预取宿主机状态、iOS 终端与流在临时覆盖层期间保持存活、更快的启动与 Relay 连接**。`v1.4.327` 曾预告手机端 **Threads / quick thread chats** 即将随手机 App 更新到来；`v1.4.328` 上线手机端 **Workspaces 标签**：底部栏改为 **Feed、Bots、Threads、Workspaces、More**，**Activity** 与 **Usage** 收进 **More**，标签显示 **Needs you** 计数，**Threads** 与 working dots 与桌面端一致，**New workspace** 输入框跟随 Chat UI、支持无项目 threads、内联显示 Bot 照片、待处理工作区合并为一个 pill，**Back** 返回更干净；按电脑下发的界面与新电脑端下发的 Home（带标签页）在更新电脑端后于**兼容手机 App**（如 **Android 0.0.88**）上随 **OTA** 到达，旧版手机 App 的内置 Home **需更新手机 App**（**不走 OTA；只更新电脑端不够**；Android APK 可立即从 https://orca.dev/download/android 下载，App Store 与 Google Play 更新仍待审核，可能需 1–2 天）。`v1.4.329`（配合移动端预发布 **`android-v0.0.89`** / **`android-v0.0.90`**）进一步带来**受监管的无头 Linux x64 Server 空闲自更新（失败自动回滚、重启期间终端不断线；远端 server 最低兼容 `v1.4.200+`）**、**全新类 iOS 27 手机端外观与浮动底栏**（需更新手机 App），以及 **Threads 单一列表左滑 Snooze / Mark as done 双向同步**、离线排队消息离开对话仍发出等 **OTA** 改进。
 
 ---
 
 ## 📋 前置条件
 
-- 一台运行最新版 Orca 桌面端（`v1.4.328`）的电脑；若搭建远程模式，还需一台你自己的 Linux VPS、Mac mini、GPU 服务器或云厂商账号（**Orca 不出售或托管商业 VPS**，所有远程算力均遵循 BYO 自备原则）。
+- 一台运行最新版 Orca 桌面端（`v1.4.329`）的电脑；若搭建远程模式，还需一台你自己的 Linux VPS、Mac mini、GPU 服务器或云厂商账号（**Orca 不出售或托管商业 VPS**，所有远程算力均遵循 BYO 自备原则）。
 - Windows 用户若启用 **WSL 2.0 Hosts**，请确认目标发行版为 **WSL 2**（PowerShell 运行 `wsl -l -v` 核对）。
 - 强烈建议在主机与客户端之间安装 **Tailscale**（或 WireGuard / 受信任内网），切勿直接把 Orca 服务端口暴露到公网。
 - 手机端安装最新版 **Orca Mobile**（iOS App Store；Android Google Play 或官方直装 APK `dev.orca.app`）。
@@ -145,9 +145,13 @@ level: advanced
   配置了**配对服务器**时，打开 **Resource Manager** 即可看到**每台机器的实时 CPU 与内存总览**。桌面更新现在**静默下载**，可在 **`Settings → General → Updates → Update behavior`** 控制（更新策略详见 [安装、代理与模型接入](/zh/docs/getting-started/install-and-agents)）。
 </Callout>
 
+<Callout type="info" title="无头 Linux x64 服务器空闲自更新与 v1.4.200+ 最低兼容（v1.4.329）">
+  受监管的无头 **Linux x64 Server** 在空闲无运行任务时会自动安装新版本（启动失败自动回滚），且重启期间**终端持续在线不中断**；如偏好手动升级，可在 **`Settings → General → Updates`** 或手机端 **Edit computer** 关闭。同时，`v1.4.329` 已移除 **`v1.4.200`** 之前旧版 server 兼容代码并停止向旧版 server 发起后台调用——远端服务端最低需 **`v1.4.200+`**。
+</Callout>
+
 ---
 
-### 3. 安装、配对与 Orca Mobile 全能移动端工作流（`v1.4.281` – `v1.4.328`）
+### 3. 安装、配对与 Orca Mobile 全能移动端工作流（`v1.4.281` – `v1.4.329`）
 
 <Steps>
   <Step>
@@ -172,11 +176,15 @@ level: advanced
 
   </Step>
   <Step>
-    #### 手机端高频救火、后台上传与交互升级（`v1.4.281 – v1.4.328`）
+    #### 手机端高频救火、后台上传与交互升级（`v1.4.281 – v1.4.329`）
 
     配对后，你可以在手机端完成从建仓改文件到审 Diff、升级宿主的整套闭环：
+    - **全新类 iOS 27 手机端外观、Threads 左滑同步与 `android-v0.0.89 / 0.0.90`（`v1.4.329`）**：
+      - **需更新手机 App（不走 OTA；只更新电脑端不够）**：全新类 iOS 27 视觉（玻璃栏与按钮、从点击按钮展开的菜单、可长按滑动的浮动底栏、缩略图打开并缩放图片、跟随系统字号与消息选词）；[`android-v0.0.89`](https://github.com/stablyai/orca/releases/tag/android-v0.0.89)（`2026-12-30`）落地底部栏 Workspaces、更快 New workspace 快捷框（加载项目同时可打字、联动 Chat UI、内联 Bot 照片最高 2000 px / 3.75 MB、长文件列表折叠、待创建工作区合并单 pill）及通知返回修复（Threads 排序需搭配桌面 `1.4.328`）；[`android-v0.0.90`](https://github.com/stablyai/orca/releases/tag/android-v0.0.90)（`2027-01-01`）落地上述全新视觉与浮动底栏，以及 Android 输入框与键盘平滑联动（含横屏）和冷启动深链修复。Android APK 可立即从 https://orca.dev/download/android 下载，App Store / Google Play 审核预计 1–2 天。
+      - **随电脑端 `v1.4.329` 经 OTA 到达**：**Threads** 合并为单一列表（待回复问题置顶、每行展示 PR 与失败状态、支持按项目筛选），左滑即可 **Snooze / Mark as done** 并与电脑双向同步；离线时排队的消息在离开对话后仍会在重连后发出；重回终端立显末行；电脑改过笔记文件后手机仍可保存；**Automations、MCP servers、Files 与 Agent 历史**打开即先展示上次缓存内容再后台刷新。
+      - **下一版桌面端 OTA 预告（来自 `android-v0.0.90`）**：`v1.4.329` 之后的电脑端更新将经 OTA 带来两项能力——**Feed 中一键更新落后电脑端（`Update`，若重启会中断对话或终端会先询问）**，以及**手机对话中一键给电脑安装缺失 Agent（`Install`）**。
     - **手机端 Threads 预告（`v1.4.327`）**：**`v1.4.327` 曾预告 quick thread chats 即将随手机 App 更新到来**（当时手机端 **Workspaces** 与 **Bots** 可用，**Threads coming soon**）；`v1.4.328` 已上线 **Threads** 与 **Workspaces** 标签（见下条）。桌面端同版本的 Threads V2、新 thread launcher、moving dots loader、跨工作区拖 tab / pane 与内置 Claude / Codex 自动升级详见 [Native Chat、Activity 收件箱与 Agents Feed](/zh/docs/advanced/native-chat-and-inbox) 与 [分屏布局、圆角胶囊 Tabs 与多工作区导航](/zh/docs/core/navigation-and-splits)。
-    - **手机端 Workspaces 标签与 Home 升级（`v1.4.328`）**：手机底部栏现为 **Feed、Bots、Threads、Workspaces、More**，**Activity** 与 **Usage** 收进 **More**；各标签上显示 **Needs you** 计数，**Threads** 与工作中的 **working dots** 与桌面端一致；**New workspace** 输入框跟随 **Chat UI**、支持无项目 threads、内联显示 Bot 照片、待处理工作区合并为一个 pill，**Back** 返回更干净。**到达方式**：按电脑下发的界面与新电脑端下发的 Home（带标签页）在更新电脑端 Orca 后，于**兼容手机 App**（如 **Android 0.0.88**）上随 **OTA** 到达；旧版手机 App 上的内置 Home **需更新手机 App**（**不走 OTA；只更新电脑端不够**；Android APK 可立即从 https://orca.dev/download/android 下载，App Store 与 Google Play 更新仍待审核，可能需 1–2 天）。
+    - **手机端 Workspaces 标签与 Home 升级（`v1.4.328`）**：手机底部栏现为 **Feed、Bots、Threads、Workspaces、More**，**Activity** 与 **Usage** 收进 **More**；各标签上显示 **Needs you** 计数，**Threads** 与工作中的 **working dots** 与桌面端一致；**New workspace** 输入框跟随 **Chat UI**、支持无项目 threads、内联显示 Bot 照片、待处理工作区合并为一个 pill，**Back** 返回更干净。**到达方式**：按电脑下发的界面与新电脑端下发的 Home（带标签页）在更新电脑端 Orca 后，于**兼容手机 App**（如 **Android 0.0.88**）上随 **OTA** 到达；旧版手机 App 上的内置 Home **需更新手机 App**（**不走 OTA；只更新电脑端不够**；Android APK 可立即从 https://orca.dev/download/android 下载，App Store 与 Google Play 更新仍待审核，可能需 1–2 天）。`v1.4.329`（配合移动端预发布 **`android-v0.0.89`** / **`android-v0.0.90`**）进一步带来**受监管的无头 Linux x64 Server 空闲自更新（失败自动回滚、重启期间终端不断线；远端 server 最低兼容 `v1.4.200+`）**、**全新类 iOS 27 手机端外观与浮动底栏**（需更新手机 App），以及 **Threads 单一列表左滑 Snooze / Mark as done 双向同步**、离线排队消息离开对话仍发出等 **OTA** 改进。
     - **手机端 OTA 与 App 更新（`v1.4.326`）**：**OTA（更新电脑端 Orca 即到达）**：在对话里**引用整条回复或选中段落**；**一键切换 Claude Code 与 OpenCode 视图**；**把任务发给 Bot 开新对话**；在 **Sessions** 里**长按或滑动删除工作区**。**需更新手机 App（不走 OTA；仅更新电脑端不够）**：iPhone / iPad 可把工作区视频保存到**照片（Photos）**；推送唤醒时**预取宿主机状态**；iOS 终端与流在**临时覆盖层**期间保持存活；启动与 Relay 连接更快（Android APK 可从官网下载）。修复侧（OTA）：网络恢复后找回 LAN 配对码；更新期间保持 OpenCode 历史完整；切换工作区时保留所选 Agent；电脑置顶状态只在本地生效；修复 Markdown 链接与 Files 搜索。
     - **手机端更聪明的返回导航与 Android 保存视频（`v1.4.324`）**：更新桌面端后，从 **Bot 工单对话**或从**别的对话打开的对话**按 **Back** 会**逐步返回工单 / 列表 / 上一个对话**，丢弃未保存的 **Bot profile** 或 **memory** 编辑前会**先提示**（随桌面更新 **OTA** 到达）；手机 OTA 还可把 **>512 KiB 的 HTML 附件按页面渲染**、新浏览器标签打开**默认主页**、查看 **diff** 后**停靠面板保持打开**、已打开回合里的**命令组保持可折叠**、聊天 prompt 建议箭头更醒目。**Android 10+** 可在**工作区视频预览菜单**选 **`Save video`** 把视频保存到相册（**需更新手机 App**，不走 OTA，只更新电脑端不够；Android APK 可下载，Google Play 审核中）；Android 返回 **Feed** 时焦点更平滑（同样需更新手机 App）。
     - **手机端工作区选项与列表刷新（`v1.4.319`）**：工作区选项只显示**适用于手机行的设置**；**Simple** 列表只在显示的时间 / 分组发生变化时刷新。此更新需要**更新手机 App**（**不走 OTA**；**Android APK** 可下载，**App Store / Google Play** 审核中）。
@@ -228,7 +236,7 @@ level: advanced
 </Callout>
 
 <Callout type="info" title="5. 手机与电脑刚配对就遇到协议版本不兼容提示">
-**原因**：Orca Mobile 与桌面端 / `orca serve` 通过版本化协议通信，任何一端版本过旧都会被拦截。  
+**原因**：Orca Mobile 与桌面端 / `orca serve` 通过版本化协议通信，任何一端版本过旧都会被拦截；此外自 **`v1.4.329`** 起远端服务端最低兼容 **`v1.4.200+`**（已移除更早旧版兼容代码）。  
 **解决**：把桌面端和手机端同时更新到最新版；在支持的配对主机上，直接在手机端打开 **`Edit computer`** 即可远程触发 Orca 或 CLI 更新，随后刷新主机连接。
 </Callout>
 
@@ -259,6 +267,7 @@ level: advanced
     "体验 v1.4.326 的手机端与远程升级：OTA 支持在对话里引用整条回复或选中段落、一键切换 Claude Code 与 OpenCode 视图、把任务发给 Bot 开新对话、在 Sessions 里长按或滑动删除工作区；需更新手机 App（不走 OTA）的 iPhone / iPad 工作区视频存到照片、推送唤醒预取宿主机状态、iOS 终端与流在临时覆盖层期间保持存活、更快的启动与 Relay 连接；了解网络恢复后找回 LAN 配对码、更新时保留 OpenCode 历史、切换工作区保留所选 Agent、电脑置顶仅本地生效、Markdown 链接与 Files 搜索修复；并了解 WSL 通过发行版宿主安装 skills、在发行版宿主添加离线工作区、把 Windows 盘项目干净移出发行版，以及终端 / 远端宿主修复",
     "了解 v1.4.327 的手机端预告：quick thread chats 即将随手机 App 更新登陆 Orca Mobile（Workspaces 与 Bots 今天可用，Threads coming soon，仅预告）；并了解桌面端 v1.4.327 的 Threads V2、新 thread launcher、moving dots agent loader、跨工作区 / 跨窗口拖 tab 与 pane 与内置 Claude / Codex 自动升级",
     "体验 v1.4.328 的手机端与全机 Resource Manager：在兼容手机 App（如 Android 0.0.88）更新电脑端后经 OTA 查看手机底部栏 Feed / Bots / Threads / Workspaces / More、Activity 与 Usage 收进 More、标签 Needs you 计数与桌面一致的 Threads / working dots，以及 New workspace 跟随 Chat UI / 无项目 threads / Bot 照片 / 待处理 pill 与更干净的 Back；旧版手机 App 的内置 Home 需更新手机 App（不走 OTA，只更新电脑端不够；Android APK 可立即从 https://orca.dev/download/android 下载，App Store / Google Play 审核中可能需 1–2 天）；配置配对服务器后打开 Resource Manager 查看每台机器实时 CPU 与内存总览，并了解桌面更新静默下载（Settings → General → Updates → Update behavior）与 Linux 软件包注册签名仓库",
+    "体验 v1.4.329 与移动端 0.0.89 / 0.0.90 的更新：更新手机 App 体验类 iOS 27 全新外观与长按滑动浮动底栏、0.0.89 的更快 New workspace 与通知返回修复、0.0.90 的 Android 键盘平滑联动与冷启动深链修复；更新电脑端 v1.4.329 后经 OTA 体验 Threads 单一列表左滑 Snooze / Mark as done 双向同步、离线排队消息离开仍发出、重回终端立显末行与笔记冲突保存；了解无头 Linux x64 空闲自更新（失败回滚、终端不断线，可在 Settings → General → Updates 或 Edit computer 关闭）及远端 server 最低兼容 v1.4.200+",
   ]}
 />
 

@@ -36,7 +36,7 @@ Orca is more than terminals plus worktrees: it ships a capable editing and Git-r
 Click a file in the explorer to open the built-in **Monaco editor**:
 
 - Syntax highlighting, multi-cursor, find/replace, bracket matching, and basic completion;
-- **Code navigation (`v1.4.309`)**: **Go to Definition**, **Find References**, **file outline**, and **hover details** work out of the box—including on **remote hosts**;
+- **Code navigation (`v1.4.309`; expanded in `v1.4.329`)**: **Go to Definition**, **Find References**, **file outline**, and **hover details** work out of the box—including on **remote hosts**; since **`v1.4.329`**, **Go to Definition** also finds parameters and local variables in **Go, Rust, and Java**;
 - **Vim mode (`v1.4.309`)**: Turn it on from the **File menu** or **editor settings** for both **files and diffs**;
 - **Long Markdown & pasted tables (`v1.4.324`)**: long Markdown files open and scroll smoothly, and **pasting spreadsheet cells** into Orca's **Markdown editor** turns them into an **editable table**;
 - **Autosave** writes your changes after you stop typing—no repeated `Cmd/Ctrl+S`; after canceling a restart, editor autosave resumes normally (`v1.4.316`);
@@ -55,11 +55,11 @@ Orca renders and edits common artifacts right inside workspace tabs:
 
 | File type | Capability |
 | :--- | :--- |
-| **Markdown (`.md` / `.mdx`)** | Rich editing and preview toggle for READMEs, specs, and bot `SOUL.md` / `MEMORY.md`; since **`v1.4.324`**, pasted **spreadsheet cells** become an **editable table** and long Markdown files open and scroll smoothly; since **`v1.4.328`**, Markdown tables add **clickable checkboxes** |
+| **Markdown (`.md` / `.mdx`)** | Rich editing and preview toggle for READMEs, specs, and bot `SOUL.md` / `MEMORY.md`; since **`v1.4.324`**, pasted **spreadsheet cells** become an **editable table** and long Markdown files open and scroll smoothly; since **`v1.4.328`**, Markdown tables add **clickable checkboxes**; since **`v1.4.329`**, wide tables in Markdown preview **scroll sideways** instead of squashing their columns |
 | **HTML** | Sandboxed preview inside Orca; changed HTML files also open directly from Chat or a diff (`v1.4.287+`); since **`v1.4.320`**, trackpad **pinch-to-zoom** and two-finger panning work in HTML previews without changing page layout or saved zoom |
 | **Mermaid** | Render flowcharts, sequence diagrams, and state diagrams in Markdown / Chat |
 | **CSV / TSV** | **Editable tabular grid** for reviewing and editing delimited datasets without raw text fumbling |
-| **Jupyter Notebooks (`.ipynb`)** | **Interactive notebook viewer** for inspecting code cells, Markdown blocks, and cell outputs in place |
+| **Jupyter Notebooks (`.ipynb`)** | **Interactive notebook viewer** for inspecting code cells, Markdown blocks, and cell outputs in place; since **`v1.4.329`**, `!pip install` in a notebook installs into **that notebook's own environment** |
 | **PDF / Images / Media** | Built-in PDF and image viewers; play audio and video from the explorer or on mobile |
 | **Video frame annotation (`v1.4.315`, editor tab)** | Pause a video in an editor tab, draw or type notes on a frame, and send the annotated frame to your agent; complements Chat video frame annotation (`v1.4.306`), see [Native Chat, Activity Inbox & Agents Feed](/en/docs/advanced/native-chat-and-inbox) |
 
@@ -159,7 +159,8 @@ Git review and shipping controls sit right where you inspect diffs (and multi-re
     "Know the v1.4.314–v1.4.318 editor and Changes updates: Find in Files supports regex look-around and backreferences, Changes tabs keep unsaved edits, discarding a staged case-only rename keeps unstaged edits, and autosave resumes after canceling a restart",
     "Know that since v1.4.320 HTML previews support trackpad pinch-to-zoom and two-finger panning (without changing page layout or saved zoom), and v1.4.321 shortens the Source Control detached HEAD tooltip to one line",
     "Know the v1.4.324 Markdown editor upgrades: pasting spreadsheet cells into the Markdown editor creates an editable table, and long Markdown files open and scroll smoothly",
-    "Know the v1.4.328 Markdown table checkboxes: Markdown tables add clickable checkboxes"
+    "Know the v1.4.328 Markdown table checkboxes: Markdown tables add clickable checkboxes",
+    "Know the v1.4.329 editor and notebook upgrades: Go to Definition finds parameters and local variables in Go / Rust / Java, !pip install installs into the notebook's own environment, and wide tables in Markdown preview scroll sideways"
   ]}
 />
 
