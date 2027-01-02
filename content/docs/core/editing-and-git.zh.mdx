@@ -36,7 +36,7 @@ Orca 不只是「终端 + Worktree」：它内置了够用的编辑与 Git 审�
 在文件浏览器中单击文件即可打开内置的 **Monaco 编辑器**：
 
 - 支持语法高亮、多光标、查找替换、括号匹配与基础代码补全；
-- **代码导航（`v1.4.309`）**：开箱即用支持**跳转到定义（Go to Definition）**、**查找引用（Find References）**、**文件大纲（Outline）** 与**悬浮信息（Hover）**，在**远端宿主**上同样可用；
+- **代码导航（`v1.4.309`；`v1.4.329` 扩展）**：开箱即用支持**跳转到定义（Go to Definition）**、**查找引用（Find References）**、**文件大纲（Outline）** 与**悬浮信息（Hover）**，在**远端宿主**上同样可用；自 **`v1.4.329`** 起，**Go to Definition** 还支持 **Go、Rust 与 Java** 的参数与局部变量；
 - **Vim 键位（`v1.4.309`）**：可在**文件菜单**或**编辑器设置**中开启，对**文件与 Diff** 均生效；
 - **长 Markdown 与粘贴表格（`v1.4.324`）**：**长 Markdown 文件打开与滚动更顺滑**；把**电子表格单元格**粘贴进 Orca 的 **Markdown 编辑器**，会变成**可编辑表格**；
 - **Autosave** 会在你停止输入后自动保存，不需要反复 `Cmd/Ctrl+S`；取消重启后，编辑器自动保存会恢复正常（`v1.4.316`）；
@@ -55,11 +55,11 @@ Orca 为常见产物提供了内置查看与编辑能力，避免为看一眼结
 
 | 文件类型 | 能力 |
 | :--- | :--- |
-| **Markdown（`.md` / `.mdx`）** | 富文本编辑与预览切换，适合写 README、规格说明、Bot 的 `SOUL.md` / `MEMORY.md`；自 **`v1.4.324`** 起，粘贴**电子表格单元格**会变成**可编辑表格**，长 Markdown 文件打开与滚动也更顺；自 **`v1.4.328`** 起，Markdown 表格新增**可点击复选框（clickable checkboxes）** |
+| **Markdown（`.md` / `.mdx`）** | 富文本编辑与预览切换，适合写 README、规格说明、Bot 的 `SOUL.md` / `MEMORY.md`；自 **`v1.4.324`** 起，粘贴**电子表格单元格**会变成**可编辑表格**，长 Markdown 文件打开与滚动也更顺；自 **`v1.4.328`** 起，Markdown 表格新增**可点击复选框（clickable checkboxes）**；自 **`v1.4.329`** 起，预览里的**宽表格支持横向滚动**，不再压扁列宽 |
 | **HTML** | 在内置安全沙箱中直接预览；从 Chat 或 Diff 中也可直接点开变更后的 HTML 文件（`v1.4.287+`）；自 **`v1.4.320`** 起支持触控板**双指缩放（pinch-to-zoom）**与双指平移，不改变页面布局或已保存缩放 |
 | **Mermaid** | 在 Markdown / Chat 中渲染流程图、时序图与状态图 |
 | **CSV / TSV** | **可在线直接编辑的表格视图**（改完直接回写磁盘，无需手改逗号分隔文本） |
-| **Jupyter Notebook（`.ipynb`）** | **交互式 Notebook 查看器**，直接浏览代码单元、Markdown 与输出结果 |
+| **Jupyter Notebook（`.ipynb`）** | **交互式 Notebook 查看器**，直接浏览代码单元、Markdown 与输出结果；自 **`v1.4.329`** 起，在 Notebook 中运行 **`!pip install`** 会装入**当前 Notebook 的独立环境** |
 | **PDF / 图片 / 音视频** | 内置 PDF 与图片预览；音频、视频在文件浏览器或手机端可播放 |
 | **视频帧批注（`v1.4.315`，编辑器标签）** | 在编辑器标签中**暂停视频**，在具体帧上**画图或输入文字**做批注，并把标注后的帧**发给 Agent**；可与 Chat 回复中的视频帧批注（`v1.4.306`）配合使用，详见 [Native Chat、Activity 收件箱与 Agents Feed](/zh/docs/advanced/native-chat-and-inbox) |
 
@@ -159,7 +159,8 @@ Git 审查与交付入口就在工作区手边（多仓项目还支持在 Unifie
     "了解 v1.4.314–v1.4.318 的编辑器与 Changes 更新：Find in Files 支持正则 look-around 与反向引用，Changes 标签页保留未保存的编辑，丢弃仅大小写重命名的已暂存更改时保留未暂存编辑，取消重启后自动保存会恢复",
     "了解 v1.4.320 起 HTML 预览支持触控板双指缩放与平移（不改变页面布局或已保存缩放），以及 v1.4.321 的 Source Control detached HEAD 单行提示",
     "了解 v1.4.324 的 Markdown 编辑器升级：把电子表格单元格粘贴进 Markdown 编辑器会变成可编辑表格，长 Markdown 文件打开与滚动更顺",
-    "了解 v1.4.328 的 Markdown 表格复选框：Markdown 表格新增可点击复选框（clickable checkboxes）"
+    "了解 v1.4.328 的 Markdown 表格复选框：Markdown 表格新增可点击复选框（clickable checkboxes）",
+    "了解 v1.4.329 的编辑器与 Notebook 改进：Go to Definition 支持 Go / Rust / Java 的参数与局部变量，Notebook 中 !pip install 装入当前独立环境，Markdown 预览宽表格支持横向滚动"
   ]}
 />
 

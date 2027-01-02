@@ -239,8 +239,8 @@ export function QuotaMixCalculator({ lang }: QuotaMixCalculatorProps) {
     } else if (!autoSwitch) {
       list.push(
         isZh
-          ? '可勾选 Auto Account Switching（v1.4.297/299）：限流时支持 Switch vs Wait、自动校验并跳过已登出账号，并配合 Settings 表盘续跑（Claude 的限额重置按钮已在 v1.4.326 移除）。'
-          : 'Enable Auto Account Switching (v1.4.297/299) to choose Switch vs Wait on limits, skip signed-out accounts, and keep chats running with Settings usage gauges (the Claude limit reset button was removed in v1.4.326).',
+          ? '可勾选 Auto Account Switching（v1.4.297/299/329）：限流时支持 Switch vs Wait、按单个供应商单独关闭自动切号（其余保持开启）、触限切新模型立即尝试，并跳过已登出账号（Claude 的限额重置按钮已在 v1.4.326 移除）。'
+          : 'Enable Auto Account Switching (v1.4.297/299/329) to choose Switch vs Wait on limits, turn auto-switch off per provider while keeping others on, try another model immediately on limits, and skip signed-out accounts (Claude limit reset button removed in v1.4.326).',
       );
     } else {
       list.push(
@@ -484,8 +484,8 @@ export function QuotaMixCalculator({ lang }: QuotaMixCalculatorProps) {
                   </div>
                   <p className="mt-0.5 text-[11px] text-fd-muted-foreground">
                     {isZh
-                      ? 'Switch vs Wait 限流选择，跳过已登出账号并在重置后自动续跑'
-                      : 'Switch vs Wait on limit, skips signed-out accounts & auto-continues after reset'}
+                      ? 'Switch vs Wait 限流选择，支持按供应商单独开关（v1.4.329），触限切新模型立即尝试并跳过已登出账号'
+                      : 'Switch vs Wait on limit, per-provider toggle (v1.4.329), tries another model immediately & skips signed-out accounts'}
                   </p>
                 </div>
               </button>

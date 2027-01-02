@@ -176,6 +176,21 @@ const ITEMS: ExplorerItem[] = [
     badge: { zh: 'v1.4.296', en: 'v1.4.296' },
     keywords: ['trackpad', 'swipe', 'back', 'forward', 'browser', 'gesture', '触控板', '手势'],
   },
+  {
+    id: 'nav-chat-at-bot',
+    category: 'navigation',
+    title: {
+      zh: '新对话首句 @bot 自动投递结果',
+      en: '@bot Delivery in a New Chat Prompt',
+    },
+    description: {
+      zh: '在新对话第一条 prompt 中输入 @ 选择一个 Bot，让 Agent 在任务完成后直接把结果发送给该 Bot（v1.4.329）。',
+      en: 'Type @ in the first prompt of a new chat, pick a bot, and ask the agent to send it the result when the task is done (v1.4.329).',
+    },
+    commands: ['@<bot-name>'],
+    badge: { zh: 'v1.4.329 Chat', en: 'v1.4.329 Chat' },
+    keywords: ['@', '@bot', 'bot', 'chat', 'deliver', '投递'],
+  },
 
   // Worktrees & Splits
   {
@@ -552,6 +567,21 @@ const ITEMS: ExplorerItem[] = [
     commands: ['orca mcp list --json --environment <name>'],
     badge: { zh: 'CLI 排查', en: 'CLI Diagnostics' },
     keywords: ['mcp', 'mcp list', 'environment', 'host', 'transport', 'overrides', '排查'],
+  },
+  {
+    id: 'cli-bot-chat-commands',
+    category: 'cli',
+    title: {
+      zh: '聊天 App 私聊 !new 与 !compact 指令',
+      en: 'Bot Chat-App DM Commands: !new & !compact',
+    },
+    description: {
+      zh: '在聊天 App 私聊（线程 / topic 之外）发送 !new 清空上下文但保留 Bot 记忆；发送 !compact 总结压缩长对话（Claude、Codex 及大多数 Agent 支持，Claude 还可用参数指定摘要重点，v1.4.329）。',
+      en: 'In a direct message outside any thread or topic, send !new to start fresh while keeping bot memory, or !compact to summarize a long chat (supported by Claude, Codex, and most agents; Claude lets you steer the summary, v1.4.329).',
+    },
+    commands: ['!new', '!compact', '!compact keep the login part'],
+    badge: { zh: 'v1.4.329 Bots', en: 'v1.4.329 Bots' },
+    keywords: ['!new', '!compact', 'bot', 'dm', 'telegram', 'feishu', 'lark', 'slack', 'compact', 'memory', '记忆'],
   },
 ];
 

@@ -47,7 +47,7 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 | **Abilities** | Bot 可用的技能；从旧应用导入时，旧应用的 skills 会映射为 abilities |
 | **Automations** | 定时调度与事件触发器；**模板自带的定时规则默认处于暂停状态**，选好仓库/频道后再手动启用 |
 
-你也可以直接在 Bot 的 Chat 里描述工作方式，它会自己创建对应的 abilities 与 automations；任何会自动执行的东西都会先向你确认。自 **`v1.4.304`** 起，**Bot Settings** 可为每个 Bot 单独指定 **model** 与 **effort**——常驻值守型 Bot 可以固定用轻量模型，重活型 Bot 再拉高推理档位；在 Bot 之间切换时，Orca 还会**恢复你上次打开的那个侧边对话 / 线程**。自 **`v1.4.311`** 起，你可以为 Bot **更换底层 Agent 而不丢失 Home Chat 历史**，新选择的 Agent 会成为该 Bot 的**默认 Agent**。自 **`v1.4.322`** 起，模型选择中还可以为 Bot 选择 **Muse Code**。
+你也可以直接在 Bot 的 Chat 里描述工作方式，它会自己创建对应的 abilities 与 automations；任何会自动执行的东西都会先向你确认。自 **`v1.4.304`** 起，**Bot Settings** 可为每个 Bot 单独指定 **model** 与 **effort**——常驻值守型 Bot 可以固定用轻量模型，重活型 Bot 再拉高推理档位；在 Bot 之间切换时，Orca 还会**恢复你上次打开的那个侧边对话 / 线程**。自 **`v1.4.311`** 起，你可以为 Bot **更换底层 Agent 而不丢失 Home Chat 历史**，新选择的 Agent 会成为该 Bot 的**默认 Agent**。自 **`v1.4.322`** 起，模型选择中还可以为 Bot 选择 **Muse Code**。自 **`v1.4.329`** 起，**自定义 ACP Agent** 在对话与 Bots 中也支持选择 **model** 与 **effort**。
 
 ---
 
@@ -82,6 +82,7 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 - **更多 Bot 控制（`v1.4.326`；`v1.4.327` 补齐默认值与介绍卡）**：可在 **Settings → Bots** 全局或按 Bot（含手机端 **OTA**）关闭 **`Use worker agents`** 与 **`Track tasks and questions`**，让 Bot 自己处理工作并在对话里直接回复。自 **`v1.4.327`** 起明确：**两项默认开启，除非你手动关掉**；关闭后 Bot 会**自己处理代码工作并直接在 chat 里回复**；设置里还有一张**一次性介绍卡**介绍这些控制。
 - **在 Telegram 与飞书 / Lark 里回答 Bot（`v1.4.326`）**：直接在 **Telegram** 或**飞书 / Lark** 里回复 Bot 的等待问题；Bot 也可以向它所在的 **Telegram 群**发言。
 - **原生 ZCode 与 Muse Code、更干净的 Bots 侧栏（`v1.4.326`）**：**ZCode** 新增原生 chat、bots 与历史；**Muse Code** 升级为原生 **MSP JSON-RPC**（支持 AI Provider Accounts、AI Vault adoption / forking 与宿主机 MCP server 发现）。空 Bots 区去掉了重复的 `+` 按钮，**Activity 搜索**排除安静回复，并修复 Bots 列表的 **Shift-click** 条目选择。
+- **聊天 App 私聊 `!new` / `!compact`、`@bot` 投递与自动化锁恢复（`v1.4.329`）**：在聊天 App **私聊（线程 / topic 之外）**发送 **`!new`** 可清空当前上下文同时**保留 Bot 记忆**；发送 **`!compact`** 可总结压缩长对话（Claude、Codex 及大多数 Agent 均支持，Claude 还可用 `` `!compact <方向>` `` 如 `` `!compact keep the login part` `` 引导摘要重点）。新对话首条 prompt 输入 **`@`** 选择 Bot，可让 Agent 在任务完成后直接把结果发给它。此外，定时自动化可在 Git 崩溃遗留旧 **`index.lock`** 文件后**自动恢复运行**。
 
 ---
 
@@ -115,6 +116,8 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 
 自 **`v1.4.328`** 起，**Slack 提问卡**对所有人开启，并显示**所选答案**（按 Bot：**`Settings → Notifications → Needs permission`**）；**自动化结果**可从同一列表路由到 **Slack、Discord、Telegram 或飞书/Lark**。
 
+自 **`v1.4.329`** 起，**Telegram Bot** 可主动发送文件（例如来自定时早报自动化），并按你的**首条消息自动命名私聊 topic**；**飞书 / Lark Bot** 支持**置顶消息**与**通知全群**。
+
 | 入口 | 怎么问 | Bot 以谁的身份行动 | 经由 |
 | :--- | :--- | :--- | :--- |
 | **Slack** | 频道里 `@bot-name`，或直接私信（`v1.4.295` 起支持在可达频道/DM/线程发**图表与表格富卡片**） | Bot 自己的 Slack App | Orca Cloud |
@@ -122,8 +125,8 @@ Orca Bots 已经从「定时值守的小工具」升级为 Orca 的一等公民�
 | **Linear** | `@Orca <handle>`，或加上 `bot:<handle>` 标签（`v1.4.312` 起 Linear 还会显示**到期日与逾期任务**） | 被问到的回复用 Orca App；其他操作（改状态、指派、关闭）用**你的**账号 | Orca Cloud |
 | **Google** | 不是提问入口；在新邮件 / 会议开始时触发自动化 | 以**你**的身份使用 Gmail、Calendar、Drive、Docs、Sheets | 本机直连 Google |
 | **Webhooks** | 任意脚本向 Bot 的 URL 发一个请求 | 只启动自动化，没有独立身份 | Orca Cloud |
-| **飞书 / Lark** | 在飞书或 Lark 的群聊与话题线程中使用 Bot（`v1.4.313` 起群成员可直接 **@ 提及**召唤 Bot，`v1.4.315` 起 @ 提及显示名字且只唤醒被 @ 的 Bot），或直接私信（DM，`v1.4.311` 起每条 DM 拥有独立对话并支持提示审批）；`v1.4.313` 起可接收工作区图片、文件与定时 Bot 更新，`v1.4.315` 起转发与引用回复的文字和图片也能收到 | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.309`） | 本机 / 配对宿主 |
-| **Telegram** | 在 Telegram 中与 Bot 对话，或直接私信（DM，`v1.4.311` 起每条 DM 拥有独立对话并支持提示审批；`v1.4.313` 起新建连接获得**私聊 topics**，引用回复会留在 **General**）；`v1.4.313` 起可接收工作区图片、文件与定时 Bot 更新；`v1.4.319` 起保留群聊与论坛话题中更早的照片 / 文件占位符，可用 `orca telegram read --download` 下载 | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.310`） | 本机 / 配对宿主 |
+| **飞书 / Lark** | 在飞书或 Lark 的群聊与话题线程中使用 Bot（`v1.4.313` 起群成员可直接 **@ 提及**召唤 Bot，`v1.4.315` 起 @ 提及显示名字且只唤醒被 @ 的 Bot），或直接私信（DM，`v1.4.311` 起每条 DM 拥有独立对话并支持提示审批）；`v1.4.313` 起可接收工作区图片、文件与定时 Bot 更新，`v1.4.315` 起转发与引用回复的文字和图片也能收到，`v1.4.329` 起支持**置顶消息**与**通知全群** | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.309`） | 本机 / 配对宿主 |
+| **Telegram** | 在 Telegram 中与 Bot 对话，或直接私信（DM，`v1.4.311` 起每条 DM 拥有独立对话并支持提示审批；`v1.4.313` 起新建连接获得**私聊 topics**，引用回复会留在 **General**；`v1.4.329` 起可**按首条消息命名私聊 topic** 并**主动发送文件**如定时早报）；`v1.4.313` 起可接收工作区图片、文件与定时 Bot 更新；`v1.4.319` 起保留群聊与论坛话题中更早的照片 / 文件占位符，可用 `orca telegram read --download` 下载 | 通过运行在本机或配对宿主上的连接器（**无需登录 Orca Cloud**，`v1.4.310`） | 本机 / 配对宿主 |
 
 除了上面这些「入口」，Bot 还可以通过 MCP servers 与 Composio 在你的其他工具里行动：**Sentry、Vercel、Notion、Datadog、PostHog、Supabase、Stripe、Atlassian、HubSpot**，以及 **ClickUp、Airtable、Todoist、Zapier、Granola、Intercom**（部分服务无需 Composio 账号即可直连）。
 
@@ -217,6 +220,7 @@ Bot 以**你的身份**、**你的文件**、**你的 Agent 额度**工作。把
     "体验 v1.4.326 的 Bot 升级：在 Settings 全局或按 Bot（含手机端）关闭 Use worker agents 与 Track tasks and questions，让 Bot 自己干活并直接回复；在任意 GitLab / Linear / Jira 任务（含手机端）选 Send to bot… 开新对话；在 Telegram 或飞书 / Lark 里直接回复 Bot 的等待问题，并让 Bot 向其所在的 Telegram 群发言；了解空 Bots 区去掉重复 + 按钮、Activity 搜索排除安静回复、Bots 的 Shift-click 选择修复，以及 ZCode 原生 bots 与 Muse Code 原生 MSP JSON-RPC（AI Provider Accounts、AI Vault adoption/forking、宿主机 MCP 发现）",
     "了解 v1.4.327 的 Bot 控制细节：Settings → Bots（或按 Bot，含手机端 OTA）的 Use worker agents 与 Track tasks and questions 默认开启，除非手动关闭；关闭后 Bot 自己处理代码工作并直接在 chat 里回复，并有一张一次性介绍卡",
     "了解 v1.4.328 的 Slack 提问卡与自动化结果路由：Slack 提问卡对所有人开启并显示所选答案（按 Bot：Settings → Notifications → Needs permission），自动化结果可从同一列表路由到 Slack、Discord、Telegram 或飞书 / Lark",
+    "了解 v1.4.329 的 Bot 与聊天 App 增强：Telegram Bot 主动发文件并按首条消息命名私聊 topic，飞书 / Lark Bot 置顶消息与通知全群；聊天 App 私聊（线程 / topic 外）用 !new 清空上下文保留记忆、用 !compact 总结压缩（Claude 支持 !compact <方向>）；新对话首句输入 @ 选 Bot 自动投递结果，自定义 ACP Agent 在 Bots 中可选 model / effort，且定时自动化可从遗留 Git index.lock 自动恢复",
   ]}
 />
 
